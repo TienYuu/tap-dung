@@ -1,0 +1,40 @@
+{
+  "id": "cuon-tay", "name": "Đảo quyển quăng", "origin": "Lùi bước, cuộn tay (倒捲肱)", "group": "Thái cực quyền 24 thức, thức 6", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": 0.75, "cover": {"time": 6.3},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "caution": "Dọn trống phía sau trước khi tập.",
+  "steps": [
+    { "name": "Vung tay phải ra sau", "time": [0, 2.2], "view": 0.2, "trails": ["wrist.R"],
+      "do": ["Thân quay sang phải. Tay phải hạ qua hông rồi vòng lên phía sau, ngang tai, lòng bàn tay ngửa.", "Tay trái ở trước lật ngửa lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải, rồi quay lại nhìn tay trái." },
+    { "name": "Lùi chân trái", "time": [2.2, 4.4], "view": 0.4, "trails": ["wrist.R", "foot.L"],
+      "do": ["Tay phải gập khuỷu về cạnh tai, lòng bàn tay hướng ra trước.", "Nhấc nhẹ chân trái, lùi ra sau, mũi chân chạm đất trước."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn tay trái." },
+    { "name": "Đẩy tay phải, thu tay trái", "time": [4.4, 6.6], "still": 6.3, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Ngồi dần về chân trái, đặt cả bàn chân.", "Tay phải đẩy ra trước. Tay trái kéo về cạnh hông trái, lòng bàn tay ngửa. Hai tay đi ngang qua nhau trước ngực."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." },
+    { "name": "Vung tay trái ra sau", "time": [6.6, 8], "view": 1.3, "trails": ["wrist.L"],
+      "do": ["Thân quay sang trái. Tay trái vòng lên phía sau, ngang tai, lòng bàn tay ngửa.", "Tay phải ở trước lật ngửa lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay trái, rồi quay lại nhìn tay phải." },
+    { "name": "Lùi chân phải", "time": [8, 10.2], "trails": ["wrist.L", "foot.R"],
+      "do": ["Tay trái gập về cạnh tai. Nhấc nhẹ chân phải, lùi ra sau, mũi chân chạm đất trước."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn tay phải." },
+    { "name": "Đẩy tay trái, thu tay phải", "time": [10.2, 12.56], "still": 12.3, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Ngồi về chân phải. Tay trái đẩy ra trước, tay phải kéo về cạnh hông phải.", "Trong bài làm bốn lần, đổi bên. Hình chiếu hai lần đầu."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay trái." }
+  ],
+  "closeups": [
+    { "name": "Tay về cạnh tai", "note": "Lòng bàn tay hướng ra trước, khuỷu gập, vai thả.", "time": 3.3, "bone": "wrist.R", "from": [0.6, 0.1, 0.45], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Tay thu về hông", "note": "Lòng bàn tay ngửa, kéo về theo đường cong, không giật thẳng.", "time": 6.3, "bone": "wrist.L", "from": [0.35, 0.2, -0.6], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Hư bộ khi lùi", "note": "Sức nặng ở chân sau. Hai bàn chân lệch ngang nhau, chân trước chỉ chạm nhẹ.", "time": 6.3, "bone": "root", "from": [2.0, 0.1, 2.4], "offset": [0.0, -0.32, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Lùi chân trên một đường, đứng không vững", "fix": "Lùi hơi chếch ra ngoài để hai chân không bắt chéo." },
+    { "wrong": "Duỗi thẳng khuỷu khi đẩy", "fix": "Đẩy hết mà khuỷu vẫn hơi cong." },
+    { "wrong": "Nhổm lên hoặc ngả ra sau khi lùi", "fix": "Hạ hông trước, chân chạm đất nhẹ rồi mới ngồi về." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

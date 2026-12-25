@@ -4,7 +4,6 @@
   "frame": {"y": 0.85, "height": 1.95, "width": 1.75}, "view": 1.0, "cover": {"time": 2.4},
   "muscles": {"main": ["vai_sau", "thang"], "support": ["tay_truoc", "cang_tay"]},
   "dose": "3 hiệp, mỗi hiệp 10 đến 15 lần. Nghỉ 1 phút.",
-  "avoid": ["shoulder"],
   "easier": "Đứng dốc hơn cho nhẹ bớt.", "harder": "Bước chân tới trước, hoặc giữ 3 giây ở cuối đường.",
   "steps": [
     { "name": "Ngả người", "time": [0, 0.8], "still": 0.25, "trails": [],

@@ -1,0 +1,39 @@
+{
+  "id": "ha-the-phai", "name": "Hạ thế độc lập, bên phải", "origin": "Hạ thấp rồi đứng một chân (右下勢獨立)", "group": "Thái cực quyền 24 thức, thức 17", "person": "shirt",
+  "frame": {"y": 0.82, "height": 1.86, "width": 2.2}, "view": -0.75, "cover": {"time": 4.699999999999999, "angle": -0.2},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "caution": "Đau gối thì chỉ ngồi nửa chừng, không xuống phó bộ sâu.",
+  "avoid": ["knee", "balance"],
+  "easier": "Ngồi cao, chân duỗi ngắn hơn, tay chỉ xuyên ngang hông.", "harder": "Ngồi thấp dần tới khi đùi chân trụ gần song song với đất.",
+  "steps": [
+    { "name": "Đặt chân phải, quay người", "time": [0, 1.6], "view": -0.2, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân phải hạ xuống trước chân trái, chạm mũi chân. Lấy mũi chân trái làm trục, thân quay sang trái.", "Tay trái đưa lên thành móc câu. Tay phải vòng tới trước vai trái."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay trái." },
+    { "name": "Ngồi xuống, duỗi chân phải", "time": [1.6, 3.2], "view": -0.1, "trails": ["foot.R"],
+      "do": ["Chân trái gập gối ngồi xuống, bàn chân đặt sát đất.", "Chân phải trượt sang bên phải, duỗi gần thẳng, thành phó bộ."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." },
+    { "name": "Xuyên tay phải theo chân", "time": [3.2, 4.699999999999999], "view": -0.2, "trails": ["wrist.R"],
+      "do": ["Tay phải hạ xuống, xuyên ra trước dọc theo mặt trong chân phải.", "Thân hơi nghiêng nhưng lưng không gù."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn tay phải." },
+    { "name": "Dồn người lên", "time": [4.699999999999999, 6.199999999999999], "view": -0.5, "trails": ["wrist.R", "root"],
+      "do": ["Mũi chân phải xoay ra, gối phải gập, dồn người lên. Mũi chân trái xoay vào.", "Tay phải tiếp tục đưa ra trước. Tay móc câu trái ở sau lưng, đầu móc hướng lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải." },
+    { "name": "Đứng trên chân phải", "time": [6.199999999999999, 9.27], "still": 8.799999999999999, "view": -0.6, "trails": ["wrist.L", "foot.L"],
+      "do": ["Gối trái nhấc lên. Chân phải đứng, gối hơi cong.", "Móc câu trái mở ra, tay đưa lên trước, khuỷu ở trên gối trái, lòng bàn tay hướng sang phải.", "Tay phải ấn xuống cạnh hông phải."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay trái." }
+  ],
+  "closeups": [
+    { "name": "Phó bộ", "note": "Chân trái ngồi sâu, chân phải duỗi gần thẳng. Hai bàn chân đều đặt cả bàn xuống đất.", "time": 4.5, "bone": "root", "from": [-0.6, 0.25, 2.85], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Tay móc câu sau lưng", "note": "Cánh tay duỗi ra sau, đầu móc hướng lên.", "time": 6.199999999999999, "bone": "wrist.L", "from": [0.35, 0.15, 0.6], "offset": [0.0, 0, 0.0] },
+    { "name": "Đứng một chân", "note": "Khuỷu trái ở ngay trên gối trái. Mũi chân treo buông tự nhiên.", "time": 8.799999999999999, "bone": "root", "from": [-2.4, 0.1, 1.7], "offset": [0.0, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Cúi gập người để hạ thấp", "fix": "Ngồi xuống bằng hông và gối, lưng giữ thẳng. Không xuống sâu được thì đứng cao hơn." },
+    { "wrong": "Gối trái đổ vào trong khi ngồi", "fix": "Đẩy gối trái theo hướng mũi chân trái." },
+    { "wrong": "Bật người lên khi đứng dậy", "fix": "Dồn sức nặng lên chân trước từ từ rồi mới nhấc gối sau." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

@@ -4,7 +4,6 @@
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 1.9},
   "muscles": {"main": ["thang"], "support": ["cang_tay"]},
   "dose": "3 hiệp, mỗi hiệp 10 đến 15 lần. Nghỉ 1 phút.",
-  "avoid": ["shoulder"],
   "easier": "Dùng tạ nhẹ, giữ 1 giây ở trên.", "harder": "Giữ 3 giây ở trên.",
   "steps": [
     { "name": "Đứng cầm tạ", "time": [0, 0.8], "still": 0.25, "trails": [],

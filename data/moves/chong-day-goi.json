@@ -4,7 +4,6 @@
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 2.7},
   "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},
   "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
-  "avoid": ["shoulder"],
   "easier": "Chống tay lên bàn hoặc tường.", "harder": "Hạ trong 4 giây, hoặc chuyển sang chống đẩy thường.",
   "steps": [
     { "name": "Quỳ và chống tay", "time": [0, 0.8], "still": 0.25, "trails": [],

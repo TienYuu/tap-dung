@@ -4,7 +4,6 @@
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
   "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_trong", "lung_duoi", "bung"]},
   "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần mỗi chân. Nghỉ 1 phút.",
-  "avoid": ["back"],
   "easier": "Cầu mông hai chân.", "harder": "Kê vai lên ghế, hoặc dừng 3 giây ở trên.",
   "steps": [
     { "name": "Duỗi một chân", "time": [0, 0.8], "still": 0.23, "trails": [],

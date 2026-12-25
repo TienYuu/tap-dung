@@ -7,6 +7,7 @@ from nguoi import Nguoi; from tu_the import Rig; from glb import Glb; import xua
 DATA=os.path.join(HERE,'..','data')
 # mã bài: (mô-đun hoặc mô-đun.hàm, người mẫu)
 BAI={'giuong-cung':('giuong_cung','shirt'),'ho-vo-moi':('ho_vo_moi','shirt'),'don-tien':('don_tien','shirt'),'keo-xa':('keo_xa','shorts'),'dip-vong':('dip_vong','shorts')}
+BAI.update({k.replace('_','-'):('thai_cuc.'+k,'shirt') for k in 'khoi_the ngua_bom hac_trang lau_goi ty_ba cuon_tay lam_tuoc_trai lam_tuoc_phai van_tay don_tien_hai tham_ma dap_phai quan_nhi dap_trai ha_the_trai ha_the_phai thoi_toa kim_day_bien thiem_thong ban_lan nhu_phong thap_tu thu_the'.split()})
 BAI.update({k.replace('_','-'):('bat_doan_cam.'+k,'shirt') for k in ('nang_troi','don_cu','ngoai_nhin','lac_dau','vin_chan','nam_dam','nhon_got')})
 BAI.update({k.replace('_','-'):('ngu_cam_hi.'+k,'shirt') for k in ('ho_cu','loc_de','loc_ban','gau_van','gau_lac','vuon_nhac','vuon_hai_qua','chim_vuon','chim_bay')})
 BAI.update({k.replace('_','-'):(f'{m}.{k}','shorts') for m,ds in {

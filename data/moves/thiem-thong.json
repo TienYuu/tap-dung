@@ -1,0 +1,33 @@
+{
+  "id": "thiem-thong", "name": "Thiểm thông tý", "origin": "Xoè tay như quạt (閃通臂)", "group": "Thái cực quyền 24 thức, thức 20", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": -0.75, "cover": {"time": 5.7},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Đứng thẳng thân", "time": [0, 1.8], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Từ thế Hải để châm, thân dựng lên. Tay phải nâng ra trước ngang vai.", "Tay trái đưa lên cạnh cổ tay phải. Chân trái nhấc nhẹ."],
+      "breath": "Hít vào.", "gaze": "Nhìn ra trước." },
+    { "name": "Bước chân trái", "time": [1.8, 3.2], "trails": ["foot.L"],
+      "do": ["Chân trái bước ra trước, gót chạm đất trước.", "Hai tay bắt đầu tách: tay phải lật ra và lên, tay trái về trước ngực."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn ra trước." },
+    { "name": "Dồn chân lên", "time": [3.2, 4.2], "trails": ["root"],
+      "do": ["Đặt cả bàn chân trái, gối trái gập dần."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay trái." },
+    { "name": "Đỡ tay phải, đẩy tay trái", "time": [4.2, 6.16], "still": 5.7, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thành cung bộ trái. Tay phải dừng trên trán bên phải, lòng bàn tay chếch lên.", "Tay trái đẩy ra trước, ngang mũi, lòng bàn tay hướng ra trước."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn tay trái." }
+  ],
+  "closeups": [
+    { "name": "Tay đẩy", "note": "Ngang mũi, khuỷu hơi cong, không duỗi thẳng.", "time": 5.7, "bone": "wrist.L", "from": [-0.45, 0.1, 0.5], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Tay đỡ", "note": "Ở trên trán bên phải, lòng bàn tay chếch lên, cánh tay cong.", "time": 5.7, "bone": "wrist.R", "from": [-0.5, 0, -0.6], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Cung bộ trái", "note": "Gối trước gập, không vượt mũi chân. Gót sau đạp nhẹ. Hai bàn chân cách nhau theo chiều ngang 10 đến 30 cm, không nằm trên một đường.", "time": 5.7, "bone": "root", "from": [-1.9, 0.1, 2.6], "offset": [0.0, -0.32, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Quay ngang người quá nhiều", "fix": "Thân chỉ hơi nghiêng sang phải, lưng mở nhẹ." },
+    { "wrong": "Duỗi thẳng cứng hai tay", "fix": "Hai cánh tay luôn hơi cong." },
+    { "wrong": "Hai bàn chân nằm trên một đường, đứng không vững", "fix": "Đặt chân bước lệch sang ngang 10 đến 30 cm so với chân sau." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

@@ -13,7 +13,6 @@ export function loadJson(path) {
   return cache.get(path);
 }
 
-export const loadIndex = () => loadJson('data/index.json');
 export const loadMove = id => loadJson(`data/moves/${id}.json`);
 export const loadMuscles = () => loadJson('data/muscles.json');
 

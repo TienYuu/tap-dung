@@ -4,7 +4,7 @@
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.2},
   "muscles": {"main": ["vai_sau"], "support": ["thang", "lung_duoi"]},
   "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần. Nghỉ 1 phút.",
-  "avoid": ["back", "shoulder"],
+  "avoid": ["back"],
   "easier": "Tựa trán lên thành ghế cho lưng đỡ mỏi.", "harder": "Giữ 2 giây ở trên.",
   "steps": [
     { "name": "Gập hông", "time": [0, 0.8], "still": 0.25, "trails": [],

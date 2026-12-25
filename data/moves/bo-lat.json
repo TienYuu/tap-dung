@@ -4,7 +4,6 @@
   "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 2.3},
   "muscles": {"main": ["bung"], "support": ["lien_suon"]},
   "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần mỗi bên. Nghỉ 1 phút.",
-  "avoid": ["back"],
   "easier": "Chỉ duỗi chân, tay giữ yên.", "harder": "Hạ chậm 4 giây, dừng 2 giây.",
   "steps": [
     { "name": "Vào thế", "time": [0.1, 0.9], "still": 0.3, "trails": [],

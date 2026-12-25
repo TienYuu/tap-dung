@@ -1,0 +1,36 @@
+{
+  "id": "ban-lan", "name": "Chuyển thân ban lan chuỳ", "origin": "Quay người, gạt, chặn, đấm (轉身搬攔捶)", "group": "Thái cực quyền 24 thức, thức 21", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": 0.75, "cover": {"time": 10.3},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Quay người sang phải", "time": [0, 1.8], "view": 2.6, "trails": ["wrist.R"],
+      "do": ["Ngồi về chân phải, mũi chân trái xoay vào trong. Thân quay sang phải.", "Tay phải vòng ra ngoài, xuống dưới."],
+      "breath": "Hít vào.", "gaze": "Nhìn theo hướng quay." },
+    { "name": "Nắm tay phải trước sườn", "time": [1.8, 3.1], "view": 1.3, "trails": ["wrist.R"],
+      "do": ["Dồn sức nặng lại chân trái. Tay phải nắm lại, đi qua bụng tới cạnh sườn trái, lòng nắm tay úp.", "Tay trái giơ trên trán."],
+      "breath": "Hít vào tiếp.", "gaze": "Nhìn ra trước." },
+    { "name": "Ban: lật nắm tay ra trước", "time": [3.1, 5.7], "trails": ["wrist.R", "foot.R"],
+      "do": ["Chân phải thu về rồi bước ra trước, mũi chân xoè ra ngoài.", "Nắm tay phải từ ngực lật ra trước, lòng nắm tay ngửa. Tay trái ấn xuống cạnh hông."],
+      "breath": "Thở ra.", "gaze": "Nhìn nắm tay phải." },
+    { "name": "Lan: chặn tay trái", "time": [5.7, 8], "view": 0.4, "trails": ["wrist.L", "foot.L"],
+      "do": ["Dồn sức nặng lên chân phải, chân trái bước ra trước, gót chạm đất.", "Tay trái vòng lên, chặn ra trước, lòng bàn tay hướng sang phải.", "Nắm tay phải thu về cạnh hông phải, lòng nắm tay ngửa."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay trái." },
+    { "name": "Chuỳ: đấm ra trước", "time": [8, 10.8], "still": 10.3, "trails": ["wrist.R", "root"],
+      "do": ["Dồn lên thành cung bộ trái.", "Nắm tay phải đấm ra trước ngang ngực, hổ khẩu hướng lên.", "Tay trái thu về cạnh cẳng tay phải."],
+      "breath": "Thở ra.", "gaze": "Nhìn nắm tay phải." }
+  ],
+  "closeups": [
+    { "name": "Ban", "note": "Nắm tay lật ngửa ra trước, khuỷu chúc xuống.", "time": 5.7, "bone": "wrist.R", "from": [0.45, 0.15, 0.5], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Lan", "note": "Lòng bàn tay trái hơi khum vào trong, khuỷu cong.", "time": 8, "bone": "wrist.L", "from": [0.7, 0.1, -0.25], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Chuỳ", "note": "Nắm hờ, hổ khẩu hướng lên, cổ tay thẳng. Vai không chồm theo.", "time": 10.3, "bone": "wrist.R", "from": [0.4, 0.1, 0.55], "offset": [0.0, 0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Đấm bằng tay, chân dồn xong từ lâu", "fix": "Nắm tay tới nơi cùng lúc với gối trái gập xong." },
+    { "wrong": "Chồm vai theo cú đấm", "fix": "Vai phải chỉ đi theo thân, khuỷu hơi cong, thân thẳng." },
+    { "wrong": "Ba nhịp rời nhau", "fix": "Tập chậm từng nhịp cho đúng, rồi nối lại không dừng." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

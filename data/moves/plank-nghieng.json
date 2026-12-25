@@ -4,7 +4,7 @@
   "frame": {"y": 0.5, "height": 1.5, "width": 2.15}, "view": 0.25, "cover": {"time": 4.0},
   "muscles": {"main": ["lien_suon"], "support": ["bung", "vai", "mong"]},
   "dose": "3 lần mỗi bên, mỗi lần 15 đến 45 giây. Nghỉ 1 phút.",
-  "avoid": ["shoulder", "back"],
+  "avoid": ["shoulder"],
   "easier": "Gập gối, chống bằng gối dưới.", "harder": "Nâng chân trên lên khỏi chân dưới.",
   "steps": [
     { "name": "Nằm nghiêng", "time": [0, 0.8], "still": 0.35, "trails": [],

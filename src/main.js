@@ -53,8 +53,9 @@ function say(text) {
 
 addEventListener('hashchange', show);
 setupOffline({
-  onReady: () => say('Đã lưu xong. Từ giờ app chạy được khi mất mạng.'),
+  onSaved: () => say('Đã lưu xong. Từ giờ app chạy được khi mất mạng.'),
   onUpdated: () => say('Đã có bản mới. Đóng app rồi mở lại để dùng.'),
   onInstallable: () => page?.refresh?.(),
+  onStorage: () => page?.refresh?.(),
 });
 show();

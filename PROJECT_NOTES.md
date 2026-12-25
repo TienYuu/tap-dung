@@ -9,33 +9,41 @@
 
 ## Hiện trạng
 
-| Phần | Có | Kế hoạch |
+Đủ cả bốn phần của kế hoạch.
+
+| Phần | Có | Chuyển động lấy từ đâu |
 |---|---|---|
-| Bát đoạn cẩm | Giương cung bắn điêu | đủ 8 thức, neodojo có dữ liệu cho cả 8 |
-| Ngũ cầm hí | Hổ vồ mồi | đủ 10 thức, neodojo có dữ liệu cho cả 10 |
-| Thái cực quyền | Đơn tiên | 24 thức. UMONS-TAICHI có số đo cho khoảng 11 thức, phần còn lại dựng tay |
-| Calisthenics | Kéo xà, Dip trên rings | khoảng 80 bài xà, rings, tạ tay, tay không |
-| Hồ sơ thể trạng, BMI, calories, nước theo mùa | chưa | bước 4 |
+| Bát đoạn cẩm | 8 thức | neodojo |
+| Ngũ cầm hí | 10 thức | neodojo, ghi rõ trong `basis` của từng bài |
+| Thái cực quyền | 24 thức | dựng tay theo bản thuyết minh từng nhịp, không phải số đo |
+| Calisthenics | 89 bài: xà đơn 15, xà kép 4, rings 12, tạ tay 24, tay không 34 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
+| Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
+
+Có thể làm thêm: huấn luyện viên xem lại 24 thức Thái cực quyền, chạy liền cả bài, lịch tập.
 
 ## Bản đồ mã nguồn
 
 | File | Việc |
 |---|---|
-| `src/main.js` | định tuyến theo `#mã-bài`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
-| `src/ui/{home,move,about}.js` | mỗi trang trả về `{ title, html, ready(root) }`; `ready` trả về `{ leave, refresh }` nếu cần |
+| `src/main.js` | định tuyến theo `#mã-bài`, `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
+| `src/ui/{home,move,health,about}.js` | mỗi trang trả về `{ title, html, ready(root) }`; `ready` trả về `{ leave, refresh }` nếu cần |
 | `src/stage/stage.js` | `Stage`: `mount`, `open(move)`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh |
-| `src/stage/{motion,muscles,props,trails}.js` | đọc tệp chuyển động; tô nhóm cơ lên da; xà và vòng; mũi tên đường đi |
-| `src/core/{data,prefs,speech,offline}.js` | tải JSON, nhớ lựa chọn, giọng đọc, cài app |
+| `src/stage/{motion,muscles,props,trails}.js` | đọc tệp chuyển động; tô nhóm cơ lên da; dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
+| `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
+| `src/core/{profile,body}.js` | hồ sơ lưu trên máy; công thức BMI, calories, nước |
+| `src/core/offline.js`, `sw.js` | cài app và lưu để dùng khi mất mạng: phần lõi lưu lúc cài, phần còn lại trang tải dần; mỗi file lưu kèm mã nội dung nên bản mới chỉ tải file đã đổi |
+| `tools/build.mjs` | tạo `data/catalog.json` và `precache.js` |
 | `tools/pictures.mjs` | chụp bìa, ảnh từng bước, ảnh nhìn gần, biểu tượng từ chính người mẫu 3D |
 | `dung-hinh/` | mã Python dựng người mẫu và chuyển động, không được tải lên điện thoại |
 
 ## Dữ liệu một động tác
 
-`data/index.json` xếp bài vào mục. `data/moves/<mã>.json`:
+`data/index.json` xếp bài vào mục, chỉ dùng khi `npm run build` để tạo `data/catalog.json` cho trang đầu. `data/moves/<mã>.json`:
 
-- `person`: `shirt` (áo thun, quần dài) hoặc `shorts` (cởi trần, quần đùi, để thấy nhóm cơ). `props`: `bar` hoặc `rings`.
+- `person`: `shirt` (áo thun, quần dài) hoặc `shorts` (cởi trần, quần đùi, để thấy nhóm cơ). `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
+- Riêng calisthenics: `equipment` (mã trong `src/core/catalog.js`), `level` 1 đến 3, `muscles`. `avoid`: mã chỗ đau trong `src/core/profile.js`; chỉ ghi khi bài thật sự dồn lực vào chỗ đó, vì app sẽ hiện lời nhắc.
 - `frame`: tâm nhìn `y`, chiều cao và rộng cần thấy (mét). `view`: góc máy quay (radian, 0 là trước mặt, dương là nhìn từ bên trái người tập).
-- `steps[]`: `time` [đầu, cuối] tính bằng giây trong chuyển động, `trails` là các khớp vẽ mũi tên, `still` là lúc chụp ảnh nếu khác cuối bước.
+- `steps[]`: `time` [đầu, cuối] tính bằng giây trong chuyển động, `trails` là các khớp vẽ mũi tên, `still` là lúc chụp ảnh nếu khác cuối bước, `view` là góc máy riêng của bước. `cover`: `{ time, angle }` cho ảnh bìa.
 - `muscles.main`, `muscles.support`: mã trong `data/muscles.json`. Thứ tự nhóm trong file đó khớp giá trị điểm ảnh của `muscles.png` (1 + thứ tự), không đổi thứ tự.
 - `basis`: nói thật hình lấy từ dữ liệu đo hay tự dựng. `sources`: tài liệu đã đối chiếu.
 
@@ -46,9 +54,10 @@
 1. Tìm tài liệu chuẩn, chép yếu lĩnh và lỗi hay gặp.
 2. Dựng chuyển động trong `dung-hinh/<tên>.py`, có hàm `build(rig)`:
    - có dữ liệu khớp: `theo_khop.py` (mẫu: `ho_vo_moi.py`), chỉ đặt thêm bàn tay, đầu, bàn chân theo mốc;
-   - không có dữ liệu: `theo_moc.py` (mẫu: `don_tien.py` cho đứng dưới đất, `dip_vong.py` cho treo người và dụng cụ).
+   - không có dữ liệu: `theo_moc.py` (mẫu: `don_tien.py` cho đứng dưới đất, `the_tap.py` cho bài calisthenics, đã có sẵn cách đặt tay lên xà, vòng, tạ, sàn);
+   - Thái cực quyền: `thai_cuc.py`, mỗi thức là một chuỗi tư thế mốc ngắn, tay lấy từ bảng `TAY_TC`.
 3. Thêm vào `BAI` trong `xuat_app.py`, chạy `python -I dung-hinh/xuat_app.py <mã>`.
-4. Viết `data/moves/<mã>.json`, thêm vào `data/index.json`, thêm giờ chụp bìa vào `COVERS` trong `tools/pictures.mjs`.
+4. Viết `data/moves/<mã>.json`, thêm vào `data/index.json`.
 5. `node tools/pictures.mjs <mã>`, xem ảnh bằng mắt, rồi `npm run build` và `npm test`.
 
 Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dưỡng sinh làm bên trái trước. Dữ liệu neodojo trích từ video soi gương nên `doc()` lật lại.
@@ -61,4 +70,6 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-25:** đủ 24 thức Thái cực quyền; trang đầu chia bốn phần, lọc theo dụng cụ, nhóm cơ, mức; nhắc khi bài dồn lực vào chỗ đau ghi trong hồ sơ; lưu offline từng file theo mã nội dung; sửa lỗi hình nhảy về đầu khi đứng lại ở cuối bài.
+- **2026-12-25:** 87 bài calisthenics, Bát đoạn cẩm và Ngũ cầm hí đủ bộ, phần Sức khoẻ. `xuat.py` giấu da dưới quần đùi và thêm cạp quần để không hở khi gập hông sâu.
 - **2026-12-25:** bản đầu, khung app và 5 động tác.

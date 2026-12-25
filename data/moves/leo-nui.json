@@ -4,7 +4,7 @@
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 0.7},
   "muscles": {"main": ["bung"], "support": ["lien_suon", "vai", "dui_truoc"]},
   "dose": "3 đến 4 hiệp, mỗi hiệp 20 đến 40 giây. Nghỉ 30 giây đến 1 phút.",
-  "avoid": ["shoulder", "pressure"],
+  "avoid": ["pressure"],
   "easier": "Đi từng bước chậm, hoặc chống tay lên ghế.", "harder": "Tăng tốc độ nhưng giữ hông thấp.",
   "steps": [
     { "name": "Thế tấm ván cao", "time": [0.0, 0.6], "still": 0.05, "trails": [],

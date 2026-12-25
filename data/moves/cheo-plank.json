@@ -5,7 +5,7 @@
   "muscles": {"main": ["xo", "bung"], "support": ["thang", "vai_sau", "lien_suon", "tay_truoc"]},
   "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần mỗi tay. Nghỉ 1 đến 2 phút.",
   "caution": "Dùng tạ đầu lục giác để tạ không lăn. Tạ tròn dễ trượt và gây ngã.",
-  "avoid": ["back", "shoulder"],
+  "avoid": ["back"],
   "easier": "Chống hai gối xuống sàn, hoặc kê tay lên ghế.", "harder": "Thêm một lần chống đẩy giữa hai lần kéo.",
   "steps": [
     { "name": "Tấm ván trên tạ", "time": [0, 0.8], "still": 0.25, "trails": [],

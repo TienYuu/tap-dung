@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { ISSUES as PROFILE_ISSUES } from '../src/core/profile.js';
-import { createPrecache } from '../tools/build.mjs';
+import { EQUIPMENT as KINDS, filterMoves } from '../src/core/catalog.js';
+import { createCatalog, createPrecache } from '../tools/build.mjs';
 import { filesIn, ROOT } from '../tools/files.mjs';
 
 const json = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
@@ -11,7 +12,7 @@ const ids = json('data/index.json').sections.flatMap(section => section.moves);
 const groups = json('data/muscles.json').groups.map(group => group.id);
 
 const HELD = ['ring', 'dumbbell']; // dụng cụ cầm tay trong src/stage/props.js
-const EQUIPMENT = ['xa-don', 'xa-kep', 'vong', 'ta', 'tay-khong'];
+const EQUIPMENT = KINDS.map(kind => kind.id);
 const ISSUES = PROFILE_ISSUES.map(issue => issue.id);
 
 /** Phần đầu của tệp chuyển động. */
@@ -54,6 +55,16 @@ for (const id of ids) {
   });
 }
 
-test('precache.js khớp với các file hiện tại (quên thì chạy npm run build)', () => {
+test('lọc bài theo dụng cụ, nhóm cơ và mức', () => {
+  const { moves } = json('data/catalog.json').sections.find(section => section.id === 'calisthenics');
+  assert.equal(filterMoves(moves, {}).length, moves.length);
+  const back = filterMoves(moves, { equipment: ['xa-don', 'vong'], muscle: 'xo', level: 1 });
+  assert.ok(back.length && back.every(move => ['xa-don', 'vong'].includes(move.equipment) && move.level === 1 && [...move.muscles.main, ...move.muscles.support].includes('xo')));
+  const roles = filterMoves(moves, { muscle: 'bung' }).map(move => move.muscles.main.includes('bung'));
+  assert.deepEqual(roles, roles.toSorted((a, b) => b - a), 'bài tập chính nhóm cơ phải đứng trước');
+});
+
+test('catalog.json và precache.js khớp với các file hiện tại (quên thì chạy npm run build)', () => {
+  assert.equal(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'), createCatalog());
   assert.equal(readFileSync(join(ROOT, 'precache.js'), 'utf8'), createPrecache());
 });

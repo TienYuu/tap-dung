@@ -4,7 +4,6 @@
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
   "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_truoc", "lung_duoi"]},
   "dose": "3 hiệp, mỗi hiệp 12 đến 20 lần. Nghỉ 1 phút.",
-  "avoid": ["back"],
   "easier": "Nâng nửa đường, giữ 1 giây.", "harder": "Đặt tạ lên hông, hoặc tập một chân.",
   "steps": [
     { "name": "Nằm, gối gập", "time": [0, 0.8], "still": 0.23, "trails": [],

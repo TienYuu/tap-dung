@@ -1,0 +1,33 @@
+{
+  "id": "tham-ma", "name": "Cao thám mã", "origin": "Vươn cao dò ngựa (高探馬)", "group": "Thái cực quyền 24 thức, thức 12", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 6.4},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Theo nửa bước", "time": [0, 1.6], "view": 0.5, "trails": ["foot.R"],
+      "do": ["Từ thế Đơn tiên, chân phải bước theo lên nửa bước."],
+      "breath": "Thở tự nhiên.", "gaze": "Nhìn ra trước." },
+    { "name": "Ngửa hai tay", "time": [1.6, 2.6], "view": 0.4, "trails": [],
+      "do": ["Dồn sức nặng về chân phải. Tay phải mở móc câu.", "Hai lòng bàn tay lật ngửa, khuỷu hơi cong, thân hơi quay sang phải."],
+      "breath": "Hít vào.", "gaze": "Nhìn ra trước bên trái." },
+    { "name": "Tay phải về cạnh tai", "time": [2.6, 4], "view": 0.4, "trails": ["wrist.R"],
+      "do": ["Gót trái nhấc dần lên. Tay phải gập về cạnh tai."],
+      "breath": "Hít vào tiếp.", "gaze": "Nhìn ra trước." },
+    { "name": "Vươn tay phải", "time": [4, 7.04], "still": 6.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thân quay sang trái, tay phải từ cạnh tai đẩy ra trước, đầu ngón ngang mắt.", "Tay trái thu về trước hông trái, lòng bàn tay ngửa.", "Chân trái nhích lên, chạm mũi chân thành hư bộ."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." }
+  ],
+  "closeups": [
+    { "name": "Tay vươn ra", "note": "Lòng bàn tay hướng ra trước, đầu ngón ngang mắt, khuỷu hơi cong.", "time": 6.4, "bone": "wrist.R", "from": [0.45, 0.1, 0.5], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Tay thu về", "note": "Lòng bàn tay ngửa ở trước hông trái.", "time": 6.4, "bone": "wrist.L", "from": [0.4, 0.2, -0.55], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Hư bộ trái", "note": "Chân sau ngồi gánh gần hết sức nặng, bàn chân trước chỉ chạm nhẹ.", "time": 6.4, "bone": "root", "from": [2.2, 0.1, 2.2], "offset": [0.0, -0.32, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Người nhấp nhô khi đổi chân", "fix": "Giữ gối phải cong, đầu ở một độ cao." },
+    { "wrong": "Chân đặt xong rồi tay mới đẩy", "fix": "Để mũi chân trái chạm đất cùng lúc với tay phải đẩy tới." },
+    { "wrong": "Nhún vai, chìa khuỷu", "fix": "Thả vai xuống, khuỷu luôn thấp hơn cổ tay." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

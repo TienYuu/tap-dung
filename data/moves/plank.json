@@ -4,7 +4,6 @@
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.1, "cover": {"time": 4.0},
   "muscles": {"main": ["bung"], "support": ["lien_suon", "mong", "vai"]},
   "dose": "3 lần, mỗi lần 20 đến 60 giây. Nghỉ 1 phút.",
-  "avoid": ["back", "shoulder"],
   "easier": "Chống hai gối xuống sàn.", "harder": "Đưa khuỷu ra trước vai, hoặc nhấc một chân.",
   "steps": [
     { "name": "Đặt khuỷu dưới vai", "time": [0.0, 1.0], "still": 0.4, "trails": [],

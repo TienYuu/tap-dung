@@ -1,5 +1,7 @@
+import { LEVELS, loadCatalog, nameOf } from '../core/catalog.js';
 import { loadMove, loadMuscles, picture } from '../core/data.js';
 import { prefs, setPref } from '../core/prefs.js';
+import { ISSUES, profile } from '../core/profile.js';
 import { speak, stopSpeaking } from '../core/speech.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -11,13 +13,19 @@ const control = (id, icon, label) => `<button type="button" data-control="${id}"
 const stepCard = (image, label, index) => `<button type="button" data-step="${index}"><img src="${image}" alt="" width="360" height="450"><span>${esc(label)}</span></button>`;
 const spoken = (step, index) => `Bước ${index + 1}. ${step.name}. ${step.do.join(' ')} Nhịp thở: ${step.breath} Mắt và đầu: ${step.gaze}`;
 
-function template(move, muscleNames) {
+/** Nhắc khi hồ sơ có ghi chỗ đau mà bài này dồn lực vào. */
+function warning(move) {
+  const issues = ISSUES.filter(issue => profile.issues.includes(issue.id) && move.avoid?.includes(issue.id)).map(issue => issue.name.toLowerCase());
+  return issues.length ? `<p class="caution warn"><b>Hồ sơ của bạn có ghi: ${issues.join(', ')}.</b> Chọn bản dễ hơn, làm chậm và dừng ngay khi thấy đau hoặc khó chịu.</p>` : '';
+}
+
+function template(move, muscleNames, next) {
   const legend = move.muscles ? `<p class="legend"><b class="main">Cơ chính:</b> ${muscleNames(move.muscles.main)}. <b class="support">Cơ phụ:</b> ${muscleNames(move.muscles.support)}.</p>` : '';
   const levels = [['Tập bao nhiêu', move.dose], ['Dễ hơn', move.easier], ['Khó hơn', move.harder]].filter(([, text]) => text);
   const sources = move.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.name)}</a></li>`).join('');
   return `<article class="move">
     <div class="stage-side">
-      <header class="move-head"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}</p></div></header>
+      <header class="move-head"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}${move.level ? `, mức ${nameOf(LEVELS, move.level).toLowerCase()}` : ''}</p></div></header>
       <div class="stage"><p class="stage-note">Đang tải người mẫu…</p></div>
       <div class="controls" role="group" aria-label="Điều khiển hình">
         ${control('play', 'pause', 'Dừng')}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
@@ -26,12 +34,14 @@ function template(move, muscleNames) {
     <div class="text-side">
       <div class="strip">${stepCard(picture.cover(move.id), 'Cả bài', -1)}${move.steps.map((step, i) => stepCard(picture.step(move.id, i), `${i + 1}. ${step.name}`, i)).join('')}</div>
       <p class="voice-note" role="status" hidden>${VOICE_PROBLEM}</p>
+      ${warning(move)}
       <section class="step-text" aria-live="polite"></section>
       ${legend}
       ${move.caution ? `<p class="caution">${esc(move.caution)}</p>` : ''}
       <section><h2>Nhìn gần</h2><div class="closeups">${move.closeups.map((item, i) => `<figure><img src="${picture.closeup(move.id, i)}" alt="" width="480" height="480" loading="lazy"><figcaption><b>${esc(item.name)}</b>${esc(item.note)}</figcaption></figure>`).join('')}</div></section>
       <section><h2>Lỗi hay gặp</h2><dl class="mistakes">${move.mistakes.map(item => `<dt>${esc(item.wrong)}</dt><dd>${esc(item.fix)}</dd>`).join('')}</dl></section>
       <section><h2>Luyện tập</h2><dl class="levels">${levels.map(([name, text]) => `<dt>${name}</dt><dd>${esc(text)}</dd>`).join('')}</dl></section>
+      ${next ? `<a class="next" href="#${next.id}"><img src="${picture.cover(next.id)}" alt="" width="480" height="560" loading="lazy"><span>Tiếp theo<b>${esc(next.name)}</b></span></a>` : ''}
       <section class="basis"><p>${esc(move.basis)}</p>${sources ? `<ul>${sources}</ul>` : ''}</section>
     </div></article>`;
 }
@@ -43,10 +53,12 @@ function stepText(step, index) {
 
 /** Trang một động tác. getStage trả về sân khấu 3D dùng chung, hoặc ném lỗi nếu máy không chạy được WebGL. */
 export async function movePage(id, getStage) {
-  const move = await loadMove(id);
+  const [move, { sections }] = await Promise.all([loadMove(id), loadCatalog()]);
+  const { moves } = sections.find(section => section.moves.some(item => item.id === id));
+  const next = moves[moves.findIndex(item => item.id === id) + 1];
   const groups = move.muscles ? (await loadMuscles()).groups : [];
   const muscleNames = ids => ids.map(key => groups.find(group => group.id === key).name.toLowerCase()).join(', ');
-  return { title: move.name, html: template(move, muscleNames), ready: root => start(root, move, getStage) };
+  return { title: move.name, html: template(move, muscleNames, next), ready: root => start(root, move, getStage) };
 }
 
 function start(root, move, getStage) {

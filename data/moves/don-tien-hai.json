@@ -1,0 +1,33 @@
+{
+  "id": "don-tien-hai", "name": "Đơn tiên, lần hai", "origin": "Roi đơn (單鞭)", "group": "Thái cực quyền 24 thức, thức 11", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 7.2, "angle": 0.4},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Quay sang phải", "time": [0, 1.6], "view": -0.3, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Từ Vân thủ, thân quay sang phải, dồn sức nặng về chân phải.", "Tay phải qua trước mặt sang phải, tay trái vòng qua bụng lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải." },
+    { "name": "Móc câu tay phải", "time": [1.6, 3.4], "view": -0.3, "trails": ["wrist.R"],
+      "do": ["Tay phải chụm năm ngón chúc xuống thành móc câu.", "Tay trái dừng trước vai phải, lòng bàn tay hướng vào người. Chân trái nhấc gót."],
+      "breath": "Hít vào tiếp.", "gaze": "Nhìn tay trái." },
+    { "name": "Bước chân trái", "time": [3.4, 4.8], "view": 0.4, "trails": ["foot.L"],
+      "do": ["Thân quay sang trái, chân trái bước ra trước bên trái, gót chạm đất trước."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn theo tay trái." },
+    { "name": "Cung bộ, đẩy chưởng", "time": [4.8, 7.68], "still": 7.2, "view": 0.4, "trails": ["wrist.L", "root"],
+      "do": ["Dồn lên thành cung bộ trái.", "Tay trái vừa đi theo thân vừa lật lòng bàn tay ra trước rồi đẩy, đầu ngón ngang mắt."],
+      "breath": "Thở ra.", "gaze": "Nhìn qua tay trái ra trước." }
+  ],
+  "closeups": [
+    { "name": "Tay móc câu", "note": "Năm đầu ngón chụm lại, chúc xuống, cổ tay gập, ngang vai.", "time": 7.2, "bone": "wrist.R", "from": [0.15, 0.1, 0.62], "offset": [0.0, -0.04, 0.0] },
+    { "name": "Tay đẩy", "note": "Lật bàn tay cùng tốc độ với thân, cổ tay hạ.", "time": 7.2, "bone": "wrist.L", "from": [0.72, 0.1, 0.1], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Cung bộ trái", "note": "Gối trước gập, không vượt mũi chân. Gót sau đạp nhẹ. Hai bàn chân cách nhau theo chiều ngang 10 đến 30 cm, không nằm trên một đường. Khuỷu trái và gối trái thẳng hàng trên dưới.", "time": 7.2, "bone": "root", "from": [2.0, 0.1, 2.4], "offset": [0.0, -0.32, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Ngả người theo tay đẩy", "fix": "Giữ thân thẳng đứng, đẩy bằng cách dồn chân và quay eo." },
+    { "wrong": "Lật bàn tay quá gấp", "fix": "Để bàn tay lật dần trong lúc quay thân." },
+    { "wrong": "Hai bàn chân nằm trên một đường, đứng không vững", "fix": "Đặt chân bước lệch sang ngang 10 đến 30 cm so với chân sau." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "lam-tuoc-trai", "name": "Lãm tước vĩ, bên trái", "origin": "Nắm đuôi chim sẻ (左攬雀尾)", "group": "Thái cực quyền 24 thức, thức 7", "person": "shirt",
+  "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 16.1},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Ôm bóng bên phải", "time": [0, 1.8], "view": 0.1, "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Thân quay sang phải. Tay phải ở trên, tay trái ở dưới, như ôm bóng.", "Chân trái thu về cạnh chân phải."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải." },
+    { "name": "Bước chân trái", "time": [1.8, 3.1], "view": 0.4, "trails": ["foot.L"],
+      "do": ["Chân trái bước ra trước, gót chạm đất trước."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn sang hướng bước." },
+    { "name": "Bằng: đỡ cẳng tay trái", "time": [3.1, 5.2], "still": 5.0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Dồn lên thành cung bộ trái.", "Cẳng tay trái cong lại đưa ra trước, ngang vai, lòng bàn tay hướng vào người.", "Tay phải hạ xuống cạnh hông phải, lòng bàn tay úp."],
+      "breath": "Thở ra.", "gaze": "Nhìn cẳng tay trái." },
+    { "name": "Lý: kéo về sau", "time": [5.2, 8.0], "view": 0.3, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thân hơi quay sang trái, hai tay vươn ra trước, tay trái úp, tay phải ngửa.", "Ngồi về chân phải, thân quay sang phải, hai tay kéo xuống rồi về phía sau bên phải."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải." },
+    { "name": "Tê: ép ra trước", "time": [8.0, 11.0], "still": 10.8, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thân quay về hướng trước. Tay phải đặt vào mặt trong cổ tay trái.", "Dồn lên cung bộ trái, hai tay cùng ép ra trước, ngang ngực. Cánh tay giữ hình cung."],
+      "breath": "Thở ra.", "gaze": "Nhìn cổ tay trái." },
+    { "name": "Thu hai tay về bụng", "time": [11.0, 14.0], "still": 13.5, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Hai tay tách rộng bằng vai, lòng bàn tay úp.", "Ngồi về chân phải, mũi chân trái vểnh. Hai tay thu qua trước ngực xuống trước bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Án: đẩy hai chưởng", "time": [14.0, 16.48], "still": 16.1, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Dồn lên cung bộ trái, hai tay đẩy ra trước và hơi lên, lòng bàn tay hướng ra trước, cổ tay ngang vai."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." }
+  ],
+  "closeups": [
+    { "name": "Bằng", "note": "Cẳng tay cong như đỡ một quả bóng lớn, lòng bàn tay hướng vào người.", "time": 5.0, "bone": "wrist.L", "from": [0.75, 0.1, -0.1], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Tê", "note": "Tay sau tựa vào mặt trong cổ tay trước, hai cánh tay tròn.", "time": 10.8, "bone": "wrist.L", "from": [0.6, 0.15, -0.45], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Án", "note": "Hai tay rộng bằng vai, vai chìm, khuỷu rủ.", "time": 16.1, "bone": "wrist.R", "from": [0.45, 0.1, 0.55], "offset": [0.0, 0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Ngả người theo tay đẩy", "fix": "Giữ thân thẳng đứng. Đẩy bằng cách dồn chân và quay eo." },
+    { "wrong": "Kéo hai tay thẳng về bụng ở thế Lý", "fix": "Quay eo để dẫn hai tay đi theo đường cong về phía sau." },
+    { "wrong": "Thân nhấp nhô khi dồn chân tới lui", "fix": "Giữ đầu ở một độ cao, chỉ có hông đi tới và đi lui." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

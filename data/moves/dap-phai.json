@@ -1,0 +1,38 @@
+{
+  "id": "dap-phai", "name": "Đặng cước phải", "origin": "Đạp gót phải (右蹬腳)", "group": "Thái cực quyền 24 thức, thức 13", "person": "shirt",
+  "frame": {"y": 0.86, "height": 1.9, "width": 2.0}, "view": 0.5, "cover": {"time": 8.7},
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "caution": "Khó giữ thăng bằng thì đá thấp hơn, hoặc vịn một tay vào tường.",
+  "avoid": ["balance"],
+  "steps": [
+    { "name": "Bắt chéo hai tay", "time": [0, 1.4], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Tay trái xuyên lên trước, trên mu cổ tay phải, hai tay bắt chéo."],
+      "breath": "Hít vào.", "gaze": "Nhìn ra trước." },
+    { "name": "Bước chân trái, tách tay", "time": [1.4, 2.8], "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Chân trái bước ra trước bên trái, mũi chân hơi xoè.", "Hai tay tách sang hai bên."],
+      "breath": "Thở tự nhiên.", "gaze": "Nhìn ra trước." },
+    { "name": "Vòng tay, thu chân phải", "time": [2.8, 5.4], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Dồn hết sức nặng lên chân trái.", "Hai tay vòng xuống rồi ôm lên, bắt chéo trước ngực, tay phải ở ngoài, lòng bàn tay hướng vào người.", "Chân phải thu về cạnh chân trái."],
+      "breath": "Hít vào.", "gaze": "Nhìn ra trước bên phải." },
+    { "name": "Nhấc gối phải", "time": [5.4, 6.6], "trails": ["foot.R"],
+      "do": ["Đứng vững trên chân trái, gối trái hơi cong. Nhấc gối phải lên."],
+      "breath": "Hít vào hết.", "gaze": "Nhìn ra trước bên phải." },
+    { "name": "Đạp gót, mở hai tay", "time": [6.6, 9.19], "still": 8.7, "trails": ["wrist.L", "wrist.R", "foot.R"],
+      "do": ["Bàn chân phải gập lại, đạp chậm bằng gót ra phía trước bên phải.", "Hai tay tách ra hai bên, cổ tay ngang vai, lòng bàn tay hướng ra ngoài."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." }
+  ],
+  "closeups": [
+    { "name": "Hai tay bắt chéo", "note": "Tay phải ở ngoài, hai cánh tay tròn.", "time": 5.6, "bone": "wrist.R", "from": [0.55, 0.1, 0.55], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Tay mở", "note": "Cổ tay ngang vai. Tay phải và chân phải cùng một hướng.", "time": 8.7, "bone": "wrist.R", "from": [0.5, 0.1, 0.63], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Bàn chân đạp", "note": "Mũi chân gập về phía mình, lực ở gót.", "time": 8.7, "bone": "foot.R", "from": [-0.07, 0.2, 0.82], "offset": [0.0, 0.02, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Khoá thẳng gối chân trụ", "fix": "Giữ gối trái hơi cong để dễ đứng vững." },
+    { "wrong": "Cúi người hoặc ngả ra sau khi đạp", "fix": "Giữ lưng thẳng. Đá thấp hơn nếu người phải ngả." },
+    { "wrong": "Đá hất nhanh bằng mũi chân", "fix": "Nhấc gối trước, rồi duỗi chậm và đẩy bằng gót." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả từng nhịp, nên hãy xem thêm video của huấn luyện viên. Nhịp thở theo quy tắc chung: thu về, nâng lên thì hít vào, đẩy ra, hạ xuống thì thở ra.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

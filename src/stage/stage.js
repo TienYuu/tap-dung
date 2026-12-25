@@ -10,6 +10,7 @@ import { createTrail, trailTimes } from './trails.js';
 
 const FIELD = 28, CAMERA_LIFT = 0.22, DEFAULT_VIEW = 0.3;
 const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi lặp
+const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
 const people = new Map();
 
 /** Tóc vẽ hai lượt: phần đặc, rồi phần rìa mờ. */
@@ -133,6 +134,7 @@ export class Stage {
     this.actor = { person, mixer, props, painted, duration: motion.duration, trails: [] };
     this.scene.add(person.scene);
     this.actor.trails = move.steps.map(step => this.createTrails(step));
+    this.actor.cyclic = this.isCyclic();
     this.showMuscles(true);
     Object.assign(this, { step: -1, time: 0, hold: 0, turnedByHand: false, swing: null });
     this.pose(0);
@@ -157,17 +159,29 @@ export class Stage {
 
   bone(name) { return this.actor.person.scene.getObjectByName(PropertyBinding.sanitizeNodeName(name)); }
 
+  /** Dừng ngay trước khung cuối, vì đúng khung cuối thì mixer quay về khung đầu. */
   pose(time) {
-    this.actor.mixer.setTime(time);
+    this.actor.mixer.setTime(Math.min(time, this.actor.duration - 0.001));
     this.actor.person.scene.updateMatrixWorld(true);
+  }
+
+  /** Tay và chân ở khung cuối có về đúng chỗ khung đầu không. */
+  isCyclic() {
+    const ends = [0, this.actor.duration].map(time => {
+      this.pose(time);
+      return ['wrist.L', 'wrist.R', 'foot.L', 'foot.R'].map(name => this.bone(name).getWorldPosition(new Vector3()));
+    });
+    return ends[0].every((point, i) => point.distanceTo(ends[1][i]) < 0.06);
   }
 
   createTrails(step) {
     const group = new Group();
+    const view = step.view ?? this.move.view ?? DEFAULT_VIEW;
+    const aside = new Vector3(Math.cos(view), 0, -Math.sin(view)).multiplyScalar(BODY_TRAIL);
     for (const name of step.trails) {
       const bone = this.bone(name);
       const points = trailTimes(step.time).map(time => { this.pose(time); return bone.getWorldPosition(new Vector3()); });
-      const trail = createTrail(points, name === 'root');
+      const trail = createTrail(points, name === 'root' ? aside : null);
       if (trail) group.add(trail);
     }
     group.visible = false;
@@ -249,7 +263,7 @@ export class Stage {
     }
     this.time += delta * this.speed;
     if (this.time < to) return;
-    if (this.step < 0) this.time = from;
+    if (this.step < 0 && this.actor.cyclic) this.time = from;
     else { this.time = to; this.hold = HOLD; }
   }
 

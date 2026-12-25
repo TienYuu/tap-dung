@@ -4,9 +4,9 @@ const ink = new MeshBasicMaterial({ color: '#1d3f8f' });
 const UP = new Vector3(0, 1, 0);
 const SAMPLES = 26, MIN_GAP = 0.035, HEAD = 0.09, RADIUS = 0.0085;
 
-/** Mũi tên cong theo đường đi của một khớp. Đường của thân (root) đặt lệch sang bên cho khỏi khuất. */
-export function createTrail(points, isBody) {
-  if (isBody) points.forEach(point => { point.x += 0.42; });
+/** Mũi tên cong theo đường đi của một khớp. `aside` dời cả đường, dùng cho đường của thân (root) để khỏi khuất trong người. */
+export function createTrail(points, aside) {
+  if (aside) points.forEach(point => point.add(aside));
   const kept = [points[0]];
   for (const point of points) if (point.distanceTo(kept.at(-1)) > MIN_GAP) kept.push(point);
   if (kept.length < 2) return null;
