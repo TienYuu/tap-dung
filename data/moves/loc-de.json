@@ -1,0 +1,42 @@
+{
+  "id": "loc-de", "name": "Hươu húc", "origin": "Lộc để (鹿抵)", "group": "Ngũ cầm hí, bài Hươu", "person": "shirt",
+  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 7, "angle": 0},
+  "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
+  "caution": "Bài này xoắn và nghiêng thắt lưng. Đang đau lưng hoặc thoát vị đĩa đệm thì xoay ít, không cố nhìn gót.",
+  "avoid": ["back"],
+  "steps": [
+    { "name": "Vung tay sang phải", "time": [0, 2.2], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai tay nắm hờ, vung sang phải lên ngang vai, lòng bàn tay úp.", "Trọng tâm ở chân phải, chân trái nhấc lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn theo tay phải." },
+    { "name": "Bước chếch, mở sừng hươu", "time": [2.2, 4.6], "view": 0, "trails": ["foot.L"],
+      "do": ["Chân trái bước chếch ra trước bên trái, gót chạm đất.", "Hai tay đổi thành sừng hươu: ngón cái, trỏ, út duỗi; ngón giữa và áp út gập."],
+      "breath": "Hít vào tiếp.", "gaze": "Nhìn tay phải." },
+    { "name": "Xoay eo, ngoái nhìn gót", "time": [4.6, 8.6], "still": 7.6, "view": 0, "trails": ["wrist.R"],
+      "do": ["Dồn trọng tâm lên chân trái, mũi chân trái mở ra ngoài. Thân xoay hết sang trái.", "Khuỷu trái tì sát eo trái. Tay phải vòng qua đầu, vươn ra sau bên trái, lòng bàn tay hướng ra ngoài.", "Chân phải duỗi, gót bám đất."],
+      "breath": "Thở ra.", "gaze": "Ngoái qua vai trái nhìn gót chân phải." },
+    { "name": "Vòng tay trở về", "time": [8.6, 12], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thân xoay về, hai tay vòng lên trên rồi sang phải, chuyển lại thành nắm hờ."],
+      "breath": "Hít vào.", "gaze": "Nhìn theo tay phải." },
+    { "name": "Thu chân", "time": [12, 13.6], "trails": ["foot.L"],
+      "do": ["Chân trái thu về, hai tay hạ xuống hai bên."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Đổi bên", "time": [14, 27.8], "still": 21.6, "trails": [],
+      "do": ["Làm lại như trên theo chiều ngược lại: vung tay sang trái, bước chân phải."],
+      "breath": "Hít vào khi vung tay, thở ra khi xoay eo.", "gaze": "Ngoái nhìn gót chân trái." }
+  ],
+  "closeups": [
+    { "name": "Sừng hươu", "note": "Ngón cái, trỏ và út duỗi thẳng. Ngón giữa và áp út gập vào lòng.", "time": 7, "bone": "wrist.R", "from": [0.35, 0.3, 0.7], "offset": [0.06, 0, 0] },
+    { "name": "Khuỷu tì eo", "note": "Khuỷu trái ép sát eo trái để làm trục xoay.", "time": 7, "bone": "lowerarm01.L", "from": [0.9, 0.2, 1], "offset": [0, 0, 0] },
+    { "name": "Chân sau", "note": "Chân sau duỗi, cả bàn chân bám đất để eo được kéo căng.", "time": 7, "bone": "foot.R", "from": [-1, 0.4, 1], "offset": [0, 0.05, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Xoay chưa đủ, không nhìn thấy gót sau", "fix": "Dồn hẳn trọng tâm lên chân trước rồi mới xoay eo." },
+    { "wrong": "Gót sau nhấc lên", "fix": "Duỗi chân sau và ấn gót xuống. Bước ngắn lại nếu cần." },
+    { "wrong": "Ngả người ra trước thay vì xoay", "fix": "Giữ ngực mở, xoay quanh cột sống rồi mới nghiêng bên." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Mô tả từng động tác (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/319973997_488226" },
+    { "name": "Tác dụng lên cột sống (KoreaScience, tiếng Hàn)", "url": "https://www.koreascience.or.kr/article/JAKO201321241028920.pdf" }
+  ]
+}

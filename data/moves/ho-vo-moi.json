@@ -1,6 +1,6 @@
 {
-  "id": "ho-vo-moi", "name": "Hổ vồ mồi", "origin": "虎撲", "group": "Ngũ cầm hí, bài Hổ", "person": "shirt",
-  "frame": { "y": 0.96, "height": 2.1, "width": 1.65 }, "view": 0.6,
+  "id": "ho-vo-moi", "name": "Hổ vồ mồi", "origin": "Hổ phốc (虎撲)", "group": "Ngũ cầm hí, bài Hổ", "person": "shirt",
+  "frame": { "y": 0.96, "height": 2.1, "width": 1.65 }, "view": 0.6, "cover": {"time": 16.7, "angle": 1.05},
   "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
   "caution": "Bài này gập và ngả lưng nhiều. Nếu đang đau lưng hoặc huyết áp cao, làm biên độ nhỏ, không cúi đầu thấp và không ngả cổ ra sau.",
   "steps": [

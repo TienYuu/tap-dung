@@ -1,0 +1,42 @@
+{
+  "id": "vin-chan", "name": "Hai tay vịn chân", "origin": "Lưỡng thủ phan túc cố thận yêu (兩手攀足固腎腰)", "group": "Bát đoạn cẩm, thức 6", "person": "shirt",
+  "frame": {"y": 1.02, "height": 2.3, "width": 1.75}, "view": 0.3, "cover": {"time": 16.4, "angle": 1.2},
+  "dose": "Làm 6 lần.",
+  "caution": "Thoát vị đĩa đệm, đau lưng cấp hoặc huyết áp cao: cúi ít, có thể chùng gối, đứng dậy thật chậm.",
+  "avoid": ["back", "pressure"],
+  "steps": [
+    { "name": "Giơ hai tay lên", "time": [0, 3.6], "view": 0.7, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đứng thẳng, gối duỗi. Hai tay từ trước ngực vươn ra trước rồi giơ lên cao.", "Lòng bàn tay hướng ra trước, khuỷu thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Hạ tay trước ngực", "time": [3.6, 6.4], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gập khuỷu, hai tay hạ qua trước mặt xuống ngang ngực, lòng bàn tay úp, ngón tay hướng vào nhau."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Luồn tay ra sau lưng", "time": [6.4, 10.6], "view": 2.5, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai tay luồn qua nách ra sau lưng.", "Lòng bàn tay áp lưng, xoa dọc hai bên cột sống xuống tới mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Cúi người, xoa dọc chân", "time": [10.6, 14.6], "view": 1.3, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gập người từ hông, hai tay xoa dọc phía sau chân xuống cổ chân.", "Gối duỗi thẳng, lưng thả lỏng."],
+      "breath": "Thở ra.", "gaze": "Nhìn xuống." },
+    { "name": "Vịn bàn chân", "time": [14.6, 17.4], "still": 16.4, "view": 1.2, "trails": [],
+      "do": ["Hai tay đi qua cạnh ngoài bàn chân, đặt lên mu bàn chân. Hơi ngẩng đầu, giữ 2 giây."],
+      "breath": "Thở nhẹ, không nín.", "gaze": "Nhìn chếch ra trước, xuống sàn." },
+    { "name": "Tay dẫn thân lên", "time": [17.4, 23.4], "view": 1.2, "trails": ["wrist.L"],
+      "do": ["Hai tay vươn ra trước sát mặt đất, rồi giơ lên. Tay đi trước, thân theo sau.", "Đứng thẳng, hai tay trên cao rồi làm lần tiếp theo."],
+      "breath": "Hít vào.", "gaze": "Nhìn theo tay." }
+  ],
+  "closeups": [
+    { "name": "Tay trên bàn chân", "note": "Đặt lên mu bàn chân. Không tới được thì vịn cổ chân hoặc ống chân.", "time": 16.4, "bone": "foot.L", "from": [0.55, 0.35, 0.8], "offset": [-0.05, 0, 0.05] },
+    { "name": "Tay sau lưng", "note": "Lòng bàn tay áp hai bên cột sống, xoa chậm từ trên xuống.", "time": 9.4, "bone": "wrist.L", "from": [0.35, 0.25, -0.95], "offset": [-0.1, 0.02, 0] },
+    { "name": "Tay dẫn thân lên", "note": "Tay vươn ra trước rồi lên cao, kéo thân dậy từ từ.", "time": 19.8, "bone": "spine02", "from": [2.6, 0.1, 0.6], "offset": [0, 0.05, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Cong gối khi cúi", "fix": "Giữ gối thẳng, cúi tới mức tay chạm đâu thì dừng ở đó." },
+    { "wrong": "Cúi gằm đầu khi vịn chân", "fix": "Hơi ngẩng đầu để cột sống dài ra." },
+    { "wrong": "Khi đứng dậy thân lên trước, tay theo sau", "fix": "Để tay vươn đi trước, kéo thân lên theo." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung của bài: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Yếu lĩnh từng thức (Trung Quốc Tân văn, tiếng Trung)", "url": "https://www.chinanews.com.cn/jk/2026/10-15/10714782.shtml" },
+    { "name": "Các lỗi hay gặp (Sina, tiếng Trung)", "url": "https://cj.sina.com.cn/articles/view/5953190035/162d6789301901afmo" }
+  ]
+}

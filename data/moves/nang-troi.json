@@ -1,0 +1,43 @@
+{
+  "id": "nang-troi", "name": "Hai tay nâng trời", "origin": "Lưỡng thủ thác thiên lý tam tiêu (兩手托天理三焦)", "group": "Bát đoạn cẩm, thức 1", "person": "shirt",
+  "frame": {"y": 1.08, "height": 2.35, "width": 1.6}, "view": 0.3, "cover": {"time": 9, "angle": 0.2},
+  "dose": "Làm 6 lần.",
+  "caution": "Đau vai thì chỉ nâng tới mức không đau. Huyết áp cao thì không nín hơi và không ngửa cổ sâu.",
+  "avoid": ["shoulder", "pressure"],
+  "steps": [
+    { "name": "Đan tay trước bụng", "time": [0, 1.6], "trails": ["wrist.L"],
+      "do": ["Đứng hai chân rộng bằng vai, mũi chân hướng trước, gối hơi chùng.", "Hai tay ngửa trước bụng dưới, mười ngón đan nhẹ vào nhau."],
+      "breath": "Thở ra hết, chuẩn bị hít.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Nâng lên trước ngực", "time": [1.6, 3.4], "trails": ["wrist.L"],
+      "do": ["Từ từ duỗi gối. Hai tay nâng dọc giữa thân lên trước ngực, lòng bàn tay hướng lên."],
+      "breath": "Bắt đầu hít vào.", "gaze": "Nhìn theo tay." },
+    { "name": "Lật tay, nâng quá đầu", "time": [3.4, 6.4], "view": 0.45, "trails": ["wrist.L"],
+      "do": ["Tới ngực thì xoay hai tay vào trong rồi lật lên, lòng bàn tay hướng lên trời.", "Đẩy gốc bàn tay lên cao, đồng thời ngửa đầu nhìn tay."],
+      "breath": "Hít vào tiếp, chậm và sâu.", "gaze": "Nhìn mu bàn tay." },
+    { "name": "Vươn hết và giữ", "time": [6.4, 10.4], "trails": [],
+      "do": ["Khuỷu tay duỗi thẳng, thu cằm về, đầu trở lại thẳng.", "Giữ khoảng 2 giây. Tay đẩy lên, vai thả xuống, gót chân bám đất, thấy hai bên sườn căng ra."],
+      "breath": "Giữ hơi rất ngắn, không nín gắng sức.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Tách tay, hạ hai bên", "time": [10.4, 14.2], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gối từ từ chùng xuống. Mười ngón tách ra, hai tay hạ vòng qua hai bên thân như vẽ hình quạt."],
+      "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Thu về trước bụng", "time": [14.2, 17.4], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai tay ôm vòng về trước bụng dưới, lòng bàn tay ngửa.", "Thả lỏng vai rồi làm lần tiếp theo."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng ra trước." }
+  ],
+  "closeups": [
+    { "name": "Bàn tay khi nâng", "note": "Mười ngón đan nhau, lòng bàn tay hướng lên trời. Lực ở gốc bàn tay.", "time": 8.5, "bone": "wrist.L", "from": [0.25, 0.12, 0.85], "offset": [-0.08, 0.04, 0.02] },
+    { "name": "Vai và đầu", "note": "Vai thả xuống, không nhún. Cằm thu nhẹ, gáy dài ra.", "time": 9, "bone": "neck01", "from": [0.35, 0.1, 1.25], "offset": [0, 0.05, 0] },
+    { "name": "Thế tay lúc bắt đầu", "note": "Hai tay ngửa, mười ngón đan nhẹ, đặt trước bụng dưới.", "time": 1.4, "bone": "wrist.L", "from": [0.15, 0.35, 0.8], "offset": [-0.08, 0, 0.04] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhún vai khi nâng tay", "fix": "Đẩy bằng gốc bàn tay, nghĩ tới việc kéo hai bả vai xuống." },
+    { "wrong": "Ngửa đầu chưa đủ, hoặc giữ đầu ngửa suốt lúc vươn", "fix": "Ngửa đầu nhìn tay khi nâng, tới lúc vươn hết thì thu cằm về thẳng." },
+    { "wrong": "Tay đưa lệch ra trước đầu", "fix": "Nâng tới ngay trên đỉnh đầu, cánh tay sát tai." },
+    { "wrong": "Khuỷu tay còn cong ở điểm cao nhất", "fix": "Duỗi thẳng khuỷu, giữ 2 giây rồi mới hạ." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung của bài: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Yếu lĩnh từng thức (Trung Quốc Tân văn, tiếng Trung)", "url": "https://www.chinanews.com.cn/jk/2026/10-15/10714782.shtml" },
+    { "name": "Các lỗi hay gặp (Sina, tiếng Trung)", "url": "https://cj.sina.com.cn/articles/view/5953190035/162d6789301901afmo" }
+  ]
+}

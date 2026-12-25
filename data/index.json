@@ -1,6 +1,10 @@
 {
   "sections": [
-    { "id": "duong-sinh", "name": "Dưỡng sinh", "note": "Tập chậm, thở đều, không gắng sức.", "moves": ["giuong-cung", "ho-vo-moi", "don-tien"] },
+    { "id": "bat-doan-cam", "name": "Bát đoạn cẩm", "note": "Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.",
+      "moves": ["nang-troi", "giuong-cung", "don-cu", "ngoai-nhin", "lac-dau", "vin-chan", "nam-dam", "nhon-got"] },
+    { "id": "ngu-cam-hi", "name": "Ngũ cầm hí", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
+      "moves": ["ho-cu", "ho-vo-moi", "loc-de", "loc-ban", "gau-van", "gau-lac", "vuon-nhac", "vuon-hai-qua", "chim-vuon", "chim-bay"] },
+    { "id": "thai-cuc-quyen", "name": "Thái cực quyền", "note": "Bài 24 thức giản hoá. Học từng thức rồi mới nối lại.", "moves": ["don-tien"] },
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.", "moves": ["keo-xa", "dip-vong"] }
   ]
 }

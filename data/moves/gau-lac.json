@@ -1,0 +1,42 @@
+{
+  "id": "gau-lac", "name": "Gấu lắc mình", "origin": "Hùng hoảng (熊晃)", "group": "Ngũ cầm hí, bài Gấu", "person": "shirt",
+  "frame": {"y": 0.9, "height": 2.25, "width": 1.9}, "view": 0.3, "cover": {"time": 8, "angle": 0.2},
+  "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
+  "caution": "Đau gối thì bước ngắn, đặt chân nhẹ.",
+  "avoid": ["knee"],
+  "steps": [
+    { "name": "Nhấc hông trái", "time": [0, 1.6], "trails": ["foot.L"],
+      "do": ["Trọng tâm dồn sang phải. Nhấc hông trái kéo chân trái rời đất, gối hơi cong. Hai tay nắm rỗng kiểu tay gấu."],
+      "breath": "Hít vào.", "gaze": "Nhìn sang trái." },
+    { "name": "Bước nặng xuống", "time": [1.6, 4], "trails": ["foot.L", "wrist.L"],
+      "do": ["Chân trái đặt xuống chếch ra trước, cả bàn chân chạm đất, gối chùng để rung lên tới hông.", "Tay trái lắc ra trước, tay phải lắc ra sau."],
+      "breath": "Thở ra.", "gaze": "Nhìn sang trái, chếch ra trước." },
+    { "name": "Lùi, xoay sang trái", "time": [4, 8.4], "view": 0.6, "trails": ["wrist.R"],
+      "do": ["Trọng tâm lùi về chân phải, eo xoay kéo vai. Tay phải lắc ra trước, tay trái lắc ra sau."],
+      "breath": "Hít vào.", "gaze": "Nhìn sang trái." },
+    { "name": "Dồn tới trước", "time": [8.4, 11.4], "trails": ["wrist.L"],
+      "do": ["Trọng tâm lại dồn lên chân trái, eo xoay sang phải, tay trái lắc ra trước."],
+      "breath": "Thở ra.", "gaze": "Nhìn chếch ra trước." },
+    { "name": "Đổi bên", "time": [11.6, 25], "still": 17.4, "view": -0.3, "trails": [],
+      "do": ["Nhấc hông phải, chân phải bước lên rồi làm lại như trên."],
+      "breath": "Hít vào khi lùi, thở ra khi dồn tới.", "gaze": "Nhìn sang phải." },
+    { "name": "Lùi về chỗ cũ", "time": [28.9, 31.2], "trails": [],
+      "do": ["Lần lượt bước hai chân về chỗ ban đầu."],
+      "breath": "Tự nhiên.", "gaze": "Nhìn thẳng ra trước." }
+  ],
+  "closeups": [
+    { "name": "Nhấc bằng hông", "note": "Hông đi lên trước, chân bị kéo theo. Không co gối lên cao.", "time": 0.4, "bone": "root", "from": [0.3, 0.1, 2], "offset": [0.05, -0.15, 0] },
+    { "name": "Eo dẫn vai và tay", "note": "Eo xoay trước, vai và tay lắc theo. Khuỷu hơi cong.", "time": 7.6, "bone": "spine02", "from": [0.9, 0.15, 1.7], "offset": [0, 0, 0] },
+    { "name": "Bước chân", "note": "Đặt cả bàn chân, gối chùng để giảm chấn.", "time": 4, "bone": "foot.L", "from": [1.1, 0.4, 1], "offset": [0, 0.05, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhấc chân bằng cách co gối", "fix": "Nhấc hông trước, để hông kéo chân lên." },
+    { "wrong": "Giậm mạnh xuống sàn", "fix": "Đặt chân có trọng lượng nhưng cổ chân và gối thả lỏng." },
+    { "wrong": "Chỉ vung tay", "fix": "Xoay eo trước, tay theo sau." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Mô tả từng động tác (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/319973997_488226" },
+    { "name": "Thế tay và số lần tập (China Educational Tours, tiếng Anh)", "url": "https://www.chinaeducationaltours.com/guide/culture-qigong-wu-qin-xi.htm" }
+  ]
+}

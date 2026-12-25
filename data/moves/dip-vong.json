@@ -1,6 +1,6 @@
 {
   "id": "dip-vong", "name": "Dip trên rings", "origin": "Ring dip", "group": "Rings (vòng treo)", "person": "shorts", "props": "rings",
-  "frame": { "y": 1.2, "height": 2.35, "width": 1.35 }, "view": 0.55,
+  "frame": { "y": 1.2, "height": 2.35, "width": 1.35 }, "view": 0.55, "cover": {"time": 3.9},
   "muscles": { "main": ["nguc", "tay_sau"], "support": ["vai"] },
   "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 đến 3 phút.",
   "caution": "Khó hơn dip trên xà kép nhiều vì vòng luôn lắc. Giữ vững bước 1 được 20 giây rồi hãy tập hạ người. Đau trước vai hoặc xương ức thì dừng.",

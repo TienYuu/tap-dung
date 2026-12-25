@@ -1,6 +1,6 @@
 {
-  "id": "don-tien", "name": "Đơn tiên", "origin": "單鞭", "group": "Thái cực quyền 24 thức, thức 9", "person": "shirt",
-  "frame": { "y": 0.84, "height": 1.84, "width": 2.0 },
+  "id": "don-tien", "name": "Đơn tiên", "origin": "Đơn tiên (單鞭)", "group": "Thái cực quyền 24 thức, thức 9", "person": "shirt",
+  "frame": { "y": 0.84, "height": 1.84, "width": 2.0 }, "cover": {"time": 10.8},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [
     { "name": "Ngồi về sau, quay sang trái", "time": [0, 3.3], "trails": ["wrist.L", "wrist.R"],

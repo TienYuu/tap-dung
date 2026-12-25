@@ -1,0 +1,42 @@
+{
+  "id": "chim-bay", "name": "Chim bay", "origin": "Điểu phi (鳥飛)", "group": "Ngũ cầm hí, bài Chim", "person": "shirt",
+  "frame": {"y": 1.08, "height": 2.35, "width": 1.85}, "view": 0.3, "cover": {"time": 3.2, "angle": 0},
+  "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
+  "caution": "Dễ mất thăng bằng thì chỉ nhấc gót, mũi chân vẫn chạm đất.",
+  "avoid": ["balance"],
+  "steps": [
+    { "name": "Ôm tay trước bụng", "time": [0, 0.6], "still": 0, "trails": [],
+      "do": ["Hai gối chùng, hai tay ngửa trước bụng, ngón tay hướng vào nhau."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn chếch xuống." },
+    { "name": "Nhấc gối trái, dang cánh", "time": [0.6, 3.6], "view": 0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân phải duỗi thẳng, gối trái nhấc lên, mũi chân thả xuống.", "Hai tay dang ngang lên hơi cao hơn vai như cánh chim, lòng úp."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Hạ xuống", "time": [3.6, 6.4], "view": 0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân trái hạ cạnh chân phải, mũi chân chạm đất. Hai tay hạ về trước bụng."],
+      "breath": "Thở ra.", "gaze": "Nhìn hai tay." },
+    { "name": "Nhấc gối, đưa cánh lên cao", "time": [6.4, 10.2], "view": 0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Lại nhấc gối trái. Hai tay dang qua hai bên lên trên đầu, mu bàn tay đối nhau, ngón tay hướng lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Hạ xuống, đứng hai chân", "time": [10.2, 13.8], "view": 0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân trái hạ xuống cả bàn. Hai tay hạ qua hai bên về trước bụng."],
+      "breath": "Thở ra.", "gaze": "Nhìn hai tay." },
+    { "name": "Đổi bên", "time": [13.9, 26.7], "still": 22.6, "view": 0, "trails": [],
+      "do": ["Làm lại như trên với gối phải."],
+      "breath": "Hít vào khi dang cánh, thở ra khi hạ.", "gaze": "Nhìn thẳng ra trước." }
+  ],
+  "closeups": [
+    { "name": "Tay lượn như cánh", "note": "Khi lên, cổ tay đi trước, ngón tay theo sau. Khi xuống, khuỷu đi trước.", "time": 3.2, "bone": "wrist.L", "from": [0.25, 0.35, 0.95], "offset": [-0.05, 0, 0] },
+    { "name": "Mu bàn tay đối nhau", "note": "Tay trên đầu, ngón hướng lên, mu bàn tay gần nhau.", "time": 9.6, "bone": "wrist.L", "from": [0.3, 0.1, 0.8], "offset": [-0.05, 0.05, 0] },
+    { "name": "Chân trụ và gối nhấc", "note": "Chân trụ duỗi, mũi chân kia thả xuống tự nhiên.", "time": 3.2, "bone": "root", "from": [0.4, 0.1, 2.4], "offset": [0.05, -0.3, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Đứng không vững", "fix": "Nhìn một điểm phía trước, bám ngón chân trụ xuống đất." },
+    { "wrong": "Hai tay cứng như que", "fix": "Để vai, khuỷu, cổ tay chuyển động nối tiếp như sóng." },
+    { "wrong": "Thở không khớp với tay", "fix": "Tay lên thì hít, tay xuống thì thở. Làm chậm lại cho khớp." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Mô tả từng động tác (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/319973997_488226" },
+    { "name": "Thế tay và số lần tập (China Educational Tours, tiếng Anh)", "url": "https://www.chinaeducationaltours.com/guide/culture-qigong-wu-qin-xi.htm" }
+  ]
+}

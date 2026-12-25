@@ -7,9 +7,6 @@ import puppeteer from 'puppeteer-core';
 import { ROOT } from './files.mjs';
 import { serve } from './serve.mjs';
 
-/** Thời điểm và góc chụp ảnh bìa. */
-const COVERS = { 'giuong-cung': { time: 8 }, 'ho-vo-moi': { time: 16.7, angle: 1.05 }, 'don-tien': { time: 10.8 }, 'keo-xa': { time: 4.9 }, 'dip-vong': { time: 3.9 } };
-
 const server = await serve();
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();
@@ -29,7 +26,7 @@ for (const id of chosen.length ? chosen : all) {
   const move = await page.evaluate(name => window.openMove(name), id);
   const folder = `assets/moves/${id}`;
   mkdirSync(join(ROOT, folder), { recursive: true });
-  await save(`${folder}/cover.webp`, { width: 480, height: 560, angle: move.view, ...COVERS[id] });
+  await save(`${folder}/cover.webp`, { width: 480, height: 560, angle: move.view, ...move.cover });
   for (const [i, step] of move.steps.entries()) await save(`${folder}/step-${i + 1}.webp`, { width: 360, height: 450, time: step.still ?? step.time[1], trail: i, angle: step.view ?? move.view });
   for (const [i, closeup] of move.closeups.entries()) await save(`${folder}/closeup-${i + 1}.webp`, { width: 480, height: 480, time: closeup.time, closeup });
   console.log(id);

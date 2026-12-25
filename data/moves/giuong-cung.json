@@ -1,6 +1,6 @@
 {
-  "id": "giuong-cung", "name": "Giương cung bắn điêu", "origin": "左右開弓似射鵰", "group": "Bát đoạn cẩm, thức 2", "person": "shirt",
-  "frame": { "y": 0.86, "height": 1.86, "width": 1.6 },
+  "id": "giuong-cung", "name": "Giương cung bắn điêu", "origin": "Tả hữu khai cung tự xạ điêu (左右開弓似射鵰)", "group": "Bát đoạn cẩm, thức 2", "person": "shirt",
+  "frame": { "y": 0.86, "height": 1.86, "width": 1.6 }, "cover": {"time": 8},
   "dose": "3 lượt. Một lần trái và một lần phải là một lượt.",
   "steps": [
     { "name": "Bước sang trái, bắt chéo tay", "time": [0, 3], "trails": ["wrist.L", "wrist.R", "foot.L"],

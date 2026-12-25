@@ -1,0 +1,42 @@
+{
+  "id": "vuon-hai-qua", "name": "Vượn hái quả", "origin": "Viên trích (猿摘)", "group": "Ngũ cầm hí, bài Vượn", "person": "shirt",
+  "frame": {"y": 0.98, "height": 2.3, "width": 1.95}, "view": 0.3, "cover": {"time": 14, "angle": -0.5},
+  "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
+  "caution": "Bài phức tạp nhất trong mười thức. Học bước chân trước, rồi mới ghép tay.",
+  "avoid": ["knee", "balance"],
+  "steps": [
+    { "name": "Lùi chân, đưa tay phải ra", "time": [0, 2.6], "trails": ["wrist.R", "foot.L"],
+      "do": ["Chân trái lùi chếch ra sau. Tay trái chụm thành móc ở cạnh eo.", "Tay phải đưa ra trước bên phải, lòng bàn tay úp."],
+      "breath": "Tự nhiên.", "gaze": "Nhìn tay phải." },
+    { "name": "Thu chân, che thái dương", "time": [2.6, 7.6], "view": 0.5, "trails": ["wrist.R"],
+      "do": ["Trọng tâm lùi về chân trái, chân phải thu về, mũi chân chạm đất.", "Tay phải vòng qua bụng lên cạnh thái dương trái, lòng bàn tay hướng vào đầu."],
+      "breath": "Hít vào.", "gaze": "Nhìn theo tay phải, rồi liếc nhanh lên phía trước bên phải." },
+    { "name": "Ấn tay, thu mình", "time": [7.6, 9.8], "view": 0.5, "trails": ["wrist.R"],
+      "do": ["Tay phải xoay úp, ấn xuống cạnh hông trái. Hai gối chùng thấp, như vượn thu mình."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." },
+    { "name": "Bước dài, vươn hái", "time": [9.8, 15.2], "still": 14, "view": -0.5, "trails": ["wrist.L"],
+      "do": ["Chân phải bước dài ra trước bên phải, trọng tâm dồn lên, chân trái duỗi, mũi chân điểm đất.", "Tay phải vòng lên bên phải thành móc. Tay trái vươn lên cao phía trước, gập cổ tay chụm ngón như hái quả."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay trái." },
+    { "name": "Thu quả về, nâng quả", "time": [15.2, 17.8], "view": 0.2, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Tay trái nắm lại, trọng tâm lùi về, chân phải thu về.", "Tay trái gập khuỷu về cạnh tai trái, mở ra như nâng quả. Tay phải ngửa, đỡ dưới khuỷu trái."],
+      "breath": "Thở ra.", "gaze": "Nhìn quả trên tay trái." },
+    { "name": "Đổi bên", "time": [18, 35.8], "still": 32, "view": 0.5, "trails": [],
+      "do": ["Làm lại như trên theo chiều ngược lại."],
+      "breath": "Hít vào khi vươn, thở ra khi thu.", "gaze": "Nhìn bàn tay hái." }
+  ],
+  "closeups": [
+    { "name": "Hái quả", "note": "Tay vươn hết, gập cổ tay rồi chụm nhanh năm ngón.", "time": 14, "bone": "wrist.L", "from": [-0.55, 0.1, 0.6], "offset": [0, -0.02, 0.03] },
+    { "name": "Nâng quả", "note": "Tay trái cạnh tai, lòng ngửa. Tay phải đỡ dưới khuỷu.", "time": 17.6, "bone": "wrist.L", "from": [0.25, 0.35, 0.9], "offset": [-0.05, -0.1, 0] },
+    { "name": "Thu mình", "note": "Gối chùng thấp, người gọn lại, chân trước chỉ điểm mũi.", "time": 9, "bone": "root", "from": [1.7, 0.2, 1.6], "offset": [0, -0.1, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Mắt nhìn một chỗ", "fix": "Mắt đi trước tay: nhìn quả, liếc, rồi nhìn theo tay hái." },
+    { "wrong": "Tay chân không khớp nhịp", "fix": "Co thì tay chân cùng co, vươn thì cùng vươn." },
+    { "wrong": "Bước ngắn, không vươn hết", "fix": "Bước dài hơn, duỗi chân sau và vươn tay tới tận đầu ngón." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video. Nhịp thở theo quy tắc chung: nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    { "name": "Mô tả từng động tác (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/319973997_488226" },
+    { "name": "Thế tay và số lần tập (China Educational Tours, tiếng Anh)", "url": "https://www.chinaeducationaltours.com/guide/culture-qigong-wu-qin-xi.htm" }
+  ]
+}
