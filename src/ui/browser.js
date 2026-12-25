@@ -24,7 +24,8 @@ export function createBrowser({ sections, groups, state, card, intro = () => '',
   const section = () => sections.find(item => item.id === state.section) ?? sections[0];
   const hasFilters = () => section().moves.some(move => move.equipment);
 
-  const tab = item => `<button type="button" data-section="${item.id}" aria-pressed="${item === section()}"><b>${esc(item.name)}</b><span>${item.moves.length} ${item.moves.some(move => move.equipment) ? 'bài' : 'thức'}</span></button>`;
+  const countOf = item => item.count ?? `${item.moves.length} ${item.moves.some(move => move.equipment) ? 'bài' : 'thức'}`;
+  const tab = item => `<button type="button" data-section="${item.id}" aria-pressed="${item === section()}"><b>${esc(item.name)}</b><span>${esc([item.kind, countOf(item)].filter(Boolean).join(', '))}</span></button>`;
   const filters = () => `<div class="filters">
     <div class="chips" role="group" aria-label="Dụng cụ">${EQUIPMENT.map(item => `<button type="button" data-equipment="${item.id}" aria-pressed="${state.filter.equipment.includes(item.id)}">${item.name}</button>`).join('')}</div>
     <label class="field">Nhóm cơ<select name="muscle">${option('', 'Tất cả', state.filter.muscle)}${groups.map(group => option(group.id, group.name, state.filter.muscle)).join('')}</select></label>

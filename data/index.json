@@ -1,10 +1,12 @@
 {
   "sections": [
-    { "id": "bat-doan-cam", "chain": true, "name": "Bát đoạn cẩm", "note": "Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.",
+    { "id": "bat-doan-cam", "chain": true, "name": "Bát đoạn cẩm", "kind": "Dưỡng sinh", "note": "Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.",
       "moves": ["nang-troi", "giuong-cung", "don-cu", "ngoai-nhin", "lac-dau", "vin-chan", "nam-dam", "nhon-got"] },
-    { "id": "ngu-cam-hi", "chain": true, "name": "Ngũ cầm hí", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
+    { "id": "ngu-cam-hi", "chain": true, "name": "Ngũ cầm hí", "kind": "Dưỡng sinh", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
       "moves": ["ho-cu", "ho-vo-moi", "loc-de", "loc-ban", "gau-van", "gau-lac", "vuon-nhac", "vuon-hai-qua", "chim-vuon", "chim-bay"] },
-    { "id": "thai-cuc-quyen", "chain": true, "name": "Thái cực quyền", "note": "Bài 24 thức giản hoá. Học từng thức, rồi chạy liền cả bài.", "moves": ["khoi-the", "ngua-bom", "hac-trang", "lau-goi", "ty-ba", "cuon-tay", "lam-tuoc-trai", "lam-tuoc-phai", "don-tien", "van-tay", "don-tien-hai", "tham-ma", "dap-phai", "quan-nhi", "dap-trai", "ha-the-trai", "ha-the-phai", "thoi-toa", "kim-day-bien", "thiem-thong", "ban-lan", "nhu-phong", "thap-tu", "thu-the"] },
+    { "id": "thai-cuc-quyen", "chain": true, "name": "Thái cực quyền", "kind": "Dưỡng sinh", "note": "Bài 24 thức giản hoá. Học từng thức, rồi chạy liền cả bài.", "moves": ["khoi-the", "ngua-bom", "hac-trang", "lau-goi", "ty-ba", "cuon-tay", "lam-tuoc-trai", "lam-tuoc-phai", "don-tien", "van-tay", "don-tien-hai", "tham-ma", "dap-phai", "quan-nhi", "dap-trai", "ha-the-trai", "ha-the-phai", "thoi-toa", "kim-day-bien", "thiem-thong", "ban-lan", "nhu-phong", "thap-tu", "thu-the"] },
+    { "id": "bat-cuc-quyen", "chain": true, "name": "Bát cực quyền", "kind": "Võ thuật", "count": "28 thức", "note": "Bài lão giá 28 thức, gộp thành 18 đoạn. Lúc đầu tập chậm cho đúng thế, chưa cần dùng sức.",
+      "moves": ["bc-khoi-thuc", "bc-dinh-truu", "bc-khai-cung", "bc-thong-thien", "bc-mon-tam", "bc-sanh-chuy", "bc-suy-dang", "bc-hien-trao", "bc-phuc-ho", "bc-quy-tat", "bc-phan-dinh", "bc-trien-phai", "bc-trien-trai", "bc-thoi-song", "bc-suu-dang", "bc-quai-thap", "bc-tao-dang", "bc-thu-thuc"] },
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
       "moves": [
         "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",

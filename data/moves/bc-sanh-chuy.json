@@ -1,0 +1,84 @@
+{
+  "id": "bc-sanh-chuy",
+  "name": "Điệp thủ, sanh chuỳ",
+  "origin": "Chồng tay, rồi đấm chống ra trước (疊手、撐錘)",
+  "group": "Bát cực quyền lão giá, thức 10 và 11",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.15,
+  "cover": {"time": 4.5},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Lùi về hư bộ, mở hai tay",
+      "time": [0, 1.1],
+      "trails": ["wrist.L", "foot.R"],
+      "do": ["Ngồi về chân trái, chân phải rút thành hư bộ.", "Bàn tay trái ngửa ra trên cao, tay phải ngửa cạnh hông."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Chồng hai tay",
+      "time": [1.1, 2.3],
+      "still": 2.2,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai bàn tay gặp nhau trước ngực, lòng đều ngửa.", "Mu bàn tay trái vỗ xuống lòng bàn tay phải."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn hai tay."
+    },
+    {
+      "name": "Bước chân phải",
+      "time": [2.3, 2.9],
+      "trails": ["foot.R"],
+      "do": ["Chân phải bước dài ra trước.", "Tay phải nắm lại, co về trước ngực, thân quay sang trái."],
+      "breath": "Hít nhanh.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Đấm quyền phải",
+      "time": [2.9, 4.7],
+      "still": 4.5,
+      "trails": ["wrist.R", "foot.L"],
+      "do": ["Chân trái trượt theo thành mã bộ.", "Quyền phải đấm thẳng ra trước, hổ khẩu hướng lên. Quyền trái kéo về hông trái, lòng quyền úp."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn quyền phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Hai tay chồng",
+      "note": "Tay trái nằm trên, hai lòng bàn tay cùng ngửa.",
+      "time": 2.2,
+      "bone": "wrist.R",
+      "from": [0.4, 0.25, 0.6],
+      "offset": [0, 0.03, 0.05]
+    },
+    {
+      "name": "Quyền phải",
+      "note": "Hổ khẩu hướng lên, cổ tay thẳng, khuỷu hơi cong.",
+      "time": 4.5,
+      "bone": "wrist.R",
+      "from": [0.7, 0.12, 0.4],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Hai vai",
+      "note": "Hai vai và quyền phải gần như một đường, vai không nhô.",
+      "time": 4.5,
+      "bone": "upperarm01.R",
+      "from": [1.0, 0.2, 0.2],
+      "offset": [0, -0.05, -0.1]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Đấm xong chân mới trượt tới", "fix": "Quyền tới nơi đúng lúc hai chân đứng vững."},
+    {"wrong": "Đấm bằng tay, thân không quay", "fix": "Quay hông sang trái để vai phải đưa quyền đi."},
+    {"wrong": "Mã bộ quá cao hoặc quá rộng", "fix": "Hai chân rộng hơn vai một chút, gối cùng hướng mũi chân."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"},
+    {"name": "Bài tập nền tảng của Bát cực quyền (Tencent News, tiếng Trung)", "url": "https://news.qq.com/rain/a/20250606A04DLD00"}
+  ]
+}

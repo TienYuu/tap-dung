@@ -24,10 +24,11 @@ TAY_TC=dict(
  nam_suon=((-.10,-.24,.28),(-.95,-.05,.25),(0,-1,0),(.9,-.4,0),'nam'), ban=((.06,-.09,.43),(0,.2,1),(0,1,-.2),(.4,-1,0),'nam'), dam=((.04,-.08,.455),(-.05,.02,1),(-1,0,0),(.4,-1,0),'nam'))
 class Thuc:
     """Gom các tư thế mốc của một thức. k(giây, phần trọng tâm ở chân trái 0..1, hướng ngực, tay trái, tay phải, l/r = bàn chân (x, z, hướng, chúi mũi, nhấc))."""
+    TAY=TAY_TC
     def __init__(s,H,he=0): s.H=H; s.K=[]; s.he=he
-    def k(s,t,w,y,L,R,l=None,r=None,ha=.10,h=None,n=None,g=2,dn=2):
+    def k(s,t,w,y,L,R,l=None,r=None,ha=.10,h=None,n=None,g=2,dn=2,mo=0):
         o=s.K[-1] if s.K else None; full=lambda c,cu:(tuple(c)+(0,)*(5-len(c))) if c is not None else cu
-        s.K.append(dict(t=t,w=w,y=y,L=L,R=R,l=full(l,o and o['l']),r=full(r,o and o['r']),ha=ha,h=y if h is None else h,n=y if n is None else n,g=g,dn=dn)); return s
+        s.K.append(dict(t=t,w=w,y=y,L=L,R=R,l=full(l,o and o['l']),r=full(r,o and o['r']),ha=ha,h=y if h is None else h,n=y if n is None else n,g=g,dn=dn,mo=mo)); return s
     def noi(s,p):
         """Bắt đầu đúng ở tư thế cuối của thức p: đổi hướng sang hệ của thức này, giữ nguyên chỗ hai bàn chân."""
         a,q=p.K[-1],s.K[0]; d=p.H-s.H; c,n=np.cos(np.radians(d)),np.sin(np.radians(d)); gan=lambda x,y:x-360*round((x-y)/360); goc={k:q[k] for k in 'lr'}
@@ -36,11 +37,11 @@ class Thuc:
         for k in 'lr':
             y=True
             for i in range(dung_yen[k]): x=s.K[i][k]; y=y and x[2]==goc[k][2]; s.K[i][k]=(*cuoi[k][:2],cuoi[k][2] if y else x[2],*(cuoi[k][3:] if i==0 else x[3:]))
-        s.K[0].update({k:a[k] for k in ('w','L','R','ha','g','dn')}|{k:gan(a[k]+d,q[k]) for k in 'yhn'}); return s
+        s.K[0].update({k:a[k] for k in ('w','L','R','ha','g','dn','mo')}|{k:gan(a[k]+d,q[k]) for k in 'yhn'}); return s
     def giu(s,t): s.K.append({**s.K[-1],'t':t}); return s
     def dung(s,rig):
         Rz=lambda d:np.array([[np.cos(np.radians(d)),0,np.sin(np.radians(d))],[0,1,0],[-np.sin(np.radians(d)),0,np.cos(np.radians(d))]]); H=s.H; ank=rig.h['foot.L'][1]; dai=.796
-        K=dict(he='vai',ban_theo=True,hong=[],xoay_hong=[],xoay_nguc=[],dau=[],chan_L=[],chan_R=[],tay_L=[],tay_R=[],khuyu_L=[],khuyu_R=[],ban_L=[],ban_R=[])
+        K=dict(he='vai',ban_theo=True,hong=[],xoay_hong=[],xoay_nguc=[],dau=[],chan_L=[],chan_R=[],tay_L=[],tay_R=[],khuyu_L=[],khuyu_R=[],ban_L=[],ban_R=[],mo_goi=[(q['t'],q['mo']) for q in s.K])
         def chan(c): v=Rz(H)@np.array([c[0],0,c[1]]); return [v[0],v[2],c[4],c[2]+H,c[3]]
         for i,q in enumerate(s.K):
             t=q['t']; hy=q['h']+H; cy=q['y']+H; G=euler(cy,q['g']); C={}
@@ -59,7 +60,7 @@ class Thuc:
             for sd,sgn in (('L',1),('R',-1)):
                 a=q[sd]; lech=(0,0,0)
                 if isinstance(a,tuple): a,lech=a[0],a[1:]
-                v,f,pp,kh,*hinh=TAY_TC[a]; M=np.array([sgn,1,1]); v=(np.array(v)+lech)*M-np.array([sgn*.191,0,0]); W=lambda x:list(G@(np.array(x,float)*M))
+                v,f,pp,kh,*hinh=s.TAY[a]; M=np.array([sgn,1,1]); v=(np.array(v)+lech)*M-np.array([sgn*.191,0,0]); W=lambda x:list(G@(np.array(x,float)*M))
                 K['tay_'+sd].append((t,list(G@v))); K['khuyu_'+sd].append((t,W(kh))); K['ban_'+sd].append((t,(W(f),W(pp),hinh[0] if hinh else 'mo')))
         P=np.array([v for _,v in K['hong']]); e=(P.max(0)+P.min(0))/2; K['hong']=[(t,[v[0]-e[0],v[1],v[2]-e[2]]) for t,v in K['hong']]
         for sd in 'LR': K['chan_'+sd]=[(t,[v[0]-e[0],v[1]-e[2],*v[2:]]) for t,v in K['chan_'+sd]]

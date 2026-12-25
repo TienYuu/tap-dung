@@ -1,0 +1,83 @@
+{
+  "id": "bc-thong-thien",
+  "name": "Liêu âm chưởng, thông thiên pháo",
+  "origin": "Úp tay che háng, đấm móc lên (撩陰掌、通天炮)",
+  "group": "Bát cực quyền lão giá, thức 6 và 7",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 0.95,
+  "cover": {"time": 4.5},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Lui về hư bộ, úp tay",
+      "time": [0, 1.9],
+      "still": 1.7,
+      "trails": ["wrist.L", "foot.R"],
+      "do": [
+        "Chân phải rút về, mũi chân chạm đất. Sức nặng nằm ở chân trái, đó là hư bộ phải.",
+        "Quyền trái mở thành bàn tay, ấn xuống trước háng, lòng bàn tay úp."
+      ],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Tiến nửa bước, vớt tay trái",
+      "time": [1.9, 2.7],
+      "trails": ["wrist.L", "foot.R"],
+      "do": ["Chân phải tiến nửa bước.", "Bàn tay trái vớt từ dưới lên, gạt đường cho tay phải."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn tay trái."
+    },
+    {
+      "name": "Chụm chân, đấm móc lên",
+      "time": [2.7, 3.4],
+      "trails": ["wrist.R", "foot.L"],
+      "do": [
+        "Chân trái theo lên, hai chân chụm, gối chùng.",
+        "Quyền phải đi từ hông lên trước mặt, lòng quyền quay về phía mình.",
+        "Tay trái nắm lại, thu về hõm vai phải."
+      ],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn lên phía trên quyền phải."
+    },
+    {
+      "name": "Giữ thế",
+      "time": [3.4, 4.7],
+      "still": 4.5,
+      "trails": [],
+      "do": ["Gối vẫn chùng, hông không nhô ra sau.", "Khuỷu phải chúc xuống, che trước sườn."],
+      "breath": "Thở đều.",
+      "gaze": "Nhìn lên phía trên quyền phải."
+    }
+  ],
+  "closeups": [
+    {"name": "Tay che háng", "note": "Bàn tay úp, cách người vài phân.", "time": 1.7, "bone": "wrist.L", "from": [0.4, 0.15, 0.6], "offset": [0, 0, 0]},
+    {
+      "name": "Quyền móc lên",
+      "note": "Quyền cao ngang mặt, cẳng tay gần thẳng đứng.",
+      "time": 4.5,
+      "bone": "wrist.R",
+      "from": [0.45, 0.1, 0.6],
+      "offset": [0, -0.05, 0]
+    },
+    {
+      "name": "Tay ở hõm vai",
+      "note": "Quyền trái áp hõm vai phải, vai vẫn thả lỏng.",
+      "time": 4.5,
+      "bone": "wrist.L",
+      "from": [0.5, 0.1, 0.55],
+      "offset": [0, 0, 0]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Đứng thẳng gối khi đấm lên", "fix": "Giữ gối chùng, lực đi từ chân lên quyền."},
+    {"wrong": "Vung quyền thành vòng rộng", "fix": "Quyền đi lên sát trước thân, khuỷu chúc xuống."},
+    {"wrong": "Hư bộ mà chân trước vẫn chịu lực", "fix": "Thử nhấc mũi chân phải: nhấc được ngay là đúng."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

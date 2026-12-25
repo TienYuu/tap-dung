@@ -4,7 +4,7 @@ def dung(rig,giay,K,fps=12.5,lam_min=1.2,do=None):
     """K gồm các dãy mốc:
     hong (x, y, z của khớp gốc) hoặc vai_dat (điểm giữa hai khớp vai), xoay_hong (yaw, pitch, roll), xoay_nguc, dau (yaw, pitch) tính theo mặt đất;
     chan_L/R (x, z, nhấc, yaw, pitch) hoặc chan_L/R trả về vị trí khớp cổ chân đủ 3 trục nếu có 'treo';
-    got: độ nhón gót cả hai chân; tay_L/R: vị trí cổ tay (x, y, z); he='dat' là toạ độ thế giới, he='vai' là lệch so với khớp vai theo trục mặt đất, he='nguc' là theo trục ngực;
+    got: độ nhón gót cả hai chân; mo_goi: mức mở gối ra ngoài so với hướng mũi chân (0 là gối theo mũi chân); tay_L/R: vị trí cổ tay (x, y, z); he='dat' là toạ độ thế giới, he='vai' là lệch so với khớp vai theo trục mặt đất, he='nguc' là theo trục ngực;
     ban_theo=True: giữa hai mốc, bàn tay xoay theo cẳng tay và chỉ sấp ngửa trong tầm khớp thật (dùng cho bài tay không; tay nắm xà thì không);
     khuyu_L/R hướng khuỷu; ban_L/R: Tay; vai_L/R (nâng, đưa ra trước)."""
     Ts=np.arange(0,giay+1e-6,1/fps); h=rig.h; ank0=h['foot.L'][1]; M={k:Moc(v) for k,v in K.items() if k not in ('he','treo','ban_theo') and not k.startswith('ban_')}; B={sd:Tay(K['ban_'+sd]) for sd in 'LR'}
@@ -22,7 +22,7 @@ def dung(rig,giay,K,fps=12.5,lam_min=1.2,do=None):
             a=v('chan_'+sd)
             if 'treo' in K: d=euler(p=a[0],r=a[1])@np.array([0,-1,0]); hp=c['pelvis']+Gp@(h['upperleg01.'+sd]-h['root']); an=hp+d*(r['T1']+r['T2'])*a[2]; Fo=euler(y=sg*4,p=a[3]); goi=v('goi_'+sd,(sg*.1,0,1))
             else:
-                x,z,nh,y,pt=a; pt=pt+(float(v('got')[0]) if 'got' in C else 0); an=np.array([x,ank0+nh+max(0,-np.sin(np.radians(pt)))*.042+max(0,np.sin(np.radians(pt)))*.10,z]); Fo=euler(y=y,p=pt); g=euler(y=y)@np.array([0,0,1.]); goi=v('goi_'+sd,g)
+                x,z,nh,y,pt=a; pt=pt+(float(v('got')[0]) if 'got' in C else 0); an=np.array([x,ank0+nh+max(0,-np.sin(np.radians(pt)))*.042+max(0,np.sin(np.radians(pt)))*.10,z]); Fo=euler(y=y,p=pt); g=euler(y=y)@np.array([sg*(float(v('mo_goi')[0]) if 'mo_goi' in C else 0),0,1.]); goi=v('goi_'+sd,g)
             q.update(an=an,chan=Fo,goi=goi); c[sd]=q
             if co: q['co']=co[sd](t)
         return c

@@ -1,0 +1,89 @@
+{
+  "id": "bc-hien-trao",
+  "name": "Thác thương, thanh long hiến trảo",
+  "origin": "Nâng thương, rồng xanh vươn vuốt (托槍式、青龍獻爪)",
+  "group": "Bát cực quyền lão giá, thức 14 và 15",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": -1.75,
+  "cover": {"time": 5.7},
+  "travels": true,
+  "caution": "Lúc mới tập chỉ đặt cả bàn chân xuống nhẹ và chắc. Giậm mạnh trên sàn cứng dễ đau gót và đau gối.",
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nhấc chân phải, quay trái",
+      "time": [0, 0.8],
+      "view": 2.3,
+      "trails": ["foot.R"],
+      "do": ["Dồn sức nặng sang chân trái, nhấc chân phải.", "Thân bắt đầu quay sang trái."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn theo hướng quay."
+    },
+    {
+      "name": "Giậm chân phải",
+      "time": [0.8, 1.3],
+      "view": 2.4,
+      "trails": ["foot.R", "wrist.R"],
+      "do": ["Bàn chân phải giậm xuống cạnh chân trái.", "Bàn tay phải đưa lên trên vai phải."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn theo hướng quay."
+    },
+    {
+      "name": "Thác thương",
+      "time": [1.3, 3],
+      "still": 2.8,
+      "view": 2.4,
+      "trails": ["wrist.L"],
+      "do": ["Ngồi về chân phải, chân trái thành hư bộ.", "Chưởng trái dựng đứng, đẩy thẳng ra trước. Tay phải giữ trên vai, như đỡ một cây thương."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn chưởng trái."
+    },
+    {
+      "name": "Bước chân trái, lăn tay trái",
+      "time": [3, 3.8],
+      "view": -2.2,
+      "trails": ["foot.L", "wrist.L"],
+      "do": ["Chân trái bước lên một bước.", "Tay trái lăn ra ngoài để gạt."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Vươn vuốt",
+      "time": [3.8, 5.9],
+      "still": 5.7,
+      "trails": ["wrist.R", "foot.R"],
+      "do": ["Chân phải bước dài lên trước thành mã bộ.", "Bàn tay phải đâm thẳng từ trên vai ra trước, lòng bàn tay úp. Tay trái thu về giữ trước ngực."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn đầu ngón tay phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Tay trên vai",
+      "note": "Bàn tay phải cao ngang tai, khuỷu hướng ra ngoài.",
+      "time": 2.8,
+      "bone": "wrist.R",
+      "from": [0.35, 0.12, -0.75],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Bàn tay đâm",
+      "note": "Bốn ngón khép, ngón cái áp vào cạnh ngón trỏ.",
+      "time": 5.7,
+      "bone": "wrist.R",
+      "from": [-0.6, 0.25, -0.4],
+      "offset": [0, 0, 0]
+    },
+    {"name": "Mã bộ", "note": "Hai gối mở theo mũi chân, thân thẳng.", "time": 5.7, "bone": "root", "from": [-1.5, 0.0, -0.25], "offset": [0, -0.35, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Giậm chân thật mạnh", "fix": "Đặt cả bàn chân xuống cùng lúc, chắc là đủ."},
+    {"wrong": "Quay người mà mất thăng bằng", "fix": "Dồn hẳn sang chân trái rồi mới nhấc chân phải."},
+    {"wrong": "Với tay quá xa, chồm vai", "fix": "Đi thêm bằng bước chân, khuỷu phải còn hơi cong."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

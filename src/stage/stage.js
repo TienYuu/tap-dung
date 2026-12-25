@@ -11,6 +11,7 @@ import { createTrail, trailTimes } from './trails.js';
 const FIELD = 28, CAMERA_LIFT = 0.22, DEFAULT_VIEW = 0.3;
 const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi lặp
 const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
+const SPIN = 0.7; // giây ít nhất cho mỗi radian, để quay nửa vòng không bị giật
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
 const PERSON = 'data/people/giai-phau.glb';
 
@@ -145,7 +146,8 @@ export class Stage {
     } else {
       this.framing = { ...move.frame };
       this.turnedByHand = false;
-      this.controls.target.set(this.middle(), move.frame.y, 0);
+      const { x, z } = this.middle();
+      this.controls.target.set(x, move.frame.y, z);
       this.look(move.view ?? DEFAULT_VIEW);
     }
     return true;
@@ -210,10 +212,11 @@ export class Stage {
     trails.forEach((group, i) => { group.visible = i === index; });
   }
 
-  /** Điểm giữa người theo chiều ngang, để máy quay đi theo khi bước ngang. */
+  /** Điểm giữa người, để máy quay đi theo khi bước ngang. Bài có `travels` thì theo cả khi bước tới, bước lui. */
   middle() {
-    const at = new Vector3();
-    return ['root', 'wrist.L', 'wrist.R'].reduce((sum, name) => sum + this.bone(name).getWorldPosition(at).x, 0) / 3;
+    const at = new Vector3(), sum = new Vector3();
+    for (const name of ['root', 'wrist.L', 'wrist.R']) sum.add(this.bone(name).getWorldPosition(at));
+    return { x: sum.x / 3, z: this.move.travels ? sum.z / 3 : 0 };
   }
 
   /** Khoảng cách vừa đủ để thấy cả người, ở mọi tỉ lệ khung hình. */
@@ -222,14 +225,14 @@ export class Stage {
     return Math.max(height, width / aspect) / 2 / Math.tan(FIELD * Math.PI / 360) + 0.25;
   }
 
-  place(camera, angle, x, z = 0) {
+  place(camera, angle, x, z) {
     const distance = this.distance(camera.aspect);
     camera.position.set(x + Math.sin(angle) * distance, this.framing.y + CAMERA_LIFT, z + Math.cos(angle) * distance);
   }
 
   look(angle) {
     this.angle = angle;
-    this.place(this.camera, angle, this.controls.target.x);
+    this.place(this.camera, angle, this.controls.target.x, this.controls.target.z);
     this.controls.update();
   }
 
@@ -237,7 +240,7 @@ export class Stage {
   turnTo(angle, seconds = TURN) {
     const from = this.controls.getAzimuthalAngle();
     const gap = Math.atan2(Math.sin(angle - from), Math.cos(angle - from));
-    this.swing = { from, gap, seconds, progress: 0, z: this.controls.target.z, framing: { ...this.framing } };
+    this.swing = { from, gap, seconds: Math.max(seconds, Math.abs(gap) * SPIN), progress: 0, z: this.controls.target.z - this.middle().z, framing: { ...this.framing } };
   }
 
   setView(angle) { this.turnedByHand = true; this.turnTo(angle); }
@@ -310,15 +313,16 @@ export class Stage {
     if (!this.actor) return; // hết bài, onEnd vừa dọn sân khấu
     this.pose(this.time);
     if (this.step < 0 && this.currentStep() !== before) this.onStep(this.currentStep());
-    const shift = (this.middle() - this.controls.target.x) * Math.min(1, delta * 3);
-    this.controls.target.x += shift;
-    this.camera.position.x += shift;
+    const middle = this.middle(), pace = Math.min(1, delta * 3);
+    const shift = new Vector3(middle.x - this.controls.target.x, 0, middle.z - this.controls.target.z).multiplyScalar(pace);
+    this.controls.target.add(shift);
+    this.camera.position.add(shift);
     if (this.swing) {
       const { from, gap, seconds, z, framing } = this.swing, { target } = this.controls;
       this.swing.progress = Math.min(1, this.swing.progress + delta / seconds);
-      const rest = (1 - this.swing.progress) ** 3;
+      const rest = (1 + Math.cos(Math.PI * this.swing.progress)) / 2; // vào êm, ra êm
       for (const key in framing) this.framing[key] = this.move.frame[key] + (framing[key] - this.move.frame[key]) * rest;
-      target.set(target.x, this.framing.y, z * rest);
+      target.set(target.x, this.framing.y, middle.z + z * rest);
       this.place(this.camera, from + gap * (1 - rest), target.x, target.z);
       if (this.swing.progress === 1) this.swing = null;
     }
@@ -341,9 +345,9 @@ export class Stage {
       camera.position.copy(target).add(new Vector3(...closeup.from));
       camera.lookAt(target);
     } else {
-      const x = this.middle();
-      this.place(camera, angle ?? this.move.view ?? DEFAULT_VIEW, x);
-      camera.lookAt(x, this.move.frame.y, 0);
+      const { x, z } = this.middle();
+      this.place(camera, angle ?? this.move.view ?? DEFAULT_VIEW, x, z);
+      camera.lookAt(x, this.move.frame.y, z);
     }
     this.renderer.setPixelRatio(1);
     this.renderer.setSize(width, height, false);

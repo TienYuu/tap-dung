@@ -1,12 +1,12 @@
 # Tập Đúng
 
-App hướng dẫn động tác dưỡng sinh và calisthenics bằng người mẫu giải phẫu 3D, thấy rõ từng thớ cơ. Cài thẳng từ trình duyệt lên điện thoại Android (PWA), chạy được khi mất mạng, không cần máy chủ.
+App hướng dẫn động tác dưỡng sinh, võ thuật và calisthenics bằng người mẫu giải phẫu 3D, thấy rõ từng thớ cơ. Cài thẳng từ trình duyệt lên điện thoại Android (PWA), chạy được khi mất mạng, không cần máy chủ.
 
 - Xoay được góc nhìn, xem chậm, soi gương, lặp lại từng bước
 - Mỗi bước có thuyết minh, nhịp thở, ánh mắt và nút đọc thành tiếng
 - Bài calisthenics tô màu nhóm cơ ngay trên người
-- Ba bài dưỡng sinh nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
-- 131 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), calisthenics với xà, rings, tạ tay và tay không (89 bài)
+- Ba bài dưỡng sinh và bài Bát cực quyền nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
+- 149 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (89 bài)
 - Lọc bài calisthenics theo dụng cụ, nhóm cơ và mức khó
 - 54 bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm trong 16 nhóm cơ. Tập ngay hoặc lưu về để sửa
 - Tự soạn bài tập: chọn động tác, đặt số hiệp, số lần hoặc giây, thời gian nghỉ, số vòng. Khi tập, app đếm giờ, báo bằng tiếng và tự sang động tác kế

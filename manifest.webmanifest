@@ -1,6 +1,6 @@
 {
   "name": "Tập Đúng", "short_name": "Tập Đúng", "lang": "vi",
-  "description": "Hướng dẫn động tác dưỡng sinh và calisthenics bằng người mẫu 3D",
+  "description": "Hướng dẫn động tác dưỡng sinh, võ thuật và calisthenics bằng người mẫu 3D",
   "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#f3f4f6", "theme_color": "#f3f4f6",
   "icons": [

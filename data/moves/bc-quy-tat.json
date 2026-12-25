@@ -1,0 +1,84 @@
+{
+  "id": "bc-quy-tat",
+  "name": "Tạp quỵ tất",
+  "origin": "Quỳ gối, đấm xuống (砸跪膝)",
+  "group": "Bát cực quyền lão giá, thức 17",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": -2.15,
+  "cover": {"time": 3.5},
+  "travels": true,
+  "caution": "Lót thảm dưới gối. Nếu gối đau, chỉ hạ thấp vừa phải và không chạm đất.",
+  "avoid": ["knee"],
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nửa bước chân trái, giơ quyền",
+      "time": [0, 0.9],
+      "trails": ["foot.L", "wrist.R"],
+      "do": ["Chân trái tiến nửa bước.", "Tay trái gạt lên trước mặt. Quyền phải co lên cạnh tai."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Quỳ gối phải",
+      "time": [0.9, 1.8],
+      "trails": ["lowerleg01.R", "wrist.L"],
+      "do": ["Gối phải hạ xuống cạnh trong bàn chân trái, gót phải nhấc.", "Quyền trái đưa lên trên đầu, lòng quyền ngửa."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn xuống phía trước."
+    },
+    {
+      "name": "Đấm xuống",
+      "time": [1.8, 2.4],
+      "trails": ["wrist.R"],
+      "do": ["Quyền phải đấm chếch xuống phía trước, ngang gối trái, hổ khẩu hướng lên.", "Vai phải đưa theo, thân hơi nghiêng ra trước."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn quyền phải."
+    },
+    {
+      "name": "Giữ thế",
+      "time": [2.4, 3.7],
+      "still": 3.5,
+      "trails": [],
+      "do": ["Sức nặng nằm nhiều ở chân trái.", "Gối phải chỉ chạm nhẹ hoặc cách đất một chút."],
+      "breath": "Thở đều.",
+      "gaze": "Nhìn quyền phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Quyền phải",
+      "note": "Quyền dừng ngang gối trái, cổ tay thẳng.",
+      "time": 3.5,
+      "bone": "wrist.R",
+      "from": [-0.6, 0.3, -0.55],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Tay che đầu",
+      "note": "Cẳng tay trái vòng trên trán, lòng quyền ngửa.",
+      "time": 3.5,
+      "bone": "wrist.L",
+      "from": [0.2, 0.1, -0.75],
+      "offset": [0, -0.05, 0]
+    },
+    {
+      "name": "Gối phải",
+      "note": "Gối cạnh bàn chân trái, mũi chân phải bám đất.",
+      "time": 3.5,
+      "bone": "lowerleg01.R",
+      "from": [-1.0, 0.15, 0.05],
+      "offset": [0, 0.05, 0.1]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Thả gối đập xuống sàn", "fix": "Chân trái giữ sức nặng, hạ gối từ từ."},
+    {"wrong": "Gập lưng để với xuống", "fix": "Hạ người bằng chân, lưng chỉ hơi nghiêng."},
+    {"wrong": "Tay trên đầu buông lỏng", "fix": "Giữ khuỷu trái mở, quyền trái trên trán."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

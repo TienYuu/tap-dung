@@ -1,0 +1,83 @@
+{
+  "id": "bc-khai-cung",
+  "name": "Nhị lang quyền, khai cung",
+  "origin": "Xoay cổ tay, rồi mở cung (二郎拳式、開弓式)",
+  "group": "Bát cực quyền lão giá, thức 4 và 5",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 0.95,
+  "cover": {"time": 4.7},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nắm cổ tay phải",
+      "time": [0, 0.9],
+      "trails": ["wrist.L"],
+      "do": ["Tay trái đưa sang nắm cổ tay phải.", "Hai chân vẫn ở mã bộ."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn hai tay."
+    },
+    {
+      "name": "Xoay cổ tay một vòng",
+      "time": [0.9, 1.7],
+      "trails": ["wrist.R"],
+      "do": ["Mũi chân trái và phải xoay dần ra trước.", "Tay trái dẫn cổ tay phải vòng xuống dưới, vào trong."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn hai tay."
+    },
+    {
+      "name": "Thu tay trước ngực",
+      "time": [1.7, 3],
+      "still": 2.8,
+      "trails": ["wrist.R", "lowerarm01.L"],
+      "do": ["Gối phải gập, chân trái đạp thẳng thành cung bộ phải.", "Cổ tay phải lật lên trước ngực, lòng quyền ngửa. Khuỷu trái nâng gần ngang cổ họng."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Khai cung",
+      "time": [3, 4.9],
+      "still": 4.7,
+      "trails": ["wrist.L", "lowerarm01.R"],
+      "do": ["Quyền trái đấm từ ngực ra trước, cao ngang cổ họng, lòng quyền úp.", "Quyền phải kéo về hông phải, như một tay giữ cung, một tay kéo dây."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn quyền trái."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Tay nắm cổ tay",
+      "note": "Tay trái ôm trên cổ tay phải, lòng quyền phải ngửa.",
+      "time": 2.8,
+      "bone": "wrist.R",
+      "from": [0.35, 0.2, 0.6],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Quyền trái",
+      "note": "Cổ tay thẳng với cẳng tay, khuỷu hơi cong.",
+      "time": 4.7,
+      "bone": "wrist.L",
+      "from": [0.5, 0.12, 0.5],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Cung bộ phải",
+      "note": "Gối phải thẳng trên bàn chân, gót trái bám đất.",
+      "time": 4.7,
+      "bone": "lowerleg01.R",
+      "from": [1.1, 0.05, 0.45],
+      "offset": [0, -0.1, -0.25]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Chỉ xoay cổ tay, thân đứng yên", "fix": "Hông và ngực cùng quay ra trước, cổ tay xoay theo."},
+    {"wrong": "Gót chân sau nhấc lên", "fix": "Đạp cả bàn chân trái xuống đất rồi mới đấm."},
+    {"wrong": "Chồm người theo quyền", "fix": "Đầu và thân giữ thẳng, vai trái chỉ hơi đưa ra trước."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

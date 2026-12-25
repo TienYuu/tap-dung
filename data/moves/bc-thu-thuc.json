@@ -1,0 +1,90 @@
+{
+  "id": "bc-thu-thuc",
+  "name": "Thu thức",
+  "origin": "Kết bài (收式)",
+  "group": "Bát cực quyền lão giá, thức 28",
+  "frame": {"y": 0.95, "height": 2.15, "width": 1.9},
+  "view": -0.35,
+  "cover": {"time": 3.7},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Đứng lên, đổi chỗ hai quyền",
+      "time": [0, 1.5],
+      "view": -0.9,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đứng lên từ từ.", "Quyền trái hạ xuống cạnh háng trái, lòng quyền úp. Quyền phải lên hõm vai trái."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn sang trái."
+    },
+    {
+      "name": "Quay về hướng đầu",
+      "time": [1.5, 2.5],
+      "trails": ["foot.R", "wrist.R"],
+      "do": ["Thân quay sang trái, về hướng lúc mở bài.", "Chân phải lùi một bước. Hai bàn tay mở, lòng ngửa."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Nâng hai tay qua đầu",
+      "time": [2.5, 3.7],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai lòng bàn tay nâng lên quá đầu.", "Sức nặng về chân phải."],
+      "breath": "Hít vào hết.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Thu chân trái, hạ tay",
+      "time": [3.7, 5.5],
+      "trails": ["foot.L", "wrist.L", "wrist.R"],
+      "do": ["Chân trái thu về cạnh chân phải.", "Hai bàn tay lật úp, ấn xuống trước ngực, rồi trước bụng."],
+      "breath": "Thở ra chậm.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Buông tay, đứng yên",
+      "time": [5.5, 8.5],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai tay buông cạnh đùi, đứng thẳng.", "Đứng yên vài nhịp thở rồi mới đi lại."],
+      "breath": "Thở đều.",
+      "gaze": "Nhìn ra trước."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Hai quyền đổi chỗ",
+      "note": "Quyền phải ở hõm vai trái, vai thả lỏng.",
+      "time": 1.4,
+      "bone": "wrist.R",
+      "from": [-0.6, 0.1, 0.45],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Tay qua đầu",
+      "note": "Lòng bàn tay ngửa, khuỷu cong tròn.",
+      "time": 3.7,
+      "bone": "head",
+      "from": [0.2, 0.05, 0.95],
+      "offset": [0, 0.15, 0]
+    },
+    {
+      "name": "Ấn tay xuống",
+      "note": "Lòng bàn tay úp, cổ tay thả lỏng.",
+      "time": 5.5,
+      "bone": "wrist.L",
+      "from": [0.5, 0.2, 0.6],
+      "offset": [-0.1, 0, 0]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Kết thúc vội", "fix": "Hạ tay theo một hơi thở ra thật dài."},
+    {"wrong": "Lùi chân mà ngả người", "fix": "Chuyển sức nặng xong rồi mới thu chân trái."},
+    {"wrong": "Ngồi xuống ngay sau khi tập", "fix": "Đi lại nhẹ vài phút cho nhịp tim chậm lại."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn. Bản chữ không ghi rõ góc quay ở đoạn này. App chọn hướng sao cho cả bài kết thúc đúng hướng ban đầu.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

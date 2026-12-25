@@ -5,8 +5,8 @@ import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(
 import json,struct,importlib,numpy as np
 from nguoi import Nguoi; from tu_the import Rig; import noi_tiep
 DATA=os.path.join(HERE,'..','data')
-# ba bài dưỡng sinh: mỗi mô-đun có ca_bai(rig) dựng lần lượt các thức nối liền nhau
-CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc']
+# các bài liền: mỗi mô-đun có ca_bai(rig) dựng lần lượt các thức nối liền nhau
+CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc','bat_cuc']
 # bài tập lẻ: mã bài -> mô-đun hoặc mô-đun.hàm
 BAI={'keo-xa':'keo_xa','dip-vong':'dip_vong'}
 BAI.update({k.replace('_','-'):f'{m}.{k}' for m,ds in {

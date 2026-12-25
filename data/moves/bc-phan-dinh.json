@@ -1,0 +1,78 @@
+{
+  "id": "bc-phan-dinh",
+  "name": "Phản thân đỉnh trửu",
+  "origin": "Quay người, thúc khuỷu (頂肘)",
+  "group": "Bát cực quyền lão giá, thức 18",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.4,
+  "cover": {"time": 3.8},
+  "travels": true,
+  "caution": "Đòn khuỷu gây chấn thương nặng. Chỉ đánh vào không khí, đừng thử lên người khác.",
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Đứng dậy, chụm hai tay",
+      "time": [0, 1.1],
+      "view": 2.4,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân trái đạp đất, đứng lên.", "Quyền phải thu về ngực, bàn tay trái áp vào mặt quyền phải."],
+      "breath": "Hít vào.",
+      "gaze": "Bắt đầu nhìn về phía sau, bên phải."
+    },
+    {
+      "name": "Xoay người sang phải",
+      "time": [1.1, 1.9],
+      "trails": ["foot.R"],
+      "do": ["Xoay trên chân trái, thân quay sang phải.", "Chân phải nhấc lên, đi theo thân."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn hướng mới."
+    },
+    {
+      "name": "Bước chân phải",
+      "time": [1.9, 2.3],
+      "trails": ["foot.R"],
+      "do": ["Chân phải bước dài về hướng mới, hạ hông."],
+      "breath": "Bắt đầu thở ra.",
+      "gaze": "Nhìn hướng mới."
+    },
+    {
+      "name": "Thúc khuỷu phải",
+      "time": [2.3, 4],
+      "still": 3.8,
+      "trails": ["lowerarm01.R"],
+      "do": ["Đứng thành mã bộ, khuỷu phải thúc thẳng ra trước.", "Bàn tay trái đẩy vào mặt quyền phải để thêm lực."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn theo mũi khuỷu phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Hai tay",
+      "note": "Lòng bàn tay trái áp chắc vào mặt quyền phải.",
+      "time": 3.8,
+      "bone": "wrist.R",
+      "from": [0.7, 0.12, 0.4],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Khuỷu phải",
+      "note": "Mũi khuỷu ngang ngực, thấp hơn vai.",
+      "time": 3.8,
+      "bone": "lowerarm01.R",
+      "from": [0.7, 0.15, 0.6],
+      "offset": [0, 0, 0]
+    },
+    {"name": "Mã bộ", "note": "Hông hạ đều, thân thẳng đứng.", "time": 3.8, "bone": "root", "from": [1.5, 0.0, 0.2], "offset": [0, -0.35, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Quay bằng vai, chân đứng yên", "fix": "Xoay từ bàn chân trái, hông rồi mới tới vai."},
+    {"wrong": "Khuỷu nhô cao", "fix": "Hạ vai, để cẳng tay nằm ngang."},
+    {"wrong": "Bước ngắn, đứng chụm chân", "fix": "Bước đủ dài để hai chân rộng hơn vai."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"},
+    {"name": "Cách tập đỉnh trửu và lỗi hay gặp (Tencent News, tiếng Trung)", "url": "https://news.qq.com/rain/a/20260910A0BP1N00"}
+  ]
+}

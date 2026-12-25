@@ -1,0 +1,77 @@
+{
+  "id": "bc-thoi-song",
+  "name": "Thôi song vọng nguyệt",
+  "origin": "Đẩy cửa sổ ngắm trăng (推窗望月)",
+  "group": "Bát cực quyền lão giá, thức 23",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.9,
+  "cover": {"time": 4.7},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Ngồi lại chân trái",
+      "time": [0, 1.1],
+      "view": 0.9,
+      "trails": ["wrist.L"],
+      "do": ["Dồn sức nặng về chân trái, mũi chân phải khép vào.", "Tay trái bắt đầu vẽ một vòng rộng."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn theo hướng quay."
+    },
+    {
+      "name": "Quay người sang trái",
+      "time": [1.1, 1.9],
+      "view": 1.2,
+      "trails": ["wrist.L", "foot.L"],
+      "do": ["Dồn sang chân phải, thân quay tiếp sang trái.", "Tay phải thu về cạnh hông."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn theo hướng quay."
+    },
+    {
+      "name": "Bước chân trái",
+      "time": [1.9, 2.8],
+      "trails": ["foot.L", "wrist.L"],
+      "do": ["Chân trái bước ra hướng mới.", "Tay trái vòng qua trước mặt, sang trái."],
+      "breath": "Bắt đầu thở ra.",
+      "gaze": "Nhìn hướng mới."
+    },
+    {
+      "name": "Đẩy chưởng phải",
+      "time": [2.8, 4.9],
+      "still": 4.7,
+      "trails": ["wrist.R"],
+      "do": ["Dồn lên thành cung bộ trái.", "Chưởng phải đẩy thẳng ra trước. Tay trái chụm thành móc, giữ phía sau, ngang vai."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn chưởng phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Chưởng phải",
+      "note": "Ngón tay hướng lên, khuỷu hơi cong.",
+      "time": 4.7,
+      "bone": "wrist.R",
+      "from": [0.55, 0.12, -0.5],
+      "offset": [0, 0, 0]
+    },
+    {"name": "Tay móc", "note": "Năm ngón chụm, cổ tay gập, ngang vai.", "time": 4.7, "bone": "wrist.L", "from": [0.55, 0.15, 0.5], "offset": [0, 0, 0]},
+    {
+      "name": "Cung bộ trái",
+      "note": "Gối trái thẳng trên bàn chân, chân phải đạp thẳng.",
+      "time": 4.7,
+      "bone": "lowerleg01.L",
+      "from": [1.2, 0.05, 0.1],
+      "offset": [0, -0.1, 0.25]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Xoay trên gối đang chịu nặng", "fix": "Khép mũi chân lúc chân nhẹ, rồi mới dồn sức nặng sang."},
+    {"wrong": "Tay móc rơi xuống thấp", "fix": "Giữ tay móc ngang vai, cân với tay đẩy."},
+    {"wrong": "Quay quá đà", "fix": "Mắt tìm hướng mới trước, thân dừng theo mắt."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn. Bản chữ không ghi rõ góc quay ở đoạn này. App chọn hướng sao cho cả bài kết thúc đúng hướng ban đầu.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

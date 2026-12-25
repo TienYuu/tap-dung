@@ -1,0 +1,69 @@
+{
+  "id": "bc-quai-thap",
+  "name": "Thác chưởng, quải tháp",
+  "origin": "Nâng tay trái, đẩy chưởng phải (托掌、掛塔)",
+  "group": "Bát cực quyền lão giá, thức 25 và 26",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.05,
+  "cover": {"time": 4.7},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Rút về hư bộ",
+      "time": [0, 0.6],
+      "trails": ["foot.R", "wrist.R"],
+      "do": ["Chân phải hơi rút về, sức nặng nằm ở chân trái.", "Tay phải thu về hông, lòng bàn tay ngửa."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Nâng chưởng trái",
+      "time": [0.6, 1.9],
+      "still": 1.7,
+      "trails": ["wrist.L"],
+      "do": ["Bàn tay trái lật ngửa, nâng ra trước, cao ngang vai."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn bàn tay trái."
+    },
+    {
+      "name": "Lùi chân phải",
+      "time": [1.9, 2.7],
+      "trails": ["foot.R"],
+      "do": ["Chân phải lùi một bước dài ra sau, đặt mũi chân rồi đặt gót.", "Tay phải chuẩn bị ở cạnh sườn."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Đẩy chưởng phải",
+      "time": [2.7, 4.8],
+      "still": 4.7,
+      "trails": ["wrist.R"],
+      "do": ["Gót phải đạp đất, dồn thành cung bộ trái.", "Chưởng phải đẩy ra trước. Tay trái kéo về hông trái, lòng bàn tay úp."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn chưởng phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Chưởng nâng",
+      "note": "Lòng bàn tay trái ngửa, khuỷu chúc xuống.",
+      "time": 1.7,
+      "bone": "wrist.L",
+      "from": [0.6, 0.22, 0.4],
+      "offset": [0, 0, 0]
+    },
+    {"name": "Gót đạp", "note": "Gót phải bám đất, lực đẩy đi từ đây.", "time": 4.7, "bone": "foot.R", "from": [0.75, 0.2, -0.35], "offset": [0, 0, 0]},
+    {"name": "Chưởng đẩy", "note": "Ngón tay hướng lên, cao ngang ngực.", "time": 4.7, "bone": "wrist.R", "from": [-0.5, 0.12, 0.5], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Đẩy tay trước khi gót chạm đất", "fix": "Đặt gót xong mới đạp và đẩy."},
+    {"wrong": "Hông vẫn nằm lại phía sau", "fix": "Đưa hông lên cùng với chưởng."},
+    {"wrong": "Khuỷu khoá thẳng", "fix": "Để khuỷu phải hơi cong ở điểm cuối."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

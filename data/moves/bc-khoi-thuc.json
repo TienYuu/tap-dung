@@ -1,0 +1,91 @@
+{
+  "id": "bc-khoi-thuc",
+  "name": "Khởi thức, tác ấp",
+  "origin": "Mở đầu, ôm quyền chào (起式、作揖式)",
+  "group": "Bát cực quyền lão giá, thức 1 và 2",
+  "frame": {"y": 0.95, "height": 2.15, "width": 1.9},
+  "view": 0.4,
+  "cover": {"time": 9.4},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nâng hai tay qua đầu",
+      "time": [0, 3.1],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đứng thẳng, hai chân chụm, tay buông cạnh đùi.", "Hai lòng bàn tay ngửa, nâng từ trước bụng lên quá đầu."],
+      "breath": "Hít vào bằng mũi, đầu lưỡi chạm nhẹ vòm miệng.",
+      "gaze": "Nhìn thẳng ra trước."
+    },
+    {
+      "name": "Hạ tay, nắm quyền cạnh ngực",
+      "time": [3.1, 5],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai bàn tay hạ dọc hai bên đầu.", "Tới cạnh ngực thì nắm lại, bốn ngón cuộn hờ như răng cào."],
+      "breath": "Bắt đầu thở ra.",
+      "gaze": "Nhìn thẳng ra trước."
+    },
+    {
+      "name": "Hạ quyền xuống hai bên háng",
+      "time": [5, 6.9],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai quyền hạ xuống hai bên háng, lòng quyền úp.", "Thả lỏng vai, dồn hơi xuống bụng dưới."],
+      "breath": "Thở ra chậm.",
+      "gaze": "Nhìn thẳng ra trước."
+    },
+    {
+      "name": "Đưa hai quyền ngang vai",
+      "time": [6.9, 7.8],
+      "view": 1.0,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai quyền đưa ra trước, cao ngang vai.", "Chân không đổi chỗ."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn thẳng ra trước."
+    },
+    {
+      "name": "Ôm quyền chào",
+      "time": [7.8, 9.7],
+      "still": 9.4,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thu tay về trước ngực, lòng bàn tay trái áp vào mặt quyền phải.", "Hai cánh tay tròn, vai thả lỏng."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn thẳng ra trước."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Tay qua đầu",
+      "note": "Lòng bàn tay ngửa lên, ngón tay hướng vào nhau, vai không nhô.",
+      "time": 3,
+      "bone": "head",
+      "from": [0.2, 0.05, 0.95],
+      "offset": [0, 0.15, 0]
+    },
+    {
+      "name": "Quyền hạ bên háng",
+      "note": "Lòng quyền úp, khuỷu hơi cong, cách thân một nắm tay.",
+      "time": 6.7,
+      "bone": "wrist.L",
+      "from": [0.45, 0.15, 0.6],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Ôm quyền",
+      "note": "Bàn tay trái dựng đứng, áp vào mặt quyền phải.",
+      "time": 9.4,
+      "bone": "wrist.R",
+      "from": [0.35, 0.15, 0.6],
+      "offset": [0.06, 0.05, 0]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Nhún vai khi nâng tay", "fix": "Nâng tay bằng khuỷu, vai để yên."},
+    {"wrong": "Ưỡn lưng lúc tay qua đầu", "fix": "Hơi thu bụng, sườn không bật ra trước."},
+    {"wrong": "Làm vội cho xong phần mở đầu", "fix": "Dùng đoạn này để thở đều và thả lỏng trước khi vào bài."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

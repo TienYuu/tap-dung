@@ -1,0 +1,82 @@
+{
+  "id": "bc-trien-phai",
+  "name": "Tiểu triền phải, cản chưởng",
+  "origin": "Cuốn nhỏ, đấm, rồi đánh chưởng (右小纏、趕掌)",
+  "group": "Bát cực quyền lão giá, thức 19 và 20",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 0.1,
+  "cover": {"time": 6.3},
+  "travels": true,
+  "caution": "Lúc mới tập chỉ đặt cả bàn chân xuống nhẹ và chắc. Giậm mạnh trên sàn cứng dễ đau gót và đau gối.",
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nắm cổ tay phải",
+      "time": [0, 0.9],
+      "trails": ["wrist.L"],
+      "do": ["Tay trái đặt lên cổ tay phải.", "Thân quay về phía trước, chếch sang trái."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn hai tay."
+    },
+    {
+      "name": "Vòng tay, nhấc chân",
+      "time": [0.9, 1.6],
+      "trails": ["wrist.R", "foot.R"],
+      "do": ["Cẳng tay phải vẽ một vòng nhỏ trước ngực để bắt và cuốn tay đối phương.", "Dồn sức nặng sang chân trái, nhấc chân phải."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn hai tay."
+    },
+    {
+      "name": "Giậm chân, bước lên",
+      "time": [1.6, 2.6],
+      "trails": ["foot.R", "foot.L"],
+      "do": ["Chân phải giậm xuống, mũi chân mở ra ngoài.", "Chân trái bước lên phía trước, chếch sang trái. Quyền phải kéo về hông."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Đấm quyền phải",
+      "time": [2.6, 4],
+      "still": 3.8,
+      "trails": ["wrist.R"],
+      "do": ["Dồn lên thành cung bộ trái.", "Quyền phải đấm thẳng ra trước, lòng quyền úp. Quyền trái thu về gốc vai phải."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn quyền phải."
+    },
+    {
+      "name": "Cản chưởng trái",
+      "time": [4, 6.5],
+      "still": 6.3,
+      "trails": ["wrist.L", "foot.L"],
+      "do": [
+        "Chân trái bước thêm một chút sang trái.",
+        "Quyền trái trượt dọc trên cánh tay phải, mở thành chưởng rồi đánh ra trước.",
+        "Quyền phải kéo mạnh về hông phải."
+      ],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn chưởng trái."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Tay cuốn",
+      "note": "Tay trái giữ cổ tay phải, vòng cuốn nhỏ và sát ngực.",
+      "time": 1.6,
+      "bone": "wrist.R",
+      "from": [0.25, 0.2, 0.65],
+      "offset": [0, 0, 0]
+    },
+    {"name": "Đấm", "note": "Quyền phải ngang cổ họng, lòng quyền úp.", "time": 3.8, "bone": "wrist.R", "from": [-0.35, 0.15, 0.6], "offset": [0, 0, 0]},
+    {"name": "Chưởng", "note": "Ngón tay hướng lên, lực ở gốc bàn tay.", "time": 6.3, "bone": "wrist.L", "from": [0.2, 0.1, 0.7], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vòng cuốn quá to", "fix": "Chỉ vẽ vòng cỡ cái đĩa trước ngực, khuỷu khép."},
+    {"wrong": "Hai tay làm hai nhịp", "fix": "Tay này ra thì tay kia kéo về, cùng lúc."},
+    {"wrong": "Chân trái vừa bước đã dồn sức", "fix": "Đặt bàn chân xuống rồi mới dồn sức nặng lên."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn. Bản chữ không ghi rõ góc quay ở đoạn này. App chọn hướng sao cho cả bài kết thúc đúng hướng ban đầu.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

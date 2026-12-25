@@ -1,0 +1,88 @@
+{
+  "id": "bc-dinh-truu",
+  "name": "Đỉnh trửu",
+  "origin": "Thúc khuỷu ra trước (頂肘式)",
+  "group": "Bát cực quyền lão giá, thức 3",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.2,
+  "cover": {"time": 4.2},
+  "travels": true,
+  "caution": "Đòn khuỷu gây chấn thương nặng. Chỉ đánh vào không khí, đừng thử lên người khác.",
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Hạ hai quyền trước háng",
+      "time": [0, 1],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gối hơi chùng, thân hơi cúi.", "Hai quyền hạ xuống trước háng, cách người khoảng một bàn tay."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Bước chân trái, khều quyền lên",
+      "time": [1, 1.9],
+      "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Chân trái bước lên một bước.", "Hai quyền khều từ dưới lên tới trước mặt, như gạt tay đối phương lên."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Nhấc chân phải, gập khuỷu",
+      "time": [1.9, 2.5],
+      "trails": ["foot.R"],
+      "do": ["Dồn sức nặng lên chân trái, chân phải đi qua để bước dài.", "Khuỷu phải gập lại, thân bắt đầu quay sang trái."],
+      "breath": "Hít vào tiếp.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Thúc khuỷu phải",
+      "time": [2.5, 4.5],
+      "still": 4.2,
+      "trails": ["lowerarm01.R", "foot.R"],
+      "do": [
+        "Chân phải đặt xuống thành mã bộ: hai chân rộng hơn vai, mũi chân hơi khép, sức nặng chia đều.",
+        "Cùng lúc, khuỷu phải thúc thẳng ra trước, cẳng tay nằm ngang, lòng quyền ngửa.",
+        "Quyền trái kéo về cạnh hông trái, lòng quyền úp. Hai tay đi ngược chiều nhau."
+      ],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn theo mũi khuỷu phải."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Khuỷu phải",
+      "note": "Mũi khuỷu ngang ngực, không cao hơn vai. Quyền thu về gần cằm.",
+      "time": 4.2,
+      "bone": "lowerarm01.R",
+      "from": [0.75, 0.12, 0.4],
+      "offset": [0, 0, -0.05]
+    },
+    {
+      "name": "Tay kéo về hông",
+      "note": "Quyền trái sát hông, khuỷu kéo hẳn ra sau.",
+      "time": 4.2,
+      "bone": "wrist.L",
+      "from": [0.65, 0.1, -0.35],
+      "offset": [0, 0, 0]
+    },
+    {
+      "name": "Mã bộ",
+      "note": "Gối cùng hướng với mũi chân, cả bàn chân bám đất.",
+      "time": 4.2,
+      "bone": "lowerleg01.R",
+      "from": [1.15, 0.05, 0.15],
+      "offset": [0, -0.08, -0.38]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Khuỷu nhô cao hơn vai", "fix": "Hạ vai, để mũi khuỷu ngang ngực và đi theo đường thẳng."},
+    {"wrong": "Ngả người ra sau khi thúc", "fix": "Giữ thân thẳng, hạ hông, để cả người đẩy khuỷu đi."},
+    {"wrong": "Tay kia lơ lửng", "fix": "Kéo quyền trái về hông đúng lúc khuỷu phải tới nơi."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"},
+    {"name": "Cách tập đỉnh trửu và lỗi hay gặp (Tencent News, tiếng Trung)", "url": "https://news.qq.com/rain/a/20260910A0BP1N00"}
+  ]
+}

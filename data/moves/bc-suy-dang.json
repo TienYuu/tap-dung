@@ -1,0 +1,77 @@
+{
+  "id": "bc-suy-dang",
+  "name": "Lập trửu, giáp trửu suỷ đang",
+  "origin": "Dựng khuỷu, kẹp khuỷu, ấn quyền xuống (立肘式、夾肘揣襠)",
+  "group": "Bát cực quyền lão giá, thức 12 và 13",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": 1.2,
+  "cover": {"time": 5.6},
+  "travels": true,
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Dựng khuỷu phải",
+      "time": [0, 1.8],
+      "still": 1.6,
+      "trails": ["wrist.R"],
+      "do": ["Mã bộ giữ nguyên.", "Quyền phải thu về, cẳng tay dựng đứng, mũi khuỷu chúc xuống, lòng quyền quay về mặt."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn quyền phải."
+    },
+    {
+      "name": "Kẹp hai cẳng tay",
+      "time": [1.8, 3.3],
+      "still": 3.2,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Ngực quay thẳng về hướng mũi chân.", "Hai cẳng tay song song trước ngực, đưa ra trước và hơi nâng lên, lòng quyền ngửa."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn thẳng ra trước ngực."
+    },
+    {
+      "name": "Xoay úp hai quyền",
+      "time": [3.3, 4],
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai quyền xoay vào trong cho lòng quyền úp xuống.", "Khuỷu mở nhẹ sang hai bên."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn thẳng."
+    },
+    {
+      "name": "Ấn quyền xuống",
+      "time": [4, 5.8],
+      "still": 5.6,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai quyền ấn xuống hai bên háng.", "Hông hạ thêm một chút, lưng vẫn thẳng."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn thẳng."
+    }
+  ],
+  "closeups": [
+    {"name": "Khuỷu dựng", "note": "Khuỷu chúc xuống, vai thả lỏng.", "time": 1.6, "bone": "wrist.R", "from": [0.7, 0.1, 0.3], "offset": [0, -0.08, 0]},
+    {
+      "name": "Hai cẳng tay kẹp",
+      "note": "Hai khuỷu cách nhau chừng một nắm tay.",
+      "time": 3.2,
+      "bone": "wrist.R",
+      "from": [0.75, 0.12, 0.1],
+      "offset": [0, -0.04, -0.05]
+    },
+    {
+      "name": "Quyền ở hai bên háng",
+      "note": "Lòng quyền úp, khuỷu hơi cong.",
+      "time": 5.6,
+      "bone": "wrist.R",
+      "from": [0.75, 0.1, 0.15],
+      "offset": [0, 0, -0.1]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Gập lưng khi ấn quyền xuống", "fix": "Hạ hông, lưng và đầu giữ thẳng."},
+    {"wrong": "Đứng cao dần lên", "fix": "Giữ đầu ở một độ cao từ đầu tới cuối đoạn."},
+    {"wrong": "Nhún vai lúc kẹp khuỷu", "fix": "Hạ vai trước, rồi mới khép khuỷu."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}

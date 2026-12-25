@@ -1,0 +1,77 @@
+{
+  "id": "bc-phuc-ho",
+  "name": "Phục hổ",
+  "origin": "Vồ xuống như chế phục hổ (伏虎式)",
+  "group": "Bát cực quyền lão giá, thức 16",
+  "frame": {"y": 0.84, "height": 1.9, "width": 2.0},
+  "view": -2.2,
+  "cover": {"time": 3.9},
+  "travels": true,
+  "caution": "Lúc mới tập chỉ đặt cả bàn chân xuống nhẹ và chắc. Giậm mạnh trên sàn cứng dễ đau gót và đau gối.",
+  "dose": "Tập riêng đoạn này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    {
+      "name": "Nhấc chân phải, vòng hai tay",
+      "time": [0, 0.9],
+      "view": -1.9,
+      "trails": ["foot.R", "wrist.L", "wrist.R"],
+      "do": ["Dồn sức nặng về chân trái, nhấc chân phải.", "Hai tay vòng lên phía phải."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Giậm chân phải",
+      "time": [0.9, 1.4],
+      "trails": ["foot.R"],
+      "do": ["Chân phải giậm xuống phía trước, mũi chân mở ra ngoài.", "Thân quay về hướng trước, hai tay lên cao."],
+      "breath": "Thở ra.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Bước chân trái",
+      "time": [1.4, 2.2],
+      "trails": ["foot.L"],
+      "do": ["Chân trái theo lên, bước ra trước.", "Hai tay ở trên cao, bàn tay xoè như vuốt hổ."],
+      "breath": "Hít vào.",
+      "gaze": "Nhìn ra trước."
+    },
+    {
+      "name": "Vồ xuống",
+      "time": [2.2, 4.1],
+      "still": 3.9,
+      "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hai bàn tay vồ xuống phía trước, lòng bàn tay úp, cao ngang bụng.", "Hạ hông thành tứ lục bộ: chân trước chịu bốn phần, chân sau chịu sáu phần."],
+      "breath": "Thở ra ngắn và mạnh, không nín thở.",
+      "gaze": "Nhìn hai bàn tay."
+    }
+  ],
+  "closeups": [
+    {
+      "name": "Hai bàn tay vồ",
+      "note": "Năm ngón xoè, lòng bàn tay hướng xuống và ra trước.",
+      "time": 3.9,
+      "bone": "wrist.R",
+      "from": [-0.45, 0.3, -0.65],
+      "offset": [0.08, 0, 0]
+    },
+    {"name": "Hông và lưng", "note": "Lưng thẳng nghiêng nhẹ, không gù.", "time": 3.9, "bone": "spine03", "from": [-1.2, 0.1, -0.2], "offset": [0, 0, 0]},
+    {
+      "name": "Bốn sáu",
+      "note": "Gối trái hơi gập, gối phải gập nhiều hơn.",
+      "time": 3.9,
+      "bone": "lowerleg01.L",
+      "from": [-1.3, 0.05, -0.3],
+      "offset": [0, -0.05, 0.15]
+    }
+  ],
+  "mistakes": [
+    {"wrong": "Vồ bằng tay, thân đứng yên", "fix": "Hạ hông đúng lúc hai tay đi xuống."},
+    {"wrong": "Dồn hết lên chân trước", "fix": "Giữ khoảng sáu phần sức nặng ở chân phải."},
+    {"wrong": "Cúi đầu nhìn đất", "fix": "Mắt nhìn qua hai bàn tay ra trước."}
+  ],
+  "basis": "Không có dữ liệu đo cho bài này. Hình được dựng theo bản thuyết minh bằng chữ, và mỗi dòng phái đánh hơi khác nhau, nên hãy xem thêm video hoặc hỏi người dạy. Nhịp thở theo quy tắc chung: thu về thì hít vào, đánh ra thì thở ra ngắn.",
+  "sources": [
+    {"name": "Bát cực quyền lão giá và đồ giải, 28 thức (blog Sina, tiếng Trung)", "url": "https://blog.sina.com.cn/s/blog_3ff7f5970100i34y.html"},
+    {"name": "Nguyên truyền Bát cực quyền lão giá (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/509056182_121124541"}
+  ]
+}
