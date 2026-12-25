@@ -292,7 +292,10 @@ export class Stage {
       this.time = to;
       this.playing = false;
       this.onEnd();
-    } else if (this.step < 0 && cyclic) this.time = from;
+    } else if (this.step < 0 && cyclic) {
+      this.time = from;
+      this.onLoop();
+    }
     else { this.time = to; this.hold = HOLD; }
   }
 
@@ -304,6 +307,7 @@ export class Stage {
     if (!this.actor || document.hidden) return;
     const before = this.currentStep();
     if (this.playing) this.advance(delta);
+    if (!this.actor) return; // hết bài, onEnd vừa dọn sân khấu
     this.pose(this.time);
     if (this.step < 0 && this.currentStep() !== before) this.onStep(this.currentStep());
     const shift = (this.middle() - this.controls.target.x) * Math.min(1, delta * 3);

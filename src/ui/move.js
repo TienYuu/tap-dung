@@ -1,7 +1,7 @@
 import { LEVELS, loadCatalog, nameOf } from '../core/catalog.js';
 import { loadMove, loadMuscles, picture } from '../core/data.js';
 import { prefs, setPref } from '../core/prefs.js';
-import { ISSUES, profile } from '../core/profile.js';
+import { worriesOf } from '../core/profile.js';
 import { speak, stopSpeaking } from '../core/speech.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -15,8 +15,8 @@ const spoken = (step, index) => `Bước ${index + 1}. ${step.name}. ${step.do.j
 
 /** Nhắc khi hồ sơ có ghi chỗ đau mà bài này dồn lực vào. */
 function warning(move) {
-  const issues = ISSUES.filter(issue => profile.issues.includes(issue.id) && move.avoid?.includes(issue.id)).map(issue => issue.name.toLowerCase());
-  return issues.length ? `<p class="caution warn"><b>Hồ sơ của bạn có ghi: ${issues.join(', ')}.</b> Chọn bản dễ hơn, làm chậm và dừng ngay khi thấy đau hoặc khó chịu.</p>` : '';
+  const worries = worriesOf(move);
+  return worries.length ? `<p class="caution warn"><b>Hồ sơ của bạn có ghi: ${worries.join(', ')}.</b> Chọn bản dễ hơn, làm chậm và dừng ngay khi thấy đau hoặc khó chịu.</p>` : '';
 }
 
 function template(move, muscleNames, next, isSet) {

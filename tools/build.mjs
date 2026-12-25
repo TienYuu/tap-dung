@@ -7,6 +7,7 @@ import { appFiles, ROOT } from './files.mjs';
 
 const json = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 const CATALOG = 'data/catalog.json';
+const REPS_BY_FEEL = 6; // bài ghi "dừng khi còn sức làm thêm 1 đến 2 lần" không có con số cụ thể
 
 /** "Bát đoạn cẩm, thức 1" còn "Thức 1", vì trang đầu đã chia theo phần. */
 function captionOf(group) {
@@ -21,13 +22,23 @@ function secondsOf(id) {
   return (frames - 1) / fps;
 }
 
+/** Số hiệp gợi ý khi thêm động tác vào bài tự soạn, đọc từ câu `dose`: "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút." */
+export function planOf(dose, isForm) {
+  if (isForm) return { sets: 1, kind: 'reps', amount: dose.startsWith('Tập riêng') ? 1 : Number(dose.match(/\d+/)[0]), rest: 0 };
+  const [, sets, eachSet] = dose.match(/^(\d+)(?: đến \d+)? (?:hiệp|lần|lượt)( mỗi bên)?, mỗi/);
+  const [, amount, unit, each] = dose.match(/, mỗi (?:hiệp|lần|lượt)(?: hạ| giữ| đi)? (\d+)(?: đến \d+)? (lần|giây)(?: (mỗi (?:bên|chân|tay)))?/) ?? [null, REPS_BY_FEEL, 'lần'];
+  const [, rest, restUnit] = dose.match(/Nghỉ (\d+)(?: đến \d+)? (phút|giây)/);
+  return { sets: sets * (eachSet ? 2 : 1), kind: unit === 'giây' ? 'time' : 'reps', amount: Number(amount), each, rest: rest * (restUnit === 'phút' ? 60 : 1) };
+}
+
 export function createCatalog() {
   const sections = json('data/index.json').sections.map(section => ({
     ...section,
     seconds: section.chain ? Math.round(section.moves.reduce((sum, id) => sum + secondsOf(id), 0)) : undefined,
     moves: section.moves.map(id => {
-      const { name, group, equipment, level, muscles, avoid } = json(`data/moves/${id}.json`);
-      return { id, name, caption: captionOf(group), equipment, level, muscles, avoid };
+      const { name, origin, group, equipment, level, muscles, avoid, dose } = json(`data/moves/${id}.json`);
+      const seconds = equipment ? undefined : Math.round(secondsOf(id));
+      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, seconds, plan: planOf(dose, !equipment) };
     }),
   }));
   return `${JSON.stringify({ sections }).replaceAll('{"id"', '\n{"id"')}\n`;

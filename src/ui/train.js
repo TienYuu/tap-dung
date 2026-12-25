@@ -1,0 +1,284 @@
+import { indexMoves, loadCatalog } from '../core/catalog.js';
+import { beep, buzz, keepAwake } from '../core/cues.js';
+import { loadMove, picture } from '../core/data.js';
+import { prefs, setPref } from '../core/prefs.js';
+import { today, worriesOf } from '../core/profile.js';
+import { dropSession, keepSession, Session, unfinished } from '../core/session.js';
+import { speak, stopSpeaking } from '../core/speech.js';
+import { amountText, findWorkout, isForm, saveWorkout, setsOf, titleOf, unitOf, withKnownMoves } from '../core/workouts.js';
+import { esc } from './html.js';
+import { icons } from './icons.js';
+
+const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
+const PHASES = { ready: 'Chuẩn bị', work: 'Tập', rest: 'Nghỉ' };
+const TICK = 200, WARN = 3, MORE = 15; // mili giây mỗi nhịp đồng hồ; số giây cuối có tiếng bíp; giây nghỉ thêm
+
+const clock = seconds => (seconds < 60 ? String(seconds) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
+const control = (id, icon, label) => `<button type="button" data-control="${id}">${icons[icon]}<span>${label}</span></button>`;
+
+function template(workout, isResumed) {
+  return `<article class="move train">
+    <div class="stage-side">
+      <header class="move-head"><a class="back" href="#bai-tap" aria-label="Về bài của tôi">${icons.back}</a><div><h1></h1><p class="where"></p></div></header>
+      <div class="stage"><p class="stage-note" hidden></p></div>
+      <div class="controls" role="group" aria-label="Điều khiển buổi tập">
+        ${control('play', 'pause', 'Dừng')}${control('previous', 'previous', 'Lùi')}${control('skip', 'skip', 'Bỏ qua')}${control('view', 'view', 'Góc nhìn')}${control('muscles', 'muscle', 'Nhóm cơ')}${control('sound', 'speak', 'Tiếng')}
+      </div>
+    </div>
+    <div class="text-side">
+      <div class="bar" role="progressbar" aria-label="Đã tập" aria-valuemin="0"><i></i></div>
+      <section class="now"><p class="phase" role="status"></p><p class="clock"></p>
+        <div class="now-buttons"><button type="button" class="go"></button><button type="button" class="more">Thêm ${MORE} giây</button></div>
+        <p class="upcoming"></p></section>
+      ${isResumed ? '<p class="caution resumed">Đang tập tiếp từ chỗ dừng lần trước. <button type="button" class="restart">Tập lại từ đầu</button></p>' : ''}
+      <p class="caution warn worries" hidden></p>
+      <section class="step-text"></section>
+      <p class="details"><a></a></p>
+    </div></article>`;
+}
+
+function finishedPage(workout, session) {
+  const minutes = Math.max(1, Math.round(session.spent / 60));
+  return `<div class="about finished"><h1>Đã tập xong</h1><p>${esc(titleOf(workout))}</p>
+    <dl class="rows"><dt>Thời gian</dt><dd>${minutes} phút</dd><dt>Số hiệp đã tập</dt><dd>${session.done} trên ${session.sets.length}</dd></dl>
+    <p>Đi lại nhẹ nhàng vài phút, thở đều rồi mới ngồi nghỉ. Uống nước từng ngụm nhỏ.</p>
+    <div class="compose-end"><a class="chain" href="#bai-tap">${icons.check}<span>Về bài của tôi</span></a></div></div>`;
+}
+
+/** Trang tập theo một bài đã soạn. getStage giống ở movePage. */
+export async function trainPage(id, getStage) {
+  const moves = indexMoves(await loadCatalog()), found = findWorkout(id), workout = found && withKnownMoves(found, moves);
+  if (!workout?.items.length) return { title: 'Bài của tôi', html: '<div class="about"><h1>Bài tập này chưa có động tác nào</h1><p><a href="#bai-tap">Về bài của tôi</a></p></div>' };
+  const sets = setsOf(workout), kept = unfinished(id, sets.length);
+  return { title: titleOf(workout), html: template(workout, kept), ready: root => start(root, workout, moves, new Session(sets, kept ?? {}), getStage) };
+}
+
+function start(root, workout, moves, session, getStage) {
+  const find = selector => root.querySelector(selector);
+  const host = find('.stage'), note = find('.stage-note');
+  const release = keepAwake();
+  const infoOf = set => moves.get(set.move);
+  let stage = null, open = true, view = 0, shown = null, loading = '', before = '', turns = 0, last = performance.now(), beeped = 0, step = -1;
+
+  const press = (name, on) => find(`[data-control=${name}]`).setAttribute('aria-pressed', on);
+  /** Thức dưỡng sinh tính theo lượt: người mẫu làm đủ số lượt thì tự sang hiệp sau. */
+  const isGuided = () => session.phase === 'work' && session.current.kind === 'reps' && isForm(infoOf(session.current));
+  /** "hiệp 2, 12 lần" khi vẫn là động tác vừa tập, còn không thì gọi tên động tác. */
+  const taskOf = index => {
+    const set = session.sets[index], info = infoOf(set);
+    return `${set.set > 1 ? `hiệp ${set.set}` : info.name}, ${amountText(set, info)}`;
+  };
+  const say = text => { if (prefs.sound) speak(text); };
+
+  function label(set) {
+    const parts = [`Hiệp ${set.set} trên ${workout.items[set.place].sets}`];
+    if (workout.items.length > 1) parts.unshift(`Động tác ${set.place + 1} trên ${workout.items.length}`);
+    if (workout.rounds > 1) parts.push(`Vòng ${set.round} trên ${workout.rounds}`);
+    return parts.join(' · ');
+  }
+
+  function showCount() {
+    const { phase, left, current } = session, info = infoOf(current);
+    let number, unit;
+    if (left !== null) [number, unit] = [clock(Math.max(0, Math.ceil(left))), left >= 59.5 ? '' : 'giây'];
+    else if (isGuided() && stage) [number, unit] = [`${Math.min(turns + 1, current.amount)}/${current.amount}`, 'lượt'];
+    else [number, unit] = [current.amount, `${unitOf(info, current.kind)}${info.plan.each ? ` ${info.plan.each}` : ''}`];
+    const text = `<b>${number}</b> ${unit}`;
+    if (find('.clock').innerHTML !== text) find('.clock').innerHTML = text;
+    root.firstElementChild.dataset.phase = phase;
+  }
+
+  function showStep(index) {
+    const move = shown?.steps ? shown : null;
+    if (!move || step === index) return;
+    step = index;
+    const { name, do: lines, breath } = move.steps[index];
+    find('.step-text').innerHTML = `<h2>${esc(name)}</h2><ol>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ol><dl><div><dt>Nhịp thở</dt><dd>${esc(breath)}</dd></div></dl>`;
+  }
+
+  function showPlay() {
+    find('[data-control=play]').innerHTML = `${session.paused ? icons.play : icons.pause}<span>${session.paused ? 'Tiếp' : 'Dừng'}</span>`;
+    root.firstElementChild.classList.toggle('paused', session.paused);
+  }
+
+  /** Hiện chữ theo pha hiện tại. */
+  function show() {
+    const { phase, current, index, sets, left } = session, info = infoOf(current), next = sets[index + 1];
+    find('h1').textContent = info.name;
+    find('.where').textContent = label(current);
+    find('.phase').textContent = PHASES[phase];
+    find('.go').textContent = phase === 'work' ? (left === null ? 'Xong hiệp này' : 'Xong sớm') : 'Tập luôn';
+    find('.more').hidden = phase !== 'rest';
+    find('.upcoming').textContent = phase !== 'work' ? `Tiếp theo: ${taskOf(index)}` : next ? `Sau đó: ${current.rest ? `nghỉ ${clock(current.rest)}${current.rest < 60 ? ' giây' : ''}, rồi ` : ''}${taskOf(index + 1)}` : 'Đây là hiệp cuối.';
+    find('.bar').setAttribute('aria-valuemax', sets.length);
+    find('.bar').setAttribute('aria-valuenow', index);
+    find('.bar i').style.width = `${100 * index / sets.length}%`;
+    const worries = worriesOf(info), warning = find('.worries');
+    warning.hidden = !worries.length;
+    warning.textContent = worries.length ? `Hồ sơ của bạn có ghi: ${worries.join(', ')}. Làm chậm và dừng ngay khi thấy đau.` : '';
+    Object.assign(find('.details a'), { href: `#${current.move}`, textContent: `Xem kỹ ${info.name}` });
+    find('[data-control=muscles]').hidden = !info.muscles;
+    showCount();
+    showPlay();
+  }
+
+  /** Người mẫu đứng chờ ở thế đầu (thức dưỡng sinh) hoặc làm mẫu trước (calisthenics). */
+  function direct() {
+    if (!stage || shown?.id !== session.current.move || loading) return;
+    const waits = isForm(infoOf(session.current)) && session.phase !== 'work';
+    stage.chained = isGuided() && turns >= session.current.amount - 1;
+    stage.playing = !session.paused && !waits;
+  }
+
+  /** Đưa động tác của hiệp hiện tại lên sân khấu. */
+  async function load() {
+    const id = session.current.move;
+    turns = 0;
+    if (loading === id) return; // tải xong sẽ tự theo pha lúc đó
+    if (shown?.id === id && !loading) {
+      stage?.setStep(-1);
+      showStep(0);
+      direct();
+      return;
+    }
+    loading = id;
+    // Thức sau liền ngay thức trước trong bài thì nối cảnh, không ngắt hình
+    const continues = Boolean(stage?.finished) && session.phase === 'work';
+    host.style.backgroundImage = `url("${new URL(picture.cover(id), document.baseURI).href}")`;
+    if (!continues) host.classList.remove('ready');
+    try {
+      const move = await loadMove(id);
+      if (loading !== id || !open) return;
+      shown = move;
+      step = -1;
+      showStep(0);
+      const ready = getStage();
+      if (!ready) throw new Error('Máy không chạy được WebGL');
+      if (!stage) {
+        ready.mount(host);
+        stage = ready;
+        stage.onStep = showStep;
+        stage.onLoop = () => { turns++; direct(); showCount(); };
+        stage.onEnd = () => { if (isGuided()) advance(); };
+      }
+      if (!await stage.open(move, continues) || loading !== id || !open) return;
+      note.hidden = true;
+      host.classList.add('ready');
+      host.style.backgroundImage = '';
+      stage.showMuscles(prefs.muscles);
+      loading = '';
+      direct();
+      const next = session.sets.slice(session.index + 1).find(set => set.move !== id);
+      if (next) { stage.prepare(next.move); loadMove(next.move).catch(() => {}); }
+    } catch (error) {
+      console.error(error);
+      if (loading !== id || !open) return;
+      loading = '';
+      note.hidden = false;
+      note.textContent = navigator.onLine ? 'Không mở được hình 3D trên máy này. Bạn vẫn tập theo được.' : 'Chưa tải được hình vì đang mất mạng. Bạn vẫn tập theo được.';
+    }
+  }
+
+  /** Sau mỗi lần đổi pha. */
+  function changed() {
+    beeped = 0;
+    keepSession(workout.id, session);
+    const { phase } = session;
+    if (phase === 'done') { finish(); return; }
+    const task = taskOf(session.index);
+    if (phase === 'ready') say(`Chuẩn bị. ${task}.`);
+    else if (phase === 'rest') say(`Nghỉ ${session.left} giây. Tiếp theo: ${task}.`);
+    else if (before === 'work') say(task);
+    before = phase;
+    show();
+    load();
+  }
+
+  function advance() {
+    session.next();
+    buzz();
+    if (prefs.sound && session.phase !== 'done') beep(true);
+    changed();
+  }
+
+  function finish() {
+    if (session.done) saveWorkout({ ...findWorkout(workout.id), last: today() });
+    say('Xong bài tập.');
+    leave();
+    root.innerHTML = finishedPage(workout, session);
+    scrollTo(0, 0);
+  }
+
+  const timer = setInterval(() => {
+    const now = performance.now(), passed = (now - last) / 1000;
+    last = now;
+    if (session.tick(passed)) {
+      buzz();
+      if (prefs.sound && session.phase !== 'done') beep(true);
+      changed();
+      return;
+    }
+    const left = Math.ceil(session.left ?? Infinity);
+    if (!session.paused && left <= WARN && left > 0 && left !== beeped) {
+      beeped = left;
+      if (prefs.sound) beep();
+    }
+    showCount();
+  }, TICK);
+
+  const actions = {
+    play() {
+      session.paused = !session.paused;
+      if (session.paused) stopSpeaking();
+      direct();
+      showPlay();
+    },
+    previous() { session.jump(-1); changed(); },
+    skip() { session.jump(1); changed(); },
+    view() {
+      view = (view + 1) % VIEWS.length;
+      stage?.setView(VIEWS[view]);
+    },
+    muscles() {
+      setPref('muscles', !prefs.muscles);
+      press('muscles', prefs.muscles);
+      stage?.showMuscles(prefs.muscles);
+    },
+    sound() {
+      setPref('sound', !prefs.sound);
+      press('sound', prefs.sound);
+      if (!prefs.sound) stopSpeaking();
+    },
+  };
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.dataset.control) actions[button.dataset.control]();
+    else if (button?.matches('.go')) { session.paused = false; advance(); }
+    else if (button?.matches('.more')) { session.extend(MORE); showCount(); }
+    else if (button?.matches('.restart')) {
+      dropSession();
+      Object.assign(session, new Session(session.sets));
+      find('.resumed').remove();
+      changed();
+    }
+  });
+
+  function leave() {
+    if (!open) return;
+    open = false;
+    clearInterval(timer);
+    release();
+    stopSpeaking();
+    if (!stage) return;
+    stage.unmount();
+    stage.onStep = stage.onLoop = stage.onEnd = () => {};
+    stage.chained = false;
+    stage.clear();
+  }
+
+  press('muscles', prefs.muscles);
+  press('sound', prefs.sound);
+  changed();
+  return { leave };
+}

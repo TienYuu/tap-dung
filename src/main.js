@@ -1,8 +1,11 @@
 import { setupOffline } from './core/offline.js';
 import { aboutPage } from './ui/about.js';
+import { composePage } from './ui/compose.js';
 import { healthPage } from './ui/health.js';
 import { homePage } from './ui/home.js';
 import { movePage } from './ui/move.js';
+import { trainPage } from './ui/train.js';
+import { workoutsPage } from './ui/workouts.js';
 
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
@@ -11,9 +14,9 @@ let visit = 0;
 let stage = null;
 let toastTimer = 0;
 
-/** Phần 3D nặng nên chỉ nạp khi mở động tác đầu tiên. */
-async function openMove(id, chained) {
-  const [content, module] = await Promise.all([movePage(id, () => stage, chained), import('./stage/stage.js').catch(() => null)]);
+/** Phần 3D nặng nên chỉ nạp khi mở trang đầu tiên cần tới nó. */
+async function withStage(task) {
+  const [content, module] = await Promise.all([task, import('./stage/stage.js').catch(() => null)]);
   if (!stage && module) try { stage = new module.Stage(); } catch (error) { console.error(error); }
   return content;
 }
@@ -23,8 +26,10 @@ function route() {
   if (!name) return homePage();
   if (name === 'nguon') return aboutPage();
   if (name === 'suc-khoe') return healthPage();
-  const [id, mode] = name.split('/'); // "giuong-cung/lien": đang chạy liền cả bài
-  return openMove(id, mode === 'lien');
+  const [first, second] = name.split('/');
+  if (first === 'bai-tap') return second ? composePage(second) : workoutsPage();
+  if (first === 'tap') return withStage(trainPage(second, () => stage));
+  return withStage(movePage(first, () => stage, second === 'lien')); // "giuong-cung/lien": đang chạy liền cả bài
 }
 
 async function show() {

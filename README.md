@@ -8,6 +8,7 @@ App hướng dẫn động tác dưỡng sinh và calisthenics bằng người m
 - Ba bài dưỡng sinh nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
 - 131 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), calisthenics với xà, rings, tạ tay và tay không (89 bài)
 - Lọc bài calisthenics theo dụng cụ, nhóm cơ và mức khó
+- Tự soạn bài tập: chọn động tác, đặt số hiệp, số lần hoặc giây, thời gian nghỉ, số vòng. Khi tập, app đếm giờ, báo bằng tiếng và tự sang động tác kế
 - Hồ sơ thể trạng, BMI, calories, lượng nước theo bốn mùa. Dữ liệu chỉ nằm trên máy người dùng
 
 ## Cài lên điện thoại

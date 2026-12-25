@@ -11,6 +11,12 @@ export const icons = {
   muscle: icon('<path d="M5 19c0-6 1-10 4-13l3 1-.6 3.300c4-.8 8 1.200 8 5 0 2.800-2.400 4.200-6.400 4.200-3 0-5-.2-8-.500z"/>'),
   figure: icon('<circle cx="12" cy="4.500" r="2"/><path d="M3.500 9.500l5.500-.5h6l5.500-2M9 9l.5 5.500L6 20.500M15 9l-.5 5.500L18 20.500M9.500 14.500h5"/>'),
   heart: icon('<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/><path d="M4.500 12H9l1.500-2.500 2.500 4.500 1.300-2h5.200"/>'),
+  list: icon('<path d="M9.500 6H20M9.500 12H20M9.500 18H20"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>'),
+  plus: icon('<path d="M12 5v14M5 12h14"/>'),
+  check: icon('<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="2.600"/>'),
+  grip: icon('<path d="M5 9h14M5 15h14"/>'),
+  previous: icon('<path d="M18 6v12l-9-6z" fill="currentColor"/><path d="M6 6v12" stroke-width="2.600"/>'),
+  skip: icon('<path d="M6 6v12l9-6z" fill="currentColor"/><path d="M18 6v12" stroke-width="2.600"/>'),
   close: icon('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>'),
   speak: icon('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>'),
 };

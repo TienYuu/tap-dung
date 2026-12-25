@@ -32,6 +32,9 @@ function read() {
 
 export let profile = read();
 
+/** Tên những chỗ đau có ghi trong hồ sơ mà động tác này dồn lực vào. */
+export const worriesOf = move => ISSUES.filter(issue => profile.issues.includes(issue.id) && move.avoid?.includes(issue.id)).map(issue => issue.name.toLowerCase());
+
 /** Trả về false nếu máy không cho lưu. */
 export function saveProfile(changes) {
   profile = clean({ ...profile, ...changes });
@@ -47,10 +50,3 @@ export function today(now = new Date()) {
 export const saveWeight = (kg, date = today()) => saveProfile({ weights: [...profile.weights.filter(item => item.date !== date), { date, kg }] });
 export const removeWeight = date => saveProfile({ weights: profile.weights.filter(item => item.date !== date) });
 export const currentWeight = () => profile.weights.at(-1)?.kg ?? null;
-
-export const exportProfile = () => JSON.stringify({ app: 'tap-dung', version: 1, profile }, null, 2);
-export function importProfile(text) {
-  const data = JSON.parse(text);
-  if (data?.app !== 'tap-dung' || !data.profile) throw new Error('Không phải file sao lưu của Tập Đúng');
-  return saveProfile(clean(data.profile));
-}

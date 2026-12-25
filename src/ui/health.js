@@ -1,7 +1,8 @@
 import {
   ACTIVITY, ageFrom, bmi, BMI_LEVELS, bmiLevel, dailyEnergy, GOALS, healthyWeight, SEASONS, seasonOf, waistIsHigh, water, WORKOUTS, workoutEnergy,
 } from '../core/body.js';
-import { currentWeight, exportProfile, importProfile, ISSUES, profile, removeWeight, saveProfile, saveWeight } from '../core/profile.js';
+import { exportBackup, importBackup } from '../core/backup.js';
+import { currentWeight, ISSUES, profile, removeWeight, saveProfile, saveWeight } from '../core/profile.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { nav } from './nav.js';
@@ -95,7 +96,7 @@ export async function healthPage() {
   return {
     title: 'Sức khoẻ',
     html: `<div class="health"><header><h1>Sức khoẻ</h1></header><div class="health-grid"><div>${form()}
-        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
+        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ và bài tập bạn soạn chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
         <div class="results">${results()}</div></div>
       <section class="basis"><p>Các con số là ước tính cho người khoẻ mạnh từ 19 tuổi, không thay lời khuyên của bác sĩ. Không dùng cho phụ nữ mang thai hoặc cho con bú.</p><ul>${SOURCES.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul></section></div>${nav('health')}`,
     ready: start,
@@ -125,10 +126,10 @@ function start(root) {
   async function openBackup(input) {
     const note = find('.backup-note');
     try {
-      importProfile(await input.files[0].text());
+      const saved = importBackup(await input.files[0].text());
       find('.panel').outerHTML = form();
       refresh();
-      note.textContent = 'Đã mở lại hồ sơ từ file.';
+      note.textContent = saved ? 'Đã mở lại hồ sơ và bài tập từ file.' : 'Máy không cho lưu. Hãy tắt chế độ ẩn danh rồi mở lại file.';
     } catch { note.textContent = 'File này không phải bản sao lưu của Tập Đúng.'; }
     input.value = '';
   }
@@ -138,7 +139,7 @@ function start(root) {
     const button = event.target.closest('button');
     if (button?.dataset.remove) { removeWeight(button.dataset.remove); refresh(); }
     if (button?.dataset.act === 'export') {
-      const url = URL.createObjectURL(new Blob([exportProfile()], { type: 'application/json' }));
+      const url = URL.createObjectURL(new Blob([exportBackup()], { type: 'application/json' }));
       Object.assign(document.createElement('a'), { href: url, download: 'tap-dung-sao-luu.json' }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
       find('.backup-note').textContent = 'Đã tải file tap-dung-sao-luu.json.';
