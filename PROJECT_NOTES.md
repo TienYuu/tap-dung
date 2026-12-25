@@ -18,19 +18,21 @@
 | Thái cực quyền | 24 thức, nối liền, đủ số lần lặp | dựng tay theo bản thuyết minh từng nhịp, không phải số đo |
 | Calisthenics | 89 bài: xà đơn 15, xà kép 4, rings 12, tạ tay 24, tay không 34 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
 | Bài của tôi | tự soạn bài từ 131 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
+| Bài mẫu | 54 bài: toàn thân 5, thân trên 4, thân dưới 4, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
-Có thể làm thêm: huấn luyện viên xem lại 24 thức Thái cực quyền, lịch tập.
+Có thể làm thêm: huấn luyện viên xem lại 24 thức Thái cực quyền và các bài mẫu, lịch tập.
 
 ## Bản đồ mã nguồn
 
 | File | Việc |
 |---|---|
-| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#tap/<mã>` (tập), `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
+| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#bai-mau`, `#bai-mau/<mã>` (bài mẫu), `#tap/<mã>` (tập, nhận cả mã bài mẫu), `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
 | `src/ui/{home,move,health,about}.js` | mỗi trang trả về `{ title, html, ready(root) }`; `ready` trả về `{ leave, refresh }` nếu cần |
 | `src/ui/browser.js` | danh sách động tác có chia phần, bộ lọc, ô tìm; trang đầu và bảng chọn lúc soạn bài dùng chung |
 | `src/ui/{workouts,compose,train}.js` | danh sách bài đã soạn; soạn và sửa (lưu ngay mỗi lần đổi); trang tập theo bài |
 | `src/core/{workouts,session}.js` | dữ liệu bài tự soạn, trải thành từng hiệp; máy trạng thái chuẩn bị, tập, nghỉ, xong. Không đụng tới trang nên kiểm thử được bằng Node |
+| `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
 | `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ và bài tự soạn |
 | `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh |
 | `src/stage/{motion,muscles,props,trails}.js` | đọc tệp chuyển động; tô nhóm cơ lên da; dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
@@ -62,6 +64,12 @@ Có thể làm thêm: huấn luyện viên xem lại 24 thức Thái cực quy�
 
 Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, roundRest, last, items: [{ move, sets, kind, amount, rest }] }]`. `kind` là `reps` (calisthenics: lần, người tập tự bấm xong; dưỡng sinh: lượt của người mẫu, đủ lượt tự sang) hoặc `time` (giây). `rest` là giây nghỉ sau mỗi hiệp. Buổi đang dở ở khoá `tap-dung-dang-tap`, giữ 3 giờ. Đổi dạng dữ liệu thì `cleanWorkouts` phải đọc được dạng cũ.
 
+## Dữ liệu bài mẫu
+
+`data/samples.json`: `kinds[]` gồm `toan-than`, `than-tren`, `than-duoi` (có `name`), rồi mỗi nhóm cơ một mục (mã lấy từ `data/muscles.json`, tên cũng lấy ở đó). Mỗi bài: `{ id, name, about, rounds?, roundRest?, items: [{ move, sets?, rest? }] }`. Số nào không ghi thì lấy số gợi ý của động tác, nên thường chỉ cần ghi `move`. Mã bài phải có dấu gạch ngang để không trùng mã bài tự soạn. Mức và thứ cần có (xà thấp, ghế chắc, tường) app tự suy từ động tác, đừng viết lại trong `about`.
+
+Cách xếp: động tác nặng hoặc cần thăng bằng trước, nhẹ sau; bật nhảy, vung tạ để đầu; phần lớn 3 hiệp một động tác. `npm test` kiểm tra bài có đánh đúng nhóm cơ ghi trên tên không.
+
 ## Thêm một động tác
 
 1. Tìm tài liệu chuẩn, chép yếu lĩnh và lỗi hay gặp.
@@ -84,6 +92,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-25:** thêm 54 bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm cơ; xem trước, tập ngay hoặc lưu về để sửa.
 - **2026-12-25:** thêm phần tự soạn bài tập và trang tập có đếm giờ; ô tìm theo tên không cần gõ dấu; file sao lưu gồm cả bài tự soạn; sửa lỗi bộ lọc calisthenics còn dính khi chuyển sang phần dưỡng sinh.
 - **2026-12-25:** đầu người mẫu thành đầu trơn, không mắt, mũi, miệng, tai, theo yêu cầu.
 - **2026-12-25:** theo yêu cầu có ảnh mẫu, đổi sang một người mẫu giải phẫu xám cho cả app, cơ tác động tô cam đỏ; bỏ người mẫu mặc quần áo cùng `co.py`, `xuat.py`, `thu.py`. Ba bài dưỡng sinh dựng lại cho thức sau nối liền thức trước, Thái cực quyền làm đủ số lần lặp, thêm nút chạy liền cả bài.

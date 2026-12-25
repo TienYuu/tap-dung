@@ -4,6 +4,7 @@ import { composePage } from './ui/compose.js';
 import { healthPage } from './ui/health.js';
 import { homePage } from './ui/home.js';
 import { movePage } from './ui/move.js';
+import { samplesPage } from './ui/samples.js';
 import { trainPage } from './ui/train.js';
 import { workoutsPage } from './ui/workouts.js';
 
@@ -28,6 +29,7 @@ function route() {
   if (name === 'suc-khoe') return healthPage();
   const [first, second] = name.split('/');
   if (first === 'bai-tap') return second ? composePage(second) : workoutsPage();
+  if (first === 'bai-mau') return samplesPage(second);
   if (first === 'tap') return withStage(trainPage(second, () => stage));
   return withStage(movePage(first, () => stage, second === 'lien')); // "giuong-cung/lien": đang chạy liền cả bài
 }

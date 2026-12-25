@@ -31,14 +31,20 @@ export function planOf(dose, isForm) {
   return { sets: sets * (eachSet ? 2 : 1), kind: unit === 'giây' ? 'time' : 'reps', amount: Number(amount), each, rest: rest * (restUnit === 'phút' ? 60 : 1) };
 }
 
+/** Thứ cần có ngoài dụng cụ chính, suy từ `props`. Xà có ghi độ cao riêng là xà hạ thấp. */
+function needsOf(props = []) {
+  const has = (type, fits = () => true) => props.some(item => item.type === type && fits(item));
+  return [has('bar', item => item.y) && 'xà thấp', has('box') && 'ghế chắc', has('wall') && 'tường'].filter(Boolean);
+}
+
 export function createCatalog() {
   const sections = json('data/index.json').sections.map(section => ({
     ...section,
     seconds: section.chain ? Math.round(section.moves.reduce((sum, id) => sum + secondsOf(id), 0)) : undefined,
     moves: section.moves.map(id => {
-      const { name, origin, group, equipment, level, muscles, avoid, dose } = json(`data/moves/${id}.json`);
+      const { name, origin, group, equipment, level, muscles, avoid, dose, props } = json(`data/moves/${id}.json`);
       const seconds = equipment ? undefined : Math.round(secondsOf(id));
-      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, seconds, plan: planOf(dose, !equipment) };
+      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, needs: equipment && needsOf(props), seconds, plan: planOf(dose, !equipment) };
     }),
   }));
   return `${JSON.stringify({ sections }).replaceAll('{"id"', '\n{"id"')}\n`;

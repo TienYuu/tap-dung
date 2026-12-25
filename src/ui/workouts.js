@@ -14,23 +14,26 @@ export function summary(workout, moves) {
   return `${workout.items.length} động tác, ${setsOf(workout).length} hiệp, khoảng ${Math.max(1, Math.round(secondsOf(workout, moves) / 60))} phút`;
 }
 
-function row(workout, moves) {
+/** Một hàng trong danh sách bài: bấm vào hàng thì mở `href`, bấm nút thì tập luôn. hint: việc sẽ làm khi mở, để đọc cho người dùng trình đọc màn hình. */
+export function planRow(workout, moves, { href, hint, note = '' }) {
   const more = workout.items.length - THUMBS, title = esc(titleOf(workout));
-  const last = workout.last ? `<span>Tập lần cuối ${workout.last.split('-').reverse().map(Number).join('/')}</span>` : '';
-  const start = workout.items.length ? `<a class="start" href="#tap/${workout.id}" aria-label="${unfinished(workout.id, setsOf(workout).length) ? 'Tập tiếp' : 'Tập'} ${title}">${icons.play}<span>${unfinished(workout.id, setsOf(workout).length) ? 'Tập tiếp' : 'Tập'}</span></a>` : '';
-  return `<li class="plan"><a class="plan-open" href="#bai-tap/${workout.id}" aria-label="Sửa ${title}"><h2>${title}</h2><p>${summary(workout, moves)}</p>${last}
+  const verb = unfinished(workout.id, setsOf(workout).length) ? 'Tập tiếp' : 'Tập';
+  const start = workout.items.length ? `<a class="start" href="#tap/${workout.id}" aria-label="${verb} ${title}">${icons.play}<span>${verb}</span></a>` : '';
+  return `<li class="plan"><a class="plan-open" href="${href}" aria-label="${hint} ${title}"><h2>${title}</h2><p>${summary(workout, moves)}</p>${note ? `<span>${esc(note)}</span>` : ''}
     <span class="thumbs">${workout.items.slice(0, THUMBS).map(item => `<img src="${picture.cover(item.move)}" alt="" width="480" height="560" loading="lazy">`).join('')}${more > 0 ? `<b>+${more}</b>` : ''}</span></a>${start}</li>`;
 }
+
+const row = (workout, moves) => planRow(workout, moves, { href: `#bai-tap/${workout.id}`, hint: 'Sửa', note: workout.last ? `Tập lần cuối ${workout.last.split('-').reverse().map(Number).join('/')}` : '' });
 
 export async function workoutsPage() {
   const moves = indexMoves(await loadCatalog());
   const list = workouts.map(workout => withKnownMoves(workout, moves));
   const intro = list.length ? '<p class="fine">Bấm vào tên để sửa. Bài tập chỉ lưu trên máy này, tải file sao lưu ở mục Sức khoẻ.</p>'
-    : '<p>Chọn động tác bạn muốn, đặt số hiệp và thời gian nghỉ. Khi tập, người mẫu làm cùng bạn, app đếm giờ và báo khi sang động tác kế.</p>';
+    : '<p>Chọn động tác bạn muốn, đặt số hiệp và thời gian nghỉ. Khi tập, người mẫu làm cùng bạn, app đếm giờ và báo khi sang động tác kế. Bạn cũng có thể lấy một bài mẫu rồi sửa theo ý mình.</p>';
   return {
     title: 'Bài của tôi',
     html: `<div class="home"><header class="home-head"><h1>Bài của tôi</h1></header>
-      <div class="plans-intro">${intro}<a class="chain" href="#bai-tap/moi">${icons.plus}<span>Soạn bài mới</span></a></div>
+      <div class="plans-intro">${intro}<a class="chain" href="#bai-tap/moi">${icons.plus}<span>Soạn bài mới</span></a><a class="chain plain" href="#bai-mau">${icons.list}<span>Bài mẫu</span></a></div>
       <ul class="plans">${list.map(workout => row(workout, moves)).join('')}</ul></div>${nav('workouts')}`,
   };
 }

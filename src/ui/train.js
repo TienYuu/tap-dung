@@ -3,6 +3,7 @@ import { beep, buzz, keepAwake } from '../core/cues.js';
 import { loadMove, picture } from '../core/data.js';
 import { prefs, setPref } from '../core/prefs.js';
 import { today, worriesOf } from '../core/profile.js';
+import { findSample, loadSamples, workoutOf } from '../core/samples.js';
 import { dropSession, keepSession, Session, unfinished } from '../core/session.js';
 import { speak, stopSpeaking } from '../core/speech.js';
 import { amountText, findWorkout, isForm, saveWorkout, setsOf, titleOf, unitOf, withKnownMoves } from '../core/workouts.js';
@@ -11,15 +12,16 @@ import { icons } from './icons.js';
 
 const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
 const PHASES = { ready: 'Chuẩn bị', work: 'Tập', rest: 'Nghỉ' };
+const MINE = '#bai-tap';
 const TICK = 200, WARN = 3, MORE = 15; // mili giây mỗi nhịp đồng hồ; số giây cuối có tiếng bíp; giây nghỉ thêm
 
 const clock = seconds => (seconds < 60 ? String(seconds) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
 const control = (id, icon, label) => `<button type="button" data-control="${id}">${icons[icon]}<span>${label}</span></button>`;
 
-function template(workout, isResumed) {
+function template(workout, home, isResumed) {
   return `<article class="move train">
     <div class="stage-side">
-      <header class="move-head"><a class="back" href="#bai-tap" aria-label="Về bài của tôi">${icons.back}</a><div><h1></h1><p class="where"></p></div></header>
+      <header class="move-head"><a class="back" href="${home}" aria-label="Thoát buổi tập">${icons.back}</a><div><h1></h1><p class="where"></p></div></header>
       <div class="stage"><p class="stage-note" hidden></p></div>
       <div class="controls" role="group" aria-label="Điều khiển buổi tập">
         ${control('play', 'pause', 'Dừng')}${control('previous', 'previous', 'Lùi')}${control('skip', 'skip', 'Bỏ qua')}${control('view', 'view', 'Góc nhìn')}${control('muscles', 'muscle', 'Nhóm cơ')}${control('sound', 'speak', 'Tiếng')}
@@ -37,23 +39,24 @@ function template(workout, isResumed) {
     </div></article>`;
 }
 
-function finishedPage(workout, session) {
+function finishedPage(workout, home, session) {
   const minutes = Math.max(1, Math.round(session.spent / 60));
   return `<div class="about finished"><h1>Đã tập xong</h1><p>${esc(titleOf(workout))}</p>
     <dl class="rows"><dt>Thời gian</dt><dd>${minutes} phút</dd><dt>Số hiệp đã tập</dt><dd>${session.done} trên ${session.sets.length}</dd></dl>
     <p>Đi lại nhẹ nhàng vài phút, thở đều rồi mới ngồi nghỉ. Uống nước từng ngụm nhỏ.</p>
-    <div class="compose-end"><a class="chain" href="#bai-tap">${icons.check}<span>Về bài của tôi</span></a></div></div>`;
+    <div class="compose-end"><a class="chain" href="${home}">${icons.check}<span>${home === MINE ? 'Về bài của tôi' : 'Về bài mẫu'}</span></a></div></div>`;
 }
 
-/** Trang tập theo một bài đã soạn. getStage giống ở movePage. */
+/** Trang tập theo một bài đã soạn hoặc một bài mẫu. getStage giống ở movePage. */
 export async function trainPage(id, getStage) {
-  const moves = indexMoves(await loadCatalog()), found = findWorkout(id), workout = found && withKnownMoves(found, moves);
+  const moves = indexMoves(await loadCatalog()), mine = findWorkout(id), sample = mine ? null : findSample(await loadSamples(), id);
+  const workout = mine ? withKnownMoves(mine, moves) : sample && workoutOf(sample, moves), home = mine ? MINE : `#bai-mau/${id}`;
   if (!workout?.items.length) return { title: 'Bài của tôi', html: '<div class="about"><h1>Bài tập này chưa có động tác nào</h1><p><a href="#bai-tap">Về bài của tôi</a></p></div>' };
   const sets = setsOf(workout), kept = unfinished(id, sets.length);
-  return { title: titleOf(workout), html: template(workout, kept), ready: root => start(root, workout, moves, new Session(sets, kept ?? {}), getStage) };
+  return { title: titleOf(workout), html: template(workout, home, kept), ready: root => start(root, workout, home, moves, new Session(sets, kept ?? {}), getStage) };
 }
 
-function start(root, workout, moves, session, getStage) {
+function start(root, workout, home, moves, session, getStage) {
   const find = selector => root.querySelector(selector);
   const host = find('.stage'), note = find('.stage-note');
   const release = keepAwake();
@@ -202,10 +205,11 @@ function start(root, workout, moves, session, getStage) {
   }
 
   function finish() {
-    if (session.done) saveWorkout({ ...findWorkout(workout.id), last: today() });
+    const mine = findWorkout(workout.id);
+    if (session.done && mine) saveWorkout({ ...mine, last: today() });
     say('Xong bài tập.');
     leave();
-    root.innerHTML = finishedPage(workout, session);
+    root.innerHTML = finishedPage(workout, home, session);
     scrollTo(0, 0);
   }
 
