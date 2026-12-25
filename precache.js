@@ -48,7 +48,7 @@ self.PRECACHE = {
   "assets/icons/icon-192.png": "a0ade18d0317",
   "assets/icons/icon-512.png": "bd95a7a72caa",
   "assets/icons/icon-maskable.png": "89a366aff040",
-  "css/app.css": "ebcc6f95360c",
+  "css/app.css": "d353344f7452",
   "css/health.css": "6d33c16c22f5",
   "data/catalog.json": "2e63fe22dad1",
   "data/muscles.json": "2d163acaa292",

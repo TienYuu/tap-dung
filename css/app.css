@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .stage-side { position: sticky; top: 0; z-index: 2; background: var(--stage); color: var(--navy); padding-top: env(safe-area-inset-top); }
 .move-head { display: flex; gap: 2px; align-items: center; padding: 6px 16px 0 6px; }
 .move-head h1 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; font-size: 20px; font-weight: 700; }
-.move-head h1 span { font-size: 15px; font-weight: 400; white-space: nowrap; }
+.move-head h1 span { font-size: 15px; font-weight: 400; line-height: 1.35; }
 .move-head p { font-size: 13px; line-height: 1.35; }
 .stage { position: relative; height: 42vh; height: 42svh; min-height: 220px; background: center bottom / contain no-repeat; }
 .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; }
