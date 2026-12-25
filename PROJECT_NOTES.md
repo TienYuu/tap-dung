@@ -5,7 +5,7 @@
 - **Loại app:** PWA thuần HTML, CSS, JS (ES modules), không framework, không máy chủ. Chạy offline bằng service worker.
 - **Đưa lên:** GitHub Pages, nhánh `main`, thư mục gốc. Đẩy lên `main` là cập nhật app của người dùng.
 - **Lệnh:** `npm run build` (bắt buộc sau mọi lần sửa), `npm test`, `npm start`. Cần Node 22 trở lên.
-- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu giải phẫu xám thấy rõ thớ cơ, đầu trơn không có ngũ quan, và hình tách từng bước.
+- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu giải phẫu xám, mỗi cơ là một khối nổi thấy rõ thớ, đầu trơn không có ngũ quan, và hình tách từng bước.
 
 ## Hiện trạng
 
@@ -35,33 +35,32 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/{workouts,session}.js` | dữ liệu bài tự soạn, trải thành từng hiệp; máy trạng thái chuẩn bị, tập, nghỉ, xong. Không đụng tới trang nên kiểm thử được bằng Node |
 | `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
 | `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ và bài tự soạn |
-| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh |
-| `src/stage/flesh.js` | da và cơ đi theo xương: xoay quanh tâm tính sẵn để khớp không xẹp, đo chiều dài từng cơ mỗi khung hình để cơ co thì phồng, giãn thì dẹt. `BULGE`, `THINNEST`, `THICKEST` chỉnh độ mạnh |
-| `src/stage/{motion,muscles,props,trails}.js` | đọc tệp chuyển động; tô nhóm cơ lên da; dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
+| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
+| `src/stage/{props,trails}.js` | dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
 | `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
 | `src/core/{profile,body}.js` | hồ sơ lưu trên máy; công thức BMI, calories, nước |
 | `src/core/offline.js`, `sw.js` | cài app và lưu để dùng khi mất mạng: phần lõi lưu lúc cài, phần còn lại trang tải dần; mỗi file lưu kèm mã nội dung nên bản mới chỉ tải file đã đổi |
 | `tools/build.mjs` | tạo `data/catalog.json` và `precache.js` |
 | `tools/pictures.mjs` | chụp bìa, ảnh từng bước, ảnh nhìn gần, biểu tượng từ chính người mẫu 3D |
-| `dung-hinh/` | mã Python dựng người mẫu và chuyển động, không được tải lên điện thoại |
+| `dung-hinh/` | mã Python dựng chuyển động, không được tải lên điện thoại |
 
 ## Dữ liệu một động tác
 
 `data/index.json` xếp bài vào mục, chỉ dùng khi `npm run build` để tạo `data/catalog.json` cho trang đầu. `data/moves/<mã>.json`:
 
-- Cả app dùng một người mẫu `data/people/giai-phau.glb`. `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
+- Cả app dùng một người mẫu `data/people/nguoi-mau.glb`. `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
 - Riêng calisthenics: `equipment` (mã trong `src/core/catalog.js`), `level` 1 đến 3, `muscles`. `avoid`: mã chỗ đau trong `src/core/profile.js`; chỉ ghi khi bài thật sự dồn lực vào chỗ đó, vì app sẽ hiện lời nhắc.
 - `frame`: tâm nhìn `y`, chiều cao và rộng cần thấy (mét). `view`: góc máy quay (radian, 0 là trước mặt, dương là nhìn từ bên trái người tập).
 - `travels`: true khi người mẫu bước tới, bước lui nhiều (Bát cực quyền), để máy quay đi theo cả chiều trước sau.
 - `steps[]`: `time` [đầu, cuối] tính bằng giây trong chuyển động, `trails` là các khớp vẽ mũi tên, `still` là lúc chụp ảnh nếu khác cuối bước, `view` là góc máy riêng của bước. `cover`: `{ time, angle }` cho ảnh bìa.
-- `muscles.main`, `muscles.support`: mã trong `data/muscles.json`. Thứ tự nhóm trong file đó khớp giá trị điểm ảnh của `muscles.png` (1 + thứ tự), không đổi thứ tự.
+- `muscles.main`, `muscles.support`: mã trong `data/muscles.json`. Mã nhóm trùng mã trong tệp người mẫu.
 - `lead`: số giây vào thế ở đầu thức (Bát đoạn cẩm, Ngũ cầm hí). Khi lặp một thức, đoạn này chỉ chạy lần đầu.
 - `data/index.json`: mục có `"chain": true` là một bài liền. `kind` là dòng nhỏ dưới tên mục, `count` thay cho số thức đếm được khi một đoạn gộp nhiều thức. **Khung đầu của mỗi thức phải trùng khung cuối thức trước**, thức cuối trùng thức đầu; `npm test` kiểm tra (dưới 0,5 độ, 2 mm).
 - `basis`: nói thật hình lấy từ dữ liệu đo hay tự dựng. `sources`: tài liệu đã đối chiếu.
 
 - `dose`: ngoài để đọc, `planOf` trong `tools/build.mjs` còn lấy số hiệp gợi ý từ câu này. Viết đúng mẫu "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút." hoặc "3 lần, mỗi lần 20 đến 40 giây. Nghỉ 1 phút."
 
-**Không đổi mã bài đã có**, vì bài người dùng tự soạn cũng trỏ tới mã đó. Tệp `data/motion/<mã>.bin`: xem đầu `src/stage/motion.js`.
+**Không đổi mã bài đã có**, vì bài người dùng tự soạn cũng trỏ tới mã đó. Tệp `data/motion/<mã>.bin`: xem đầu `src/motion.js` trong kho nguoi-mau-3d.
 
 ## Dữ liệu bài tự soạn
 
@@ -89,15 +88,16 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Thư viện và dữ liệu ngoài
 
-- `vendor/three.min.js`: three.js 0.186.1, chỉ gồm phần ghi trong `tools/three-entry.js`. Tạo lại: `npm i --no-save three@0.186.1 esbuild` rồi `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js`.
-- Dựng hình cần numpy, scipy, pillow và ba bộ dữ liệu, chỉ đường bằng biến môi trường: `MAKEHUMAN` (kho makehumancommunity/makehuman), `NEODOJO` (kho MiaoDX/neodojo), `ECORCHE` (kho Charleeh/ecorche, CC BY-SA 4.0; chỉ cần khi xuất người mẫu).
-- Người mẫu: `python -I dung-hinh/xuat_app.py nguoi` (khoảng 1 phút). `giai_phau_nguon.py` đọc cơ, `giai_phau_khop.py` khớp hai cơ thể, `giai_phau.py` in thớ cơ, gân, độ nổi lên lưới MakeHuman có xương và ghi `muscles.png`. Vùng chậu là mảng nhẵn trung tính, giữ nguyên như vậy. Đầu trơn do `dau_tron` dựng: cắt ở đường hàm rồi thay bằng mặt cong có lưới riêng, còn cằm và gáy để thấy hướng quay đầu. Hai tệp này theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
-- `giai_phau_co.py` (chạy cùng lệnh `nguoi`) ghi thêm vào từng đỉnh: tâm xoay, số cơ, độ dày bụng cơ; và đường giữa của 116 cơ, chỗ bám qua khớp ở bảng `BAM`. `mem_khop` trong `giai_phau.py` trải rộng vùng chuyển quanh khớp, `nach` xử lý da nách.
+- `vendor/three.min.js`: three.js 0.186.1 (chỉ phần ghi trong `tools/three-entry.js`) và thư viện nguoi-mau-3d. Tạo lại: `npm i --no-save three@0.186.1 esbuild github:TienYuu/nguoi-mau-3d` rồi `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js`.
+- Lấy người mẫu bản mới: chạy lệnh trên, chép `node_modules/nguoi-mau-3d/model/nguoi-mau.glb` vào `data/people/`, chụp lại ảnh, `npm run build`.
+- Dựng chuyển động cần numpy, scipy và các kho đặt cạnh nhau hoặc chỉ đường bằng biến môi trường: `NGUOI_MAU` (kho nguoi-mau-3d, có `nguoi.py`, `tu_the.py`), `MAKEHUMAN` (kho makehumancommunity/makehuman), `NEODOJO` (kho MiaoDX/neodojo).
+- Vùng chậu nhẵn trung tính, đầu trơn không ngũ quan: giữ nguyên như vậy. Người mẫu theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
 - Khớp vai: `Rig.nhip_vai` tự nâng xương đòn, ngửa bả vai khi giơ tay; `vai` hay `nhun` trong từng bài chỉ là phần cộng thêm. `Rig.bot_xoan` giữ cẳng tay sấp ngửa trong khoảng 95 độ khi tay đủ thẳng, phần dư do vai xoay.
 - Không dùng lại video gốc trong neodojo, chỉ dùng số liệu khớp.
 
 ## Nhật ký
 
+- **2026-12-25:** người mẫu mới: 167 cơ và tấm gân, mỗi cái là một khối 3D riêng tự co giãn, thay cho cơ in trên mặt da. Mã người mẫu chuyển sang kho riêng nguoi-mau-3d. Chụp lại mọi ảnh.
 - **2026-12-25:** khớp giữ được khối khi gập và xoắn, cơ phồng khi co, dẹt khi giãn; bả vai và xương đòn đi theo tay; cơ delta bám đúng giữa xương cánh tay; bỏ các chỗ cẳng tay xoắn quá tầm. Dựng lại mọi chuyển động và ảnh.
 - **2026-12-25:** thêm mục võ thuật Bát cực quyền, 28 thức trong 18 đoạn; máy quay đi theo khi bước tới, bước lui (`travels`) và xoay êm hơn lúc chuyển thức.
 - **2026-12-25:** thêm 54 bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm cơ; xem trước, tập ngay hoặc lưu về để sửa.

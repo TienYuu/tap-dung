@@ -3,7 +3,7 @@ import { icons } from './icons.js';
 const CREDITS = [
   ['Thân người và bộ xương', 'MakeHuman, CC0', 'http://www.makehumancommunity.org'],
   ['Chuyển động Bát đoạn cẩm và Ngũ cầm hí', 'neodojo của MiaoDX, giấy phép MIT', 'https://github.com/MiaoDX/neodojo'],
-  ['Cơ và gân trên người mẫu', 'Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. App đã chép bề mặt cơ sang thân người có xương. Hai tệp giai-phau.glb và muscles.png dùng cùng giấy phép CC BY-SA 4.0.', 'https://github.com/Charleeh/ecorche'],
+  ['Khối cơ và gân trên người mẫu', 'Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Từng khối cơ đã được đặt vào bộ xương và chỉnh sửa. Tệp nguoi-mau.glb dùng cùng giấy phép CC BY-SA 4.0.', 'https://github.com/Charleeh/ecorche'],
   ['Hiển thị 3D', 'three.js, giấy phép MIT', 'https://threejs.org'],
   ['Phông chữ', 'Be Vietnam Pro, giấy phép OFL', 'https://github.com/bettergui/BeVietnamPro'],
 ];

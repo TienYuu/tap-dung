@@ -1,11 +1,8 @@
 import {
-  ACESFilmicToneMapping, AnimationMixer, CircleGeometry, DirectionalLight, GLTFLoader, Group, Mesh, OrbitControls, PCFShadowMap,
-  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, TextureLoader, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, AnimationMixer, CircleGeometry, DirectionalLight, Group, Mesh, OrbitControls, PCFShadowMap,
+  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, Vector3, WebGLRenderer, createClip, parseFigure, readMotion,
 } from '../../vendor/three.min.js';
-import { loadBuffer, loadMuscles } from '../core/data.js';
-import { Flesh } from './flesh.js';
-import { createClip, readMotion } from './motion.js';
-import { paintMuscles } from './muscles.js';
+import { loadBuffer } from '../core/data.js';
 import { createProps } from './props.js';
 import { createTrail, trailTimes } from './trails.js';
 
@@ -14,28 +11,14 @@ const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi l
 const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
 const SPIN = 0.7; // giây ít nhất cho mỗi radian, để quay nửa vòng không bị giật
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
-const PERSON = 'data/people/giai-phau.glb';
-
-async function loadPerson() {
-  const loader = new GLTFLoader();
-  // Đọc ảnh trong GLB bằng thẻ <img>. Cách mặc định dùng fetch(blob:), bị chặn ở trang có chính sách bảo mật chặt.
-  loader.register(parser => { parser.textureLoader = new TextureLoader(parser.options.manager); return { name: 'image-tag' }; });
-  const gltf = await loader.parseAsync(await loadBuffer(PERSON), '');
-  const person = { scene: gltf.scene, skin: null, plain: null, flesh: null };
-  gltf.scene.traverse(node => {
-    if (!node.isMesh) return;
-    node.castShadow = node.receiveShadow = true;
-    node.frustumCulled = false;
-    node.material.map.anisotropy = 8;
-    if (node.name === 'da') Object.assign(person, { skin: node, plain: node.material.map, flesh: new Flesh(node) });
-  });
-  return person;
-}
+const PERSON = 'data/people/nguoi-mau.glb';
+const MAIN = { color: '#f03e16', strength: 0.95, tension: 0.18 }; // cơ chính, gồng thêm một chút cho cả bài giữ yên
+const SUPPORT = { color: '#f89868', strength: 0.8, tension: 0.06 };
 
 /** Cả app dùng chung một người mẫu, chỉ tải một lần. Lỗi thì lần sau tải lại. */
 let personTask = null;
 function getPerson() {
-  personTask ??= loadPerson().catch(error => { personTask = null; throw error; });
+  personTask ??= loadBuffer(PERSON).then(parseFigure).catch(error => { personTask = null; throw error; });
   return personTask;
 }
 
@@ -122,19 +105,18 @@ export class Stage {
     if (!continues) this.clear();
     const token = this.token = Symbol(move.id);
     const motionFile = this.upcoming?.id === move.id ? this.upcoming.buffer : loadBuffer(`data/motion/${move.id}.bin`);
-    const [person, buffer, muscles] = await Promise.all([getPerson(), motionFile, move.muscles ? loadMuscles() : null]);
-    const painted = muscles ? await paintMuscles(person.plain, muscles, move.muscles) : null;
+    const [person, buffer] = await Promise.all([getPerson(), motionFile]);
     if (this.token !== token) return false;
     const end = continues && this.actor ? this.standing(this.actor.duration) : null;
     this.clear();
     const motion = readMotion(buffer);
     const props = createProps(move.props);
-    person.scene.add(props);
-    const mixer = new AnimationMixer(person.scene);
+    person.object.add(props);
+    const mixer = new AnimationMixer(person.object);
     mixer.clipAction(createClip(motion)).play();
     this.move = move;
-    this.actor = { person, mixer, props, painted, duration: motion.duration, trails: [] };
-    this.scene.add(person.scene);
+    this.actor = { person, mixer, props, duration: motion.duration, trails: [] };
+    this.scene.add(person.object);
     this.actor.cyclic = this.isCyclic();
     this.showMuscles(true);
     Object.assign(this, { step: -1, time: 0, hold: 0, swing: null });
@@ -163,25 +145,24 @@ export class Stage {
   clear() {
     this.token = null;
     if (!this.actor) return;
-    const { person, mixer, props, painted, trails } = this.actor;
+    const { person, mixer, props, trails } = this.actor;
     mixer.stopAllAction();
-    mixer.uncacheRoot(person.scene);
-    this.scene.remove(person.scene);
+    mixer.uncacheRoot(person.object);
+    this.scene.remove(person.object);
     const shown = trails.filter(Boolean);
-    person.scene.remove(props, ...shown);
+    person.object.remove(props, ...shown);
     for (const group of [props, ...shown]) group.traverse(node => node.geometry?.dispose());
-    person.skin.material.map = person.plain;
-    painted?.dispose();
+    person.unpaint();
     this.actor = this.move = null;
   }
 
-  bone(name) { return this.actor.person.scene.getObjectByName(PropertyBinding.sanitizeNodeName(name)); }
+  bone(name) { return this.actor.person.object.getObjectByName(PropertyBinding.sanitizeNodeName(name)); }
 
   /** Dừng ngay trước khung cuối, vì đúng khung cuối thì mixer quay về khung đầu. */
   pose(time) {
     this.actor.mixer.setTime(Math.min(time, this.actor.duration - 0.001));
-    this.actor.person.scene.updateMatrixWorld(true);
-    this.actor.person.flesh.update();
+    this.actor.person.object.updateMatrixWorld(true);
+    this.actor.person.update();
   }
 
   /** Sau đoạn vào thế (lead), tay và chân ở khung cuối có về đúng chỗ khung đầu không. */
@@ -203,7 +184,7 @@ export class Stage {
       const trail = createTrail(points, name === 'root' ? aside : null);
       if (trail) group.add(trail);
     }
-    this.actor.person.scene.add(group);
+    this.actor.person.object.add(group);
     return group;
   }
 
@@ -268,8 +249,10 @@ export class Stage {
 
   showMuscles(on) {
     if (!this.actor) return;
-    const { person, painted } = this.actor;
-    person.skin.material.map = on && painted ? painted : person.plain;
+    const { person } = this.actor, { main = [], support = [] } = (on && this.move.muscles) || {};
+    person.unpaint();
+    for (const id of support) person.paint(id, SUPPORT);
+    for (const id of main) person.paint(id, MAIN);
   }
 
   resize() {

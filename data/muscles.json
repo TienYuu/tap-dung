@@ -1,5 +1,4 @@
 {
-  "map": "data/people/muscles.png",
   "groups": [
     { "id": "nguc", "name": "Ngực" }, { "id": "xo", "name": "Lưng xô" }, { "id": "thang", "name": "Cơ thang" }, { "id": "vai_sau", "name": "Vai sau" },
     { "id": "vai", "name": "Vai trước và giữa" }, { "id": "tay_truoc", "name": "Tay trước" }, { "id": "tay_sau", "name": "Tay sau" }, { "id": "cang_tay", "name": "Cẳng tay" },
