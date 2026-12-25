@@ -1,0 +1,37 @@
+{
+  "id": "keo-xa", "name": "Kéo xà", "origin": "Pull-up", "group": "Xà đơn", "person": "shorts", "props": "bar",
+  "frame": { "y": 1.23, "height": 2.6, "width": 1.5 },
+  "muscles": { "main": ["xo"], "support": ["tay_truoc", "cang_tay", "thang", "vai_sau"] },
+  "dose": "3 hiệp, mỗi hiệp dừng khi còn sức làm thêm 1 đến 2 lần. Nghỉ 2 phút.",
+  "easier": "Dùng dây kháng lực, hoặc nhảy lên rồi hạ thật chậm.", "harder": "Dừng 3 giây ở trên, hoặc đeo thêm tạ.",
+  "steps": [
+    { "name": "Treo người", "time": [0, 1], "trails": [],
+      "do": ["Nắm xà úp tay, rộng hơn vai một chút, ngón cái vòng qua xà.", "Duỗi thẳng tay, chân khép, siết nhẹ bụng và mông để người không đung đưa."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ ở vị trí tự nhiên." },
+    { "name": "Hạ bả vai", "time": [1, 2.4], "trails": ["root"],
+      "do": ["Kéo hai bả vai xuống, xa khỏi tai. Tay vẫn thẳng.", "Người nhích lên vài centimet, lưng xô bắt đầu căng."],
+      "breath": "Giữ hơi, siết bụng.", "gaze": "Ngực hơi nâng lên." },
+    { "name": "Kéo lên", "time": [2.6, 4.6], "trails": ["root"],
+      "do": ["Kéo khuỷu tay xuống về phía hông, đừng nghĩ tới việc kéo bằng bàn tay.", "Ngực hướng về xà, người hơi ngả ra sau.", "Không đá chân lấy đà."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên xà." },
+    { "name": "Cằm qua xà", "time": [4.4, 5.4], "trails": [],
+      "do": ["Dừng nửa giây đến một giây khi cằm vượt qua xà.", "Ép hai bả vai xuống và vào nhau, không rướn cổ để qua xà."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [5.4, 9.1], "trails": ["root"],
+      "do": ["Hạ người trong 2 đến 3 giây, giữ lưng còn căng.", "Duỗi hết tay rồi mới kéo lần tiếp theo."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cách nắm", "note": "Lòng bàn tay hướng ra trước, xà nằm ở gốc các ngón, ngón cái khoá vòng qua xà.", "time": 0.5, "bone": "wrist.L", "from": [0.34, -0.1, 0.5], "offset": [0, 0.07, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, cẳng tay, cơ thang và vai sau hỗ trợ.", "time": 4.9, "bone": "spine02", "from": [-0.5, 0.25, -1.95], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Cằm qua xà, ngực gần xà, khuỷu tay chỉ xuống đất.", "time": 4.9, "bone": "spine02", "from": [1.75, 0.1, -0.85], "offset": [0, 0.16, 0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Đung đưa lấy đà", "fix": "Siết bụng và mông, dừng hẳn ở dưới trước khi kéo." },
+    { "wrong": "Nhún vai lên tai", "fix": "Luôn hạ bả vai trước, rồi mới gập khuỷu tay." },
+    { "wrong": "Kéo nửa vời", "fix": "Duỗi hết tay ở dưới, cằm qua xà ở trên. Chưa đủ sức thì dùng dây kháng lực." },
+    { "wrong": "Rơi tự do khi hạ", "fix": "Đếm 2 đến 3 giây. Đây là đoạn giúp khoẻ lên nhanh." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "giuong-cung", "name": "Giương cung bắn điêu", "origin": "左右開弓似射鵰", "group": "Bát đoạn cẩm, thức 2", "person": "shirt",
+  "frame": { "y": 0.86, "height": 1.86, "width": 1.6 },
+  "dose": "3 lượt. Một lần trái và một lần phải là một lượt.",
+  "steps": [
+    { "name": "Bước sang trái, bắt chéo tay", "time": [0, 3], "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Dồn trọng tâm sang chân phải, chân trái bước ngang sang trái, rộng hơn vai.", "Đứng thẳng gối tự nhiên, hai bàn chân song song, mũi chân hướng trước.", "Hai tay từ trước bụng đưa lên, bắt chéo cổ tay trước ngực, lòng bàn tay quay vào người."],
+      "breath": "Hít vào từ từ bằng mũi.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Đổi thế tay", "time": [3, 4.6], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Tay phải co các ngón lại thành trảo, đặt trước ngực phải.", "Tay trái xoay lòng bàn tay ra ngoài, dựng cổ tay: ngón trỏ chỉ lên, ngón cái mở, ba ngón còn lại co.", "Hai khuỷu tay thả xuống, vai thả lỏng."],
+      "breath": "Vẫn đang hít vào.", "gaze": "Quay đầu sang trái, nhìn theo tay trái." },
+    { "name": "Hạ mã bộ, giương cung", "time": [4.6, 7], "trails": ["wrist.L", "root"],
+      "do": ["Gập gối hạ người xuống mã bộ, lưng thẳng, mông không chìa ra sau.", "Cùng lúc đẩy tay trái sang trái đến khi cổ tay ngang vai.", "Tay phải kéo về trước vai phải như kéo dây cung, khuỷu tay nâng ngang vai.", "Giữ khoảng 2 giây, thấy ngực mở rộng."],
+      "breath": "Hít đầy, rồi thở tự nhiên khi giữ. Không nín thở.", "gaze": "Nhìn qua đầu ngón trỏ trái." },
+    { "name": "Mở hai tay", "time": [8.9, 10.9], "trails": ["wrist.R"],
+      "do": ["Dồn trọng tâm sang phải, người đứng cao dần.", "Tay phải mở trảo thành chưởng, vạch một đường cong lên trên rồi sang phải, dừng ngang vai.", "Tay trái cũng mở các ngón thành chưởng."],
+      "breath": "Thở ra từ từ.", "gaze": "Nhìn theo tay phải." },
+    { "name": "Thu chân về", "time": [10.9, 14.4], "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Dồn hẳn trọng tâm sang chân phải, thu chân trái về, đứng khép chân.", "Hai tay hạ theo hai bên rồi đưa về trước bụng, lòng bàn tay hướng lên."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Đổi bên", "time": [14.5, 28.9], "still": 22, "trails": [],
+      "do": ["Làm lại năm bước trên về bên phải."],
+      "breath": "Hít vào khi mở cung, thở ra khi thu về.", "gaze": "Nhìn qua đầu ngón trỏ phải." }
+  ],
+  "closeups": [
+    { "name": "Tay đẩy: bát tự chưởng", "note": "Cổ tay dựng, ngón trỏ chỉ thẳng lên, ngón cái mở. Ba ngón còn lại co vào lòng bàn tay.", "time": 8, "bone": "wrist.L", "from": [0.42, 0.12, 0.5], "offset": [0.03, 0.07, 0] },
+    { "name": "Tay kéo: trảo", "note": "Năm ngón co ở hai đốt đầu, như đang móc dây cung. Cẳng tay nằm ngang.", "time": 8, "bone": "wrist.R", "from": [-0.05, 0.12, 0.62], "offset": [0.05, 0, 0] },
+    { "name": "Mã bộ", "note": "Lưng thẳng, đầu gối cùng hướng với mũi chân và không vượt quá mũi chân.", "time": 8, "bone": "root", "from": [0, 0.1, 2.6], "offset": [0, -0.38, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhô vai", "fix": "Thả lỏng vai, để khuỷu tay thấp hơn cổ tay đẩy." },
+    { "wrong": "Cúi người về trước", "fix": "Hạ người bằng gối và háng, giữ đầu và lưng trên một đường thẳng." },
+    { "wrong": "Hai mũi chân xoè ra", "fix": "Đẩy nhẹ gót ra ngoài để hai bàn chân song song." },
+    { "wrong": "Gối đau hoặc chụm vào", "fix": "Đứng tấn cao hơn, chỉ hạ tới mức còn thoải mái." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video.",
+  "sources": [
+    { "name": "Mô tả từng nhịp (Sina, tiếng Trung)", "url": "https://cj.sina.com.cn/articles/view/2748597475/a3d444e301901kvs2" },
+    { "name": "Lưu ý khi tập (Tân Hoa Xã, tiếng Trung)", "url": "https://www.news.cn/20261021/50a9a09a5a27468e800851e364aee66b/c.html" }
+  ]
+}

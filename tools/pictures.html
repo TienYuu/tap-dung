@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Chụp ảnh động tác</title>
+<script type="module">
+import { Stage } from '../src/stage/stage.js';
+
+// Đường dẫn dữ liệu tính từ thư mục gốc của app.
+document.head.append(Object.assign(document.createElement('base'), { href: '../' }));
+const stage = new Stage();
+const paper = document.createElement('canvas');
+
+window.openMove = async id => { await stage.open(await (await fetch(`data/moves/${id}.json`)).json()); return stage.move; };
+/** Chụp gấp đôi rồi thu nhỏ cho mịn. crop: phần của ảnh gốc cần lấy [x, y, rộng, cao], tính theo tỉ lệ. */
+window.shoot = ({ width, height, type = 'image/webp', crop = [0, 0, 1, 1], ...options }) => {
+  const big = stage.shoot({ width: width * 2, height: height * 2, ...options });
+  Object.assign(paper, { width, height });
+  const context = paper.getContext('2d');
+  context.imageSmoothingQuality = 'high';
+  context.fillStyle = '#e6ad3c';
+  context.fillRect(0, 0, width, height);
+  context.drawImage(big, crop[0] * big.width, crop[1] * big.height, crop[2] * big.width, crop[3] * big.height, 0, 0, width, height);
+  return paper.toDataURL(type, 0.86);
+};
+window.ready = true;
+</script>

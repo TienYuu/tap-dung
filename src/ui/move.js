@@ -1,0 +1,178 @@
+import { loadMove, loadMuscles, picture } from '../core/data.js';
+import { prefs, setPref } from '../core/prefs.js';
+import { speak, stopSpeaking } from '../core/speech.js';
+import { esc } from './html.js';
+import { icons } from './icons.js';
+
+const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
+const VOICE_PROBLEM = 'Máy chưa có giọng đọc tiếng Việt. Vào Cài đặt, tìm "Chuyển văn bản thành giọng nói", rồi tải giọng Tiếng Việt.';
+
+const control = (id, icon, label) => `<button type="button" data-control="${id}">${icons[icon]}<span>${label}</span></button>`;
+const stepCard = (image, label, index) => `<button type="button" data-step="${index}"><img src="${image}" alt="" width="360" height="450"><span>${esc(label)}</span></button>`;
+const spoken = (step, index) => `Bước ${index + 1}. ${step.name}. ${step.do.join(' ')} Nhịp thở: ${step.breath} Mắt và đầu: ${step.gaze}`;
+
+function template(move, muscleNames) {
+  const legend = move.muscles ? `<p class="legend"><b class="main">Cơ chính:</b> ${muscleNames(move.muscles.main)}. <b class="support">Cơ phụ:</b> ${muscleNames(move.muscles.support)}.</p>` : '';
+  const levels = [['Tập bao nhiêu', move.dose], ['Dễ hơn', move.easier], ['Khó hơn', move.harder]].filter(([, text]) => text);
+  const sources = move.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.name)}</a></li>`).join('');
+  return `<article class="move">
+    <div class="stage-side">
+      <header class="move-head"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}</p></div></header>
+      <div class="stage"><p class="stage-note">Đang tải người mẫu…</p></div>
+      <div class="controls" role="group" aria-label="Điều khiển hình">
+        ${control('play', 'pause', 'Dừng')}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
+      </div>
+    </div>
+    <div class="text-side">
+      <div class="strip">${stepCard(picture.cover(move.id), 'Cả bài', -1)}${move.steps.map((step, i) => stepCard(picture.step(move.id, i), `${i + 1}. ${step.name}`, i)).join('')}</div>
+      <p class="voice-note" role="status" hidden>${VOICE_PROBLEM}</p>
+      <section class="step-text" aria-live="polite"></section>
+      ${legend}
+      ${move.caution ? `<p class="caution">${esc(move.caution)}</p>` : ''}
+      <section><h2>Nhìn gần</h2><div class="closeups">${move.closeups.map((item, i) => `<figure><img src="${picture.closeup(move.id, i)}" alt="" width="480" height="480" loading="lazy"><figcaption><b>${esc(item.name)}</b>${esc(item.note)}</figcaption></figure>`).join('')}</div></section>
+      <section><h2>Lỗi hay gặp</h2><dl class="mistakes">${move.mistakes.map(item => `<dt>${esc(item.wrong)}</dt><dd>${esc(item.fix)}</dd>`).join('')}</dl></section>
+      <section><h2>Luyện tập</h2><dl class="levels">${levels.map(([name, text]) => `<dt>${name}</dt><dd>${esc(text)}</dd>`).join('')}</dl></section>
+      <section class="basis"><p>${esc(move.basis)}</p>${sources ? `<ul>${sources}</ul>` : ''}</section>
+    </div></article>`;
+}
+
+function stepText(step, index) {
+  return `<h2>Bước ${index + 1}. ${esc(step.name)}</h2><ol>${step.do.map(line => `<li>${esc(line)}</li>`).join('')}</ol>
+    <dl><div><dt>Nhịp thở</dt><dd>${esc(step.breath)}</dd></div><div><dt>Mắt và đầu</dt><dd>${esc(step.gaze)}</dd></div></dl>`;
+}
+
+/** Trang một động tác. getStage trả về sân khấu 3D dùng chung, hoặc ném lỗi nếu máy không chạy được WebGL. */
+export async function movePage(id, getStage) {
+  const move = await loadMove(id);
+  const groups = move.muscles ? (await loadMuscles()).groups : [];
+  const muscleNames = ids => ids.map(key => groups.find(group => group.id === key).name.toLowerCase()).join(', ');
+  return { title: move.name, html: template(move, muscleNames), ready: root => start(root, move, getStage) };
+}
+
+function start(root, move, getStage) {
+  const find = selector => root.querySelector(selector);
+  const host = find('.stage'), note = find('.stage-note'), cards = [...root.querySelectorAll('[data-step]')];
+  let stage = null, selected = -1, shown = -1, view = 0, reading = false, open = true;
+
+  function press(name, on) { find(`[data-control=${name}]`)?.setAttribute('aria-pressed', on); }
+
+  function showText(index) {
+    if (shown === index) return;
+    shown = index;
+    find('.step-text').innerHTML = stepText(move.steps[index], index);
+  }
+
+  /** Đánh dấu bước đang chọn. Khi chạy cả bài, bước đang diễn ra có viền riêng. */
+  function markCards(playing) {
+    for (const card of cards) {
+      const index = Number(card.dataset.step);
+      card.setAttribute('aria-pressed', index === selected);
+      card.classList.toggle('now', selected < 0 && index === playing);
+    }
+  }
+
+  function showStill(index) {
+    const image = index < 0 ? picture.cover(move.id) : picture.step(move.id, index);
+    host.style.backgroundImage = `url("${new URL(image, document.baseURI).href}")`;
+  }
+
+  function showPlay() {
+    const button = find('[data-control=play]');
+    const playing = Boolean(stage?.playing);
+    button.innerHTML = `${playing ? icons.pause : icons.play}<span>${playing ? 'Dừng' : 'Phát'}</span>`;
+  }
+
+  function select(index) {
+    selected = index;
+    if (stage) { stage.setStep(index); stage.playing = true; } else showStill(index);
+    showText(Math.max(0, index));
+    markCards(0);
+    showPlay();
+    const card = cards.find(item => Number(item.dataset.step) === index), strip = find('.strip');
+    strip.scrollTo({ left: card.offsetLeft - strip.offsetLeft - (strip.clientWidth - card.clientWidth) / 2, behavior: 'smooth' });
+  }
+
+  function stopReading() {
+    if (!reading) return;
+    reading = false;
+    press('speak', false);
+    stopSpeaking();
+  }
+
+  /** Đọc bước đang chọn, xong thì sang bước kế, tới hết bài. */
+  async function readAloud() {
+    reading = true;
+    press('speak', true);
+    for (let index = Math.max(0, selected); reading && index < move.steps.length; index++) {
+      if (selected !== index) select(index);
+      const result = await speak(spoken(move.steps[index], index));
+      if (result === 'stopped' || !open) return;
+      find('.voice-note').hidden = result === 'done';
+      if (result !== 'done') break;
+    }
+    stopReading();
+  }
+
+  const actions = {
+    play() { if (stage) stage.playing = !stage.playing; showPlay(); },
+    slow() { setPref('slow', !prefs.slow); applyPrefs(); },
+    view() {
+      view = (view + 1) % VIEWS.length;
+      stage?.setView(VIEWS[view]);
+    },
+    mirror() { setPref('mirror', !prefs.mirror); applyPrefs(); },
+    muscles() { setPref('muscles', !prefs.muscles); applyPrefs(); },
+    speak() { if (reading) stopReading(); else readAloud(); },
+  };
+
+  function applyPrefs() {
+    for (const name of ['slow', 'mirror', 'muscles']) press(name, prefs[name]);
+    if (!stage) return;
+    stage.speed = prefs.slow ? 0.5 : 1;
+    stage.showMuscles(prefs.muscles);
+    stage.canvas.classList.toggle('mirrored', prefs.mirror);
+    stage.controls.rotateSpeed = prefs.mirror ? -1 : 1;
+  }
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.dataset.control) actions[button.dataset.control]();
+    if (button?.dataset.step) { stopReading(); select(Number(button.dataset.step)); }
+  });
+
+  press('speak', false);
+  applyPrefs();
+  showText(0);
+  markCards(0);
+  showStill(-1);
+
+  (async () => {
+    try {
+      const ready = getStage();
+      ready.mount(host);
+      if (!await ready.open(move) || !open) return;
+      stage = ready;
+      stage.onStep = index => { showText(index); markCards(index); };
+      note.hidden = true;
+      host.classList.add('ready');
+      host.style.backgroundImage = '';
+      applyPrefs();
+      if (selected >= 0) stage.setStep(selected);
+      stage.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      showPlay();
+    } catch (error) {
+      console.error(error);
+      if (open) note.textContent = navigator.onLine ? 'Không mở được hình 3D trên máy này. Bạn vẫn xem được ảnh từng bước.' : 'Chưa tải được hình 3D vì đang mất mạng.';
+    }
+  })();
+
+  return {
+    leave() {
+      open = false;
+      stopReading();
+      stage?.unmount();
+      if (stage) stage.onStep = () => {};
+      stage?.clear();
+    },
+  };
+}

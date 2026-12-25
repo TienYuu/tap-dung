@@ -1,0 +1,10 @@
+{
+  "name": "tap-dung",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

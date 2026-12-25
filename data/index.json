@@ -1,0 +1,6 @@
+{
+  "sections": [
+    { "id": "duong-sinh", "name": "Dưỡng sinh", "note": "Tập chậm, thở đều, không gắng sức.", "moves": ["giuong-cung", "ho-vo-moi", "don-tien"] },
+    { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.", "moves": ["keo-xa", "dip-vong"] }
+  ]
+}

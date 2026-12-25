@@ -1,0 +1,45 @@
+{
+  "id": "ho-vo-moi", "name": "Hổ vồ mồi", "origin": "虎撲", "group": "Ngũ cầm hí, bài Hổ", "person": "shirt",
+  "frame": { "y": 0.96, "height": 2.1, "width": 1.65 }, "view": 0.6,
+  "dose": "Mỗi bên 2 lần, trái phải xen kẽ.",
+  "caution": "Bài này gập và ngả lưng nhiều. Nếu đang đau lưng hoặc huyết áp cao, làm biên độ nhỏ, không cúi đầu thấp và không ngả cổ ra sau.",
+  "steps": [
+    { "name": "Nâng tay dọc thân", "time": [0, 4], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đứng hai chân rộng bằng vai, tay buông hai bên.", "Hai tay nắm hờ như cầm quả trứng, nâng dọc hai bên thân lên tới trước vai.", "Khi tay qua ngực, ngực mở ra và người hơi ngả về sau."],
+      "breath": "Bắt đầu hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Vươn ra trước", "time": [4, 7.2], "view": 1.2, "trails": ["wrist.L"],
+      "do": ["Hai tay đi vòng lên cao rồi vươn ra trước, nắm tay mở thành trảo hổ, lòng bàn tay úp xuống.", "Gập người ở khớp háng, đẩy mông ra sau và vươn tay về trước để kéo dài lưng.", "Lưng thẳng, gối gần thẳng, ngực mở, đầu ngẩng."],
+      "breath": "Hít vào tiếp trong lúc vươn.", "gaze": "Nhìn ra phía trước." },
+    { "name": "Hạ người, ấn tay xuống", "time": [7.2, 9.8], "view": 1.0, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gập gối ngồi xuống, thu bụng, để lưng tròn lại.", "Hai trảo ấn theo đường vòng xuống tới hai bên gối, lòng bàn tay úp."],
+      "breath": "Thở ra.", "gaze": "Nhìn xuống phía trước chân." },
+    { "name": "Đẩy hông, ngả sau", "time": [9.8, 13.2], "view": 1.2, "trails": ["wrist.L"],
+      "do": ["Duỗi gối, đẩy hông ra trước, rồi ưỡn bụng và ngả ngực ra sau. Thân chuyển động nối tiếp như làn sóng đi từ gối lên ngực.", "Hai tay lại nắm hờ, nâng dọc thân lên ngang ngực."],
+      "breath": "Hít vào.", "gaze": "Nhìn chếch lên trên." },
+    { "name": "Nhấc gối, bước và vồ", "time": [13.2, 17.6], "view": 0.8, "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Hai tay giơ cao quá đầu, chân trái nhấc gối lên.", "Chân trái bước tới một bước, gót chạm đất, mũi chân vểnh. Gối phải gập, trọng tâm ở chân phải.", "Cùng lúc thân ngả tới, hai tay mở thành trảo hổ vồ ra trước và xuống hai bên gối."],
+      "breath": "Thở ra nhanh và dứt khoát khi vồ, dồn lực ra đầu ngón tay.", "gaze": "Nhìn xuống phía trước." },
+    { "name": "Thu chân về", "time": [18.4, 21.5], "trails": ["foot.L"],
+      "do": ["Nâng thân lên, thu chân trái về, đứng rộng bằng vai.", "Hai tay hạ xuống hai bên, thả lỏng."],
+      "breath": "Thở tự nhiên.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Đổi bên", "time": [21.6, 43], "still": 38.6, "view": -0.8, "trails": [],
+      "do": ["Làm lại sáu bước trên, lần này chân phải bước lên."],
+      "breath": "Hít vào khi vươn lên, thở ra khi ấn và vồ xuống.", "gaze": "Nhìn theo hướng tay." }
+  ],
+  "closeups": [
+    { "name": "Trảo hổ", "note": "Năm ngón xoè rộng, hai đốt ngoài co lại, lòng bàn tay mở. Cứng ở đầu ngón, không gồng cổ tay.", "time": 17.4, "bone": "wrist.L", "from": [-0.1, 0.34, 0.55], "offset": [0.03, -0.01, 0.08] },
+    { "name": "Thân khi vươn ra trước", "note": "Mông đẩy ra sau, tay kéo về trước. Lưng thẳng, đầu ngẩng, không gù.", "time": 6.6, "bone": "spine02", "from": [3.3, 0.15, 0.3], "offset": [0, -0.2, 0.1] },
+    { "name": "Hư bộ", "note": "Trọng tâm ở chân sau. Chân trước chỉ chạm gót, mũi chân vểnh lên.", "time": 17.4, "bone": "foot.L", "from": [1.5, 0.35, 0.9], "offset": [-0.08, 0.16, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Gù lưng, cúi đầu, gập gối khi vươn tay", "fix": "Ngẩng đầu, đẩy mông ra sau, duỗi lưng và gối." },
+    { "wrong": "Vồ chậm và đều như các bước khác", "fix": "Đi từ chậm tới nhanh, từ mềm tới mạnh. Lực dồn vào lúc vồ xuống." },
+    { "wrong": "Lảo đảo khi bước lên", "fix": "Đặt chân trước hơi lệch sang ngoài, đừng để hai bàn chân nằm trên một đường thẳng." },
+    { "wrong": "Ngả cổ thay cho ngả thân", "fix": "Đẩy hông ra trước trước, rồi mới ngả ngực. Cổ chỉ theo sau." }
+  ],
+  "basis": "Đường chuyển động lấy từ dữ liệu trích trong video hướng dẫn. Thế tay, ánh mắt và bàn chân dựng lại theo video.",
+  "sources": [
+    { "name": "Yếu lĩnh và lỗi hay gặp (chính quyền Yên Đài, tiếng Trung)", "url": "https://www.yantai.gov.cn/art/2025/5/22/art_85636_3113476.html" },
+    { "name": "Mô tả tám nhịp (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/319973997_488226" }
+  ]
+}

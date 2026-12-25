@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import { createPrecache } from '../tools/build.mjs';
+import { filesIn, ROOT } from '../tools/files.mjs';
+
+const json = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
+const ids = json('data/index.json').sections.flatMap(section => section.moves);
+const groups = json('data/muscles.json').groups.map(group => group.id);
+
+/** Phần đầu của tệp chuyển động. */
+function motionHead(id) {
+  const buffer = readFileSync(join(ROOT, `data/motion/${id}.bin`));
+  const length = buffer.readUInt32LE(0);
+  const head = JSON.parse(buffer.subarray(4, 4 + length));
+  const size = 4 + length + head.frames * (12 + head.bones.length * 8 + head.props * 28);
+  return { ...head, bones: [...head.bones, ...Object.keys(head.still)], duration: (head.frames - 1) / head.fps, fits: size === buffer.length };
+}
+
+test('mọi động tác trong thư mục đều có trong danh sách', () => {
+  assert.deepEqual(filesIn('data/moves').map(file => file.slice(11, -5)), [...ids].sort());
+});
+
+for (const id of ids) {
+  test(`${id}: đủ nội dung, ảnh và chuyển động khớp nhau`, () => {
+    const move = json(`data/moves/${id}.json`), motion = motionHead(id);
+    assert.equal(move.id, id);
+    assert.ok(motion.fits, 'tệp chuyển động sai kích thước');
+    assert.ok(existsSync(join(ROOT, `data/people/${move.person}.glb`)));
+    assert.equal(motion.props, move.props === 'rings' ? 2 : 0);
+    assert.ok(move.steps.length >= 4 && move.mistakes.length >= 3 && move.closeups.length === 3);
+    for (const [i, step] of move.steps.entries()) {
+      const [from, to] = step.time;
+      assert.ok(from < to && to <= motion.duration, `${step.name}: thời gian nằm ngoài chuyển động`);
+      if (i) assert.ok(from >= move.steps[i - 1].time[0], `${step.name}: sai thứ tự`);
+      assert.ok(step.do.length && step.breath && step.gaze, `${step.name}: thiếu thuyết minh`);
+      for (const bone of step.trails) assert.ok(motion.bones.includes(bone), `không có xương ${bone}`);
+      assert.ok(existsSync(join(ROOT, `assets/moves/${id}/step-${i + 1}.webp`)));
+    }
+    for (const [i, closeup] of move.closeups.entries()) {
+      assert.ok(motion.bones.includes(closeup.bone) && closeup.time <= motion.duration);
+      assert.ok(existsSync(join(ROOT, `assets/moves/${id}/closeup-${i + 1}.webp`)));
+    }
+    assert.ok(existsSync(join(ROOT, `assets/moves/${id}/cover.webp`)));
+    for (const group of [...move.muscles?.main ?? [], ...move.muscles?.support ?? []]) assert.ok(groups.includes(group), `không có nhóm cơ ${group}`);
+  });
+}
+
+test('precache.js khớp với các file hiện tại (quên thì chạy npm run build)', () => {
+  assert.equal(readFileSync(join(ROOT, 'precache.js'), 'utf8'), createPrecache());
+});

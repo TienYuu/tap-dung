@@ -1,0 +1,41 @@
+{
+  "id": "dip-vong", "name": "Dip trên rings", "origin": "Ring dip", "group": "Rings (vòng treo)", "person": "shorts", "props": "rings",
+  "frame": { "y": 1.2, "height": 2.35, "width": 1.35 }, "view": 0.55,
+  "muscles": { "main": ["nguc", "tay_sau"], "support": ["vai"] },
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 đến 3 phút.",
+  "caution": "Khó hơn dip trên xà kép nhiều vì vòng luôn lắc. Giữ vững bước 1 được 20 giây rồi hãy tập hạ người. Đau trước vai hoặc xương ức thì dừng.",
+  "easier": "Hạ vòng thấp, để chân chống nhẹ xuống sàn. Hoặc chỉ tập bước 1.", "harder": "Giữ vòng ngửa ra trước suốt cả động tác, hoặc đeo thêm tạ.",
+  "steps": [
+    { "name": "Thế chống trên vòng", "time": [0, 1.2], "trails": [],
+      "do": ["Chống thẳng tay, khoá khuỷu, vòng ở sát hai bên hông.", "Ấn vai xuống, xa khỏi tai. Siết bụng và mông, hai chân khép.", "Xoay vòng ra ngoài để lòng bàn tay hơi hướng ra trước."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Hạ người", "time": [1.2, 3.7], "trails": ["root"],
+      "do": ["Xoay vòng về song song, gập khuỷu tay và hạ người có kiểm soát trong 2 giây.", "Khuỷu tay đi ra sau, sát thân. Vòng luôn ở gần người, không để dạt ra hai bên.", "Thân hơi ngả về trước."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn ra trước, hơi chếch xuống." },
+    { "name": "Điểm thấp nhất", "time": [3.6, 4.5], "view": 1.35, "trails": [],
+      "do": ["Dừng khi mặt trước vai thấp hơn khuỷu tay một chút.", "Vai không nhô về trước, ngực mở, bụng vẫn siết."],
+      "breath": "Giữ hơi rất ngắn.", "gaze": "Giữ cổ thẳng với lưng." },
+    { "name": "Đẩy lên", "time": [4.4, 6.4], "trails": ["root"],
+      "do": ["Ấn hai vòng thẳng xuống sàn, duỗi khuỷu tay.", "Kéo vòng về sát hông, đừng để vòng trôi ra trước."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn ra trước." },
+    { "name": "Khoá tay, xoay vòng", "time": [6.4, 8.3], "trails": [],
+      "do": ["Duỗi thẳng hẳn khuỷu tay, ấn vai xuống.", "Xoay vòng ra ngoài, giữ 1 giây cho hết lắc rồi mới làm lần tiếp theo."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cách tì lên vòng", "note": "Vòng nằm chéo trong lòng bàn tay, dưới gốc ngón cái. Cổ tay không gập quá sâu.", "time": 0.6, "bone": "wrist.L", "from": [0.45, 0.18, 0.62], "offset": [0.03, -0.03, 0.02] },
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước hỗ trợ.", "time": 4, "bone": "spine02", "from": [1.15, 0.35, 1.5], "offset": [0, 0.1, 0.05] },
+    { "name": "Điểm thấp nhất, nhìn bên", "note": "Vai ngang hoặc thấp hơn khuỷu tay. Khuỷu tay hướng ra sau, không bè ra hai bên.", "time": 4, "bone": "spine02", "from": [2.1, 0.1, 0.15], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Vòng dạt ra hai bên khi hạ", "fix": "Ép nhẹ cánh tay vào thân, giảm độ sâu cho tới khi giữ được vòng." },
+    { "wrong": "Nhún vai ở thế chống", "fix": "Ấn vòng xuống để cổ dài ra trước khi bắt đầu hạ." },
+    { "wrong": "Không khoá tay ở trên", "fix": "Duỗi thẳng khuỷu và dừng 1 giây mỗi lần." },
+    { "wrong": "Hạ quá sâu khi vai còn cứng", "fix": "Chỉ hạ tới mức không đau, tăng dần độ sâu qua các tuần." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Thế chống và dip trên vòng (CrossFit, tiếng Anh)", "url": "https://www.crossfit.com/essentials/crossfit-ring-training-part-2" },
+    { "name": "Nhóm cơ và độ sâu (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/ring-dip/" }
+  ]
+}

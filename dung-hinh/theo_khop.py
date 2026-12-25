@@ -1,0 +1,59 @@
+"""Dựng chuyển động từ dữ liệu khớp 3D của neodojo (16 khớp, 25 hình/giây). Bàn tay, ánh mắt, bàn chân đặt theo mốc."""
+import json,os
+import numpy as np
+from tu_the import *
+from giuong_cung import gauss,ease,foot_lock
+NEO=os.environ.get('NEODOJO','/home/user/miaodx/neodojo')+'/samples/routines/'
+def doc(bo,ten,soi=True):
+    """Đọc quỹ đạo khớp, quay mặt về +z. soi=True: soi gương để bên trái làm trước, đúng bài chuẩn."""
+    s=open(f'{NEO}{bo}/html/phases/{ten}/report/public-demo/index.html',encoding='utf8').read(); i=s.index('const SCENE = ')+14
+    fr=json.JSONDecoder().raw_decode(s[i:])[0]['tracks']['smplx']['frames']; D={k:np.array([f[k] for f in fr]) for k in fr[0]}
+    for a in D.values():
+        a[:,2]*=-1
+        if not soi: a[:,0]*=-1
+    return {doi_ben(k):v for k,v in D.items()} if soi else D
+doi_ben=lambda k:k.replace('left','X').replace('right','left').replace('X','right')
+def soi_guong(D): return {doi_ben(k):v*[-1,1,1] for k,v in D.items()}
+def san(D,s=10):
+    """Trừ độ trôi của mặt sàn, để cổ chân thấp nhất luôn ở độ cao 0."""
+    f=gauss(np.minimum(D['left_ankle'][:,1],D['right_ankle'][:,1])[:,None],s)
+    return {k:v-np.c_[f*0,f,f*0] for k,v in D.items()}
+def ve_dau(D,giay,fps=25):
+    """Nối thêm đoạn trở về tư thế đầu, để bài lặp lại liền mạch."""
+    n=int(giay*fps); x=ease(np.linspace(0,1,n+1)[1:])[:,None]; return {k:np.r_[v,v[-1]*(1-x)+v[0]*x] for k,v in D.items()}
+class Moc:
+    """Nội suy mượt theo mốc (PCHIP): [(t, số hoặc mảng)]."""
+    def __init__(s,k):
+        from scipy.interpolate import PchipInterpolator
+        s.a,s.b=k[0][0],k[-1][0]; k=k if len(k)>1 else [k[0],(k[0][0]+1,k[0][1])]; s.f=PchipInterpolator([t for t,_ in k],np.array([np.atleast_1d(v) for _,v in k],float))
+    def __call__(s,t): return s.f(np.clip(t,s.a,max(s.b,s.a)))
+class Tay:
+    """Mốc bàn tay: [(t,(hướng ngón, hướng lòng bàn tay, hình tay))]."""
+    def __init__(s,k): s.t=[t for t,_ in k]; s.k=[v for _,v in k]; s.R=[frame(np.array(a,float),np.array(b,float)) for a,b,_ in s.k]
+    def __call__(s,t):
+        i=int(np.clip(np.searchsorted(s.t,t)-1,0,len(s.t)-2)); x=ease(np.clip((t-s.t[i])/(s.t[i+1]-s.t[i]),0,1)); M=slerp(s.R[i],s.R[i+1],x); return M[:,0],M[:,1],tron(s.k[i][2],s.k[i+1][2],x)
+def soi_tay(k): return [(t,([-a[0],*a[1:]],[-b[0],*b[1:]],c)) for t,(a,b,c) in k]
+def noi(k,k2,H): return [q for q in k if q[0]<H-1e-6]+[(t+H,v) for t,v in k2]
+def dung(rig,D,tay,dau,chan=None,dung_thang=(.35,.6),theo_than=.25,step=2,fps=25,nhac_that=False,nang=None):
+    """tay={'L':Tay,'R':Tay}; dau=Moc(yaw,pitch); chan={'L':Moc(gập bàn chân, xoay),...}; dung_thang: mức kéo hông, ngực về thẳng đứng."""
+    D={k:gauss(v,3) for k,v in D.items()}; n=len(D['head']); hip=(D['left_hip']+D['right_hip'])/2; an={'L':D['left_ankle'],'R':D['right_ankle']}
+    dl=np.mean([np.linalg.norm(D[k+'_hip']-D[k+'_knee'],axis=1)+np.linalg.norm(D[k+'_knee']-D[k+'_ankle'],axis=1) for k in ('left','right')]); r=rig.leg/dl
+    F={sd:foot_lock(an[sd].copy()) for sd in 'LR'}; gap=(F['L'][0][:,0]-F['R'][0][:,0])*r; need=np.maximum(0,.15-gap)/2/r; need=gauss(need[:,None],6)[:,0]; F['L'][0][:,0]+=need; F['R'][0][:,0]-=need
+    h=rig.h; hip0=(h['upperleg01.L']+h['upperleg01.R'])/2; ank0=h['foot.L'][1]; Ts,Qs,Rs,Ps=[],[],[],[]; prev={'L':0,'R':0}
+    for i in range(0,n,step):
+        t=i/fps; g=lambda k:D[k][i]
+        up=U(U(g('spine')-hip[i])+[0,dung_thang[0],0]); x=U(g('left_hip')-g('right_hip')); f=U(np.cross(x,up)); Gp=np.stack([x,np.cross(f,x),f],1); Gp=slerp(np.eye(3),Gp,.9)
+        up2=U(U(g('neck')-g('spine'))+[0,dung_thang[1],0]); x=g('left_shoulder')-g('right_shoulder'); x=U(U(x)*[1,.5,1]); f=U(np.cross(x,up2)); Gc=np.stack([U(np.cross(up2,f)),up2,f],1); Gc[:,1]=np.cross(Gc[:,2],Gc[:,0]); Gc=slerp(np.eye(3),Gc,.95)
+        y,p=dau(t); c=dict(Gp=Gp,Gc=Gc,Gh=slerp(np.eye(3),Gc,theo_than)@euler(y=float(y),p=float(p)))
+        hp=hip[i]*r; hp[1]+=ank0-.012+(float(nang(t)[0]) if nang else 0); c['pelvis']=hp-Gp@(hip0-h['root'])
+        for sd,k,sg in (('L','left',1),('R','right',-1)):
+            lift=F[sd][1][i]
+            if nhac_that: lift=max(lift,(an[sd][i,1]-.05)*r)
+            gap_,xoay=(chan[sd](t) if chan else (0,0)); a=F[sd][0][i]*r; a=np.array([a[0],ank0+lift+max(0,-np.sin(np.radians(gap_)))*.042,a[2]])
+            mk=g(k+'_knee')-(g(k+'_hip')+g(k+'_ankle'))/2; mk[1]=0; m=np.linalg.norm(mk); w=np.clip((m-.05)/.12,0,1); pole=U(mk)*w*.6+np.array([sg*.25,0,1])*(1.2-.6*w)
+            hd=tay[sd](t); el=g(k+'_elbow')[1]-g(k+'_shoulder')[1]
+            c[sd]=dict(u=g(k+'_elbow')-g(k+'_shoulder'),l=g(k+'_wrist')-g(k+'_elbow'),f=hd[0],p=hd[1],tay=hd[2],vai=(np.clip(el*70+4,-2,20),0),an=a,chan=euler(y=sg*3+float(xoay),p=float(gap_)+min(F[sd][1][i]*220,20)),goi=pole,tw0=prev[sd])
+        G,P=rig.solve(c)
+        for sd in 'LR': prev[sd]=c[sd]['tw']
+        Qs.append(rig.local(G)); Rs.append(P['root']); Ts.append(t); Ps.append(P)
+    return np.array(Ts),np.array(Qs),np.array(Rs),Ps

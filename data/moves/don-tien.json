@@ -1,0 +1,37 @@
+{
+  "id": "don-tien", "name": "Đơn tiên", "origin": "單鞭", "group": "Thái cực quyền 24 thức, thức 9", "person": "shirt",
+  "frame": { "y": 0.84, "height": 1.84, "width": 2.0 },
+  "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
+  "steps": [
+    { "name": "Ngồi về sau, quay sang trái", "time": [0, 3.3], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Bắt đầu từ cung bộ phải, hai chưởng đẩy trước ngực. Đây là lúc kết thức Lãm tước vĩ bên phải.", "Ngồi dần về chân trái, mũi chân phải nhấc lên rồi xoay vào trong.", "Thân quay sang trái. Tay trái vạch ngang trước mặt sang bên trái, tay phải hạ vòng qua bụng tới trước sườn trái, lòng bàn tay hướng vào người."],
+      "breath": "Thở tự nhiên, đều và sâu.", "gaze": "Nhìn theo tay trái." },
+    { "name": "Chuyển sang phải", "time": [3.3, 5], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Dồn trọng tâm về chân phải, thân quay sang phải.", "Tay phải vạch vòng lên qua trước mặt sang phải, lòng bàn tay lật dần từ trong ra ngoài.", "Tay trái hạ xuống, đi vòng trước bụng."],
+      "breath": "Thở tự nhiên.", "gaze": "Nhìn theo tay phải." },
+    { "name": "Móc câu tay phải, thu chân trái", "time": [5, 6.5], "trails": ["wrist.L", "foot.L"],
+      "do": ["Tay phải tới bên phải, ngang vai, thì chụm năm ngón chúc xuống thành móc câu.", "Chân trái thu về cạnh chân phải, chỉ chạm mũi chân.", "Tay trái đi lên, dừng trước vai phải, lòng bàn tay hướng vào người."],
+      "breath": "Hít vào nhẹ.", "gaze": "Nhìn tay móc câu." },
+    { "name": "Bước chân trái", "time": [6.5, 8.3], "trails": ["wrist.L", "foot.L"],
+      "do": ["Thân hơi quay sang trái, chân trái bước ra phía trước bên trái, gót chạm đất trước.", "Tay trái đi ngang trước mặt theo thân. Tay móc câu giữ nguyên chỗ."],
+      "breath": "Bắt đầu thở ra.", "gaze": "Nhìn theo tay trái." },
+    { "name": "Cung bộ, đẩy chưởng", "time": [8.3, 11], "trails": ["wrist.L", "root"],
+      "do": ["Dồn trọng tâm lên, đặt cả bàn chân trái, gối trái gập. Gót phải đạp ra sau thành cung bộ trái.", "Vừa quay thân vừa lật lòng bàn tay trái ra trước rồi đẩy. Đầu ngón tay ngang mắt, khuỷu hơi cong.", "Tay móc câu ở phía sau bên phải, ngang vai."],
+      "breath": "Thở ra hết khi đẩy xong.", "gaze": "Nhìn qua tay trái ra trước." }
+  ],
+  "closeups": [
+    { "name": "Tay móc câu", "note": "Năm đầu ngón chụm lại và chúc xuống, cổ tay gập, cánh tay hơi cong.", "time": 10.8, "bone": "wrist.R", "from": [-0.15, 0.1, 0.62], "offset": [-0.03, -0.05, 0] },
+    { "name": "Tay đẩy", "note": "Cổ tay hạ, các ngón duỗi tự nhiên. Lòng bàn tay lật ra dần trong lúc quay thân, không lật ở cuối.", "time": 10.8, "bone": "wrist.L", "from": [0.5, 0.1, 0.42], "offset": [0.02, 0.07, 0] },
+    { "name": "Cung bộ trái", "note": "Khuỷu tay trái và gối trái thẳng hàng trên dưới. Thân thẳng đứng, hai bàn chân không nằm trên một đường.", "time": 10.8, "bone": "root", "from": [0.6, 0.15, 3.2], "offset": [0.08, -0.05, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Ngả người theo tay đẩy", "fix": "Giữ thân thẳng đứng, đẩy bằng cách chuyển trọng tâm và quay eo." },
+    { "wrong": "Lật bàn tay quá sớm hoặc quá gấp", "fix": "Để bàn tay quay cùng tốc độ với thân, xong cùng lúc với cung bộ." },
+    { "wrong": "Gối phải bị vặn", "fix": "Xoay mũi chân phải vào trong ở bước 1 cho đủ, rồi mới dồn trọng tâm lên chân đó." },
+    { "wrong": "Gối trái vượt quá mũi chân", "fix": "Bước dài hơn một chút, hoặc đứng cao hơn." }
+  ],
+  "basis": "Không có dữ liệu đo cho thức này. Hình được dựng theo bản mô tả sáu nhịp, nên hãy xem thêm video của huấn luyện viên.",
+  "sources": [
+    { "name": "Thuyết minh Thái cực quyền giản hoá 24 thức (Đại học Nông khẩn Bát Nhất Hắc Long Giang, tiếng Trung)", "url": "https://juntibu.byau.edu.cn/2008/0320/c747a2487/page.htm" }
+  ]
+}

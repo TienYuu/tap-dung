@@ -1,0 +1,12 @@
+const icon = body => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+export const icons = {
+  back: icon('<path d="M15 5l-7 7 7 7"/>'),
+  play: icon('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
+  pause: icon('<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/>'),
+  slow: icon('<circle cx="12" cy="13" r="7.5"/><path d="M12 13l3-3M9.5 2.5h5"/>'),
+  view: icon('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 3v4.5H16"/>'),
+  mirror: icon('<path d="M12 3v18" stroke-dasharray="2.5 2.5"/><path d="M8.5 7L3 17h5.500zM15.500 7L21 17h-5.500z"/>'),
+  muscle: icon('<path d="M5 19c0-6 1-10 4-13l3 1-.6 3.300c4-.8 8 1.200 8 5 0 2.800-2.400 4.200-6.400 4.200-3 0-5-.2-8-.500z"/>'),
+  speak: icon('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>'),
+};
