@@ -1,0 +1,38 @@
+{
+  "id": "treo-nguoi", "name": "Treo người trên xà", "origin": "Dead hang và active hang", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 1,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 4.0},
+  "muscles": {"main": ["cang_tay"], "support": ["xo", "vai_sau"]},
+  "dose": "3 lần, mỗi lần 20 đến 40 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Để mũi chân chạm nhẹ ghế cho đỡ nặng.", "harder": "Treo tới 60 giây, hoặc treo từng tay một.",
+  "steps": [
+    { "name": "Nắm xà và buông lỏng", "time": [0, 1.5], "still": 0.75, "trails": [],
+      "do": ["Nắm xà úp tay, rộng bằng vai, ngón cái vòng qua xà.", "Để cơ thể duỗi dài, hai vai nhích lên gần tai. Đây là thế treo thả lỏng."],
+      "breath": "Hít vào thật sâu.", "gaze": "Nhìn thẳng, cổ thả lỏng." },
+    { "name": "Hạ bả vai", "time": [1.5, 3.0], "still": 2.4, "trails": [],
+      "do": ["Kéo hai bả vai xuống xa khỏi tai, tay vẫn thẳng.", "Người nhích lên vài centimet. Đây là thế treo chủ động."],
+      "breath": "Thở ra khi hạ vai.", "gaze": "Cằm hơi thu vào." },
+    { "name": "Giữ yên", "time": [3.0, 6.0], "still": 4.5, "trails": [],
+      "do": ["Siết nhẹ bụng và mông, hai chân khép, hơi đưa ra trước.", "Giữ nguyên bả vai, không để người xoay hay đung đưa."],
+      "breath": "Thở đều, không nín hơi.", "gaze": "Nhìn thẳng một điểm." },
+    { "name": "Thả về chậm", "time": [6.0, 7.5], "still": 6.75, "trails": [],
+      "do": ["Từ từ cho hai vai trở lên thế thả lỏng.", "Xuống bằng ghế hoặc nhún gối khi chạm đất, không buông tay rơi xuống."],
+      "breath": "Hít vào.", "gaze": "Nhìn chỗ đặt chân trước khi xuống." }
+  ],
+  "closeups": [
+    { "name": "Cách nắm", "note": "Xà nằm ở gốc các ngón, ngón cái khoá vòng qua xà. Cổ tay thẳng.", "time": 1.0, "bone": "wrist.L", "from": [0.34, -0.08, 0.49], "offset": [0.0, 0.07, 0.0] },
+    { "name": "Cơ làm việc", "note": "Cẳng tay làm việc chính. Lưng xô và vai sau hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [0.67, 0.35, -1.85], "offset": [0, 0.06, 0] },
+    { "name": "Vai chủ động, nhìn bên", "note": "Tai cách xa vai, xương sườn không bung ra trước.", "time": 4.0, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Buông xà vì tay chưa quen", "fix": "Rút ngắn thời gian, chia thành nhiều lần 10 đến 15 giây." },
+    { "wrong": "Gập khuỷu để giữ người", "fix": "Duỗi thẳng tay, chỉ dùng bả vai." },
+    { "wrong": "Ưỡn lưng, chân đá ra sau", "fix": "Siết bụng, đưa hai chân ra trước một chút." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập: bar hang (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bar-hang/" },
+    { "name": "Nhóm cơ và cách tập: scap pull up (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/scap-pull-up/" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "chong-vong", "name": "Giữ thế chống trên rings", "origin": "Ring support hold", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 2,
+  "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.4, "cover": {"time": 4.0},
+  "muscles": {"main": ["tay_sau", "nguc"], "support": ["vai", "xo", "bung"]},
+  "dose": "4 đến 5 lần, mỗi lần 10 đến 30 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Hạ vòng thấp, để mũi chân chạm nhẹ xuống sàn.", "harder": "Xoay hai vòng ra trước hết mức rồi giữ.",
+  "steps": [
+    { "name": "Lên thế chống", "time": [0, 1.0], "still": 0.5, "trails": [],
+      "do": ["Nắm hai vòng sát hai bên hông, bật nhẹ lên và duỗi thẳng tay.", "Ép vòng vào sát người để khỏi lắc."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ấn vai, xoay vòng", "time": [1.0, 2.2], "still": 1.72, "trails": [],
+      "do": ["Ấn vòng xuống để cổ dài ra.", "Xoay ngón cái ra ngoài, khuỷu khoá thẳng."],
+      "breath": "Thở ra.", "gaze": "Cằm hơi thu." },
+    { "name": "Giữ yên", "time": [2.2, 6.0], "still": 4.1, "trails": [],
+      "do": ["Siết bụng và mông, chân khép và duỗi.", "Thân thẳng từ vai tới mũi chân."],
+      "breath": "Thở ngắn và đều.", "gaze": "Nhìn thẳng một điểm." },
+    { "name": "Xuống", "time": [6.0, 7.2], "still": 6.6, "trails": [],
+      "do": ["Xoay vòng về song song, gập gối.", "Đặt chân xuống đất rồi mới buông tay."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Vòng và cổ tay", "note": "Vòng nằm chéo lòng bàn tay, cổ tay thẳng, dây không cọ vào cánh tay.", "time": 4.0, "bone": "wrist.L", "from": [0.56, 0.09, 0.32], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Tay sau và ngực làm việc chính. Vai trước và giữa, lưng xô và bụng hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.09, 0.17, 1.55], "offset": [0, 0.08, 0] },
+    { "name": "Khuỷu khoá, vai hạ", "note": "Tai cách xa vai, vòng sát hông.", "time": 4.0, "bone": "spine02", "from": [1.54, 0.09, 0.72], "offset": [0.0, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Tay run, vòng dạt ra", "fix": "Rút ngắn thời gian, ép vòng vào hông." },
+    { "wrong": "Khuỷu gập", "fix": "Khoá thẳng khuỷu, để chân chạm sàn cho nhẹ bớt." },
+    { "wrong": "Nhún vai lên tai", "fix": "Ấn vòng xuống đất hết sức." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Thế chống và dip trên vòng (CrossFit, tiếng Anh)", "url": "https://www.crossfit.com/essentials/crossfit-ring-training-part-2" },
+    { "name": "Hai mươi bài với rings (Calisthenics Nerd, tiếng Anh)", "url": "https://calisthenicsnerd.com/2021/01/17/gymnastic-rings-workout-20-exercises-from-beginner-to-expert/" }
+  ]
+}

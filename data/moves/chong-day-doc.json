@@ -1,0 +1,37 @@
+{
+  "id": "chong-day-doc", "name": "Chống đẩy tay trên ghế", "origin": "Incline push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.7, 0.44, 0.4], "at": [0, 0.42]}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.55, "height": 1.45, "width": 1.75}, "view": 0.95, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Chống tay lên bàn cao hoặc tường.", "harder": "Dùng bục thấp dần cho tới khi xuống sàn.",
+  "steps": [
+    { "name": "Chống tay lên ghế", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đặt tay lên mép ghế chắc chắn, rộng hơn vai một chút.", "Bước chân ra sau cho thân thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn qua mép ghế." },
+    { "name": "Hạ ngực", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Hạ ngực về phía mép ghế trong 2 giây.", "Khuỷu chếch ra sau 45 độ."],
+      "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
+    { "name": "Ngực gần ghế", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng một nhịp khi ngực dưới gần chạm ghế.", "Bụng và mông siết."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống trước ghế." },
+    { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
+      "do": ["Đẩy ghế ra xa tới khi tay thẳng.", "Thân lên một khối."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn qua mép ghế." }
+  ],
+  "closeups": [
+    { "name": "Vị trí tay", "note": "Mép ghế nằm ngang ngực dưới, không phải ngang cổ.", "time": 2.7, "bone": "spine02", "from": [1.68, 0.47, 0.45], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.22, 0.0, 1.46], "offset": [0, 0.08, 0] },
+    { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường dốc.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Ghế trượt", "fix": "Kê ghế sát tường trước khi tập." },
+    { "wrong": "Ngực rơi về phía cổ tay", "fix": "Lùi chân, để ngực dưới chạm mép ghế." },
+    { "wrong": "Hông võng", "fix": "Siết mông suốt động tác." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/incline-push-up/" }
+  ]
+}

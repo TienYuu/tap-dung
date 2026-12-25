@@ -1,0 +1,38 @@
+{
+  "id": "co-goi-treo", "name": "Co gối khi treo xà", "origin": "Hanging knee raise", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 1,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 2.0},
+  "muscles": {"main": ["bung"], "support": ["lien_suon", "dui_truoc", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["back", "shoulder"],
+  "easier": "Tập trên xà kép với hai tay chống, hoặc nằm sàn nâng chân.", "harder": "Duỗi thẳng chân khi nâng.",
+  "steps": [
+    { "name": "Treo vững", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm úp tay, rộng bằng vai, hạ bả vai xuống.", "Chân buông thẳng, người không đung đưa."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Co gối lên", "time": [0.5, 1.7], "still": 1.22, "trails": ["foot.L"],
+      "do": ["Kéo hai gối lên cao hơn hông.", "Ở cuối đường, cuộn xương chậu lên như muốn đưa rốn gần ngực."],
+      "breath": "Thở ra khi co.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ ở trên", "time": [1.7, 2.5], "still": 2.05, "trails": [],
+      "do": ["Dừng một nhịp, bụng siết hết sức.", "Lưng dưới tròn nhẹ, vai vẫn hạ xuống."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn về phía gối." },
+    { "name": "Hạ chậm", "time": [2.4, 4.0], "still": 3.2, "trails": ["foot.L"],
+      "do": ["Hạ chân trong 2 giây, không thả rơi.", "Dừng hẳn khi chân thẳng rồi mới làm lần tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cuộn xương chậu", "note": "Hông cuộn lên trước, không chỉ gập đùi.", "time": 2.0, "bone": "spine02", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.02, 0.12] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn, đùi trước và cẳng tay hỗ trợ.", "time": 2.0, "bone": "spine02", "from": [1.28, 0.17, 1.53], "offset": [0.0, -0.05, 0.1] },
+    { "name": "Vai chủ động", "note": "Vai cách xa tai, tay thẳng.", "time": 2.0, "bone": "spine02", "from": [0.39, 0.13, -1.44], "offset": [0.0, 0.15, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Đung đưa lấy đà", "fix": "Hạ chậm, dừng 1 giây ở dưới." },
+    { "wrong": "Chỉ nhấc đùi, không cuộn hông", "fix": "Đưa gối cao hơn rốn, nghĩ tới việc cuộn xương chậu." },
+    { "wrong": "Mỏi tay trước khi mỏi bụng", "fix": "Tập treo người riêng, hoặc chuyển sang xà kép." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập: hanging knee raise (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/hanging-knee-raise/" },
+    { "name": "Nhóm cơ và cách tập: captains chair knee raise (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/captains-chair-knee-raise/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "nhay-squat", "name": "Squat bật nhảy", "origin": "Jump squat", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.8, "cover": {"time": 1.7},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["bap_chan", "dui_trong"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "pressure", "back"],
+  "easier": "Đứng lên nhanh và nhón gót, không rời đất.", "harder": "Nhảy cao hơn, nghỉ ngắn hơn.",
+  "steps": [
+    { "name": "Đứng", "time": [0.0, 0.8], "still": 0.2, "trails": [],
+      "do": ["Chân rộng bằng vai, tay buông tự nhiên.", "Siết nhẹ bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ngồi lấy đà", "time": [0.4, 1.8], "still": 1.7, "trails": ["root"],
+      "do": ["Ngồi xuống khoảng nửa đường tới ngang đùi, tay đưa ra sau.", "Gót bám sàn, ngực mở."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Bật lên", "time": [1.7, 2.4], "still": 2.35, "trails": ["root"],
+      "do": ["Đạp mạnh cả hai chân, vung tay ra trước.", "Hông, gối và cổ chân duỗi hết."],
+      "breath": "Thở ra mạnh khi bật.", "gaze": "Nhìn thẳng." },
+    { "name": "Tiếp đất êm", "time": [2.3, 3.7], "still": 2.95, "trails": ["root"],
+      "do": ["Chạm đất bằng nửa bàn chân trước rồi tới gót.", "Gập gối và hông để đỡ lực, không gây tiếng động lớn."],
+      "breath": "Hít vào khi tiếp đất.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Tiếp đất", "note": "Gối mềm, cùng hướng mũi chân.", "time": 2.95, "bone": "root", "from": [1.81, 0.18, 1.05], "offset": [0.0, -0.15, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Bắp chân và đùi trong hỗ trợ.", "time": 1.7, "bone": "root", "from": [1.48, 0.18, 1.48], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Bật hết sức", "note": "Hông, gối, cổ chân duỗi thẳng khi rời đất.", "time": 2.35, "bone": "root", "from": [3.79, 0.27, 0.0], "offset": [0.0, 0.0, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Tiếp đất bằng gót cứng", "fix": "Gập gối ngay khi chạm đất." },
+    { "wrong": "Gối chụm vào nhau", "fix": "Nghĩ tới việc đẩy gối ra ngoài." },
+    { "wrong": "Nhảy khi đã mỏi", "fix": "Dừng khi độ cao giảm rõ." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/jump-squat/" }
+  ]
+}

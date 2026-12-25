@@ -1,0 +1,37 @@
+{
+  "id": "keo-qua-dau", "name": "Kéo tạ qua đầu", "origin": "Dumbbell pullover", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "mat"}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.2, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc", "xo"], "support": ["tay_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Dùng tạ nhẹ, chỉ đưa ra sau nửa đường.", "harder": "Hạ trong 4 giây, dừng 2 giây ở điểm xa nhất.",
+  "steps": [
+    { "name": "Nằm, tạ trên ngực", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nằm ngửa, gối gập, hai tay ôm một đầu tạ thẳng trên ngực.", "Khuỷu hơi cong, lưng dưới gần sàn."],
+      "breath": "Thở ra.", "gaze": "Nhìn lên trần." },
+    { "name": "Đưa tạ ra sau đầu", "time": [0.5, 2.5], "still": 1.7, "trails": ["wrist.L"],
+      "do": ["Đưa tạ theo hình vòng cung ra sau đầu.", "Góc khuỷu giữ nguyên, xương sườn không bung lên."],
+      "breath": "Hít vào sâu khi hạ.", "gaze": "Nhìn lên trần." },
+    { "name": "Căng ngực và nách", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng khi tay gần ngang đầu hoặc khi vai thấy căng.", "Giữ bụng siết."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn lên trần." },
+    { "name": "Kéo về", "time": [3.0, 4.7], "still": 3.85, "trails": ["wrist.L"],
+      "do": ["Kéo tạ về trên ngực theo đường cũ.", "Dùng ngực và lưng xô, không gập thêm khuỷu."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Cách ôm tạ", "note": "Hai lòng bàn tay áp vào mặt trong của đầu tạ, ngón cái vòng qua tay nắm.", "time": 0.4, "bone": "wrist.L", "from": [0.68, 0.14, 0.39], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực và lưng xô làm việc chính. Tay sau hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.59, 0.95, 0.43], "offset": [0.0, 0.0, -0.1] },
+    { "name": "Nhìn bên", "note": "Lưng dưới không ưỡn khi tạ ra sau đầu.", "time": 2.7, "bone": "root", "from": [3.79, 0.27, 0.0], "offset": [0.0, 0.15, -0.2] }
+  ],
+  "mistakes": [
+    { "wrong": "Ưỡn lưng", "fix": "Siết bụng, dừng sớm hơn." },
+    { "wrong": "Gập khuỷu nhiều", "fix": "Giữ khuỷu cong nhẹ và cố định." },
+    { "wrong": "Tạ lỏng", "fix": "Kiểm tra đầu tạ chắc chắn trước khi đưa qua mặt." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-pullover/" }
+  ]
+}

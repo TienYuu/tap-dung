@@ -1,0 +1,40 @@
+{
+  "id": "sau-do", "name": "Sâu đo", "origin": "Inchworm", "group": "Tay không", "person": "shorts", "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.85, "height": 1.9, "width": 1.8}, "view": 1.1, "cover": {"time": 5.5},
+  "muscles": {"main": ["bung", "vai"], "support": ["dui_sau", "nguc", "tay_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 8 lần. Nghỉ 1 phút.",
+  "avoid": ["back", "pressure"],
+  "easier": "Gập gối khi cúi, chỉ đi tay nửa đường.", "harder": "Thêm một lần chống đẩy ở thế tấm ván.",
+  "steps": [
+    { "name": "Đứng thẳng", "time": [0.0, 0.9], "still": 0.2, "trails": [],
+      "do": ["Chân rộng bằng hông, siết nhẹ bụng.", "Vai thả lỏng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Cúi chạm sàn", "time": [0.4, 2.3], "still": 2.1, "trails": ["wrist.L"],
+      "do": ["Gập ở hông, đưa hai tay xuống sàn trước chân.", "Gối gập nhẹ nếu đùi sau căng."],
+      "breath": "Thở ra khi cúi.", "gaze": "Nhìn về phía gối." },
+    { "name": "Đi tay ra trước", "time": [2.2, 4.9], "still": 3.8, "trails": ["wrist.L"],
+      "do": ["Bước từng tay ra trước, chân đứng yên.", "Bụng siết để hông không lắc."],
+      "breath": "Thở đều.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Thế tấm ván", "time": [4.8, 6.1], "still": 5.5, "trails": [],
+      "do": ["Dừng khi tay ở dưới vai, thân thẳng.", "Giữ 1 đến 2 giây."],
+      "breath": "Thở ra.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đi tay về và đứng lên", "time": [6.0, 10.0], "still": 7.4, "trails": ["wrist.R"],
+      "do": ["Bước tay về phía chân, đẩy hông lên cao.", "Cuộn lưng đứng thẳng dậy."],
+      "breath": "Hít vào khi đứng.", "gaze": "Nhìn thẳng khi đứng." }
+  ],
+  "closeups": [
+    { "name": "Chân thẳng, hông cao", "note": "Cảm nhận đùi sau căng khi tay ở gần chân.", "time": 2.6, "bone": "root", "from": [3.19, 0.22, 0.0], "offset": [0.0, -0.2, 0.1] },
+    { "name": "Cơ làm việc", "note": "Bụng và vai trước và giữa làm việc chính. Đùi sau, ngực và tay sau hỗ trợ.", "time": 5.5, "bone": "spine02", "from": [1.55, 0.17, 1.09], "offset": [0, 0, -0.05] },
+    { "name": "Thế tấm ván", "note": "Vai trên bàn tay, hông không võng.", "time": 5.5, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông lắc hai bên", "fix": "Bước tay ngắn lại, mở chân rộng hơn." },
+    { "wrong": "Lưng võng ở thế tấm ván", "fix": "Siết mông, dừng tay sớm hơn." },
+    { "wrong": "Đứng dậy quá nhanh", "fix": "Đứng chậm để khỏi chóng mặt." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và lỗi hay gặp (Peloton, tiếng Anh)", "url": "https://www.onepeloton.com/blog/inchworm-exercise" }
+  ]
+}

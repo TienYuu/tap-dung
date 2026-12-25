@@ -1,0 +1,38 @@
+{
+  "id": "dip-xa-kep", "name": "Dip trên xà kép", "origin": "Parallel bar dip", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "equipment": "xa-kep", "level": 2,
+  "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.6, "cover": {"time": 2.6},
+  "muscles": {"main": ["nguc", "tay_sau"], "support": ["vai"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 2 phút.",
+  "caution": "Đau trước vai hoặc xương ức thì hạ ít lại hoặc dừng.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Dùng dây kháng lực, hoặc chống từ thế trên rồi hạ chậm.", "harder": "Đeo thêm tạ, hoặc dừng 2 giây ở dưới.",
+  "steps": [
+    { "name": "Thế chống", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Chống thẳng tay trên hai thanh, ấn vai xuống.", "Siết bụng, chân khép hoặc bắt chéo."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ người", "time": [0.5, 2.4], "still": 1.64, "trails": ["root"],
+      "do": ["Gập khuỷu ra sau, thân hơi nghiêng về trước.", "Hạ trong 2 giây, vai không nhún lên."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống phía trước." },
+    { "name": "Điểm thấp nhất", "time": [2.4, 3.2], "still": 2.6, "trails": [],
+      "do": ["Dừng khi vai ngang khuỷu, hoặc cao hơn nếu vai còn cứng.", "Giữ căng, không thả lỏng để rơi sâu thêm."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống phía trước." },
+    { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
+      "do": ["Ấn hai thanh xuống tới khi khoá thẳng khuỷu.", "Giữ thân nghiêng như lúc hạ."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu hướng ra sau", "note": "Khuỷu cách thân một góc nhỏ, không bè ra.", "time": 2.6, "bone": "lowerarm01.L", "from": [0.61, 0.28, -0.87], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.2, 0.33, 1.43], "offset": [0, 0.08, 0] },
+    { "name": "Độ sâu, nhìn bên", "note": "Cánh tay trên song song với đất là đủ.", "time": 2.6, "bone": "spine02", "from": [2.1, 0.11, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hạ quá sâu", "fix": "Dừng khi cánh tay trên song song với đất." },
+    { "wrong": "Nhún vai", "fix": "Ấn vai xuống trước mỗi lần hạ." },
+    { "wrong": "Rơi nhanh rồi bật lên", "fix": "Đếm 2 giây hạ, dừng, rồi đẩy." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bar-dip/" }
+  ]
+}

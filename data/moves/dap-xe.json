@@ -1,0 +1,37 @@
+{
+  "id": "dap-xe", "name": "Gập bụng đạp xe", "origin": "Bicycle crunch", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.75, "cover": {"time": 0.9},
+  "muscles": {"main": ["lien_suon"], "support": ["bung", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Để bàn chân chạm sàn, chỉ xoay thân.", "harder": "Làm chậm 3 giây mỗi bên.",
+  "steps": [
+    { "name": "Vào thế", "time": [0.0, 0.7], "still": 0.03, "trails": [],
+      "do": ["Nằm ngửa, nhấc vai khỏi sàn, tay cạnh tai.", "Hai gối co ngang hông."],
+      "breath": "Hít vào.", "gaze": "Nhìn về phía gối." },
+    { "name": "Xoay sang một bên", "time": [0.1, 1.1], "still": 0.75, "trails": ["foot.R"],
+      "do": ["Co một gối, xoay vai bên kia về phía gối đó.", "Chân còn lại duỗi thẳng, cách sàn."],
+      "breath": "Thở ra khi xoay.", "gaze": "Mắt theo khuỷu." },
+    { "name": "Siết sườn", "time": [0.6, 1.4], "still": 0.9, "trails": [],
+      "do": ["Dừng một nhịp, bả vai rời sàn.", "Khuỷu mở, không kéo cổ."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn qua gối." },
+    { "name": "Đổi bên", "time": [1.1, 3.0], "still": 2.7, "trails": ["foot.L"],
+      "do": ["Đi qua giữa rồi xoay sang bên kia.", "Nhịp chậm và đều như đạp xe."],
+      "breath": "Hít vào ở giữa, thở ra ở bên.", "gaze": "Mắt theo khuỷu." }
+  ],
+  "closeups": [
+    { "name": "Xoay từ lồng ngực", "note": "Cả vai xoay, không chỉ đưa khuỷu.", "time": 0.9, "bone": "spine02", "from": [0.62, 0.85, 1.33], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Liên sườn làm việc chính. Bụng và đùi trước hỗ trợ.", "time": 0.9, "bone": "spine02", "from": [1.25, 0.76, 1.05], "offset": [0.0, 0.0, 0.1] },
+    { "name": "Nhìn bên", "note": "Một chân co, một chân duỗi cách sàn.", "time": 0.9, "bone": "root", "from": [3.59, 0.25, 0.0], "offset": [0.0, 0.15, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Kéo cổ", "fix": "Tay chạm nhẹ, cằm hơi thu." },
+    { "wrong": "Đạp quá nhanh", "fix": "Dừng 1 nhịp ở mỗi bên." },
+    { "wrong": "Lưng dưới cong lên", "fix": "Duỗi chân cao hơn." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bicycle-crunch/" }
+  ]
+}

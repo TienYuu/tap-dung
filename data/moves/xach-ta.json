@@ -1,0 +1,37 @@
+{
+  "id": "xach-ta", "name": "Xách tạ đi bộ", "origin": "Farmer's walk", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.05},
+  "muscles": {"main": ["cang_tay", "thang"], "support": ["bung", "lien_suon", "mong", "bap_chan"]},
+  "dose": "3 đến 4 lượt, mỗi lượt đi 30 đến 60 giây. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back"],
+  "easier": "Dùng tạ nhẹ, đi quãng ngắn.", "harder": "Chỉ xách một bên để bụng phải giữ thăng bằng.",
+  "steps": [
+    { "name": "Đứng thẳng với tạ", "time": [0.0, 0.8], "still": 0.1, "trails": [],
+      "do": ["Gập gối nhấc tạ lên với lưng thẳng, đứng thẳng người.", "Tạ ở hai bên đùi, vai hạ và hơi khép."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Bước đi", "time": [0.2, 1.4], "still": 0.75, "trails": [],
+      "do": ["Bước ngắn và đều, gót chạm đất trước.", "Tạ không đung đưa."],
+      "breath": "Thở đều theo bước.", "gaze": "Nhìn thẳng phía trước." },
+    { "name": "Giữ thân cao", "time": [1.3, 2.5], "still": 2.05, "trails": [],
+      "do": ["Tưởng tượng có sợi dây kéo đỉnh đầu lên.", "Bụng siết, hông không lắc."],
+      "breath": "Không nín hơi.", "gaze": "Cằm hơi thu." },
+    { "name": "Đặt tạ xuống", "time": [1.4, 2.5], "still": 2.45, "trails": [],
+      "do": ["Dừng hẳn, gập gối và đẩy hông ra sau để đặt tạ.", "Lưng thẳng, không cúi gập."],
+      "breath": "Thở ra.", "gaze": "Nhìn chỗ đặt tạ." }
+  ],
+  "closeups": [
+    { "name": "Nắm chặt giữa tạ", "note": "Tay nắm ở giữa, tạ không chúc đầu.", "time": 0.75, "bone": "wrist.L", "from": [0.69, 0.0, 0.4], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Cẳng tay và cơ thang làm việc chính. Bụng, liên sườn, mông và bắp chân hỗ trợ.", "time": 2.05, "bone": "spine02", "from": [1.2, 0.11, 1.72], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nhìn bên", "note": "Tai, vai, hông trên một đường thẳng đứng.", "time": 2.05, "bone": "root", "from": [3.59, 0.25, 0.0], "offset": [0.0, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Vai bị kéo xuống trước", "fix": "Khép nhẹ bả vai, giữ ngực mở." },
+    { "wrong": "Nghiêng người", "fix": "Giảm tạ, bước ngắn lại." },
+    { "wrong": "Nín thở", "fix": "Thở đều sau mỗi hai bước." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/farmers-walk/" }
+  ]
+}

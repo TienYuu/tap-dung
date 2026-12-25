@@ -1,0 +1,37 @@
+{
+  "id": "chong-day", "name": "Chống đẩy", "origin": "Push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp dừng khi còn sức làm thêm 2 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Chống đẩy quỳ gối, hoặc chống tay lên ghế.", "harder": "Kê chân lên ghế, hoặc hạ trong 4 giây.",
+  "steps": [
+    { "name": "Thế tấm ván", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Bàn tay đặt dưới vai, rộng hơn vai một chút, ngón tay xoè.", "Thân thẳng từ đầu tới gót, siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, hơi ra trước." },
+    { "name": "Hạ ngực", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Gập khuỷu, hạ cả thân cùng lúc trong 2 giây.", "Khuỷu chếch ra sau khoảng 45 độ so với thân."],
+      "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Ngực gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng khi ngực cách sàn vài centimet.", "Hông không võng, bụng vẫn siết."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
+      "do": ["Đẩy sàn ra xa cho tới khi tay thẳng.", "Cuối đường ép hai bả vai mở ra."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Góc khuỷu", "note": "Nhìn từ trên, khuỷu và thân tạo hình mũi tên, không phải chữ T.", "time": 2.7, "bone": "spine02", "from": [0.12, 1.97, 0.71], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.52, 0.3, 0.81], "offset": [0, 0, -0.05] },
+    { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông võng", "fix": "Siết mông, chuyển sang quỳ gối nếu mỏi." },
+    { "wrong": "Khuỷu bè ngang vai", "fix": "Đưa khuỷu về gần sườn, khoảng 45 độ." },
+    { "wrong": "Chỉ cúi đầu xuống", "fix": "Ngực phải chạm trước, cằm hơi thu." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/push-up/" }
+  ]
+}

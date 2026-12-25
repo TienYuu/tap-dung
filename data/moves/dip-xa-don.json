@@ -1,0 +1,37 @@
+{
+  "id": "dip-xa-don", "name": "Dip trên xà đơn", "origin": "Straight bar dip", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar", "y": 1.15, "length": 1.5, "posts": true}],
+  "equipment": "xa-don", "level": 2,
+  "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.8, "cover": {"time": 2.6},
+  "muscles": {"main": ["nguc", "tay_sau"], "support": ["vai"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần. Nghỉ 2 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Dùng dây kháng lực, hoặc chỉ hạ nửa đường.", "harder": "Hạ chậm 4 giây, dừng khi ngực chạm xà.",
+  "steps": [
+    { "name": "Chống trên xà", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm úp tay, rộng hơn vai một chút, tay thẳng.", "Xà tì trước hông, người hơi nghiêng ra trước."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ người", "time": [0.5, 2.4], "still": 1.64, "trails": ["root"],
+      "do": ["Gập khuỷu, đưa ngực tới xà, chân đưa ra trước để giữ thăng bằng.", "Khuỷu hướng ra sau, không bè ra."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống phía trước." },
+    { "name": "Ngực gần chạm xà", "time": [2.4, 3.2], "still": 2.6, "trails": [],
+      "do": ["Dừng khi ngực dưới gần chạm xà.", "Bả vai vẫn ép xuống, người căng."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống phía trước." },
+    { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
+      "do": ["Ấn xà xuống cho tới khi tay thẳng.", "Giữ người sát xà."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cổ tay trên xà", "note": "Cổ tay nằm trên xà, không trượt ra sau.", "time": 0.6, "bone": "wrist.L", "from": [0.35, 0.05, 0.51], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.32, 0.33, 1.32], "offset": [0, 0.08, 0] },
+    { "name": "Điểm thấp nhất, nhìn bên", "note": "Khuỷu chỉ ra sau, thân nghiêng, chân đưa ra trước.", "time": 2.6, "bone": "spine02", "from": [2.3, 0.12, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Xà cách xa người", "fix": "Giữ xà trượt sát áo khi lên và xuống." },
+    { "wrong": "Khuỷu bè ra hai bên", "fix": "Nghĩ tới việc đẩy khuỷu về phía sau." },
+    { "wrong": "Vai nhún lên", "fix": "Ấn xà xuống để cổ dài ra trước khi hạ." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bar-dip/" }
+  ]
+}

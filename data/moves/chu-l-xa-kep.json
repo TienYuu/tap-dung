@@ -1,0 +1,37 @@
+{
+  "id": "chu-l-xa-kep", "name": "Giữ chữ L trên xà kép", "origin": "L-sit", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "equipment": "xa-kep", "level": 3,
+  "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.95, "cover": {"time": 4.0},
+  "muscles": {"main": ["bung", "dui_truoc"], "support": ["tay_sau", "lien_suon", "nguc"]},
+  "dose": "4 đến 5 lần, mỗi lần 5 đến 20 giây. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "back", "elbow"],
+  "easier": "Gập gối, hoặc chỉ duỗi một chân.", "harder": "Nâng chân cao hơn ngang hông, hoặc tập trên sàn.",
+  "steps": [
+    { "name": "Thế chống", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Chống thẳng tay, ấn vai xuống, siết bụng.", "Khép hai chân, duỗi mũi chân."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Nâng chân", "time": [0.5, 2.4], "still": 1.64, "trails": ["foot.L"],
+      "do": ["Nâng hai chân thẳng ra trước tới khi song song với đất.", "Gối khoá, lưng giữ thẳng."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ chữ L", "time": [2.4, 6.0], "still": 4.2, "trails": [],
+      "do": ["Ấn thanh xuống, siết đùi trước và bụng.", "Hông ở ngay dưới vai hoặc hơi lùi ra sau."],
+      "breath": "Thở ngắn và đều.", "gaze": "Nhìn mũi chân." },
+    { "name": "Hạ chậm", "time": [6.0, 8.0], "still": 7.0, "trails": ["foot.L"],
+      "do": ["Hạ chân từ từ về thẳng.", "Nghỉ khi chân bắt đầu rơi, không cố giữ sai tư thế."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Chân thẳng", "note": "Gối khoá, mũi chân duỗi.", "time": 4.0, "bone": "lowerleg01.L", "from": [1.21, 0.26, 0.85], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Tay sau, liên sườn và ngực hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.67, 0.31, 1.4], "offset": [0.0, -0.1, 0.15] },
+    { "name": "Nhìn bên", "note": "Thân thẳng đứng, chân ngang, tạo chữ L.", "time": 4.0, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.0, 0.3] }
+  ],
+  "mistakes": [
+    { "wrong": "Cong gối", "fix": "Giãn đùi sau, hoặc duỗi từng chân một." },
+    { "wrong": "Lưng gù, vai nhô", "fix": "Ấn vai xuống, mở ngực, giữ ít giây hơn." },
+    { "wrong": "Nín thở", "fix": "Thở ngắn, đều qua mũi." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/l-sit/" }
+  ]
+}

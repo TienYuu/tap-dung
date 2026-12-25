@@ -1,5 +1,6 @@
 {
-  "id": "dip-vong", "name": "Dip trên rings", "origin": "Ring dip", "group": "Rings (vòng treo)", "person": "shorts", "props": "rings",
+  "id": "dip-vong", "name": "Dip trên rings", "origin": "Ring dip", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 3, "avoid": ["shoulder", "elbow"],
   "frame": { "y": 1.2, "height": 2.35, "width": 1.35 }, "view": 0.55, "cover": {"time": 3.9},
   "muscles": { "main": ["nguc", "tay_sau"], "support": ["vai"] },
   "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 đến 3 phút.",

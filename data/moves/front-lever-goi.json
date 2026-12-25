@@ -1,0 +1,38 @@
+{
+  "id": "front-lever-goi", "name": "Front lever co gối", "origin": "Tuck front lever", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 3,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 4.0},
+  "muscles": {"main": ["xo", "bung"], "support": ["vai_sau", "thang", "cang_tay"]},
+  "dose": "4 đến 5 lần, mỗi lần giữ 5 đến 15 giây. Nghỉ 2 phút.",
+  "caution": "Tay phải thẳng suốt động tác. Khuỷu đau thì dừng lại.",
+  "avoid": ["shoulder", "elbow", "back"],
+  "easier": "Co gối sát ngực hơn, hoặc chỉ nâng tới nửa đường.", "harder": "Mở hông cho đùi vuông góc với thân, sau đó duỗi một chân.",
+  "steps": [
+    { "name": "Treo chủ động", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm úp tay, rộng bằng vai, tay thẳng.", "Hạ và khép bả vai, siết bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Co gối và ngả người", "time": [0.5, 3.0], "still": 2.0, "trails": ["root"],
+      "do": ["Co hai gối về ngực, đồng thời ép xà xuống bằng tay thẳng.", "Lưng ngả dần ra sau, hông nâng lên."],
+      "breath": "Thở ra.", "gaze": "Mắt nhìn lên xà." },
+    { "name": "Giữ lưng song song đất", "time": [3.0, 5.4], "still": 4.2, "trails": [],
+      "do": ["Lưng song song với mặt đất, hông ngang vai.", "Khuỷu khoá thẳng, bả vai ép xuống."],
+      "breath": "Thở ngắn và đều, không nín hơi.", "gaze": "Nhìn lên trần." },
+    { "name": "Hạ chậm", "time": [5.4, 7.8], "still": 6.6, "trails": ["root"],
+      "do": ["Từ từ đưa hông xuống, giữ tay thẳng.", "Về thế treo chủ động rồi mới nghỉ."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Tay thẳng", "note": "Khuỷu khoá, lực đến từ lưng xô ép xà xuống.", "time": 4.0, "bone": "lowerarm01.L", "from": [0.95, 0.1, 0.55], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Vai sau, cơ thang và cẳng tay hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [0.98, -0.35, -1.71], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Nhìn bên", "note": "Vai và hông cùng độ cao, gối gập sát.", "time": 4.0, "bone": "spine02", "from": [2.5, 0.13, 0.0], "offset": [0.0, 0.12, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông thấp hơn vai", "fix": "Co gối chặt hơn để nhẹ bớt, giữ ít giây hơn." },
+    { "wrong": "Gập khuỷu", "fix": "Gập khuỷu là đang kéo xà, hãy khoá thẳng tay." },
+    { "wrong": "Vai nhô lên tai", "fix": "Ép xà xuống như muốn đưa xà về phía hông." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Front lever từng bậc (Nishaana, tiếng Anh)", "url": "https://nishaana.com/blog/front-lever-progression/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ngoi-tua-tuong", "name": "Ngồi tựa tường", "origin": "Wall sit", "group": "Tay không", "person": "shorts", "props": [{"type": "wall", "z": -0.25}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.7, "cover": {"time": 4.5},
+  "muscles": {"main": ["dui_truoc"], "support": ["mong", "bap_chan", "bung"]},
+  "dose": "3 lần, mỗi lần 20 đến 60 giây. Nghỉ 1 phút.",
+  "avoid": ["knee"],
+  "easier": "Ngồi cao hơn, đùi chếch 45 độ.", "harder": "Nhấc một chân, hoặc đặt tạ lên đùi.",
+  "steps": [
+    { "name": "Tựa lưng vào tường", "time": [0, 0.8], "still": 0.3, "trails": [],
+      "do": ["Lưng và đầu áp tường, chân bước ra trước khoảng hai bàn chân.", "Chân rộng bằng hông."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Trượt xuống", "time": [0.6, 2.4], "still": 1.68, "trails": [],
+      "do": ["Trượt lưng xuống tường tới khi đùi song song với sàn.", "Gối ở ngay trên cổ chân."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ yên", "time": [2.4, 6.4], "still": 4.4, "trails": [],
+      "do": ["Gối gập 90 độ, sức nặng ở cả bàn chân.", "Lưng dưới áp tường, tay không chống lên đùi."],
+      "breath": "Thở đều, không nín hơi.", "gaze": "Nhìn thẳng." },
+    { "name": "Đứng lên", "time": [6.4, 8.0], "still": 7.2, "trails": [],
+      "do": ["Đạp gót, trượt lưng lên tường.", "Đứng thẳng rồi mới bước ra."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gối trên cổ chân", "note": "Ống chân thẳng đứng, gối không vượt mũi chân.", "time": 4.5, "bone": "lowerleg01.L", "from": [1.19, 0.1, 0.1], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước làm việc chính. Mông, bắp chân và bụng hỗ trợ.", "time": 4.5, "bone": "root", "from": [1.47, 0.29, 1.47], "offset": [0.0, -0.05, 0.1] },
+    { "name": "Nhìn bên", "note": "Lưng phẳng trên tường, đùi song song với sàn.", "time": 4.5, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, 0.1, 0.15] }
+  ],
+  "mistakes": [
+    { "wrong": "Gối vượt mũi chân", "fix": "Bước chân ra xa tường hơn." },
+    { "wrong": "Chống tay lên đùi", "fix": "Đưa tay ra trước hoặc buông hai bên." },
+    { "wrong": "Nín thở", "fix": "Đếm 10 nhịp thở thay vì đếm giây." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và lỗi hay gặp (Gold’s Gym, tiếng Anh)", "url": "https://www.goldsgym.com/blog/how-to-do-a-perfect-wall-sit/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "plank", "name": "Plank khuỷu tay", "origin": "Plank", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.1, "cover": {"time": 4.0},
+  "muscles": {"main": ["bung"], "support": ["lien_suon", "mong", "vai"]},
+  "dose": "3 lần, mỗi lần 20 đến 60 giây. Nghỉ 1 phút.",
+  "avoid": ["back", "shoulder"],
+  "easier": "Chống hai gối xuống sàn.", "harder": "Đưa khuỷu ra trước vai, hoặc nhấc một chân.",
+  "steps": [
+    { "name": "Đặt khuỷu dưới vai", "time": [0.0, 1.0], "still": 0.4, "trails": [],
+      "do": ["Cẳng tay đặt song song trên sàn, khuỷu ngay dưới vai.", "Hai gối chạm sàn để vào thế."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Duỗi chân, nhấc hông", "time": [0.8, 2.2], "still": 1.8, "trails": ["root"],
+      "do": ["Duỗi từng chân ra sau, chống bằng mũi chân.", "Nâng hông ngang vai."],
+      "breath": "Thở ra.", "gaze": "Nhìn xuống giữa hai tay." },
+    { "name": "Siết toàn thân", "time": [2.2, 5.8], "still": 4.0, "trails": [],
+      "do": ["Siết mông, cuộn nhẹ xương chậu, kéo khuỷu về phía mũi chân.", "Đẩy sàn ra xa để lưng trên không lõm."],
+      "breath": "Thở ngắn, đều qua mũi.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Hạ gối", "time": [6.8, 8.4], "still": 7.8, "trails": ["root"],
+      "do": ["Hạ hai gối xuống trước, rồi hạ thân.", "Dừng khi lưng dưới bắt đầu võng."],
+      "breath": "Thở ra.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu dưới vai", "note": "Cánh tay trên thẳng đứng, cẳng tay song song.", "time": 4.0, "bone": "lowerarm01.L", "from": [0.93, 0.23, 0.54], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn, mông và vai trước và giữa hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.56, 0.0, 0.9], "offset": [0.0, 0.0, -0.15] },
+    { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 4.0, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Lưng dưới võng", "fix": "Siết mông, chống gối nếu mỏi." },
+    { "wrong": "Hông quá cao", "fix": "Hạ hông cho ngang vai." },
+    { "wrong": "Nín thở", "fix": "Đếm nhịp thở thay vì đếm giây." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/plank/" }
+  ]
+}

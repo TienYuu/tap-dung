@@ -1,0 +1,40 @@
+{
+  "id": "thruster", "name": "Squat đẩy tạ qua đầu", "origin": "Dumbbell thruster", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 3,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.5, "cover": {"time": 4.4},
+  "muscles": {"main": ["dui_truoc", "mong", "vai"], "support": ["tay_sau", "bung", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần. Nghỉ 2 phút.",
+  "avoid": ["knee", "shoulder", "back", "pressure"],
+  "easier": "Tách thành squat rồi đẩy vai, nghỉ một nhịp ở giữa.", "harder": "Tăng số lần, nghỉ ngắn hơn.",
+  "steps": [
+    { "name": "Tạ trên vai", "time": [0.0, 0.8], "still": 0.2, "trails": [],
+      "do": ["Đặt tạ ở hai bên vai, chân rộng bằng vai.", "Khuỷu ở dưới tạ, siết bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Squat", "time": [0.4, 2.5], "still": 2.3, "trails": ["root"],
+      "do": ["Ngồi xuống cho tới khi đùi song song với sàn.", "Ngực mở, gót bám sàn."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Bật đứng và đẩy", "time": [2.4, 4.3], "still": 3.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đạp mạnh chân để đứng lên, dùng đà đó đẩy tạ qua đầu.", "Chân thẳng rồi tay mới đẩy hết."],
+      "breath": "Thở ra mạnh.", "gaze": "Nhìn thẳng." },
+    { "name": "Khoá trên đầu", "time": [4.1, 4.9], "still": 4.45, "trails": [],
+      "do": ["Tay thẳng, tạ ở ngay trên vai.", "Siết mông, không ưỡn lưng."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ về vai", "time": [4.7, 6.0], "still": 5.3, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ tạ về vai có kiểm soát, gối mềm để đỡ lực.", "Vào lần squat tiếp theo."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Tạ trên vai", "note": "Một đầu tạ tựa nhẹ lên vai, khuỷu hơi ra trước.", "time": 0.2, "bone": "lowerarm01.L", "from": [1.06, 0.13, 1.06], "offset": [0.0, 0.15, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước, mông và vai trước và giữa làm việc chính. Tay sau, bụng và bắp chân hỗ trợ.", "time": 2.3, "bone": "root", "from": [1.69, 0.21, 1.69], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Khoá trên đầu", "note": "Tạ, vai, hông và cổ chân thẳng hàng.", "time": 4.45, "bone": "root", "from": [3.79, 0.27, 0.0], "offset": [0.0, 0.2, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Đẩy tay trước khi chân thẳng", "fix": "Chân làm trước, tay nối tiếp." },
+    { "wrong": "Ưỡn lưng khi đẩy", "fix": "Siết bụng và mông, giảm tạ." },
+    { "wrong": "Gót nhấc lên khi squat", "fix": "Ngồi chậm hơn, giữ cả bàn chân bám sàn." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/kettlebell-thrusters/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cheo-ta", "name": "Kéo tạ cúi người", "origin": "Bent-over dumbbell row", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.1},
+  "muscles": {"main": ["xo", "thang", "vai_sau"], "support": ["tay_truoc", "lung_duoi", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back"],
+  "easier": "Tập từng tay, tay kia chống lên ghế.", "harder": "Dừng 2 giây ở trên.",
+  "steps": [
+    { "name": "Gập hông", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng rộng bằng hông, đẩy mông ra sau, thân nghiêng khoảng 45 độ hoặc thấp hơn.", "Lưng thẳng, gối hơi gập, tạ buông dưới vai."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cách mũi chân 1 mét." },
+    { "name": "Kéo khuỷu lên", "time": [0.5, 1.8], "still": 1.28, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Kéo tạ về phía hông, khuỷu sát sườn.", "Khép hai bả vai khi tạ lên."],
+      "breath": "Thở ra khi kéo.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Siết lưng", "time": [1.8, 2.6], "still": 2.1, "trails": [],
+      "do": ["Dừng một nhịp, tạ ở cạnh bụng dưới.", "Thân không nhấc lên theo tạ."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ chậm", "time": [2.4, 4.3], "still": 3.35, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Duỗi tay trong 2 giây.", "Để bả vai mở ra ở cuối đường, lưng vẫn thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Lưng thẳng", "note": "Từ đầu tới xương cụt là một đường.", "time": 2.1, "bone": "spine02", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] },
+    { "name": "Cơ làm việc", "note": "Lưng xô, cơ thang và vai sau làm việc chính. Tay trước, lưng dưới và cẳng tay hỗ trợ.", "time": 2.1, "bone": "spine02", "from": [1.33, 1.29, -0.77], "offset": [0, 0, -0.1] },
+    { "name": "Khuỷu sát sườn", "note": "Tạ đi về phía hông, không kéo lên ngực.", "time": 2.1, "bone": "lowerarm01.L", "from": [1.02, 0.21, 0.59], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Gù lưng", "fix": "Gập từ hông, giảm tạ, gập gối thêm." },
+    { "wrong": "Nhấc thân lên lấy đà", "fix": "Giữ thân đứng yên, kéo bằng lưng." },
+    { "wrong": "Kéo tạ về phía ngực", "fix": "Nghĩ tới việc đưa khuỷu về túi quần sau." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-row/" }
+  ]
+}

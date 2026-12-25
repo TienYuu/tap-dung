@@ -1,0 +1,37 @@
+{
+  "id": "chong-day-rong", "name": "Chống đẩy tay rộng", "origin": "Wide push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc"], "support": ["vai", "tay_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Quỳ gối.", "harder": "Kê chân lên ghế.",
+  "steps": [
+    { "name": "Đặt tay rộng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Tay rộng hơn vai khoảng một bàn tay mỗi bên, mũi tay hơi xoay ra.", "Thân thẳng, siết bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ ngực", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Hạ ngực trong 2 giây, khuỷu mở ra hai bên nhưng thấp hơn vai.", "Bả vai khép dần."],
+      "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
+    { "name": "Ngực gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng khi cẳng tay thẳng đứng nhìn từ trước.", "Hông không võng."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
+      "do": ["Ép hai tay vào nhau như muốn gập tấm thảm lại.", "Đẩy tới khi tay thẳng."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Khoảng cách tay", "note": "Ở điểm thấp nhất, cẳng tay thẳng đứng.", "time": 2.7, "bone": "spine02", "from": [0.0, 0.44, 2.05], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực làm việc chính. Vai trước và giữa, tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.3, 0.15, 1.09], "offset": [0, 0, -0.05] },
+    { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Tay quá rộng", "fix": "Thu lại cho tới khi cẳng tay thẳng đứng ở đáy." },
+    { "wrong": "Đau trước vai", "fix": "Thu hẹp tay, hạ nông hơn." },
+    { "wrong": "Hông võng", "fix": "Siết mông, giảm số lần." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/push-up/" }
+  ]
+}

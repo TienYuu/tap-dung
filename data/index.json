@@ -5,6 +5,21 @@
     { "id": "ngu-cam-hi", "name": "Ngũ cầm hí", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
       "moves": ["ho-cu", "ho-vo-moi", "loc-de", "loc-ban", "gau-van", "gau-lac", "vuon-nhac", "vuon-hai-qua", "chim-vuon", "chim-bay"] },
     { "id": "thai-cuc-quyen", "name": "Thái cực quyền", "note": "Bài 24 thức giản hoá. Học từng thức rồi mới nối lại.", "moves": ["don-tien"] },
-    { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.", "moves": ["keo-xa", "dip-vong"] }
+    { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
+      "moves": [
+        "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",
+        "nang-chan-treo", "dip-xa-don", "keo-rong", "keo-chu-l", "keo-cung-thu", "cham-xa", "front-lever-goi",
+        "chong-xa-kep", "co-goi-xa-kep", "dip-xa-kep", "chu-l-xa-kep",
+        "cheo-vong", "keo-mat-vong", "chong-vong", "keo-vong", "cuon-vong", "chu-y-vong", "chong-day-vong", "lan-vong",
+        "duoi-tay-vong", "squat-vong", "ep-nguc-vong", "dip-vong",
+        "cuon-ta", "cuon-bua", "nang-ngang", "cheo-mot-tay", "vai-sau-ta", "nhun-vai-ta", "goblet", "ep-ta-san",
+        "duoi-tay-nam", "tay-sau-dau", "xach-ta", "cuon-co-tay", "nghieng-suon", "day-vai", "cheo-ta", "rdl-ta",
+        "lunge-ta", "keo-qua-dau", "xoay-nga", "vung-ta", "rdl-mot-chan", "bulgarian-ta", "cheo-plank", "thruster",
+        "chong-day", "chong-day-goi", "chong-day-doc", "chong-day-rong", "dip-ghe", "plank", "plank-nghieng", "bo-lat",
+        "gap-bung", "nang-chan-nam", "leo-nui", "sieu-nhan", "chim-cho", "squat", "lunge", "cau-mong",
+        "buoc-len-ghe", "nhon-got-dung", "ngoi-tua-tuong", "sau-do", "chong-day-chan-cao", "chong-day-kim-cuong", "chong-day-pike", "nam-rong",
+        "dap-xe", "squat-ben", "cau-mong-mot-chan", "nhay-squat", "burpee", "chong-day-lech", "gap-chu-v", "squat-mot-chan",
+        "tu-the-qua", "trong-chuoi"
+      ] }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "id": "lunge", "name": "Bước lùi khuỵu gối", "origin": "Reverse lunge", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.2},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Vịn tay vào tường, hạ nông hơn.", "harder": "Cầm tạ, hoặc dừng 3 giây ở dưới.",
+  "steps": [
+    { "name": "Đứng thẳng", "time": [0.1, 0.9], "still": 0.3, "trails": [],
+      "do": ["Chân rộng bằng hông, tay chống hông.", "Siết bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Bước lùi", "time": [0.4, 2.0], "still": 1.5, "trails": ["root"],
+      "do": ["Bước một chân lùi ra sau một bước dài.", "Hạ thẳng người xuống, không đổ ra trước."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Hai gối vuông góc", "time": [1.7, 2.6], "still": 2.2, "trails": [],
+      "do": ["Gối sau cách sàn vài centimet, gót trước bám sàn.", "Thân thẳng."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Đạp về đứng", "time": [2.5, 4.0], "still": 3.3, "trails": ["root"],
+      "do": ["Đạp gót trước, đưa chân sau về cạnh chân kia.", "Không nhún bằng chân sau."],
+      "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng." },
+    { "name": "Đổi chân", "time": [4.0, 8.0], "still": 6.2, "trails": ["root"],
+      "do": ["Làm như vậy với chân còn lại.", "Hai bên bằng số lần."],
+      "breath": "Hít vào khi xuống, thở ra khi lên.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gối trước", "note": "Ống chân gần thẳng đứng, gối cùng hướng mũi chân.", "time": 2.2, "bone": "lowerleg01.L", "from": [1.28, 0.11, 0.22], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong và đùi sau hỗ trợ.", "time": 2.2, "bone": "root", "from": [1.55, 0.19, 1.55], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Nhìn bên", "note": "Hai gối gập khoảng 90 độ.", "time": 2.2, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, 0.1, -0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Bước quá ngắn", "fix": "Bước lùi dài hơn." },
+    { "wrong": "Đi trên một đường thẳng", "fix": "Giữ chân rộng bằng hông để khỏi ngã." },
+    { "wrong": "Gối sau đập xuống sàn", "fix": "Hạ chậm, dừng trước khi chạm." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/reverse-body-weight-lunges/" }
+  ]
+}

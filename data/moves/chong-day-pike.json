@@ -1,0 +1,38 @@
+{
+  "id": "chong-day-pike", "name": "Chống đẩy chữ V ngược", "origin": "Pike push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.45, "height": 1.35, "width": 1.6}, "view": 1.1, "cover": {"time": 2.7},
+  "muscles": {"main": ["vai"], "support": ["tay_sau", "nguc", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "pressure"],
+  "easier": "Gập gối, hoặc chống tay lên ghế.", "harder": "Kê chân lên ghế cho thân dốc hơn.",
+  "steps": [
+    { "name": "Chữ V ngược", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Từ thế tấm ván, bước chân về phía tay, đẩy hông lên cao.", "Tay và lưng thành một đường thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn về phía bàn chân." },
+    { "name": "Hạ đầu", "time": [0.5, 2.5], "still": 1.7, "trails": ["head"],
+      "do": ["Gập khuỷu, đưa đỉnh đầu xuống phía trước hai bàn tay.", "Khuỷu chếch ra sau 45 độ, hông vẫn cao."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn về phía bàn chân." },
+    { "name": "Đầu gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng khi đỉnh đầu gần chạm sàn.", "Đầu và hai tay tạo hình tam giác."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn giữa hai tay và chân." },
+    { "name": "Đẩy lên", "time": [3.0, 4.5], "still": 3.75, "trails": ["head"],
+      "do": ["Đẩy sàn ra xa theo đường cũ.", "Kết thúc với tai nằm giữa hai cánh tay."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn về phía bàn chân." }
+  ],
+  "closeups": [
+    { "name": "Tam giác đầu và tay", "note": "Đầu đi ra trước hai bàn tay, không xuống giữa hai tay.", "time": 2.7, "bone": "spine02", "from": [1.8, 0.09, 0.0], "offset": [0.0, -0.1, 0.1] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Tay sau, ngực và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.51, 0.47, -0.87], "offset": [0, 0, -0.05] },
+    { "name": "Hông cao", "note": "Hông là điểm cao nhất, lưng thẳng.", "time": 0.4, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, -0.1, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Biến thành chống đẩy thường", "fix": "Bước chân gần tay hơn, đẩy hông lên." },
+    { "wrong": "Khuỷu bè ngang", "fix": "Giữ khuỷu chếch ra sau." },
+    { "wrong": "Va đầu xuống sàn", "fix": "Hạ chậm, lót thảm mềm." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (NASM, tiếng Anh)", "url": "https://www.nasm.org/resource-center/exercise-library/pike-push-up" },
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/handstand-push-up/" }
+  ]
+}

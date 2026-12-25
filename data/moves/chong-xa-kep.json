@@ -1,0 +1,38 @@
+{
+  "id": "chong-xa-kep", "name": "Giữ thế chống trên xà kép", "origin": "Parallel bar support hold", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "equipment": "xa-kep", "level": 1,
+  "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.6, "cover": {"time": 4.0},
+  "muscles": {"main": ["tay_sau", "nguc"], "support": ["vai", "xo", "bung"]},
+  "dose": "3 lần, mỗi lần 15 đến 40 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Để mũi chân chạm nhẹ ghế.", "harder": "Nâng hai gối, hoặc chuyển sang chống trên rings.",
+  "steps": [
+    { "name": "Lên thế chống", "time": [0, 1.0], "still": 0.5, "trails": [],
+      "do": ["Đứng giữa hai thanh, nắm chắc rồi bật nhẹ lên.", "Duỗi thẳng khuỷu, thân ở giữa hai tay."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ấn vai xuống", "time": [1.0, 2.0], "still": 1.6, "trails": [],
+      "do": ["Ấn hai thanh xuống để cổ dài ra.", "Bả vai hạ thấp, ngực mở."],
+      "breath": "Thở ra.", "gaze": "Cằm hơi thu." },
+    { "name": "Giữ yên", "time": [2.0, 6.0], "still": 4.0, "trails": [],
+      "do": ["Khoá khuỷu, siết bụng và mông, chân khép.", "Giữ người thẳng, không lắc ra trước hay sau."],
+      "breath": "Thở đều.", "gaze": "Nhìn thẳng một điểm." },
+    { "name": "Xuống", "time": [6.0, 7.0], "still": 6.5, "trails": [],
+      "do": ["Thả lỏng vai từ từ.", "Gập gối, đặt chân xuống ghế hoặc đất nhẹ nhàng."],
+      "breath": "Hít vào.", "gaze": "Nhìn chỗ đặt chân." }
+  ],
+  "closeups": [
+    { "name": "Cổ tay thẳng", "note": "Thanh nằm giữa lòng bàn tay, cổ tay thẳng hàng với cẳng tay.", "time": 4.0, "bone": "wrist.L", "from": [0.52, 0.05, 0.3], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Tay sau và ngực làm việc chính. Vai trước và giữa, lưng xô và bụng hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.09, 0.17, 1.55], "offset": [0, 0.08, 0] },
+    { "name": "Vai ép xuống", "note": "Tai cách xa vai, khuỷu khoá.", "time": 4.0, "bone": "spine02", "from": [1.38, 0.08, 0.8], "offset": [0.0, 0.15, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Vai nhô lên tai", "fix": "Ấn mạnh hai thanh xuống đất." },
+    { "wrong": "Khuỷu hơi gập", "fix": "Khoá thẳng khuỷu, giảm thời gian nếu run." },
+    { "wrong": "Người đổ ra trước", "fix": "Siết mông, đưa hông về giữa hai tay." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bar-dip/" },
+    { "name": "Thế chống và dip trên vòng (CrossFit, tiếng Anh)", "url": "https://www.crossfit.com/essentials/crossfit-ring-training-part-2" }
+  ]
+}

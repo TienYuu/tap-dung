@@ -1,0 +1,37 @@
+{
+  "id": "plank-nghieng", "name": "Plank nghiêng", "origin": "Side plank", "group": "Tay không", "person": "shorts", "props": [{"type": "mat", "size": [1.9, 0.72]}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.5, "height": 1.5, "width": 2.15}, "view": 0.25, "cover": {"time": 4.0},
+  "muscles": {"main": ["lien_suon"], "support": ["bung", "vai", "mong"]},
+  "dose": "3 lần mỗi bên, mỗi lần 15 đến 45 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "back"],
+  "easier": "Gập gối, chống bằng gối dưới.", "harder": "Nâng chân trên lên khỏi chân dưới.",
+  "steps": [
+    { "name": "Nằm nghiêng", "time": [0, 0.8], "still": 0.35, "trails": [],
+      "do": ["Khuỷu đặt ngay dưới vai, cẳng tay vuông góc với thân.", "Hai chân duỗi, xếp chồng lên nhau hoặc chân trên đặt trước."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Nâng hông", "time": [0.7, 2.0], "still": 1.48, "trails": [],
+      "do": ["Đẩy sàn ra xa, nâng hông cho tới khi thân thẳng.", "Tay trên đưa lên trần hoặc chống hông."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Giữ thẳng", "time": [2.0, 6.0], "still": 4.0, "trails": [],
+      "do": ["Siết sườn phía dưới, mông siết, hông đẩy ra trước.", "Vai không sụp về phía tai."],
+      "breath": "Thở đều.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Hạ chậm", "time": [6.0, 7.2], "still": 6.6, "trails": [],
+      "do": ["Hạ hông xuống chạm nhẹ sàn.", "Đổi bên, giữ cùng thời gian."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu dưới vai", "note": "Cánh tay trên thẳng đứng, vai cách xa tai.", "time": 4.0, "bone": "lowerarm01.L", "from": [0.4, 0.21, 1.11], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Liên sườn làm việc chính. Bụng, vai trước và giữa và mông hỗ trợ.", "time": 4.0, "bone": "root", "from": [0.57, 0.19, 2.12], "offset": [0.15, 0.05, 0.0] },
+    { "name": "Nhìn từ trước", "note": "Đầu, hông và chân trên một đường thẳng.", "time": 4.0, "bone": "root", "from": [0.0, 0.24, 3.39], "offset": [0.0, 0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông rơi xuống", "fix": "Nâng hông cao hơn, rút ngắn thời gian." },
+    { "wrong": "Người đổ ra trước", "fix": "Xếp vai trên thẳng trên vai dưới." },
+    { "wrong": "Vai đau", "fix": "Chống gối, hoặc dùng cả bàn tay thay cho khuỷu." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/side-plank/" }
+  ]
+}

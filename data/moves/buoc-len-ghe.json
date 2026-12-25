@@ -1,0 +1,37 @@
+{
+  "id": "buoc-len-ghe", "name": "Bước lên ghế", "origin": "Step-up", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.6, 0.36, 0.4], "at": [0, 0.4]}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 1.0, "height": 2.3, "width": 1.5}, "view": 0.9, "cover": {"time": 2.4},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Dùng bục thấp hơn, vịn tay vào tường.", "harder": "Cầm tạ hai tay, hoặc hạ trong 4 giây.",
+  "steps": [
+    { "name": "Đặt cả bàn chân lên ghế", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng gần ghế, đặt trọn một bàn chân lên mặt ghế.", "Gối cùng hướng mũi chân."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Đạp lên", "time": [0.5, 2.1], "still": 1.46, "trails": ["root"],
+      "do": ["Hơi nghiêng thân, đạp cả bàn chân trên ghế để đứng lên.", "Chân dưới không nhún bật."],
+      "breath": "Thở ra khi lên.", "gaze": "Nhìn thẳng." },
+    { "name": "Đứng thẳng trên ghế", "time": [2.1, 2.9000000000000004], "still": 2.45, "trails": [],
+      "do": ["Đứng thẳng, siết mông chân trụ.", "Chân kia chạm nhẹ lên ghế."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [2.8, 4.7], "still": 3.75, "trails": ["root"],
+      "do": ["Hạ chân sau xuống sàn trong 2 giây.", "Giữ chân trên ghế, làm đủ rồi đổi chân."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cả bàn chân trên ghế", "note": "Gót không thò ra ngoài mép ghế.", "time": 0.4, "bone": "foot.L", "from": [0.85, 0.19, 0.23], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong và đùi sau hỗ trợ.", "time": 1.4, "bone": "root", "from": [1.55, 0.19, 1.55], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Nhìn bên", "note": "Thân nghiêng nhẹ, lực ở chân trên ghế.", "time": 1.4, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, -0.05, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhún chân dưới", "fix": "Nhấc mũi chân dưới trước khi đạp." },
+    { "wrong": "Gối đổ vào trong", "fix": "Đẩy gối theo hướng ngón thứ hai." },
+    { "wrong": "Ghế lung lay", "fix": "Dùng bục vững, kê sát tường." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/step-up/" }
+  ]
+}

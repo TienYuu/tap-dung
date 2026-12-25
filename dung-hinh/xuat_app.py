@@ -9,6 +9,12 @@ DATA=os.path.join(HERE,'..','data')
 BAI={'giuong-cung':('giuong_cung','shirt'),'ho-vo-moi':('ho_vo_moi','shirt'),'don-tien':('don_tien','shirt'),'keo-xa':('keo_xa','shorts'),'dip-vong':('dip_vong','shorts')}
 BAI.update({k.replace('_','-'):('bat_doan_cam.'+k,'shirt') for k in ('nang_troi','don_cu','ngoai_nhin','lac_dau','vin_chan','nam_dam','nhon_got')})
 BAI.update({k.replace('_','-'):('ngu_cam_hi.'+k,'shirt') for k in ('ho_cu','loc_de','loc_ban','gau_van','gau_lac','vuon_nhac','vuon_hai_qua','chim_vuon','chim_bay')})
+BAI.update({k.replace('_','-'):(f'{m}.{k}','shorts') for m,ds in {
+ 'tap_xa':'treo_nguoi keo_ba_vai hit_ngua ha_cham keo_rong keo_chu_l keo_cung_thu co_goi_treo co_goi_xoay nang_chan_treo cham_xa front_lever_goi keo_nam dip_xa_don chong_xa_kep dip_xa_kep co_goi_xa_kep chu_l_xa_kep',
+ 'tap_vong':'chong_vong keo_vong cheo_vong keo_mat_vong cuon_vong chu_y_vong chong_day_vong ep_nguc_vong lan_vong duoi_tay_vong squat_vong',
+ 'tap_ta':'cuon_ta cuon_bua day_vai nang_ngang cheo_ta cheo_mot_tay vai_sau_ta nhun_vai_ta goblet rdl_ta rdl_mot_chan lunge_ta bulgarian_ta ep_ta_san duoi_tay_nam keo_qua_dau tay_sau_dau cheo_plank xach_ta xoay_nga thruster vung_ta cuon_co_tay nghieng_suon',
+ 'tap_tay_khong':'chong_day chong_day_goi chong_day_doc chong_day_chan_cao chong_day_kim_cuong chong_day_rong chong_day_lech chong_day_pike dip_ghe plank plank_nghieng nam_rong bo_lat gap_bung nang_chan_nam dap_xe leo_nui sieu_nhan chim_cho gap_chu_v squat lunge squat_ben cau_mong cau_mong_mot_chan buoc_len_ghe nhon_got_dung ngoi_tua_tuong squat_mot_chan nhay_squat burpee sau_do tu_the_qua trong_chuoi',
+}.items() for k in ds.split()})
 def ghi(f,rig,T,Q,R,do):
     Q=Q.copy()
     for i in range(1,len(Q)): s=(Q[i]*Q[i-1]).sum(-1)<0; Q[i][s]*=-1

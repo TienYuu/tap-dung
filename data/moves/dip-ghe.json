@@ -1,0 +1,38 @@
+{
+  "id": "dip-ghe", "name": "Nhún tay sau với ghế", "origin": "Bench dip", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.9, 0.44, 0.36], "at": [0, -0.38]}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.55, "height": 1.5, "width": 1.6}, "view": 0.9, "cover": {"time": 2.6},
+  "muscles": {"main": ["tay_sau"], "support": ["nguc", "vai"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "caution": "Bài này ép trước vai khá nhiều. Đau vai thì đổi sang chống đẩy tay hẹp.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Gập gối 90 độ, bàn chân gần ghế.", "harder": "Kê chân lên ghế thứ hai.",
+  "steps": [
+    { "name": "Chống tay sau lưng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Ngồi mép ghế, tay nắm mép ghế sát hai bên hông.", "Đưa hông ra khỏi ghế, chân duỗi, tay thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ người", "time": [0.5, 2.4], "still": 1.64, "trails": ["root"],
+      "do": ["Gập khuỷu ra sau, lưng trượt sát mép ghế.", "Hạ trong 2 giây, vai không nhún lên."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng." },
+    { "name": "Khuỷu vuông góc", "time": [2.4, 3.2], "still": 2.6, "trails": [],
+      "do": ["Dừng khi cánh tay trên song song với sàn, không sâu hơn.", "Ngực vẫn mở."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
+      "do": ["Ấn ghế xuống tới khi tay thẳng.", "Siết tay sau ở trên."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Lưng sát ghế", "note": "Hông trượt sát mép ghế, không trôi ra xa.", "time": 2.6, "bone": "spine02", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực và vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.13, 0.37, -1.35], "offset": [0, 0.06, 0] },
+    { "name": "Khuỷu chỉ ra sau", "note": "Hai khuỷu song song, không bè ra.", "time": 2.6, "bone": "spine02", "from": [0.0, 0.3, -1.67], "offset": [0, 0.06, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Hạ quá sâu", "fix": "Dừng khi khuỷu gập 90 độ." },
+    { "wrong": "Người trôi xa ghế", "fix": "Giữ lưng cách ghế vài centimet." },
+    { "wrong": "Ghế trượt", "fix": "Kê ghế sát tường trước khi tập." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bench-dip/" }
+  ]
+}

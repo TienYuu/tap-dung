@@ -1,0 +1,37 @@
+{
+  "id": "cuon-ta", "name": "Cuốn tạ tay trước", "origin": "Dumbbell curl", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 2.2},
+  "muscles": {"main": ["tay_truoc"], "support": ["cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["elbow"],
+  "easier": "Cuốn từng tay một, hoặc dùng tạ nhẹ hơn.", "harder": "Hạ tạ trong 4 giây, hoặc dừng ở giữa đường 2 giây.",
+  "steps": [
+    { "name": "Đứng cầm tạ", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng thẳng, chân rộng bằng hông, tạ ở hai bên đùi, lòng bàn tay hướng ra trước.", "Khuỷu sát sườn, bụng siết nhẹ."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Cuốn lên", "time": [0.5, 1.9], "still": 1.34, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gập khuỷu đưa tạ lên phía vai.", "Khuỷu đứng yên, vai không đưa ra trước."],
+      "breath": "Thở ra khi cuốn.", "gaze": "Nhìn thẳng." },
+    { "name": "Siết ở trên", "time": [1.9, 2.7], "still": 2.15, "trails": [],
+      "do": ["Dừng một nhịp khi tạ gần ngang vai.", "Cổ tay thẳng, tay trước siết chặt."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [2.4, 4.4], "still": 3.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ tạ trong 2 đến 3 giây cho tới khi tay thẳng.", "Không để tạ kéo rơi."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cổ tay thẳng", "note": "Bàn tay thẳng hàng với cẳng tay, lòng bàn tay hướng lên.", "time": 2.2, "bone": "wrist.L", "from": [0.43, 0.18, 0.52], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Tay trước làm việc chính. Cẳng tay hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [0.85, 0.15, 1.47], "offset": [0, 0.08, 0] },
+    { "name": "Khuỷu đứng yên", "note": "Nhìn bên, khuỷu ở sát sườn, chỉ cẳng tay di chuyển.", "time": 2.2, "bone": "spine02", "from": [1.9, 0.1, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Đung đưa thân lấy đà", "fix": "Dùng tạ nhẹ hơn, tựa lưng vào tường để tập." },
+    { "wrong": "Khuỷu trôi ra trước", "fix": "Ghim khuỷu vào sườn." },
+    { "wrong": "Bẻ cổ tay ra sau", "fix": "Nắm chặt giữa tay nắm, giữ cổ tay thẳng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-curl/" }
+  ]
+}

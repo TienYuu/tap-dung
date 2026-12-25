@@ -1,0 +1,37 @@
+{
+  "id": "keo-vong", "name": "Kéo người trên rings", "origin": "Ring pull-up", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 2,
+  "frame": {"y": 1.2, "height": 2.7, "width": 1.6}, "view": 0.5, "cover": {"time": 3.3},
+  "muscles": {"main": ["xo"], "support": ["tay_truoc", "vai_sau", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp dừng khi còn sức làm thêm 1 đến 2 lần. Nghỉ 2 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Để mũi chân chạm sàn, hoặc dùng dây kháng lực.", "harder": "Dừng 3 giây ở trên, hoặc nâng chân chữ L.",
+  "steps": [
+    { "name": "Treo dưới vòng", "time": [0, 0.8], "still": 0.3, "trails": [],
+      "do": ["Nắm vòng úp tay, tay thẳng, chân rời đất.", "Hạ bả vai, siết bụng cho vòng đứng yên."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Kéo và xoay vòng", "time": [0.6, 3.0], "still": 2.04, "trails": ["root"],
+      "do": ["Kéo khuỷu xuống và ra sau, để cổ tay tự xoay dần.", "Lòng bàn tay chuyển từ úp sang đối diện nhau."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên vòng." },
+    { "name": "Vòng ngang ngực", "time": [3.0, 3.8], "still": 3.3, "trails": [],
+      "do": ["Dừng một nhịp khi cằm qua vòng, hai vòng sát vai.", "Bả vai ép xuống và khép lại."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [3.6, 6.2], "still": 4.9, "trails": ["root"],
+      "do": ["Hạ trong 2 đến 3 giây, vòng xoay về thế úp.", "Duỗi hết tay trước khi kéo tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Cổ tay xoay tự do", "note": "Ở trên, hai lòng bàn tay hướng vào nhau.", "time": 3.3, "bone": "wrist.L", "from": [0.24, 0.06, 0.66], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, vai sau và cẳng tay hỗ trợ.", "time": 3.3, "bone": "spine02", "from": [0.66, 0.27, -1.81], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Khuỷu sát sườn, vòng ở ngang vai.", "time": 3.3, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.12, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Vòng lắc mạnh", "fix": "Dừng hẳn ở dưới, siết bụng và mông." },
+    { "wrong": "Cố giữ bàn tay úp", "fix": "Để vòng xoay tự nhiên, khuỷu sẽ dễ chịu hơn." },
+    { "wrong": "Kéo nửa chừng", "fix": "Dùng chân đỡ để kéo đủ đường." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/ring-pull-up/" }
+  ]
+}

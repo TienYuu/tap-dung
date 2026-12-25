@@ -1,0 +1,38 @@
+{
+  "id": "vung-ta", "name": "Vung tạ", "origin": "Dumbbell swing", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.9, "cover": {"time": 1.05},
+  "muscles": {"main": ["mong", "dui_sau"], "support": ["lung_duoi", "bung", "vai", "cang_tay"]},
+  "dose": "4 hiệp, mỗi hiệp 12 đến 20 lần. Nghỉ 1 phút.",
+  "caution": "Nắm chặt tạ và chừa khoảng trống trước mặt. Đau lưng dưới thì dừng.",
+  "avoid": ["back", "pressure"],
+  "easier": "Tập gập hông với tạ cho thạo trước.", "harder": "Tăng tạ, giữ số lần.",
+  "steps": [
+    { "name": "Gập hông, tạ ra sau", "time": [0.0, 0.7], "still": 0.15, "trails": [],
+      "do": ["Đứng rộng hơn vai, đẩy mông ra sau, tạ ở giữa hai đùi.", "Lưng thẳng, cẳng tay chạm đùi trong."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn phía trước." },
+    { "name": "Bật hông", "time": [0.2, 1.0], "still": 0.65, "trails": ["wrist.L"],
+      "do": ["Đẩy hông ra trước thật nhanh, tạ tự bay lên.", "Tay chỉ dẫn hướng, không nâng."],
+      "breath": "Thở ra mạnh.", "gaze": "Mắt nhìn lên dần." },
+    { "name": "Đứng thẳng", "time": [0.8, 1.5], "still": 1.05, "trails": [],
+      "do": ["Tạ ngang ngực, thân thẳng, mông và bụng siết.", "Không ngả ra sau."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Đón tạ xuống", "time": [1.1, 1.9], "still": 1.6, "trails": ["wrist.L"],
+      "do": ["Để tạ rơi theo đà, đợi tạ gần chạm người rồi mới gập hông.", "Vào ngay lần tiếp theo."],
+      "breath": "Hít vào.", "gaze": "Mắt theo tạ xuống." }
+  ],
+  "closeups": [
+    { "name": "Gập hông, không ngồi", "note": "Mông ra sau, ống chân gần thẳng đứng.", "time": 0.1, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Cơ làm việc", "note": "Mông và đùi sau làm việc chính. Lưng dưới, bụng, vai trước và giữa và cẳng tay hỗ trợ.", "time": 0.1, "bone": "root", "from": [1.77, 0.38, -1.24], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Đứng thẳng ở trên", "note": "Gối và hông duỗi hết, tay ngang ngực.", "time": 1.05, "bone": "root", "from": [3.59, 0.25, 0.0], "offset": [0.0, 0.1, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Squat thay vì gập hông", "fix": "Đẩy mông ra sau, gối chỉ gập nhẹ." },
+    { "wrong": "Nâng tạ bằng vai", "fix": "Để lực đến từ cú bật hông." },
+    { "wrong": "Ngả người ra sau ở trên", "fix": "Siết bụng, đứng thẳng như thân cây." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/best-kettlebell-exercises/" }
+  ]
+}

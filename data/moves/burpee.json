@@ -1,0 +1,41 @@
+{
+  "id": "burpee", "name": "Burpee", "origin": "Burpee", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.8, "cover": {"time": 2.5},
+  "muscles": {"main": ["dui_truoc", "mong", "nguc"], "support": ["vai", "bung", "tay_sau", "bap_chan"]},
+  "dose": "3 đến 5 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "caution": "Nhịp tim tăng nhanh. Có bệnh tim hoặc huyết áp cao thì hỏi bác sĩ trước khi tập.",
+  "avoid": ["knee", "shoulder", "pressure", "back"],
+  "easier": "Bước từng chân ra sau, bỏ cú nhảy ở cuối.", "harder": "Thêm một lần chống đẩy khi ở thế tấm ván.",
+  "steps": [
+    { "name": "Ngồi xuống, chống tay", "time": [0.3, 1.6], "still": 1.45, "trails": ["root"],
+      "do": ["Gập gối và hông, đặt hai tay xuống sàn trước chân.", "Lưng giữ thẳng nhất có thể."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Bật chân ra sau", "time": [1.5, 2.4], "still": 2.1, "trails": ["foot.L"],
+      "do": ["Dồn sức lên tay, bật hai chân ra sau.", "Hạ xuống bằng mũi chân."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Thế tấm ván", "time": [2.2, 2.9], "still": 2.5, "trails": [],
+      "do": ["Thân thẳng từ đầu tới gót, bụng siết.", "Hông không võng."],
+      "breath": "Thở ra ngắn.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Thu chân về", "time": [2.8, 3.7], "still": 3.5, "trails": ["foot.L"],
+      "do": ["Bật hai chân về gần tay, đặt cả bàn chân.", "Ngực nâng lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn ra trước." },
+    { "name": "Bật nhảy", "time": [3.6, 5.5], "still": 4.5, "trails": ["root"],
+      "do": ["Đứng lên và nhảy, tay vươn qua đầu.", "Tiếp đất êm bằng gối mềm."],
+      "breath": "Thở ra khi nhảy.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Thế tấm ván", "note": "Vai trên bàn tay, hông ngang vai.", "time": 2.5, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước, mông và ngực làm việc chính. Vai trước và giữa, bụng, tay sau và bắp chân hỗ trợ.", "time": 2.5, "bone": "spine02", "from": [1.47, 0.16, 1.03], "offset": [0, 0, -0.05] },
+    { "name": "Chống tay và thu chân", "note": "Tay dưới vai, chân đặt cả bàn.", "time": 3.5, "bone": "root", "from": [2.4, 0.39, 1.39], "offset": [0.0, 0.0, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Lưng võng khi bật chân", "fix": "Siết bụng trước khi bật, hoặc bước từng chân." },
+    { "wrong": "Làm nhanh nhưng ẩu", "fix": "Chậm lại cho đúng từng thế." },
+    { "wrong": "Tiếp đất cứng", "fix": "Gập gối để đỡ lực." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và lỗi hay gặp (Healthline, tiếng Anh)", "url": "https://www.healthline.com/health/how-to-do-a-burpee" }
+  ]
+}

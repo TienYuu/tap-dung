@@ -1,0 +1,37 @@
+{
+  "id": "cheo-mot-tay", "name": "Kéo tạ một tay", "origin": "One-arm dumbbell row", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "box", "size": [0.4, 0.44, 0.6], "at": [0.2, 0.42]}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": -1.0, "cover": {"time": 2.2},
+  "muscles": {"main": ["xo", "thang", "vai_sau"], "support": ["tay_truoc", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần mỗi tay. Nghỉ 1 phút.",
+  "avoid": ["elbow"],
+  "easier": "Dùng tạ nhẹ, tập trung khép bả vai.", "harder": "Dừng 2 giây ở trên, hạ trong 4 giây.",
+  "steps": [
+    { "name": "Chống tay lên ghế", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Một tay chống lên ghế, thân gần song song với sàn.", "Tay cầm tạ buông thẳng dưới vai, lưng phẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Kéo tạ", "time": [0.5, 1.9], "still": 1.34, "trails": ["wrist.R"],
+      "do": ["Kéo khuỷu dọc theo sườn về phía hông.", "Vai và hông giữ vuông góc, không xoay người."],
+      "breath": "Thở ra khi kéo.", "gaze": "Cổ thẳng." },
+    { "name": "Siết bả vai", "time": [1.9, 2.7], "still": 2.2, "trails": [],
+      "do": ["Dừng một nhịp khi khuỷu cao hơn lưng một chút.", "Bả vai ép về giữa lưng."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ chậm", "time": [2.5, 4.5], "still": 3.5, "trails": ["wrist.R"],
+      "do": ["Duỗi tay trong 2 giây tới khi thẳng.", "Làm đủ số lần rồi đổi tay."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu dọc theo sườn", "note": "Khuỷu không bè ra, tạ về phía hông.", "time": 2.2, "bone": "lowerarm01.R", "from": [-1.02, 0.21, 0.59], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô, cơ thang và vai sau làm việc chính. Tay trước và cẳng tay hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [-1.17, 1.29, -0.98], "offset": [0, 0, -0.1] },
+    { "name": "Lưng phẳng", "note": "Vai và hông cùng độ cao, thân không xoay.", "time": 2.2, "bone": "spine02", "from": [-2.5, 0.13, 0.0], "offset": [0.0, -0.05, -0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Xoay người khi kéo", "fix": "Giữ hai vai song song với sàn." },
+    { "wrong": "Giật tạ", "fix": "Kéo 1 giây, dừng, hạ 2 giây." },
+    { "wrong": "Cổ ngửa lên", "fix": "Nhìn xuống sàn, cằm hơi thu." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-row/" }
+  ]
+}

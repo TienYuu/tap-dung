@@ -1,0 +1,37 @@
+{
+  "id": "vai-sau-ta", "name": "Nâng tạ vai sau", "origin": "Reverse dumbbell fly", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.2},
+  "muscles": {"main": ["vai_sau"], "support": ["thang", "lung_duoi"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần. Nghỉ 1 phút.",
+  "avoid": ["back", "shoulder"],
+  "easier": "Tựa trán lên thành ghế cho lưng đỡ mỏi.", "harder": "Giữ 2 giây ở trên.",
+  "steps": [
+    { "name": "Gập hông", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đẩy mông ra sau, thân nghiêng gần song song với sàn, lưng thẳng.", "Tạ buông dưới ngực, khuỷu hơi cong."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Mở tay", "time": [0.5, 1.9], "still": 1.34, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đưa hai tay sang ngang như dang cánh.", "Dùng vai sau, giữ góc khuỷu không đổi."],
+      "breath": "Thở ra khi nâng.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Tay ngang thân", "time": [1.9, 2.7], "still": 2.15, "trails": [],
+      "do": ["Dừng khi tay ngang thân, hai bả vai khép nhẹ.", "Vai không nhún về phía tai."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ chậm", "time": [2.4, 4.4], "still": 3.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ tạ trong 2 đến 3 giây.", "Giữ thân đứng yên."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu hơi cong", "note": "Tay dang ngang vai, cổ tay thẳng.", "time": 2.2, "bone": "spine02", "from": [0.0, 0.6, 2.22], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Vai sau làm việc chính. Cơ thang và lưng dưới hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [0.51, 1.48, -1.4], "offset": [0, 0, -0.1] },
+    { "name": "Nhìn bên", "note": "Lưng thẳng, thân gần song song với sàn.", "time": 2.2, "bone": "spine02", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Dùng tạ quá nặng", "fix": "Chọn mức làm được 12 lần thật chậm." },
+    { "wrong": "Kéo khuỷu ra sau thành bài kéo", "fix": "Giữ tay dang ngang, góc khuỷu cố định." },
+    { "wrong": "Nhấc thân lên", "fix": "Giữ thân yên, siết bụng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/reverse-dumbbell-flyes/" }
+  ]
+}

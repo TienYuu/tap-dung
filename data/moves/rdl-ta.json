@@ -1,0 +1,37 @@
+{
+  "id": "rdl-ta", "name": "Gập hông với tạ", "origin": "Dumbbell Romanian deadlift", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.8},
+  "muscles": {"main": ["dui_sau", "mong"], "support": ["lung_duoi", "dui_trong", "thang", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back"],
+  "easier": "Đứng cách tường một bàn chân, đẩy mông chạm tường.", "harder": "Hạ tạ trong 4 giây, hoặc tập một chân.",
+  "steps": [
+    { "name": "Đứng thẳng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Tạ ở trước đùi, chân rộng bằng hông, gối hơi mềm.", "Vai hạ, lưng thẳng."],
+      "breath": "Hít vào, siết bụng.", "gaze": "Nhìn thẳng." },
+    { "name": "Đẩy hông ra sau", "time": [0.5, 2.6], "still": 1.76, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đẩy mông ra sau, thân nghiêng theo.", "Tạ trượt sát đùi rồi sát ống chân."],
+      "breath": "Hít vào khi hạ.", "gaze": "Mắt nhìn xuống dần theo thân." },
+    { "name": "Căng đùi sau", "time": [2.6, 3.4000000000000004], "still": 2.8, "trails": [],
+      "do": ["Dừng khi tạ ngang giữa ống chân hoặc khi đùi sau căng rõ.", "Lưng vẫn thẳng, gối không gập thêm."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Cổ thẳng hàng với lưng." },
+    { "name": "Đẩy hông về trước", "time": [3.0, 4.6], "still": 3.8, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Siết mông, đẩy hông ra trước để đứng thẳng.", "Không ngả người ra sau."],
+      "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Lưng thẳng, hông ra sau", "note": "Mông là điểm xa nhất phía sau.", "time": 2.8, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, -0.25, -0.1] },
+    { "name": "Cơ làm việc", "note": "Đùi sau và mông làm việc chính. Lưng dưới, đùi trong, cơ thang và cẳng tay hỗ trợ.", "time": 2.8, "bone": "root", "from": [1.58, 0.36, -1.33], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Tạ sát chân", "note": "Tạ đi thẳng xuống, cách ống chân vài centimet.", "time": 2.8, "bone": "wrist.L", "from": [0.94, 0.09, 0.34], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Gù lưng", "fix": "Dừng cao hơn, chỉ hạ tới mức lưng còn thẳng." },
+    { "wrong": "Biến thành squat", "fix": "Giữ gối gần như đứng yên, chỉ đẩy hông." },
+    { "wrong": "Tạ trôi ra trước", "fix": "Kéo tạ sát chân, siết lưng xô." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-romanian-deadlift/" }
+  ]
+}

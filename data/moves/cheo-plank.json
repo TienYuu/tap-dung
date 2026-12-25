@@ -1,0 +1,41 @@
+{
+  "id": "cheo-plank", "name": "Kéo tạ trong thế tấm ván", "origin": "Renegade row", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
+  "equipment": "ta", "level": 3,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.8, "cover": {"time": 1.8},
+  "muscles": {"main": ["xo", "bung"], "support": ["thang", "vai_sau", "lien_suon", "tay_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần mỗi tay. Nghỉ 1 đến 2 phút.",
+  "caution": "Dùng tạ đầu lục giác để tạ không lăn. Tạ tròn dễ trượt và gây ngã.",
+  "avoid": ["back", "shoulder"],
+  "easier": "Chống hai gối xuống sàn, hoặc kê tay lên ghế.", "harder": "Thêm một lần chống đẩy giữa hai lần kéo.",
+  "steps": [
+    { "name": "Tấm ván trên tạ", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Hai tay nắm tạ dưới vai, chân rộng hơn hông.", "Siết bụng, mông, thân thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Kéo một tạ", "time": [0.5, 1.7], "trails": ["wrist.R"],
+      "do": ["Ấn chặt một tạ xuống sàn, kéo tạ kia về phía hông.", "Hông giữ song song với sàn."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Giữ ở trên", "time": [1.5, 2.4], "still": 1.8, "trails": [],
+      "do": ["Dừng một nhịp, khuỷu sát sườn.", "Không xoay thân."],
+      "breath": "Thở ra hết.", "gaze": "Cổ thẳng." },
+    { "name": "Đặt xuống nhẹ", "time": [2.0, 3.6], "still": 2.7, "trails": ["wrist.R"],
+      "do": ["Hạ tạ về chỗ cũ không gây tiếng động.", "Ổn định rồi mới đổi tay."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đổi tay", "time": [3.6, 6.6], "still": 5.1, "trails": ["wrist.L"],
+      "do": ["Kéo bằng tay còn lại.", "Hai bên bằng số lần."],
+      "breath": "Thở ra khi kéo, hít vào khi hạ.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Hông đứng yên", "note": "Hai bên hông ngang nhau khi một tay rời sàn.", "time": 1.8, "bone": "root", "from": [0.5, 0.78, 2.85], "offset": [0.0, 0.0, 0.2] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Cơ thang, vai sau, liên sườn và tay trước hỗ trợ.", "time": 1.8, "bone": "spine02", "from": [1.26, 1.29, -0.88], "offset": [0, 0, -0.1] },
+    { "name": "Nhìn bên", "note": "Thân thẳng, tạ kéo về phía hông.", "time": 1.8, "bone": "root", "from": [-3.39, 0.24, 0.0], "offset": [0.0, 0.1, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông xoay mạnh", "fix": "Mở chân rộng hơn, giảm tạ." },
+    { "wrong": "Hông võng", "fix": "Siết mông, chống gối nếu mỏi." },
+    { "wrong": "Kéo quá nhanh", "fix": "Dừng 1 giây ở trên mỗi lần." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/renegade-row/" }
+  ]
+}

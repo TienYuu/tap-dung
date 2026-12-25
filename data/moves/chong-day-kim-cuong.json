@@ -1,0 +1,37 @@
+{
+  "id": "chong-day-kim-cuong", "name": "Chống đẩy tay hẹp", "origin": "Diamond push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 2.7},
+  "muscles": {"main": ["tay_sau"], "support": ["nguc", "vai", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["elbow", "shoulder"],
+  "easier": "Quỳ gối, hoặc đặt tay rộng hơn một chút.", "harder": "Hạ trong 4 giây, dừng 2 giây ở dưới.",
+  "steps": [
+    { "name": "Đặt tay hẹp", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Hai bàn tay sát nhau dưới ngực, ngón cái và ngón trỏ tạo hình thoi.", "Thân thẳng, siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ ngực", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Hạ ngực về phía hai bàn tay, khuỷu trượt sát sườn.", "Hạ trong 2 giây."],
+      "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
+    { "name": "Ngực gần tay", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng một nhịp khi ngực gần chạm mu bàn tay.", "Khuỷu chỉ ra sau."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
+      "do": ["Đẩy tới khi khoá khuỷu, siết tay sau.", "Hông không nhô lên trước."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Hình thoi", "note": "Ngón cái và ngón trỏ hai tay gần chạm nhau.", "time": 0.4, "bone": "wrist.L", "from": [0.0, 0.66, 0.46], "offset": [-0.1, 0.0, 0.06] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực, vai trước và giữa và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.66, 0.35, -0.14], "offset": [0, 0, -0.05] },
+    { "name": "Nhìn bên", "note": "Khuỷu sát sườn, thân thẳng.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Cổ tay đau", "fix": "Tách hai tay rộng thêm, vẫn hẹp hơn vai." },
+    { "wrong": "Khuỷu bè ra", "fix": "Kéo khuỷu về sườn, giảm độ sâu." },
+    { "wrong": "Tay đặt ngang mặt", "fix": "Đặt tay dưới giữa ngực." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/close-grip-push-up/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "day-vai", "name": "Đẩy vai với tạ", "origin": "Dumbbell shoulder press", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.5, "cover": {"time": 2.2},
+  "muscles": {"main": ["vai"], "support": ["tay_sau", "thang"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "back", "pressure"],
+  "easier": "Đẩy từng tay, hoặc ngồi trên ghế.", "harder": "Hạ tạ trong 4 giây, hoặc tập đứng khép chân.",
+  "steps": [
+    { "name": "Tạ ngang vai", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đưa tạ lên hai bên vai, lòng bàn tay hướng ra trước.", "Khuỷu ở ngay dưới tạ, siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Đẩy lên", "time": [0.5, 1.9], "still": 1.34, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đẩy tạ thẳng lên trên đầu, hai tạ tiến lại gần nhau.", "Xương sườn giữ thấp, không ưỡn lưng."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng." },
+    { "name": "Tay thẳng", "time": [1.9, 2.7], "still": 2.15, "trails": [],
+      "do": ["Khoá khuỷu, tạ ở ngay trên vai.", "Cổ dài, bắp tay ở cạnh tai."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [2.4, 4.4], "still": 3.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ tạ về ngang tai trong 2 giây.", "Khuỷu hơi ở phía trước thân, không kéo ra sau."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu dưới tạ", "note": "Cẳng tay thẳng đứng, khuỷu hơi ra trước.", "time": 0.4, "bone": "lowerarm01.L", "from": [0.9, 0.0, 1.07], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Tay sau và cơ thang hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [0.95, 0.17, 1.64], "offset": [0.0, 0.2, 0.0] },
+    { "name": "Nhìn bên", "note": "Tạ, vai, hông và cổ chân trên một đường thẳng đứng.", "time": 2.2, "bone": "root", "from": [3.59, 0.25, 0.0], "offset": [0.0, 0.2, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Ưỡn lưng để đẩy", "fix": "Siết mông và bụng, giảm tạ." },
+    { "wrong": "Khuỷu bè hẳn ra hai bên", "fix": "Đưa khuỷu ra trước khoảng 30 độ." },
+    { "wrong": "Đẩy nửa đường", "fix": "Khoá thẳng tay ở trên mỗi lần." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-shoulder-press/" }
+  ]
+}

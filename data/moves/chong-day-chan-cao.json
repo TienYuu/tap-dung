@@ -1,0 +1,37 @@
+{
+  "id": "chong-day-chan-cao", "name": "Chống đẩy chân trên ghế", "origin": "Decline push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.7, 0.44, 0.4], "at": [0, -0.8]}],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.85}, "view": 1.0, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "pressure"],
+  "easier": "Kê chân thấp hơn, hoặc chống đẩy thường.", "harder": "Kê chân cao hơn, hoặc dừng 2 giây ở dưới.",
+  "steps": [
+    { "name": "Kê chân", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Mũi chân đặt trên ghế, tay dưới vai.", "Siết bụng và mông cho thân thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Hạ ngực", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Hạ thân trong 2 giây, đầu và ngực xuống cùng lúc.", "Khuỷu chếch ra sau 45 độ."],
+      "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
+    { "name": "Điểm thấp nhất", "time": [2.5, 3.3], "still": 2.75, "trails": [],
+      "do": ["Dừng khi trán hoặc ngực gần sàn.", "Hông không võng xuống."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
+      "do": ["Đẩy sàn ra xa cho tới khi tay thẳng.", "Giữ thân thành một khối."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Chân trên ghế", "note": "Mũi chân đặt chắc, hai chân gần nhau.", "time": 2.7, "bone": "foot.L", "from": [0.84, 0.26, 0.48], "offset": [0, 0, 0.03] },
+    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.37, 0.16, 1.15], "offset": [0, 0, -0.05] },
+    { "name": "Nhìn bên", "note": "Thân thẳng, dốc nhẹ về phía đầu.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Lưng võng", "fix": "Siết bụng, kê chân thấp hơn." },
+    { "wrong": "Đầu chạm sàn trước", "fix": "Hạ chậm, giữ cằm thu." },
+    { "wrong": "Chóng mặt", "fix": "Dừng lại, tập chống đẩy thường." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/decline-push-up/" }
+  ]
+}

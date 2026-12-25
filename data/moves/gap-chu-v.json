@@ -1,0 +1,37 @@
+{
+  "id": "gap-chu-v", "name": "Gập người chữ V", "origin": "V-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 3,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 1.9},
+  "muscles": {"main": ["bung", "dui_truoc"], "support": ["lien_suon"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back"],
+  "easier": "Gập gối khi lên, hoặc nâng từng chân.", "harder": "Hạ trong 4 giây, tay chân không chạm sàn.",
+  "steps": [
+    { "name": "Nằm duỗi dài", "time": [0, 0.8], "still": 0.23, "trails": [],
+      "do": ["Nằm ngửa, tay duỗi qua đầu, chân thẳng cách sàn một chút.", "Ép lưng dưới xuống sàn."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Gập lên", "time": [0.45, 1.65], "still": 1.17, "trails": ["wrist.L", "foot.L"],
+      "do": ["Nâng thân và chân cùng lúc, tay vươn về mũi chân.", "Bắt đầu bằng bụng, không vung tay."],
+      "breath": "Thở ra mạnh khi gập.", "gaze": "Nhìn mũi chân." },
+    { "name": "Chữ V", "time": [1.65, 2.45], "still": 1.85, "trails": [],
+      "do": ["Dừng một nhịp trên xương ngồi.", "Chân thẳng, ngực mở."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn mũi chân." },
+    { "name": "Mở ra chậm", "time": [2.05, 3.95], "still": 3.0, "trails": ["wrist.L", "foot.L"],
+      "do": ["Hạ thân và chân cùng tốc độ trong 2 giây.", "Dừng ngay trên sàn, lưng dưới dính sàn."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Tay gần mũi chân", "note": "Tay song song với chân, vai không nhún.", "time": 1.9, "bone": "root", "from": [2.23, 0.36, 1.29], "offset": [0.0, 0.35, 0.1] },
+    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Liên sườn hỗ trợ.", "time": 1.9, "bone": "root", "from": [1.9, 0.62, 1.33], "offset": [0.0, 0.2, 0.05] },
+    { "name": "Nhìn bên", "note": "Thân và chân tạo thành chữ V.", "time": 1.9, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, 0.35, 0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Vung tay lấy đà", "fix": "Gập chậm hơn, giảm số lần." },
+    { "wrong": "Rơi xuống sàn", "fix": "Hạ 2 giây, hoặc gập gối." },
+    { "wrong": "Gù lưng nhiều", "fix": "Nâng ngực, gập ở hông." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/jackknife-sit-up/" }
+  ]
+}

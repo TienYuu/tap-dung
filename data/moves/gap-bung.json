@@ -1,0 +1,37 @@
+{
+  "id": "gap-bung", "name": "Gập bụng", "origin": "Crunch", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 2.0},
+  "muscles": {"main": ["bung"], "support": ["lien_suon"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Để tay trên đùi, trượt tay về phía gối.", "harder": "Giữ 3 giây ở trên.",
+  "steps": [
+    { "name": "Nằm, gối gập", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nằm ngửa, gối gập, bàn chân bám sàn.", "Tay đặt nhẹ cạnh tai, khuỷu mở."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Cuộn vai lên", "time": [0.5, 1.7], "still": 1.22, "trails": ["head"],
+      "do": ["Cuộn đầu, vai rồi lưng trên khỏi sàn.", "Lưng dưới vẫn ở trên sàn."],
+      "breath": "Thở ra khi cuộn.", "gaze": "Nhìn về phía gối." },
+    { "name": "Siết bụng", "time": [1.7, 2.5], "still": 2.05, "trails": [],
+      "do": ["Dừng một nhịp, kéo xương sườn về phía hông.", "Tay không kéo đầu."],
+      "breath": "Thở ra hết.", "gaze": "Cằm cách ngực một nắm tay." },
+    { "name": "Hạ chậm", "time": [2.4, 4.2], "still": 3.3, "trails": ["head"],
+      "do": ["Trải lưng trên xuống từng đoạn trong 2 giây.", "Không thả rơi đầu."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Tay cạnh tai", "note": "Đầu ngón tay chạm nhẹ, không đan sau gáy.", "time": 2.0, "bone": "head", "from": [0.71, 0.23, 0.5], "offset": [0, -0.05, 0] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn hỗ trợ.", "time": 2.0, "bone": "spine02", "from": [1.48, 0.76, 0.69], "offset": [0.0, -0.02, 0.15] },
+    { "name": "Nhìn bên", "note": "Chỉ vai và lưng trên rời sàn.", "time": 2.0, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, 0.15, -0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Kéo cổ bằng tay", "fix": "Đặt tay lên ngực nếu cổ mỏi." },
+    { "wrong": "Bật lên lấy đà", "fix": "Cuộn chậm 1 đến 2 giây." },
+    { "wrong": "Ngồi hẳn dậy", "fix": "Dừng khi bả vai vừa rời sàn." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/crunch/" }
+  ]
+}

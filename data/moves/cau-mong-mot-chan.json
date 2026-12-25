@@ -1,0 +1,37 @@
+{
+  "id": "cau-mong-mot-chan", "name": "Cầu mông một chân", "origin": "Single-leg glute bridge", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
+  "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_trong", "lung_duoi", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần mỗi chân. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Cầu mông hai chân.", "harder": "Kê vai lên ghế, hoặc dừng 3 giây ở trên.",
+  "steps": [
+    { "name": "Duỗi một chân", "time": [0, 0.8], "still": 0.23, "trails": [],
+      "do": ["Nằm ngửa, một chân gập đạp sàn, chân kia duỗi thẳng.", "Hai đùi song song với nhau."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Nâng hông", "time": [0.45, 1.75], "still": 1.23, "trails": ["root"],
+      "do": ["Đạp gót chân trụ để nâng hông.", "Hai bên hông lên bằng nhau."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn lên trần." },
+    { "name": "Siết mông", "time": [1.75, 2.75], "still": 2.25, "trails": [],
+      "do": ["Vai, hông, gối trên một đường.", "Hông không nghiêng về bên chân duỗi."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn lên trần." },
+    { "name": "Hạ chậm", "time": [2.75, 4.45], "still": 3.6, "trails": ["root"],
+      "do": ["Hạ hông trong 2 giây.", "Làm đủ số lần rồi đổi chân."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Hông ngang", "note": "Hai xương hông cùng độ cao.", "time": 2.2, "bone": "root", "from": [0.0, 0.42, 2.36], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Mông làm việc chính. Đùi sau, đùi trong, lưng dưới và bụng hỗ trợ.", "time": 2.2, "bone": "root", "from": [2.06, 0.33, -1.19], "offset": [0.0, 0.05, 0.0] },
+    { "name": "Nhìn bên", "note": "Đùi chân duỗi song song với đùi chân trụ.", "time": 2.2, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0.0, 0.1, 0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Hông nghiêng", "fix": "Nâng thấp hơn, siết mông chân trụ." },
+    { "wrong": "Chuột rút đùi sau", "fix": "Kéo gót lại gần mông hơn." },
+    { "wrong": "Ưỡn lưng", "fix": "Cuộn xương chậu trước khi nâng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/one-legged-glute-bridge/" }
+  ]
+}

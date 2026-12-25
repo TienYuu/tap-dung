@@ -1,0 +1,37 @@
+{
+  "id": "ep-ta-san", "name": "Đẩy ngực nằm sàn", "origin": "Dumbbell floor press", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.0, "cover": {"time": 2.7},
+  "muscles": {"main": ["nguc"], "support": ["vai", "tay_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Dùng tạ nhẹ hoặc đẩy từng tay.", "harder": "Dừng 2 giây khi bắp tay chạm sàn.",
+  "steps": [
+    { "name": "Nằm, tay thẳng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nằm ngửa, gối gập, bàn chân bám sàn.", "Giữ hai tạ thẳng trên ngực, bả vai ép xuống sàn."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Hạ tạ", "time": [0.5, 2.4], "still": 1.64, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Gập khuỷu, hạ tạ trong 2 giây.", "Khuỷu cách thân khoảng 45 độ."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn lên trần." },
+    { "name": "Bắp tay chạm sàn", "time": [2.4, 3.2], "still": 2.7, "trails": [],
+      "do": ["Dừng một nhịp khi bắp tay chạm nhẹ sàn.", "Cẳng tay thẳng đứng, cổ tay thẳng."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn lên trần." },
+    { "name": "Đẩy lên", "time": [3.0, 4.4], "still": 3.7, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đẩy tạ lên và hơi lại gần nhau.", "Bả vai vẫn dính sàn khi tay thẳng."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Góc khuỷu", "note": "Khuỷu chếch khoảng 45 độ, không vuông góc với thân.", "time": 2.7, "bone": "spine02", "from": [0.0, 1.56, 0.9], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Cơ làm việc", "note": "Ngực làm việc chính. Vai trước và giữa và tay sau hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.28, 1.03, 0.74], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Nhìn bên", "note": "Cẳng tay thẳng đứng, lưng dưới gần sàn.", "time": 2.7, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, 0.15, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Khuỷu bè ngang vai", "fix": "Đưa khuỷu về gần sườn hơn." },
+    { "wrong": "Đập khuỷu xuống sàn", "fix": "Hạ chậm, chạm sàn thật nhẹ." },
+    { "wrong": "Vai nhấc khỏi sàn khi đẩy", "fix": "Giữ bả vai ép xuống và khép lại." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-floor-press/" }
+  ]
+}

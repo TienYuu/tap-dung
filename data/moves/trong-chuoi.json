@@ -1,0 +1,39 @@
+{
+  "id": "trong-chuoi", "name": "Trồng chuối dựa tường", "origin": "Wall handstand", "group": "Tay không", "person": "shorts", "props": [{"type": "wall", "z": -0.22}],
+  "equipment": "tay-khong", "level": 3,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.6, "cover": {"time": 4.0},
+  "muscles": {"main": ["vai"], "support": ["tay_sau", "bung", "thang", "cang_tay"]},
+  "dose": "4 đến 5 lần, mỗi lần 10 đến 40 giây. Nghỉ 1 đến 2 phút.",
+  "caution": "Không tập khi huyết áp cao, bệnh mắt tăng nhãn áp, đau cổ hoặc đang chóng mặt.",
+  "avoid": ["shoulder", "pressure", "balance"],
+  "easier": "Chống tay, đi chân lên tường tới nửa đường.", "harder": "Tách gót khỏi tường vài giây.",
+  "steps": [
+    { "name": "Lên tường", "time": [0, 0.8], "still": 0.3, "trails": [],
+      "do": ["Đặt tay cách tường khoảng một gang, đá nhẹ từng chân lên cho gót tựa tường.", "Tay rộng bằng vai, khuỷu khoá thẳng."],
+      "breath": "Hít vào trước khi lên.", "gaze": "Nhìn giữa hai bàn tay." },
+    { "name": "Đẩy vai lên", "time": [0.6, 2.0], "still": 1.44, "trails": [],
+      "do": ["Đẩy sàn ra xa để vai nhích về phía tai.", "Tay, vai và hông thẳng hàng."],
+      "breath": "Thở ra.", "gaze": "Nhìn giữa hai bàn tay." },
+    { "name": "Giữ thẳng", "time": [2.0, 5.4], "still": 3.7, "trails": [],
+      "do": ["Siết bụng và mông, khép chân, duỗi mũi chân.", "Bấm ngón tay xuống sàn."],
+      "breath": "Thở đều, không nín hơi.", "gaze": "Cổ thả lỏng." },
+    { "name": "Xuống", "time": [5.4, 6.8], "still": 6.1, "trails": [],
+      "do": ["Hạ từng chân xuống, giữ tay thẳng.", "Nghỉ ở thế ngồi gối vài nhịp thở trước khi đứng lên."],
+      "breath": "Thở ra.", "gaze": "Nhìn chỗ đặt chân." }
+  ],
+  "closeups": [
+    { "name": "Vai đẩy lên", "note": "Tai nằm giữa hai cánh tay, vai không sụp.", "time": 4.0, "bone": "spine02", "from": [0.67, 0.14, 1.44], "offset": [0.0, -0.15, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Tay sau, bụng, cơ thang và cẳng tay hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.0, 0.17, 1.73], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nhìn bên", "note": "Cổ tay, vai, hông và cổ chân gần thẳng hàng.", "time": 4.0, "bone": "root", "from": [4.09, 0.29, 0.0], "offset": [0.0, -0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Lưng ưỡn", "fix": "Siết bụng, đặt tay gần tường hơn." },
+    { "wrong": "Khuỷu gập", "fix": "Khoá khuỷu, tập chống đẩy chữ V ngược thêm." },
+    { "wrong": "Ngửa cổ nhìn sàn", "fix": "Chỉ đưa mắt nhìn, giữ cổ dài." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập: wall walk (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/wall-walk/" },
+    { "name": "Nhóm cơ và cách tập: handstand push up (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/handstand-push-up/" }
+  ]
+}

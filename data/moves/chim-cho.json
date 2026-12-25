@@ -1,0 +1,40 @@
+{
+  "id": "chim-cho", "name": "Chim chó", "origin": "Bird dog", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.42, "height": 1.3, "width": 1.95}, "view": 1.1, "cover": {"time": 2.5},
+  "muscles": {"main": ["lung_duoi", "mong", "bung"], "support": ["dui_sau", "vai_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["knee"],
+  "easier": "Chỉ duỗi chân, hai tay chống sàn.", "harder": "Giữ 5 đến 10 giây mỗi lần.",
+  "steps": [
+    { "name": "Quỳ bốn điểm", "time": [0.1, 0.9], "still": 0.3, "trails": [],
+      "do": ["Tay dưới vai, gối dưới hông, lưng phẳng như mặt bàn.", "Siết nhẹ bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Duỗi tay và chân đối diện", "time": [0.4, 1.9], "still": 1.4, "trails": ["wrist.L", "foot.R"],
+      "do": ["Duỗi một tay ra trước và chân bên kia ra sau.", "Nâng tới ngang thân, không cao hơn."],
+      "breath": "Thở ra khi duỗi.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Giữ thăng bằng", "time": [1.7, 3.2], "still": 2.5, "trails": [],
+      "do": ["Hông vuông góc với sàn, không nghiêng.", "Kéo dài từ đầu ngón tay tới gót."],
+      "breath": "Thở đều.", "gaze": "Cổ thẳng." },
+    { "name": "Thu về", "time": [3.0, 4.5], "still": 3.8, "trails": ["wrist.L", "foot.R"],
+      "do": ["Đưa tay và gối về chỗ cũ thật nhẹ.", "Lưng không đổi hình dạng."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đổi bên", "time": [4.4, 8.9], "still": 7.0, "trails": ["wrist.R", "foot.L"],
+      "do": ["Làm tương tự với tay và chân còn lại.", "Hai bên bằng số lần."],
+      "breath": "Thở ra khi duỗi, hít vào khi thu.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Hông ngang", "note": "Nhìn từ sau, hai bên hông cùng độ cao.", "time": 2.5, "bone": "root", "from": [0.33, 0.89, -1.87], "offset": [0.0, 0.0, -0.1] },
+    { "name": "Cơ làm việc", "note": "Lưng dưới, mông và bụng làm việc chính. Đùi sau và vai sau hỗ trợ.", "time": 2.5, "bone": "spine02", "from": [1.34, 1.15, -0.94], "offset": [0, 0, -0.1] },
+    { "name": "Nhìn bên", "note": "Tay, thân và chân thành một đường ngang.", "time": 2.5, "bone": "root", "from": [3.99, 0.28, 0.0], "offset": [0.0, 0.0, 0.15] }
+  ],
+  "mistakes": [
+    { "wrong": "Võng lưng khi nâng chân", "fix": "Nâng chân thấp hơn, siết bụng." },
+    { "wrong": "Nghiêng hông", "fix": "Tưởng tượng có ly nước trên lưng." },
+    { "wrong": "Làm quá nhanh", "fix": "Giữ 2 giây mỗi bên." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và lỗi hay gặp (Healthline, tiếng Anh)", "url": "https://www.healthline.com/health/bird-dog-exercise" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "keo-ba-vai", "name": "Kéo bả vai trên xà", "origin": "Scapular pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 1,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 2.6, "cover": {"time": 2.3},
+  "muscles": {"main": ["xo", "thang"], "support": ["cang_tay", "vai_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Để mũi chân chạm ghế, chỉ lấy một phần sức nặng.", "harder": "Dừng 3 giây ở trên, hoặc tập từng tay.",
+  "steps": [
+    { "name": "Treo thả lỏng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm xà úp tay, rộng hơn vai một chút.", "Tay thẳng, để hai vai nhích lên gần tai."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Kéo bả vai xuống", "time": [0.5, 1.7], "still": 1.22, "trails": ["head"],
+      "do": ["Kéo hai bả vai xuống và khép vào nhau.", "Khuỷu không gập. Người chỉ nhích lên vài centimet."],
+      "breath": "Thở ra khi kéo.", "gaze": "Ngực hơi nâng lên." },
+    { "name": "Giữ ở trên", "time": [1.7, 2.9], "still": 2.3, "trails": [],
+      "do": ["Giữ hai bả vai ép xuống trong 1 giây.", "Cảm nhận phần dưới nách và giữa lưng đang làm việc."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn hơi lên trên." },
+    { "name": "Thả chậm", "time": [2.9, 4.3], "still": 3.6, "trails": ["head"],
+      "do": ["Cho hai vai từ từ nhích lên lại.", "Không buông đột ngột, giữ tay thẳng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Vai thả lỏng", "note": "Hai vai gần tai, bả vai mở rộng.", "time": 0.5, "bone": "spine02", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và cơ thang làm việc chính. Cẳng tay và vai sau hỗ trợ.", "time": 2.3, "bone": "spine02", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Tay luôn thẳng", "note": "Chỉ bả vai di chuyển, khuỷu không gập.", "time": 2.3, "bone": "spine02", "from": [1.56, 0.09, 0.9], "offset": [0.0, 0.2, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Gập khuỷu", "fix": "Duỗi thẳng tay như hai sợi dây, chỉ kéo bằng bả vai." },
+    { "wrong": "Rướn cổ và nhún vai", "fix": "Nghĩ tới việc kéo tai ra xa vai." },
+    { "wrong": "Làm quá nhanh", "fix": "Đếm 1 giây kéo, 1 giây giữ, 1 giây thả." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/scap-pull-up/" }
+  ]
+}

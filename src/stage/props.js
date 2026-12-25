@@ -1,33 +1,71 @@
 import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry } from '../../vendor/three.min.js';
 
-const RING_RADIUS = 0.104, GRIP = 0.0155, STRAP = 1.5;
+const RING_RADIUS = 0.104, GRIP = 0.0155, STRAP = 1.6;
 
-function shaded(geometry, material) {
+const steel = () => new MeshStandardMaterial({ color: '#4d545b', metalness: 0.75, roughness: 0.32 });
+const wood = () => new MeshStandardMaterial({ color: '#f0dcb4', roughness: 0.55 });
+const navy = () => new MeshStandardMaterial({ color: '#23304d', roughness: 0.9 });
+
+function shaded(geometry, material, [x, y, z] = [0, 0, 0]) {
   const mesh = new Mesh(geometry, material);
+  mesh.position.set(x, y, z);
   mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }
 
-/** Xà đứng yên ở độ cao 2,16 m. Hai vòng treo đi theo chuyển động (nút prop0, prop1). */
-export function createProps(kind) {
-  const group = new Group();
-  if (kind === 'bar') {
-    const bar = shaded(new CylinderGeometry(GRIP, GRIP, 1.7, 28), new MeshStandardMaterial({ color: '#4d545b', metalness: 0.75, roughness: 0.32 }));
-    bar.rotation.z = Math.PI / 2;
-    bar.position.y = 2.16;
-    group.add(bar);
+/** Thanh tròn nằm ngang, dọc theo trục x hoặc z. */
+function rod(length, at, material, along = 'x') {
+  const mesh = shaded(new CylinderGeometry(GRIP, GRIP, length, 28), material, at);
+  if (along === 'x') mesh.rotation.z = Math.PI / 2;
+  else mesh.rotation.x = Math.PI / 2;
+  return mesh;
+}
+
+function ring() {
+  const holder = new Group();
+  holder.add(shaded(new TorusGeometry(RING_RADIUS, GRIP, 20, 64), wood()), shaded(new BoxGeometry(0.028, STRAP, 0.004), navy(), [0, RING_RADIUS + STRAP / 2 - 0.012, 0]));
+  return holder;
+}
+
+/** Tạ tay đầu lục giác, tay nắm nằm dọc trục x. */
+function dumbbell() {
+  const holder = new Group();
+  holder.add(rod(0.16, [0, 0, 0], steel()));
+  for (const side of [-1, 1]) {
+    const head = shaded(new CylinderGeometry(0.056, 0.056, 0.075, 6), navy(), [side * 0.1, 0, 0]);
+    head.rotation.z = Math.PI / 2;
+    head.material.flatShading = true;
+    holder.add(head);
   }
-  if (kind === 'rings') {
-    const wood = new MeshStandardMaterial({ color: '#f0dcb4', roughness: 0.55 });
-    const webbing = new MeshStandardMaterial({ color: '#23304d', roughness: 0.9 });
-    for (let i = 0; i < 2; i++) {
-      const holder = new Group();
-      holder.name = `prop${i}`;
-      const strap = shaded(new BoxGeometry(0.028, STRAP, 0.004), webbing);
-      strap.position.y = RING_RADIUS + STRAP / 2 - 0.012;
-      holder.add(shaded(new TorusGeometry(RING_RADIUS, GRIP, 20, 64), wood), strap);
-      group.add(holder);
-    }
+  return holder;
+}
+
+/** Dụng cụ đứng yên. */
+const FIXED = {
+  bar: ({ y = 2.16, z = 0, length = 1.7, posts }) => {
+    const parts = [rod(length, [0, y, z], steel())];
+    if (posts) for (const side of [-1, 1]) parts.push(shaded(new CylinderGeometry(0.022, 0.022, y, 20), steel(), [side * length / 2, y / 2, z]));
+    return parts;
+  },
+  parallel: ({ y = 1.1, x = 0.26, z = 0, length = 0.9 }) => [-1, 1].flatMap(side => [
+    rod(length, [side * x, y, z], steel(), 'z'),
+    ...[-1, 1].map(end => shaded(new CylinderGeometry(0.018, 0.018, y, 20), steel(), [side * x, y / 2, z + end * (length / 2 - 0.05)])),
+  ]),
+  box: ({ size, at }) => [shaded(new BoxGeometry(...size), wood(), [at[0], size[1] / 2, at[1]])],
+  mat: ({ size = [0.72, 1.9], at = [0, 0] }) => [shaded(new BoxGeometry(size[0], 0.008, size[1]), new MeshStandardMaterial({ color: '#2f4672', roughness: 0.95 }), [at[0], 0.0035, at[1]])],
+  wall: ({ z }) => [shaded(new BoxGeometry(1.5, 2.3, 0.05), new MeshStandardMaterial({ color: '#f3e6cc', roughness: 0.95 }), [0, 1.15, z - 0.025])],
+};
+/** Dụng cụ đi theo tay, mỗi cái là một nút prop0, prop1... trong tệp chuyển động. */
+const HELD = { ring, dumbbell };
+
+/** list: các dụng cụ của bài, mỗi mục có type và số đo riêng; dụng cụ cầm tay có count. */
+export function createProps(list = []) {
+  const group = new Group();
+  let held = 0;
+  for (const { type, count = 1, ...options } of list) {
+    if (FIXED[type]) group.add(...FIXED[type](options));
+    else for (let i = 0; i < count; i++) group.add(Object.assign(HELD[type](), { name: `prop${held++}` }));
   }
   return group;
 }
+

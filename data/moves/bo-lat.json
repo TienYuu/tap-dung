@@ -1,0 +1,40 @@
+{
+  "id": "bo-lat", "name": "Duỗi tay chân khi nằm ngửa", "origin": "Dead bug", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 2.3},
+  "muscles": {"main": ["bung"], "support": ["lien_suon"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 12 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Chỉ duỗi chân, tay giữ yên.", "harder": "Hạ chậm 4 giây, dừng 2 giây.",
+  "steps": [
+    { "name": "Vào thế", "time": [0.1, 0.9], "still": 0.3, "trails": [],
+      "do": ["Nằm ngửa, tay thẳng lên trần, hông và gối gập 90 độ.", "Ép lưng dưới dính sàn."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Duỗi tay và chân đối diện", "time": [0.4, 2.1], "still": 1.4, "trails": ["wrist.R", "foot.L"],
+      "do": ["Duỗi một chân và đưa tay bên kia qua đầu.", "Hạ chậm, chân và tay không chạm sàn."],
+      "breath": "Thở ra khi duỗi.", "gaze": "Nhìn lên trần." },
+    { "name": "Giữ lưng dính sàn", "time": [1.8, 2.7], "still": 2.3, "trails": [],
+      "do": ["Dừng một nhịp ở điểm xa nhất.", "Lưng dưới không rời sàn."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn lên trần." },
+    { "name": "Trở về", "time": [2.5, 4.0], "still": 3.2, "trails": ["wrist.R", "foot.L"],
+      "do": ["Đưa tay chân về thế ban đầu.", "Chậm và đều."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Đổi bên", "time": [4.0, 8.0], "still": 6.3, "trails": ["wrist.L", "foot.R"],
+      "do": ["Làm tương tự với tay và chân còn lại.", "Hai bên bằng số lần."],
+      "breath": "Thở ra khi duỗi, hít vào khi về.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Lưng dưới dính sàn", "note": "Bụng siết, không có khe hở dưới thắt lưng.", "time": 2.3, "bone": "root", "from": [1.8, 0.09, 0.0], "offset": [0.0, 0.1, -0.05] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn hỗ trợ.", "time": 2.3, "bone": "spine02", "from": [1.54, 1.15, 0.56], "offset": [0.0, 0.0, 0.1] },
+    { "name": "Nhìn bên", "note": "Tay và chân đối diện duỗi dài.", "time": 2.3, "bone": "root", "from": [3.99, 0.28, 0.0], "offset": [0.0, 0.2, -0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Lưng cong lên", "fix": "Duỗi ngắn lại, thở ra hết trước khi duỗi." },
+    { "wrong": "Làm quá nhanh", "fix": "Đếm 2 giây duỗi, 2 giây về." },
+    { "wrong": "Duỗi cùng bên", "fix": "Luôn duỗi tay và chân đối diện nhau." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dead-bugs/" }
+  ]
+}

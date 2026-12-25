@@ -1,0 +1,37 @@
+{
+  "id": "ha-cham", "name": "Hạ xà chậm", "origin": "Negative pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 1,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 0.5},
+  "muscles": {"main": ["xo"], "support": ["tay_truoc", "cang_tay", "vai_sau"]},
+  "dose": "3 đến 5 lần, mỗi lần hạ 5 giây. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Hạ trong 2 đến 3 giây, chân tì nhẹ lên ghế.", "harder": "Hạ trong 8 đến 10 giây, dừng ở giữa đường.",
+  "steps": [
+    { "name": "Lên bằng ghế", "time": [0, 1], "still": 0.5, "trails": [],
+      "do": ["Đứng trên ghế để cằm đã ở trên xà, rồi nhấc chân khỏi ghế.", "Nắm úp tay, rộng hơn vai một chút, hạ bả vai xuống."],
+      "breath": "Hít một hơi.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ nửa trên", "time": [1.0, 3.6], "trails": ["root"],
+      "do": ["Để khuỷu mở ra thật chậm, giữ lưng căng.", "Siết bụng để người không đung đưa."],
+      "breath": "Thở ra đều.", "gaze": "Ngực vẫn hướng về xà." },
+    { "name": "Hạ nửa dưới", "time": [3.4, 6.0], "trails": ["root"],
+      "do": ["Đoạn này dễ rơi nhanh nhất, hãy cố giữ đều tốc độ.", "Đếm thầm tới 5 cho cả quãng hạ."],
+      "breath": "Tiếp tục thở ra.", "gaze": "Nhìn thẳng." },
+    { "name": "Duỗi hết tay", "time": [5.8, 6.8], "trails": ["root"],
+      "do": ["Kết thúc với tay thẳng, vai vẫn chủ động.", "Đặt chân lên ghế để trở lại bước 1, không cố kéo lên."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống ghế." }
+  ],
+  "closeups": [
+    { "name": "Điểm bắt đầu", "note": "Cằm trên xà, khuỷu gập hết, bả vai ép xuống.", "time": 0.5, "bone": "spine02", "from": [0.85, 0.15, 1.47], "offset": [0.0, 0.15, 0.0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, cẳng tay và vai sau hỗ trợ.", "time": 2.5, "bone": "spine02", "from": [0.67, 0.35, -1.85], "offset": [0, 0.06, 0] },
+    { "name": "Giữa đường, nhìn bên", "note": "Người thẳng, không ưỡn lưng, khuỷu mở dần.", "time": 3.5, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.12, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Rơi nhanh ở nửa dưới", "fix": "Bớt số lần, giữ đều 5 giây mỗi lần." },
+    { "wrong": "Nhảy lên mạnh gây giật vai", "fix": "Dùng ghế đủ cao để lên nhẹ nhàng." },
+    { "wrong": "Tập quá nhiều trong một buổi", "fix": "Hạ chậm gây mỏi cơ nhiều, 10 đến 15 lần mỗi buổi là đủ." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/pull-up/" }
+  ]
+}

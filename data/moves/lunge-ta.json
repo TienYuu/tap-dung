@@ -1,0 +1,40 @@
+{
+  "id": "lunge-ta", "name": "Bước lùi khuỵu gối với tạ", "origin": "Dumbbell reverse lunge", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.2},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần mỗi chân. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Bỏ tạ, một tay vịn tường.", "harder": "Dừng 2 giây ở dưới, gối sau cách sàn một chút.",
+  "steps": [
+    { "name": "Đứng cầm tạ", "time": [0.1, 0.9], "trails": [],
+      "do": ["Đứng thẳng, tạ ở hai bên, chân rộng bằng hông.", "Siết bụng, vai hạ."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Bước lùi và hạ", "time": [0.4, 2.0], "trails": ["root"],
+      "do": ["Bước một chân lùi ra sau một bước dài, chạm bằng nửa bàn chân trước.", "Hạ thẳng người xuống."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Hai gối vuông góc", "time": [1.7, 2.6], "still": 2.2, "trails": [],
+      "do": ["Đùi trước song song với sàn, gối sau cách sàn vài centimet.", "Thân thẳng, sức nặng ở gót chân trước."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Đạp về đứng", "time": [2.5, 4.0], "trails": ["root"],
+      "do": ["Đạp gót chân trước để đứng lên và thu chân về.", "Không nhún bằng chân sau."],
+      "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng." },
+    { "name": "Đổi chân", "time": [4.0, 8.0], "still": 6.2, "trails": ["root"],
+      "do": ["Làm như vậy với chân còn lại.", "Hai bên bằng số lần."],
+      "breath": "Hít vào khi xuống, thở ra khi lên.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gối trước", "note": "Gối cùng hướng mũi chân, gót bám sàn.", "time": 2.2, "bone": "lowerleg01.L", "from": [1.21, 0.12, 0.7], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong, đùi sau và cẳng tay hỗ trợ.", "time": 2.2, "bone": "root", "from": [1.55, 0.19, 1.55], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Nhìn bên", "note": "Hai gối gập khoảng 90 độ, thân thẳng đứng.", "time": 2.2, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, 0.1, -0.05] }
+  ],
+  "mistakes": [
+    { "wrong": "Gối trước đổ vào trong", "fix": "Đẩy gối theo hướng ngón chân thứ hai." },
+    { "wrong": "Bước quá ngắn", "fix": "Bước lùi dài hơn để ống chân trước gần thẳng đứng." },
+    { "wrong": "Chân đi trên một đường", "fix": "Giữ hai chân rộng bằng hông như trên hai đường ray." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/reverse-dumbbell-lunge/" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ep-nguc-vong", "name": "Ép ngực với rings", "origin": "Ring fly", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 3,
+  "frame": {"y": 0.5, "height": 1.4, "width": 1.8}, "view": 0.7, "cover": {"time": 2.9},
+  "muscles": {"main": ["nguc"], "support": ["vai", "bung", "tay_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 phút.",
+  "caution": "Bài này kéo căng vai và khuỷu. Chỉ tập khi đã chống đẩy trên rings được 12 lần sạch.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Nâng vòng cao cho người thật dốc, hoặc chống gối.", "harder": "Hạ vòng thấp dần theo tuần.",
+  "steps": [
+    { "name": "Thế tấm ván", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Chống trên hai vòng, tay thẳng, lòng bàn tay hướng vào nhau.", "Siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Mở tay", "time": [0.5, 2.7], "still": 1.82, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đưa hai vòng ra hai bên thật chậm, khuỷu hơi cong và giữ nguyên góc.", "Hạ thân thẳng xuống giữa hai vòng."],
+      "breath": "Hít vào khi mở.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Điểm rộng nhất", "time": [2.7, 3.5], "still": 2.95, "trails": [],
+      "do": ["Dừng khi tay ngang vai hoặc sớm hơn nếu thấy căng.", "Vai ép xuống, không để rơi thêm."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Cổ thẳng." },
+    { "name": "Khép lại", "time": [3.2, 5.0], "still": 4.1, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Ép hai vòng về giữa bằng ngực, như ôm một thân cây.", "Kết thúc ở thế tấm ván."],
+      "breath": "Thở ra khi khép.", "gaze": "Nhìn xuống sàn." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu hơi cong", "note": "Góc khuỷu giữ nguyên từ đầu tới cuối.", "time": 2.9, "bone": "spine02", "from": [0.3, 0.47, 1.71], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực làm việc chính. Vai trước và giữa, bụng và tay trước hỗ trợ.", "time": 2.9, "bone": "spine02", "from": [1.03, 0.16, 1.47], "offset": [0, 0, -0.05] },
+    { "name": "Nhìn bên", "note": "Thân thẳng, hông không võng khi mở tay.", "time": 2.9, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Mở quá rộng", "fix": "Dừng sớm, tăng độ rộng dần qua các tuần." },
+    { "wrong": "Khoá thẳng khuỷu", "fix": "Giữ khuỷu hơi cong để đỡ căng khớp." },
+    { "wrong": "Ưỡn lưng", "fix": "Cuộn nhẹ xương chậu, siết bụng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Hai mươi bài với rings (Calisthenics Nerd, tiếng Anh)", "url": "https://calisthenicsnerd.com/2021/01/17/gymnastic-rings-workout-20-exercises-from-beginner-to-expert/" }
+  ]
+}

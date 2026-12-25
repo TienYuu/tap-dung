@@ -1,0 +1,38 @@
+{
+  "id": "tu-the-qua", "name": "Thăng bằng con quạ", "origin": "Crow pose", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 3,
+  "frame": {"y": 0.45, "height": 1.2, "width": 1.2}, "view": 0.8, "cover": {"time": 4.5},
+  "muscles": {"main": ["vai", "bung"], "support": ["tay_sau", "cang_tay"]},
+  "dose": "5 lần, mỗi lần giữ 5 đến 20 giây. Nghỉ 1 phút.",
+  "caution": "Đặt gối mềm trước mặt khi mới tập. Đau cổ tay hoặc bị hội chứng ống cổ tay thì không tập bài này.",
+  "avoid": ["shoulder", "balance", "pressure"],
+  "easier": "Giữ một mũi chân chạm sàn.", "harder": "Duỗi thẳng tay dần, giữ 30 giây.",
+  "steps": [
+    { "name": "Ngồi xổm, đặt tay", "time": [0, 0.8], "still": 0.35, "trails": [],
+      "do": ["Ngồi xổm, đặt hai tay trên sàn rộng bằng vai, ngón tay xoè.", "Gối tì vào phía sau cánh tay trên."],
+      "breath": "Hít vào.", "gaze": "Nhìn sàn trước tay 20 centimet." },
+    { "name": "Nghiêng ra trước", "time": [1.0, 3.0], "still": 2.0, "trails": ["head"],
+      "do": ["Nhấc hông cao, dồn sức dần lên hai tay.", "Vai đi qua đầu ngón tay."],
+      "breath": "Thở ra chậm.", "gaze": "Vẫn nhìn ra trước." },
+    { "name": "Nhấc chân và giữ", "time": [3.0, 6.4], "still": 4.5, "trails": [],
+      "do": ["Từng chân rời sàn, hai bàn chân gần nhau.", "Bấm ngón tay xuống sàn để giữ thăng bằng, bụng siết."],
+      "breath": "Thở đều.", "gaze": "Mắt nhìn ra trước, không nhìn xuống chân." },
+    { "name": "Hạ chân", "time": [6.4, 8.6], "still": 8.0, "trails": ["foot.L"],
+      "do": ["Ngả nhẹ ra sau để mũi chân chạm sàn.", "Nghỉ cổ tay rồi làm tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn sàn trước tay." }
+  ],
+  "closeups": [
+    { "name": "Gối trên cánh tay", "note": "Gối tì lên phần trên khuỷu, tay hơi gập.", "time": 4.5, "bone": "spine02", "from": [1.29, 0.13, 0.75], "offset": [0.0, -0.1, -0.1] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa và bụng làm việc chính. Tay sau và cẳng tay hỗ trợ.", "time": 4.5, "bone": "spine02", "from": [1.08, 0.3, 1.28], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nhìn bên", "note": "Vai ở trước cổ tay, hông cao.", "time": 4.5, "bone": "spine02", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.05, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhìn xuống chân", "fix": "Đầu nặng sẽ kéo ngã, hãy nhìn ra trước." },
+    { "wrong": "Nhảy vào thế", "fix": "Nghiêng dần cho tới khi chân tự nhẹ." },
+    { "wrong": "Dồn sức vào gót tay", "fix": "Bấm đầu ngón tay để chia đều lực." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Tư thế con quạ (Yoga Journal, tiếng Anh)", "url": "https://www.yogajournal.com/poses/crane-pose/" }
+  ]
+}

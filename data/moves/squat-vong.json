@@ -1,0 +1,37 @@
+{
+  "id": "squat-vong", "name": "Squat một chân có rings đỡ", "origin": "Ring-assisted pistol squat", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 2,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.9},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 8 lần mỗi chân. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Kéo tay nhiều hơn, hoặc chỉ ngồi nửa đường.", "harder": "Kéo tay ít dần cho tới khi tự đứng được.",
+  "steps": [
+    { "name": "Đứng một chân", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm hai vòng ngang ngực, đứng trên một chân.", "Chân kia duỗi thẳng ra trước, cách đất."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ngồi xuống", "time": [0.5, 2.7], "still": 1.82, "trails": ["root"],
+      "do": ["Đẩy hông ra sau rồi gập gối, gót chân trụ giữ chặt xuống sàn.", "Gối đi theo hướng mũi chân."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Điểm thấp nhất", "time": [2.7, 3.5], "still": 2.95, "trails": [],
+      "do": ["Dừng một nhịp, ngực vẫn mở.", "Tay chỉ giữ thăng bằng, kéo vừa đủ."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Đứng lên", "time": [3.2, 5.0], "still": 4.1, "trails": ["root"],
+      "do": ["Đạp cả bàn chân xuống sàn, đứng thẳng.", "Siết mông ở trên, làm đủ rồi đổi chân."],
+      "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gót chân chạm đất", "note": "Cả bàn chân trụ bám sàn, gối cùng hướng mũi chân.", "time": 2.9, "bone": "foot.L", "from": [0.83, 0.16, 0.3], "offset": [0.0, 0.08, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong, đùi sau và bụng hỗ trợ.", "time": 2.9, "bone": "root", "from": [1.62, 0.28, 1.14], "offset": [0.0, 0.05, 0.1] },
+    { "name": "Nhìn bên", "note": "Chân tự do duỗi thẳng, lưng không gù nhiều.", "time": 2.9, "bone": "root", "from": [3.29, 0.23, 0.0], "offset": [0.0, 0.1, 0.15] }
+  ],
+  "mistakes": [
+    { "wrong": "Gót chân nhấc lên", "fix": "Ngồi ít hơn, tập giãn cổ chân." },
+    { "wrong": "Gối đổ vào trong", "fix": "Đẩy gối ra theo hướng ngón chân thứ hai." },
+    { "wrong": "Kéo hết bằng tay", "fix": "Đếm chậm, chỉ kéo ở đoạn khó nhất." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/pistol-squat/" }
+  ]
+}

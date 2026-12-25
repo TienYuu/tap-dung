@@ -1,0 +1,38 @@
+{
+  "id": "keo-rong", "name": "Kéo xà tay rộng", "origin": "Wide-grip pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 3,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 3.3},
+  "muscles": {"main": ["xo"], "support": ["vai_sau", "thang", "tay_truoc", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 phút.",
+  "caution": "Chỉ tập khi đã kéo xà thường được 6 đến 8 lần sạch. Đau trước vai thì thu hẹp tay lại.",
+  "avoid": ["shoulder"],
+  "easier": "Kéo xà thường, hoặc dùng dây kháng lực.", "harder": "Kéo tới khi ngực chạm xà.",
+  "steps": [
+    { "name": "Nắm rộng", "time": [0, 0.8], "still": 0.3, "trails": [],
+      "do": ["Nắm úp tay, mỗi tay rộng hơn vai khoảng một bàn tay.", "Treo thẳng, siết bụng, chân khép."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ vai rồi kéo", "time": [0.6, 3.0], "still": 2.04, "trails": ["root"],
+      "do": ["Hạ bả vai trước, rồi kéo khuỷu sang hai bên và xuống dưới.", "Ngực nâng lên, người hơi ngả ra sau."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên xà." },
+    { "name": "Điểm cao nhất", "time": [3.0, 3.8], "still": 3.3, "trails": [],
+      "do": ["Cằm qua xà, khuỷu chỉ xuống đất.", "Bả vai ép xuống và khép lại."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ có kiểm soát", "time": [3.6, 6.2], "still": 4.9, "trails": ["root"],
+      "do": ["Hạ trong 2 đến 3 giây cho tới khi tay thẳng.", "Không để vai giật lên ở cuối đường."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Độ rộng của tay", "note": "Ở điểm cao nhất, cẳng tay gần như thẳng đứng khi nhìn từ trước.", "time": 3.3, "bone": "spine02", "from": [0.17, 0.0, 1.99], "offset": [0.0, 0.25, 0.0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Vai sau, cơ thang, tay trước và cẳng tay hỗ trợ.", "time": 3.3, "bone": "spine02", "from": [0.17, 0.35, -1.96], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Ngực mở, lưng hơi ngả, chân không đá.", "time": 3.3, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Nắm quá rộng", "fix": "Rộng hơn vai một bàn tay mỗi bên là đủ, rộng nữa chỉ hại vai." },
+    { "wrong": "Kéo nửa chừng", "fix": "Dùng dây kháng lực để kéo đủ đường." },
+    { "wrong": "Bỏ qua bước hạ bả vai", "fix": "Tập riêng bài Kéo bả vai trên xà trước." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/pull-up/" }
+  ]
+}

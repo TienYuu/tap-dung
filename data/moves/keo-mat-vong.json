@@ -1,0 +1,37 @@
+{
+  "id": "keo-mat-vong", "name": "Kéo rings về mặt", "origin": "Ring face pull", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong", "level": 1,
+  "frame": {"y": 0.85, "height": 1.95, "width": 1.75}, "view": 1.0, "cover": {"time": 2.4},
+  "muscles": {"main": ["vai_sau", "thang"], "support": ["tay_truoc", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Đứng dốc hơn cho nhẹ bớt.", "harder": "Bước chân tới trước, hoặc giữ 3 giây ở cuối đường.",
+  "steps": [
+    { "name": "Ngả người", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm hờ hai vòng, ngả ra sau, tay thẳng trước mặt.", "Người thẳng, siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn vào vòng." },
+    { "name": "Kéo về phía trán", "time": [0.5, 2.0], "still": 1.4, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Mở khuỷu sang hai bên, kéo vòng về hai bên trán.", "Khuỷu cao ngang vai trong suốt động tác."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn thẳng giữa hai vòng." },
+    { "name": "Xoay cẳng tay lên", "time": [2.0, 2.8], "still": 2.4, "trails": [],
+      "do": ["Ở cuối đường, cẳng tay dựng lên, bàn tay ở cạnh tai.", "Khép hai bả vai, giữ 1 giây."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Duỗi chậm", "time": [2.8, 4.8], "still": 3.8, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đưa tay về trước trong 2 giây.", "Giữ người thẳng, không để hông rơi."],
+      "breath": "Hít vào.", "gaze": "Nhìn vào vòng." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu cao", "note": "Khuỷu ngang vai, cẳng tay hướng lên.", "time": 2.4, "bone": "spine02", "from": [0.5, 0.39, 1.36], "offset": [0.0, 0.2, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai sau và cơ thang làm việc chính. Tay trước và cẳng tay hỗ trợ.", "time": 2.4, "bone": "spine02", "from": [0.74, 0.37, -1.6], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Nhìn bên", "note": "Người thẳng, vòng ở cạnh trán.", "time": 2.4, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
+  ],
+  "mistakes": [
+    { "wrong": "Khuỷu rơi xuống thành kéo thường", "fix": "Mở khuỷu sang hai bên, đứng dốc hơn nếu nặng." },
+    { "wrong": "Nắm vòng quá chặt", "fix": "Nắm hờ để vòng xoay được theo tay." },
+    { "wrong": "Ưỡn lưng, hông đẩy ra", "fix": "Siết bụng và mông." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và lỗi hay gặp (Calixpert, tiếng Anh)", "url": "https://www.calixpert.com/exercises/face-pull-in-rings" }
+  ]
+}

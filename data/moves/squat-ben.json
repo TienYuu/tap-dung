@@ -1,0 +1,40 @@
+{
+  "id": "squat-ben", "name": "Squat sang bên", "origin": "Cossack squat", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 2,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.2, "cover": {"time": 2.4},
+  "muscles": {"main": ["mong", "dui_truoc", "dui_trong"], "support": ["dui_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần mỗi bên. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Vịn tay vào ghế, chỉ ngồi nửa đường.", "harder": "Ôm tạ trước ngực.",
+  "steps": [
+    { "name": "Đứng chân rộng", "time": [0.1, 0.9], "still": 0.3, "trails": [],
+      "do": ["Chân rộng gần gấp đôi vai, mũi chân hơi mở.", "Tay đưa ra trước để giữ thăng bằng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ngồi sang một bên", "time": [0.4, 2.1], "still": 1.5, "trails": ["root"],
+      "do": ["Gập một gối và ngồi về bên đó.", "Chân kia duỗi thẳng, mũi chân hướng lên."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Điểm thấp nhất", "time": [1.8, 2.8], "still": 2.4, "trails": [],
+      "do": ["Gót chân đang gập bám sàn, ngực mở.", "Cảm nhận đùi trong bên chân duỗi căng ra."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Trở về giữa", "time": [2.7, 4.2], "still": 3.5, "trails": ["root"],
+      "do": ["Đạp chân gập để đứng lên về giữa.", "Không chống tay xuống sàn."],
+      "breath": "Thở ra khi lên.", "gaze": "Nhìn thẳng." },
+    { "name": "Đổi bên", "time": [4.2, 8.4], "still": 6.6, "trails": ["root"],
+      "do": ["Ngồi sang bên kia.", "Hai bên bằng số lần."],
+      "breath": "Hít vào khi xuống, thở ra khi lên.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gót bám sàn", "note": "Gót chân đang gập không nhấc, gối theo hướng mũi chân.", "time": 2.4, "bone": "foot.L", "from": [0.49, 0.21, 0.85], "offset": [0, 0, 0.03] },
+    { "name": "Cơ làm việc", "note": "Mông, đùi trước và đùi trong làm việc chính. Đùi sau hỗ trợ.", "time": 2.4, "bone": "root", "from": [0.22, 0.22, 2.48], "offset": [-0.15, 0.0, 0.0] },
+    { "name": "Nhìn từ trước", "note": "Một chân gập sâu, một chân duỗi thẳng.", "time": 2.4, "bone": "root", "from": [0.0, 0.17, 3.3], "offset": [-0.2, 0.1, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Gót nhấc lên", "fix": "Ngồi cao hơn, tập giãn cổ chân." },
+    { "wrong": "Gù lưng", "fix": "Đưa tay ra trước, nâng ngực." },
+    { "wrong": "Gối đổ vào trong", "fix": "Đẩy gối ra theo mũi chân." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/cossack-squat/" }
+  ]
+}

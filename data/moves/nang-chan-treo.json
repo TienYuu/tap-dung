@@ -1,0 +1,37 @@
+{
+  "id": "nang-chan-treo", "name": "Nâng chân thẳng trên xà", "origin": "Hanging leg raise", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 2,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 2.3},
+  "muscles": {"main": ["bung", "dui_truoc"], "support": ["lien_suon", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back", "shoulder"],
+  "easier": "Gập nhẹ gối, hoặc co gối khi treo xà.", "harder": "Nâng cho tới khi mũi chân chạm xà.",
+  "steps": [
+    { "name": "Treo vững", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Nắm úp tay, hạ bả vai, hai chân khép và duỗi thẳng.", "Đưa chân ra trước người một chút để khỏi đung đưa."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Nâng chân", "time": [0.5, 2.0], "still": 1.4, "trails": ["foot.L"],
+      "do": ["Nâng hai chân thẳng tới ngang hông hoặc cao hơn.", "Bắt đầu bằng bụng dưới, không vung chân."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ ở trên", "time": [2.0, 2.8], "still": 2.35, "trails": [],
+      "do": ["Dừng một nhịp, cuộn nhẹ xương chậu.", "Gối khoá, mũi chân duỗi."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn mũi chân." },
+    { "name": "Hạ chậm", "time": [2.7, 4.7], "still": 3.7, "trails": ["foot.L"],
+      "do": ["Hạ trong 2 đến 3 giây, giữ lưng dưới không ưỡn.", "Dừng ở dưới rồi mới nâng tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Chân thẳng", "note": "Gối khoá, hai chân khép sát.", "time": 2.3, "bone": "lowerleg01.L", "from": [1.22, 0.21, 0.85], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Liên sườn và cẳng tay hỗ trợ.", "time": 2.3, "bone": "spine02", "from": [1.6, 0.18, 1.34], "offset": [0.0, -0.1, 0.1] },
+    { "name": "Nhìn bên", "note": "Lưng dưới hơi tròn, không ưỡn.", "time": 2.3, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.1, 0.3] }
+  ],
+  "mistakes": [
+    { "wrong": "Vung chân", "fix": "Giảm độ cao, nâng chậm 2 giây." },
+    { "wrong": "Ưỡn lưng khi hạ", "fix": "Hạ tới khi chân còn hơi ở phía trước thì dừng." },
+    { "wrong": "Gập khuỷu", "fix": "Giữ tay thẳng, vai chủ động." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/hanging-leg-raise/" }
+  ]
+}

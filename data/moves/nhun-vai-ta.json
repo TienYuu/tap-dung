@@ -1,0 +1,37 @@
+{
+  "id": "nhun-vai-ta", "name": "Nhún vai với tạ", "origin": "Dumbbell shrug", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 1.9},
+  "muscles": {"main": ["thang"], "support": ["cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Dùng tạ nhẹ, giữ 1 giây ở trên.", "harder": "Giữ 3 giây ở trên.",
+  "steps": [
+    { "name": "Đứng cầm tạ", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng thẳng, tạ ở hai bên đùi, tay duỗi thẳng.", "Vai thả thấp hết mức."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Nhún thẳng lên", "time": [0.5, 1.5], "still": 1.1, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Kéo hai vai thẳng lên phía tai.", "Tay chỉ là dây treo tạ, khuỷu không gập."],
+      "breath": "Thở ra khi nhún.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ ở trên", "time": [1.5, 2.4], "still": 1.95, "trails": [],
+      "do": ["Dừng 1 giây ở điểm cao nhất.", "Cổ thả lỏng, cằm không đưa ra trước."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [2.4, 4.0], "still": 3.2, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ vai trong 2 giây tới khi căng nhẹ ở cổ.", "Không xoay vai."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Vai lên thẳng", "note": "Vai đi thẳng lên phía tai, không xoay tròn.", "time": 1.9, "bone": "spine02", "from": [0.0, 0.07, 1.4], "offset": [0.0, 0.2, 0.0] },
+    { "name": "Cơ làm việc", "note": "Cơ thang làm việc chính. Cẳng tay hỗ trợ.", "time": 1.9, "bone": "spine02", "from": [0.57, 0.35, -1.56], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Tay thẳng", "note": "Khuỷu không gập, tạ ở sát đùi.", "time": 1.9, "bone": "spine02", "from": [1.28, 0.1, 1.53], "offset": [0.0, -0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Xoay vai tròn", "fix": "Chỉ lên và xuống theo đường thẳng." },
+    { "wrong": "Gập khuỷu kéo tạ", "fix": "Duỗi thẳng tay, giảm tạ." },
+    { "wrong": "Đưa đầu ra trước", "fix": "Thu cằm, nhìn thẳng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-shrug/" }
+  ]
+}

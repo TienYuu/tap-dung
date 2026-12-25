@@ -1,0 +1,37 @@
+{
+  "id": "tay-sau-dau", "name": "Duỗi tay sau qua đầu", "origin": "Overhead triceps extension", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.9, "cover": {"time": 2.4},
+  "muscles": {"main": ["tay_sau"], "support": []},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["elbow", "shoulder"],
+  "easier": "Ngồi trên ghế có tựa lưng.", "harder": "Tập từng tay một.",
+  "steps": [
+    { "name": "Tạ trên đầu", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng thẳng, hai tay đỡ một đầu tạ thẳng trên đầu.", "Siết bụng và mông."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ tạ ra sau", "time": [0.5, 2.2], "still": 1.52, "trails": ["wrist.L"],
+      "do": ["Chỉ gập khuỷu, hạ tạ ra sau đầu.", "Bắp tay ở cạnh tai, khuỷu chỉ lên trên."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng." },
+    { "name": "Căng tay sau", "time": [2.2, 3.0], "still": 2.45, "trails": [],
+      "do": ["Dừng khi cẳng tay qua ngang hoặc khi tay sau căng rõ.", "Lưng không ưỡn."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Duỗi thẳng", "time": [2.7, 4.1], "still": 3.4, "trails": ["wrist.L"],
+      "do": ["Duỗi khuỷu đưa tạ lên trên đầu.", "Giữ khuỷu gần đầu."],
+      "breath": "Thở ra khi duỗi.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu gần đầu", "note": "Hai khuỷu chỉ lên và ra trước, không bè rộng.", "time": 2.4, "bone": "spine02", "from": [0.39, 0.13, 1.44], "offset": [0.0, 0.3, 0.0] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính.", "time": 2.4, "bone": "spine02", "from": [0.9, 0.28, -1.29], "offset": [0.0, 0.25, 0.0] },
+    { "name": "Nhìn bên", "note": "Bắp tay thẳng đứng, thân không ưỡn.", "time": 2.4, "bone": "spine02", "from": [2.3, 0.12, 0.0], "offset": [0.0, 0.15, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Khuỷu bè rộng", "fix": "Khép khuỷu, giảm tạ." },
+    { "wrong": "Ưỡn lưng dưới", "fix": "Siết mông, đứng một chân trước một chân sau." },
+    { "wrong": "Chạm tạ vào gáy", "fix": "Hạ chậm, để tạ đi sau đầu một khoảng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-standing-triceps-extension/" }
+  ]
+}

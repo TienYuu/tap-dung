@@ -1,0 +1,38 @@
+{
+  "id": "keo-chu-l", "name": "Kéo xà chữ L", "origin": "L-sit pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 3,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 3.4},
+  "muscles": {"main": ["xo", "bung"], "support": ["tay_truoc", "cang_tay", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 6 lần. Nghỉ 2 đến 3 phút.",
+  "avoid": ["shoulder", "elbow", "back"],
+  "easier": "Gập gối, giữ đùi ngang rồi kéo.", "harder": "Dừng 3 giây ở điểm cao nhất, chân vẫn thẳng.",
+  "steps": [
+    { "name": "Treo và nâng chân", "time": [0.0, 1.6], "still": 1.25, "trails": ["foot.L"],
+      "do": ["Treo úp tay, hạ bả vai.", "Nâng hai chân thẳng ra trước tới khi song song với đất."],
+      "breath": "Thở ra khi nâng chân.", "gaze": "Nhìn thẳng." },
+    { "name": "Kéo lên", "time": [0.5, 3.2], "still": 2.12, "trails": ["root"],
+      "do": ["Giữ chân ngang, kéo khuỷu xuống về phía hông.", "Siết bụng để chân không rơi."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên xà." },
+    { "name": "Cằm qua xà", "time": [3.2, 4.0], "still": 3.45, "trails": [],
+      "do": ["Dừng một nhịp, đùi vẫn song song với đất.", "Bả vai ép xuống, ngực mở."],
+      "breath": "Thở ngắn, không nín hơi.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ, giữ chân", "time": [3.7, 6.8], "still": 5.25, "trails": ["root"],
+      "do": ["Hạ trong 2 đến 3 giây, chân vẫn ở thế chữ L.", "Duỗi hết tay rồi mới hạ chân nghỉ."],
+      "breath": "Hít vào.", "gaze": "Nhìn mũi chân." }
+  ],
+  "closeups": [
+    { "name": "Chân thẳng và ngang", "note": "Gối khoá, mũi chân duỗi, đùi song song với đất.", "time": 3.4, "bone": "lowerleg01.L", "from": [1.22, 0.21, 0.85], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Tay trước, cẳng tay và đùi trước hỗ trợ.", "time": 3.4, "bone": "spine02", "from": [1.76, 0.2, 1.47], "offset": [0.0, -0.1, 0.1] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Thân và chân tạo thành chữ L.", "time": 3.4, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.02, 0.3] }
+  ],
+  "mistakes": [
+    { "wrong": "Chân rơi dần khi kéo", "fix": "Gập gối lại, giữ đùi ngang đã." },
+    { "wrong": "Đung đưa", "fix": "Dừng hẳn ở dưới trước mỗi lần." },
+    { "wrong": "Cong lưng dưới quá nhiều", "fix": "Duỗi ngực, chỉ nâng chân tới mức lưng còn thẳng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập: pull up (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/pull-up/" },
+    { "name": "Nhóm cơ và cách tập: l sit (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/l-sit/" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "nang-ngang", "name": "Nâng tạ sang ngang", "origin": "Dumbbell lateral raise", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 2.0},
+  "muscles": {"main": ["vai"], "support": ["thang"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần. Nghỉ 1 phút.",
+  "avoid": ["shoulder"],
+  "easier": "Gập khuỷu 90 độ cho nhẹ bớt.", "harder": "Giữ 2 giây ở trên, hạ trong 4 giây.",
+  "steps": [
+    { "name": "Đứng cầm tạ", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Đứng thẳng, tạ ở hai bên đùi, khuỷu hơi cong.", "Hạ vai, siết nhẹ bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Nâng sang ngang", "time": [0.5, 1.8], "still": 1.28, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Đưa hai tay sang ngang, khuỷu dẫn đường.", "Tay hơi chếch ra trước thân."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng." },
+    { "name": "Ngang vai", "time": [1.8, 2.6], "still": 2.0, "trails": [],
+      "do": ["Dừng khi tay ngang vai, không cao hơn.", "Cổ tay thấp hơn hoặc ngang khuỷu."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ chậm", "time": [2.2, 4.2], "still": 3.2, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Hạ trong 2 đến 3 giây.", "Dừng trước khi tạ chạm đùi để giữ căng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Khuỷu dẫn đường", "note": "Khuỷu hơi cong, cổ tay không cao hơn khuỷu.", "time": 2.0, "bone": "lowerarm01.L", "from": [0.12, 0.46, 1.42], "offset": [0.05, 0.0, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Cơ thang hỗ trợ.", "time": 2.0, "bone": "spine02", "from": [0.54, 0.29, 2.01], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Nhìn từ trước", "note": "Hai tay ngang vai, vai không nhún lên tai.", "time": 2.0, "bone": "spine02", "from": [0.0, 0.09, 2.6], "offset": [0.0, 0.05, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Vung người", "fix": "Giảm tạ còn một nửa, nâng chậm." },
+    { "wrong": "Nhún vai", "fix": "Hạ vai trước, dừng ở ngang vai." },
+    { "wrong": "Nâng cao quá vai", "fix": "Dừng khi tay song song với đất." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dumbbell-lateral-raise/" }
+  ]
+}

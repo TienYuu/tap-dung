@@ -2,12 +2,17 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { ISSUES as PROFILE_ISSUES } from '../src/core/profile.js';
 import { createPrecache } from '../tools/build.mjs';
 import { filesIn, ROOT } from '../tools/files.mjs';
 
 const json = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 const ids = json('data/index.json').sections.flatMap(section => section.moves);
 const groups = json('data/muscles.json').groups.map(group => group.id);
+
+const HELD = ['ring', 'dumbbell']; // dụng cụ cầm tay trong src/stage/props.js
+const EQUIPMENT = ['xa-don', 'xa-kep', 'vong', 'ta', 'tay-khong'];
+const ISSUES = PROFILE_ISSUES.map(issue => issue.id);
 
 /** Phần đầu của tệp chuyển động. */
 function motionHead(id) {
@@ -19,7 +24,7 @@ function motionHead(id) {
 }
 
 test('mọi động tác trong thư mục đều có trong danh sách', () => {
-  assert.deepEqual(filesIn('data/moves').map(file => file.slice(11, -5)), [...ids].sort());
+  assert.deepEqual(filesIn('data/moves').map(file => file.slice(11, -5)).sort(), [...ids].sort());
 });
 
 for (const id of ids) {
@@ -28,7 +33,7 @@ for (const id of ids) {
     assert.equal(move.id, id);
     assert.ok(motion.fits, 'tệp chuyển động sai kích thước');
     assert.ok(existsSync(join(ROOT, `data/people/${move.person}.glb`)));
-    assert.equal(motion.props, move.props === 'rings' ? 2 : 0);
+    assert.equal(motion.props, (move.props ?? []).reduce((sum, item) => sum + (HELD.includes(item.type) ? item.count ?? 1 : 0), 0));
     assert.ok(move.steps.length >= 4 && move.mistakes.length >= 3 && move.closeups.length === 3);
     for (const [i, step] of move.steps.entries()) {
       const [from, to] = step.time;
@@ -43,6 +48,8 @@ for (const id of ids) {
       assert.ok(existsSync(join(ROOT, `assets/moves/${id}/closeup-${i + 1}.webp`)));
     }
     assert.ok(existsSync(join(ROOT, `assets/moves/${id}/cover.webp`)));
+    assert.ok((move.avoid ?? []).every(issue => ISSUES.includes(issue)), 'avoid có mã lạ');
+    if (move.equipment) assert.ok(EQUIPMENT.includes(move.equipment) && [1, 2, 3].includes(move.level) && move.dose && move.muscles.main.length, 'thiếu dụng cụ, độ khó, số lần hoặc nhóm cơ');
     for (const group of [...move.muscles?.main ?? [], ...move.muscles?.support ?? []]) assert.ok(groups.includes(group), `không có nhóm cơ ${group}`);
   });
 }

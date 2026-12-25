@@ -1,0 +1,37 @@
+{
+  "id": "xoay-nga", "name": "Xoay thân cầm tạ", "origin": "Russian twist", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "mat"}],
+  "equipment": "ta", "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.5, "cover": {"time": 1.2},
+  "muscles": {"main": ["lien_suon", "bung"], "support": ["lung_duoi"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Bỏ tạ, gót chân chạm sàn.", "harder": "Nhấc hai chân khỏi sàn.",
+  "steps": [
+    { "name": "Ngồi ngả ra sau", "time": [0.0, 0.8], "still": 0.1, "trails": [],
+      "do": ["Ngồi trên thảm, gối gập, ngả thân khoảng 45 độ.", "Lưng thẳng, ngực mở, hai tay ôm tạ trước ngực."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Xoay sang một bên", "time": [0.2, 1.2], "trails": ["wrist.L"],
+      "do": ["Xoay cả lồng ngực sang bên, đưa tạ về cạnh hông.", "Hai gối giữ yên ở giữa."],
+      "breath": "Thở ra khi xoay.", "gaze": "Mắt theo tạ." },
+    { "name": "Dừng ở bên", "time": [0.9, 1.6], "still": 1.2, "trails": [],
+      "do": ["Dừng một nhịp, siết bên sườn.", "Vai vẫn hạ xuống."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn tạ." },
+    { "name": "Về giữa rồi đổi bên", "time": [1.4, 3.4], "still": 3.2, "trails": ["wrist.L"],
+      "do": ["Đi qua giữa rồi xoay sang bên kia.", "Tốc độ đều, không văng tạ."],
+      "breath": "Hít vào ở giữa, thở ra ở bên.", "gaze": "Mắt theo tạ." }
+  ],
+  "closeups": [
+    { "name": "Xoay từ lồng ngực", "note": "Ngực quay theo tạ, không chỉ vung tay.", "time": 1.2, "bone": "spine02", "from": [0.63, 0.49, 1.72], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Liên sườn và bụng làm việc chính. Lưng dưới hỗ trợ.", "time": 1.2, "bone": "spine02", "from": [1.18, 0.49, 1.41], "offset": [0, 0.08, 0] },
+    { "name": "Nhìn bên", "note": "Lưng thẳng, thân ngả khoảng 45 độ.", "time": 0.1, "bone": "spine02", "from": [2.6, 0.14, 0.0], "offset": [0.0, 0.0, 0.2] }
+  ],
+  "mistakes": [
+    { "wrong": "Chỉ vung tay", "fix": "Giữ tạ trước ngực, xoay cả vai." },
+    { "wrong": "Gù lưng", "fix": "Ngồi cao hơn, nâng ngực lên." },
+    { "wrong": "Đau thắt lưng", "fix": "Dừng bài này, tập plank nghiêng." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Cách tập và nhóm cơ (Liftosaur, tiếng Anh)", "url": "https://www.liftosaur.com/exercises/dumbbell-russian-twist" }
+  ]
+}

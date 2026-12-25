@@ -1,0 +1,37 @@
+{
+  "id": "nhon-got-dung", "name": "Nhón gót", "origin": "Calf raise", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.1, "cover": {"time": 2.0},
+  "muscles": {"main": ["bap_chan"], "support": []},
+  "dose": "3 hiệp, mỗi hiệp 15 đến 25 lần. Nghỉ 1 phút.",
+  "avoid": ["balance"],
+  "easier": "Vịn hai tay vào tường.", "harder": "Đứng trên mép bậc thang, hoặc tập từng chân.",
+  "steps": [
+    { "name": "Đứng thẳng", "time": [0, 0.8], "still": 0.23, "trails": [],
+      "do": ["Chân rộng bằng hông, sức nặng ở gốc ngón cái.", "Vịn nhẹ tường nếu cần."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Nhón lên", "time": [0.45, 1.55], "still": 1.11, "trails": ["root"],
+      "do": ["Đẩy gốc các ngón chân xuống sàn, nâng gót cao hết mức.", "Gối thẳng, người đi thẳng lên."],
+      "breath": "Thở ra khi nhón.", "gaze": "Nhìn thẳng." },
+    { "name": "Giữ ở trên", "time": [1.55, 2.45], "still": 2.0, "trails": [],
+      "do": ["Dừng 1 giây, siết bắp chân.", "Cổ chân không đổ ra ngoài."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng một điểm." },
+    { "name": "Hạ chậm", "time": [2.45, 4.25], "still": 3.35, "trails": ["root"],
+      "do": ["Hạ gót trong 2 giây.", "Chạm nhẹ sàn rồi nhón tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gót cao", "note": "Sức nặng ở gốc ngón cái và ngón trỏ.", "time": 2.0, "bone": "foot.L", "from": [0.73, 0.1, -0.13], "offset": [0, 0, 0.03] },
+    { "name": "Cơ làm việc", "note": "Bắp chân làm việc chính.", "time": 2.0, "bone": "root", "from": [0.85, 0.09, -1.47], "offset": [0.0, -0.55, 0.0] },
+    { "name": "Nhìn từ sau", "note": "Hai gót thẳng, không đổ ra ngoài.", "time": 2.0, "bone": "root", "from": [0.0, 0.12, -1.39], "offset": [0.0, -0.7, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Nhún nhanh", "fix": "Đếm 1 giây lên, 1 giây giữ, 2 giây xuống." },
+    { "wrong": "Cổ chân đổ ra ngoài", "fix": "Ấn gốc ngón cái xuống sàn." },
+    { "wrong": "Gập gối", "fix": "Khoá nhẹ gối, siết đùi." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/heel-raise/" }
+  ]
+}

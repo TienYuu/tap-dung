@@ -1,0 +1,37 @@
+{
+  "id": "squat", "name": "Squat tay không", "origin": "Air squat", "group": "Tay không", "person": "shorts", "props": [],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.8},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 12 đến 25 lần. Nghỉ 1 phút.",
+  "avoid": ["knee"],
+  "easier": "Ngồi xuống chạm ghế rồi đứng lên.", "harder": "Hạ trong 4 giây, dừng 2 giây ở dưới.",
+  "steps": [
+    { "name": "Đứng", "time": [0, 0.8], "still": 0.25, "trails": [],
+      "do": ["Chân rộng bằng vai, mũi chân mở nhẹ khoảng 15 độ.", "Sức nặng chia đều cả bàn chân."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Ngồi xuống", "time": [0.5, 2.5], "still": 1.7, "trails": ["root"],
+      "do": ["Đẩy hông ra sau và gập gối cùng lúc, tay đưa ra trước.", "Gối đi theo hướng mũi chân."],
+      "breath": "Hít vào khi xuống.", "gaze": "Nhìn thẳng." },
+    { "name": "Điểm thấp nhất", "time": [2.5, 3.3], "still": 2.8, "trails": [],
+      "do": ["Dừng khi đùi song song với sàn hoặc thấp hơn.", "Gót bám sàn, ngực mở."],
+      "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
+    { "name": "Đứng lên", "time": [3.1, 4.5], "still": 3.8, "trails": ["root"],
+      "do": ["Đạp cả bàn chân xuống sàn, hông và ngực lên cùng lúc.", "Đứng thẳng, siết mông."],
+      "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng." }
+  ],
+  "closeups": [
+    { "name": "Gối và mũi chân", "note": "Gối mở theo hướng mũi chân, gót không nhấc.", "time": 2.8, "bone": "root", "from": [0.17, 0.17, 1.98], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong và bắp chân hỗ trợ.", "time": 2.8, "bone": "root", "from": [1.41, 0.17, 1.41], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Nhìn bên", "note": "Lưng thẳng, thân nghiêng song song với ống chân.", "time": 2.8, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, 0.05, 0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Gối đổ vào trong", "fix": "Nghĩ tới việc xé tờ giấy dưới hai bàn chân." },
+    { "wrong": "Gót nhấc lên", "fix": "Ngồi ít sâu hơn, tập giãn cổ chân." },
+    { "wrong": "Cúi gập thân", "fix": "Đưa tay ra trước, nâng ngực." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/air-squat/" }
+  ]
+}

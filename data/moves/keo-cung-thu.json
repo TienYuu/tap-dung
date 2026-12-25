@@ -1,0 +1,41 @@
+{
+  "id": "keo-cung-thu", "name": "Kéo xà lệch một bên", "origin": "Archer pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "equipment": "xa-don", "level": 3,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 3.0, "angle": 0.1},
+  "muscles": {"main": ["xo"], "support": ["tay_truoc", "vai_sau", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 2 đến 5 lần mỗi bên. Nghỉ 2 đến 3 phút.",
+  "caution": "Chỉ tập khi đã kéo xà thường được 10 lần sạch.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Kéo xà tay rộng, hoặc tay duỗi nắm vào dây kháng lực.", "harder": "Giữ 2 giây ở mỗi bên, hoặc đi ngang từ bên này sang bên kia khi đang ở trên.",
+  "steps": [
+    { "name": "Treo rộng", "time": [0.2, 1.2], "trails": [],
+      "do": ["Nắm úp tay, rộng gần gấp đôi vai.", "Hạ bả vai, siết bụng."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Kéo sang một bên", "time": [1.0, 3.0], "trails": ["root"],
+      "do": ["Kéo người về phía một tay, khuỷu tay đó gập và chỉ xuống.", "Tay kia duỗi dần cho tới khi gần thẳng."],
+      "breath": "Thở ra khi kéo.", "gaze": "Nhìn về phía tay đang gập." },
+    { "name": "Giữ cằm trên xà", "time": [2.6, 3.4], "trails": ["root"],
+      "do": ["Cằm ở gần bàn tay đang gập, tay kia đè lên xà.", "Thân vẫn hướng ra trước, không xoay."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn thẳng." },
+    { "name": "Hạ về giữa", "time": [3.2, 5.4], "trails": ["root"],
+      "do": ["Hạ chậm về giữa cho tới khi hai tay thẳng.", "Dừng hẳn, không lấy đà."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng." },
+    { "name": "Đổi bên", "time": [5.4, 9.4], "still": 7.3, "trails": [],
+      "do": ["Làm như vậy với tay còn lại.", "Số lần hai bên phải bằng nhau, bắt đầu từ bên yếu hơn."],
+      "breath": "Thở ra khi kéo, hít vào khi hạ.", "gaze": "Nhìn về phía tay đang gập." }
+  ],
+  "closeups": [
+    { "name": "Tay duỗi", "note": "Tay duỗi gần thẳng, cổ tay lật nhẹ lên trên xà.", "time": 3.0, "bone": "wrist.R", "from": [-0.29, 0.12, 0.62], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, vai sau và cẳng tay hỗ trợ.", "time": 3.0, "bone": "spine02", "from": [0.34, 0.35, -1.94], "offset": [0, 0.06, 0] },
+    { "name": "Nhìn từ trước", "note": "Một tay gập, một tay thẳng, vai ngang.", "time": 3.0, "bone": "spine02", "from": [0.0, 0.0, 2.2], "offset": [0.0, 0.2, 0.0] }
+  ],
+  "mistakes": [
+    { "wrong": "Tay duỗi bị gập", "fix": "Kéo thấp hơn, giữ tay kia thẳng." },
+    { "wrong": "Xoay người khi kéo", "fix": "Siết bụng, giữ hông hướng ra trước." },
+    { "wrong": "Tập khi chưa đủ sức", "fix": "Quay lại kéo xà thường cho tới khi được 10 lần." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/pull-up/" }
+  ]
+}

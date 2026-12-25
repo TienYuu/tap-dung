@@ -1,0 +1,37 @@
+{
+  "id": "cau-mong", "name": "Cầu mông", "origin": "Glute bridge", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "equipment": "tay-khong", "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
+  "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_truoc", "lung_duoi"]},
+  "dose": "3 hiệp, mỗi hiệp 12 đến 20 lần. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Nâng nửa đường, giữ 1 giây.", "harder": "Đặt tạ lên hông, hoặc tập một chân.",
+  "steps": [
+    { "name": "Nằm, gối gập", "time": [0, 0.8], "still": 0.23, "trails": [],
+      "do": ["Nằm ngửa, gót cách mông một bàn chân, chân rộng bằng hông.", "Tay úp hai bên."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." },
+    { "name": "Nâng hông", "time": [0.45, 1.75], "still": 1.23, "trails": ["root"],
+      "do": ["Cuộn nhẹ xương chậu rồi đạp gót nâng hông.", "Lưng rời sàn từng đoạn."],
+      "breath": "Thở ra khi nâng.", "gaze": "Nhìn lên trần." },
+    { "name": "Siết mông", "time": [1.75, 2.75], "still": 2.25, "trails": [],
+      "do": ["Vai, hông và gối trên một đường thẳng.", "Siết mông 1 giây, không ưỡn lưng dưới."],
+      "breath": "Thở ra hết.", "gaze": "Nhìn lên trần." },
+    { "name": "Hạ chậm", "time": [2.75, 4.45], "still": 3.6, "trails": ["root"],
+      "do": ["Hạ hông trong 2 giây.", "Chạm nhẹ sàn rồi nâng tiếp."],
+      "breath": "Hít vào.", "gaze": "Nhìn lên trần." }
+  ],
+  "closeups": [
+    { "name": "Gối không đổ", "note": "Hai gối rộng bằng hông suốt động tác.", "time": 2.2, "bone": "root", "from": [0.0, 0.4, 2.27], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Cơ làm việc", "note": "Mông làm việc chính. Đùi sau, đùi trước và lưng dưới hỗ trợ.", "time": 2.2, "bone": "root", "from": [1.97, 0.32, -1.14], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Nhìn bên", "note": "Ống chân thẳng đứng, thân là đường dốc thẳng.", "time": 2.2, "bone": "root", "from": [3.19, 0.22, 0.0], "offset": [0.0, 0.0, -0.1] }
+  ],
+  "mistakes": [
+    { "wrong": "Ưỡn lưng dưới", "fix": "Nâng thấp hơn, siết mông trước khi nâng." },
+    { "wrong": "Đẩy bằng mũi chân", "fix": "Dồn lực vào gót." },
+    { "wrong": "Gót quá xa", "fix": "Kéo gót lại cho ống chân thẳng đứng ở trên." }
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/glute-bridge/" }
+  ]
+}
