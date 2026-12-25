@@ -92,3 +92,15 @@ test('catalog.json và precache.js khớp với các file hiện tại (quên th
   assert.equal(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'), createCatalog());
   assert.equal(readFileSync(join(ROOT, 'precache.js'), 'utf8'), createPrecache());
 });
+
+test('người mẫu có đủ số liệu để giữ khối cơ khi cử động', () => {
+  const buffer = readFileSync(join(ROOT, 'data/people/giai-phau.glb'));
+  const { meshes: [mesh], nodes, skins } = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)));
+  for (const name of ['_TAM', '_CO', '_DOC', '_XUONG', '_NANG']) assert.ok(name in mesh.primitives[0].attributes, name);
+  const { co: muscles, day: depth } = mesh.extras;
+  assert.ok(depth > 0 && muscles.length > 100 && muscles.length < 255);
+  for (const { ten: name, diem: points } of muscles) {
+    assert.ok(points.length > 2, name);
+    for (const [, , , ...pull] of points) for (let i = 0; i < pull.length; i += 2) assert.ok(nodes[skins[0].joints[pull[i]]], name);
+  }
+});

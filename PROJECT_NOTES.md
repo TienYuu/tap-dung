@@ -36,6 +36,7 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
 | `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ và bài tự soạn |
 | `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh |
+| `src/stage/flesh.js` | da và cơ đi theo xương: xoay quanh tâm tính sẵn để khớp không xẹp, đo chiều dài từng cơ mỗi khung hình để cơ co thì phồng, giãn thì dẹt. `BULGE`, `THINNEST`, `THICKEST` chỉnh độ mạnh |
 | `src/stage/{motion,muscles,props,trails}.js` | đọc tệp chuyển động; tô nhóm cơ lên da; dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
 | `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
 | `src/core/{profile,body}.js` | hồ sơ lưu trên máy; công thức BMI, calories, nước |
@@ -91,10 +92,13 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 - `vendor/three.min.js`: three.js 0.186.1, chỉ gồm phần ghi trong `tools/three-entry.js`. Tạo lại: `npm i --no-save three@0.186.1 esbuild` rồi `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js`.
 - Dựng hình cần numpy, scipy, pillow và ba bộ dữ liệu, chỉ đường bằng biến môi trường: `MAKEHUMAN` (kho makehumancommunity/makehuman), `NEODOJO` (kho MiaoDX/neodojo), `ECORCHE` (kho Charleeh/ecorche, CC BY-SA 4.0; chỉ cần khi xuất người mẫu).
 - Người mẫu: `python -I dung-hinh/xuat_app.py nguoi` (khoảng 1 phút). `giai_phau_nguon.py` đọc cơ, `giai_phau_khop.py` khớp hai cơ thể, `giai_phau.py` in thớ cơ, gân, độ nổi lên lưới MakeHuman có xương và ghi `muscles.png`. Vùng chậu là mảng nhẵn trung tính, giữ nguyên như vậy. Đầu trơn do `dau_tron` dựng: cắt ở đường hàm rồi thay bằng mặt cong có lưới riêng, còn cằm và gáy để thấy hướng quay đầu. Hai tệp này theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
+- `giai_phau_co.py` (chạy cùng lệnh `nguoi`) ghi thêm vào từng đỉnh: tâm xoay, số cơ, độ dày bụng cơ; và đường giữa của 116 cơ, chỗ bám qua khớp ở bảng `BAM`. `mem_khop` trong `giai_phau.py` trải rộng vùng chuyển quanh khớp, `nach` xử lý da nách.
+- Khớp vai: `Rig.nhip_vai` tự nâng xương đòn, ngửa bả vai khi giơ tay; `vai` hay `nhun` trong từng bài chỉ là phần cộng thêm. `Rig.bot_xoan` giữ cẳng tay sấp ngửa trong khoảng 95 độ khi tay đủ thẳng, phần dư do vai xoay.
 - Không dùng lại video gốc trong neodojo, chỉ dùng số liệu khớp.
 
 ## Nhật ký
 
+- **2026-12-25:** khớp giữ được khối khi gập và xoắn, cơ phồng khi co, dẹt khi giãn; bả vai và xương đòn đi theo tay; cơ delta bám đúng giữa xương cánh tay; bỏ các chỗ cẳng tay xoắn quá tầm. Dựng lại mọi chuyển động và ảnh.
 - **2026-12-25:** thêm mục võ thuật Bát cực quyền, 28 thức trong 18 đoạn; máy quay đi theo khi bước tới, bước lui (`travels`) và xoay êm hơn lúc chuyển thức.
 - **2026-12-25:** thêm 54 bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm cơ; xem trước, tập ngay hoặc lưu về để sửa.
 - **2026-12-25:** thêm phần tự soạn bài tập và trang tập có đếm giờ; ô tìm theo tên không cần gõ dấu; file sao lưu gồm cả bài tự soạn; sửa lỗi bộ lọc calisthenics còn dính khi chuyển sang phần dưỡng sinh.

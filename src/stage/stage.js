@@ -3,6 +3,7 @@ import {
   PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, TextureLoader, Vector3, WebGLRenderer,
 } from '../../vendor/three.min.js';
 import { loadBuffer, loadMuscles } from '../core/data.js';
+import { Flesh } from './flesh.js';
 import { createClip, readMotion } from './motion.js';
 import { paintMuscles } from './muscles.js';
 import { createProps } from './props.js';
@@ -20,13 +21,13 @@ async function loadPerson() {
   // Đọc ảnh trong GLB bằng thẻ <img>. Cách mặc định dùng fetch(blob:), bị chặn ở trang có chính sách bảo mật chặt.
   loader.register(parser => { parser.textureLoader = new TextureLoader(parser.options.manager); return { name: 'image-tag' }; });
   const gltf = await loader.parseAsync(await loadBuffer(PERSON), '');
-  const person = { scene: gltf.scene, skin: null, plain: null };
+  const person = { scene: gltf.scene, skin: null, plain: null, flesh: null };
   gltf.scene.traverse(node => {
     if (!node.isMesh) return;
     node.castShadow = node.receiveShadow = true;
     node.frustumCulled = false;
     node.material.map.anisotropy = 8;
-    if (node.name === 'da') Object.assign(person, { skin: node, plain: node.material.map });
+    if (node.name === 'da') Object.assign(person, { skin: node, plain: node.material.map, flesh: new Flesh(node) });
   });
   return person;
 }
@@ -180,6 +181,7 @@ export class Stage {
   pose(time) {
     this.actor.mixer.setTime(Math.min(time, this.actor.duration - 0.001));
     this.actor.person.scene.updateMatrixWorld(true);
+    this.actor.person.flesh.update();
   }
 
   /** Sau đoạn vào thế (lead), tay và chân ở khung cuối có về đúng chỗ khung đầu không. */

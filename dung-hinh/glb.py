@@ -27,6 +27,9 @@ class Glb:
         d=dict(bufferView=v,componentType={'u2':5123,'i2':5122,'i1':5120}[a.dtype.str[1:]],normalized=True,count=len(a),type=ty)
         if mm: d['min'],d['max']=a.min(0).tolist(),a.max(0).tolist()
         s.j['accessors'].append(d); return len(s.j['accessors'])-1
+    def acc_byte(s,a):
+        """Số nguyên 0..255 theo đỉnh, không chuẩn hoá, đệm cho đủ 4 byte."""
+        b=np.zeros((len(a),4),'u1'); b[:,:a.shape[1]]=a; return s.acc(b,'VEC4',34962)
     def mat(s,name,tex=None,nor=None,rough=.8,alpha=None,two=False,color=None):
         p=dict(metallicFactor=0,roughnessFactor=rough)
         if tex is not None: p['baseColorTexture']=dict(index=tex)
@@ -47,14 +50,16 @@ class Glb:
         M=np.tile(np.eye(4,dtype='<f4'),(len(n.bones),1,1))
         for i,b in enumerate(n.bones): M[i,3,:3]=-n.head[b]; M[i,:3,:3]*=ti_le
         s.j['skins'].append(dict(joints=list(range(o,o+len(n.bones))),inverseBindMatrices=s.acc(M.reshape(-1,16),'MAT4'),skeleton=o)); s.j['scenes'][0]['nodes'].append(o); s.o=o
-    def mesh(s,name,m,mat,extra=None):
-        w=np.round(m['W']*255).astype(int); w[:,0]+=255-w.sum(1)
+    def mesh(s,name,m,mat,extra=None,ghi_chu=None):
+        """extra: thuộc tính thêm (tên -> số accessor). Đỉnh theo nhiều hơn 4 xương thì phần dư ghi ở _XUONG, _NANG, cùng tỉ lệ với WEIGHTS_0."""
+        w=np.round(m['W']*255).astype(int); w[:,0]+=255-w.sum(1); J,du=m['J'][:,:4],{}
+        if w.shape[1]>4: du=dict(_XUONG=s.acc_byte(m['J'][:,4:]),_NANG=s.acc_byte(w[:,4:])); w=w[:,:4]
         if s.ti_le!=1: s.dung('KHR_mesh_quantization'); gon=dict(POSITION=s.acc_buoc(np.round(m['P']/s.ti_le*32767).astype('<i2'),'VEC3',8,True),NORMAL=s.acc_buoc(np.round(m['N']*127).astype('i1'),'VEC3',4),TEXCOORD_0=s.acc_buoc(np.round(np.clip(m['UV'],0,1)*65535).astype('<u2'),'VEC2',4))
         else: gon=dict(POSITION=s.acc(m['P'],'VEC3',34962),NORMAL=s.acc(m['N'],'VEC3',34962),TEXCOORD_0=s.acc(m['UV'],'VEC2',34962))
-        at=dict(**gon,JOINTS_0=s.acc(m['J'],'VEC4',34962),WEIGHTS_0=s.acc(w.astype('u1'),'VEC4',34962,True))
-        for k,(a,t,nm) in (extra or {}).items(): at[k]=s.acc(a,t,34962,nm)
+        at=dict(**gon,JOINTS_0=s.acc(np.ascontiguousarray(J),'VEC4',34962),WEIGHTS_0=s.acc(w.astype('u1'),'VEC4',34962,True))
+        at.update(du); at.update(extra or {})
         I=m['I'].astype('<u2') if len(m['P'])<65536 else m['I']
-        s.j['meshes'].append(dict(name=name,primitives=[dict(attributes=at,indices=s.acc(I,'SCALAR',34963),material=mat)])); s.j['nodes'].append(dict(name=name,mesh=len(s.j['meshes'])-1,skin=0)); s.j['scenes'][0]['nodes'].append(len(s.j['nodes'])-1)
+        s.j['meshes'].append(dict(name=name,primitives=[dict(attributes=at,indices=s.acc(I,'SCALAR',34963),material=mat)],**(dict(extras=ghi_chu) if ghi_chu else {}))); s.j['nodes'].append(dict(name=name,mesh=len(s.j['meshes'])-1,skin=0)); s.j['scenes'][0]['nodes'].append(len(s.j['nodes'])-1)
     def anim(s,name,T,Q,root):
         """T thời gian, Q (khung, xương, 4), root (khung, 3)."""
         for i in range(1,len(Q)): f=(Q[i]*Q[i-1]).sum(-1)<0; Q[i][f]*=-1

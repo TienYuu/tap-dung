@@ -63,6 +63,38 @@ class Rig:
     @staticmethod
     def _xoe(r,d,deg):
         q=U(d-r['p']*(d@r['p'])); w=r['f']*np.cos(np.radians(deg))+r['a']*np.sin(np.radians(deg)); return minrot(q,w)
+    @staticmethod
+    def nhip_vai(u):
+        """Nhịp vai: giơ tay thì xương đòn nâng lên, xương bả vai ngửa theo; đưa tay ra trước, sang ngang thì vai trượt ra trước.
+        u: hướng cánh tay trên so với ngực (x ra ngoài). Trả về độ nâng xương đòn, độ đưa ra trước, độ ngửa thêm của bả vai."""
+        m=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1)); e=np.degrees(np.arccos(np.clip(-u[1],-1,1))); k=m((e-25)/155); return 27*k,14*m((u[2]*.8-u[0]*.6+.05)/1.1)*(1-k),30*k
+    def tay(s,G,P,sd,q,Gc,nhip):
+        """Đặt vai theo nhịp rồi giải khuỷu và cổ tay. Trả về vị trí khuỷu, cổ tay, khớp vai."""
+        r=s.R[sd]; sg=1 if sd=='L' else -1; v=q.get('vai',(0,0)); a=nhip[0]+v[0]*(1-.75*nhip[0]/27 if v[0]>0 else 1)  # vai: nâng, đưa ra trước (độ), cộng thêm vào nhịp
+        G['clavicle.'+sd]=Gc@rot([0,0,1],sg*a)@rot([0,1,0],-sg*(v[1]+nhip[1])); s.pos(G,P,'clavicle.'+sd)
+        G['shoulder01.'+sd]=G['clavicle.'+sd]@rot([0,0,1],sg*nhip[2]); s.pos(G,P,'shoulder01.'+sd); sh=s.pos(G,P,'upperarm01.'+sd)
+        if 'wr' in q: el,wr=s.ik(sh,np.asarray(q['wr'],float),r['L1'],r['L2'],np.asarray(q['pole'],float))
+        else:
+            el=sh+U(q['u'])*r['L1']; wr=el+U(q['l'])*r['L2']
+            if 'dich' in q:   # chỉnh vị trí cổ tay cho khớp tỉ lệ người mẫu
+                w,tg,pl=q['dich']; mid=(sh+wr)/2; wr=wr*(1-w)+(sh+Gc@np.asarray(tg,float))*w; el,wr=s.ik(sh,wr,r['L1'],r['L2'],U(el-mid)*(1-w)+Gc@np.asarray(pl,float)*w)
+        return el,wr,sh
+    @staticmethod
+    def canh_tay(r,q,Gv,sh,el,wr):
+        """Hướng xương cánh tay trên và cẳng tay khi biết khuỷu, cổ tay. Gv: hướng bả vai."""
+        u,l=U(el-sh),U(wr-el); cr=np.cross(u,l); w=np.clip((np.linalg.norm(cr)-.08)/.25,0,1); sw=minrot(Gv@r['u'],u)@Gv
+        nn=U(cr)*w+(U(np.cross(U(wr-sh),-np.asarray(q['pole'],float))) if 'wr' in q else sw@r['n'])*(1-w)
+        return u,l,sw,frame(u,nn)@frame(r['u'],r['n']).T,frame(l,nn)@frame(r['l'],r['n']).T
+    def bot_xoan(s,r,q,Gv,sh,el,wr,het=95):
+        """Cẳng tay chỉ sấp ngửa được chừng 95 độ mỗi chiều. Quá mức đó thì xoay cả cánh tay ở vai, khuỷu đi theo; tay càng thẳng càng xoay được nhiều."""
+        H=frame(q['f'],q['p'])@frame(r['f'],r['p']).T; k0=np.asarray(q['pole'],float); d=U(wr-sh); ref=q.get('tw0',0)
+        def thu(a):
+            q['pole']=rot(d,a)@k0; e=s.ik(sh,wr,r['L1'],r['L2'],q['pole'])[0]; GL=s.canh_tay(r,q,Gv,sh,e,wr)[4]; tw=twist(GL.T@H,r['l']); return ref+(tw-ref+180)%360-180,e
+        t0,_=thu(0)
+        if abs(t0)<=het: return el
+        gap=np.degrees(np.arccos(np.clip(U(el-sh)@U(wr-el),-1,1))); m=np.clip((70-gap)/45,0,1); xa=35+70*m*m*(3-2*m); g=1 if abs(thu(5)[0])<abs(t0) else -1; a=0
+        for _ in range(4): a=np.clip(a+max(abs(thu(g*a)[0])-het,-a),0,xa)
+        return thu(g*a)[1]
     def solve(s,c):
         """c: pelvis (vị trí khớp gốc), Gp, Gc, Gh (đầu), L/R: {wr hoặc (u,l), pole, f, p, tay, vai, an, chan, goi}"""
         G,P={},{}; G['root']=c['Gp']; P['root']=np.asarray(c['pelvis'],float)
@@ -70,25 +102,19 @@ class Rig:
         for b,t in (('neck01',.25),('neck02',.5),('neck03',.75),('head',1)): G[b]=slerp(c['Gc'],c['Gh'],t); s.pos(G,P,b)
         for sd,sg in (('L',1),('R',-1)):
             r=s.R[sd]; q=c[sd]; Gc=c['Gc']
-            v=q.get('vai',(0,0))  # nâng vai, đưa vai ra trước (độ)
-            G['clavicle.'+sd]=Gc@rot([0,0,1],sg*v[0])@rot([0,1,0],-sg*v[1]); s.pos(G,P,'clavicle.'+sd)
-            G['shoulder01.'+sd]=G['clavicle.'+sd]; s.pos(G,P,'shoulder01.'+sd); sh=s.pos(G,P,'upperarm01.'+sd)
-            if 'wr' in q: el,wr=s.ik(sh,np.asarray(q['wr'],float),r['L1'],r['L2'],np.asarray(q['pole'],float))
-            else:
-                el=sh+U(q['u'])*r['L1']; wr=el+U(q['l'])*r['L2']
-                if 'dich' in q:   # chỉnh vị trí cổ tay cho khớp tỉ lệ người mẫu
-                    w,tg,pl=q['dich']; mid=(sh+wr)/2; wr=wr*(1-w)+(sh+c['Gc']@np.asarray(tg,float))*w; el,wr=s.ik(sh,wr,r['L1'],r['L2'],U(el-mid)*(1-w)+c['Gc']@np.asarray(pl,float)*w)
-            u,l=U(el-sh),U(wr-el); cr=np.cross(u,l); w=np.clip((np.linalg.norm(cr)-.08)/.25,0,1)
-            sw=minrot(Gc@r['u'],u)@Gc; nn=U(cr)*w+(sw@r['n'])*(1-w)
-            if 'wr' in q:
-                d=U(wr-sh); k=np.asarray(q['pole'],float); nn=U(cr)*w+U(np.cross(d,-k)*-1*-1)*(1-w)
-            GU=frame(u,nn)@frame(r['u'],r['n']).T; GL=frame(l,nn)@frame(r['l'],r['n']).T
+            el,wr,sh=s.tay(G,P,sd,q,Gc,(0,0,0)); 
+            for _ in range(2): el,wr,sh=s.tay(G,P,sd,q,Gc,s.nhip_vai(Gc.T@U(el-sh)*[sg,1,1]))
+            Gv=G['shoulder01.'+sd]
+            if 'wr' in q and 'co' not in q: el=s.bot_xoan(r,q,Gv,sh,el,wr)
+            u,l,sw,GU,GL=s.canh_tay(r,q,Gv,sh,el,wr)
             G['upperarm02.'+sd]=GU; G['upperarm01.'+sd]=slerp(sw,GU,.5); P['upperarm02.'+sd]=sh+u*np.linalg.norm(s.h['upperarm02.'+sd]-r['sh'])
             q['GL']=GL
             if 'co' in q: tw=q['co'][1]; H=GL@q['co'][0]@rot(r['l'],tw)   # bàn tay tính theo cẳng tay: (gập cổ tay, sấp ngửa)
             else:
                 H=frame(q['f'],q['p'])@frame(r['f'],r['p']).T; tw=twist(GL.T@H,r['l'])
                 ref=q.get('tw0',0); tw=ref+(tw-ref+180)%360-180; q['tw']=tw
+                if 'wr' not in q and abs(tw)>95:   # tay gần thẳng: phần sấp ngửa quá tầm cẳng tay do vai xoay, cả cánh tay lăn quanh trục
+                    gap=np.degrees(np.arccos(np.clip(u@l,-1,1))); m=np.clip((70-gap)/45,0,1); a=np.sign(tw)*min(abs(tw)-95,105*m*m*(3-2*m)); tw-=a; GU,GL=rot(u,a)@GU,rot(l,a)@GL; G['upperarm02.'+sd]=GU; G['upperarm01.'+sd]=slerp(sw,GU,.5); q['GL']=GL
             G['lowerarm01.'+sd]=GL@rot(r['l'],.3*tw); G['lowerarm02.'+sd]=GL@rot(r['l'],.72*tw); G['wrist.'+sd]=H
             P['lowerarm01.'+sd]=el; P['lowerarm02.'+sd]=el+l*np.linalg.norm(s.h['lowerarm02.'+sd]-r['el']); P['wrist.'+sd]=wr
             t=q['tay']; t=TAY[t] if isinstance(t,str) else t

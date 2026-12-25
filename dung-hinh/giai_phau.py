@@ -89,7 +89,7 @@ class GiaiPhau:
         """Tay và chân chỉ lấy cơ của chính nó: mô hình gốc để tay sát thân nên điểm gần nhất hay nhầm sang sườn hoặc đùi."""
         n=s.n; tong=lambda k:s.W[:,[i for i,b in enumerate(n.bones) if k(b)]].sum(1); tay=lambda b,c:b.endswith(c) and b.startswith(('upperarm02','lowerarm','wrist','finger','metacarpal')); chan=lambda b,c:b.endswith(c) and b.startswith(('upperleg02','lowerleg','foot','toe'))
         A=np.stack([tong(lambda b:tay(b,'.L')),tong(lambda b:tay(b,'.R')),tong(lambda b:chan(b,'.L')),tong(lambda b:chan(b,'.R'))],1); _,j=cKDTree(X).query(s.p[::4],workers=-1); i=s.i[::4]; k=np.maximum(np.bincount(i,minlength=len(s.D)),1); B=np.stack([np.bincount(i,A[j,c],minlength=len(s.D))/k for c in range(4)],1)
-        than=np.array([any(q in d['name'] for q in ('serratus','latissimus','rib','oblique','transvers','pectoralis','teres','costal','Scapula','deltoid','scapul')) and 'carpal' not in d['name'] for d in s.D]); s.vung=A; s.thuoc=B; duoc=[(B[:,c]>.3)&~(than&(c<2)) for c in range(4)]+[(B[:,:2].max(1)<.35)|than,np.ones(len(B),bool)]; s.cay=[]
+        than=np.array([any(q in d['name'] for q in ('serratus','latissimus','rib','oblique','transvers','pectoralis','teres','costal','Scapula','scapul')) and 'carpal' not in d['name'] for d in s.D]); s.vung=A; s.thuoc=B; delta=np.array(['deltoid' in d['name'] for d in s.D]); duoc=[((B[:,c]>.3)|(delta&(c<2)&(B[:,c]>B[:,1-c%2])))&~(than&(c<2)) for c in range(4)]+[(B[:,:2].max(1)<.35)|than|delta,np.ones(len(B),bool)]; s.cay=[]
         for d in duoc: k=np.flatnonzero(d[s.i]); s.cay.append((cKDTree(s.p[k]),k))
     def tim(s,x,A):
         """Mẫu gần nhất, theo vùng. A: trọng số tay trái, tay phải, chân trái, chân phải của từng điểm."""
@@ -106,6 +106,7 @@ class GiaiPhau:
         # đáy chậu và bẹn: làm mượt trọng số xương để gập hông sâu da không nhọn ra
         y,x=s.V[:,1],np.abs(s.V[:,0]); ben=np.clip((.115-x)/.05,0,1)*np.clip((y-.69)/.04,0,1)*np.clip((.90-y)/.05,0,1); W=W.copy()
         for _ in range(16): W=W*(1-.6*ben[:,None])+.6*ben[:,None]*(L@W)
+        W=mem_khop(n,V,W,L)
         P,F,Wn,uv,FT=chia_nho(V,s.F,W,s.uv,s.FT); X=chia_nho(s.X,s.F,W,s.uv,s.FT)[0]; giu,mat=[np.clip(chia_nho(np.c_[q,q,q],s.F,W,s.uv,s.FT)[0][:,0],0,1) for q in (giu,mat)]; vung=np.stack([np.clip(chia_nho(np.c_[q,q,q],s.F,W,s.uv,s.FT)[0][:,0],0,1) for q in s.vung.T],1)
         T=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]]); TT=np.concatenate([FT[:,[0,1,2]],FT[:,[0,2,3]]]); NP,NX=phap(P,T),phap(X,T)
         # biến đổi cục bộ từ lưới gốc sang lưới đã khớp
@@ -118,6 +119,7 @@ class GiaiPhau:
         fc=chau(P); nhan=np.clip(fc/.006+.5,0,1); d=d*(1-nhan)+nhan*np.minimum(sum_mo(L2,d,30),.0); co=1/np.cbrt(np.maximum(np.linalg.det(Jv),1e-3)); k=noi*(1-.75*mat)*(1-.35*giu); P2=P+NP*(d*co*k)[:,None]
         for _ in range(1): P2=.75*P2+.25*(L2@P2)
         N2=phap(P2,T); s.luoi=(P2,F,Wn,uv,FT,N2)
+        s.goc=(P,X,NX,Jv,vung,Wn,L2,nhan); s.noi=P2
         # ảnh: từng điểm ảnh tìm điểm gần nhất trên bề mặt cơ thật
         px,tr,ba=in_anh(uv,TT,None); tv=T[tr]; I=lambda a:(a[tv]*ba.reshape(len(ba),3,*[1]*(a.ndim-1))).sum(1); x,m=I(X),U_(I(NX)); j=s.tim(x+m*.006,I(vung)); S=CO*CO; i=s.i[j]
         ten=[q['name'] for q in s.D]; loai=np.array([0 if 'muscle' not in q['layer'] else 1 for q in s.D]); C=s.c[j]; gan=np.clip((C[:,1]/(C[:,0]+1e-4)-.16)/.6,0,1); xuong=loai[i]==0; gan=np.where(xuong,1,gan); gan=np.where(np.isin(i,[a for a,t in enumerate(ten) if 'Linea alba' in t or 'iliotibial' in t or 'thoracolumbar' in t or 'calcaneal' in t or 'retinaculum' in t]),.8,gan)
@@ -147,6 +149,14 @@ class GiaiPhau:
         xa=nd.distance_transform_edt(np.pad(anh(dt>.999)>.5,1))[1:-1,1:-1]; yy,xx=np.unravel_index(xa.argmax(),xa.shape); s.luoi=dau_tron(s.luoi,h,n.W[:13380,ix['head']],ix['head'],((xx+.5)/CO,(yy+.5)/CO,xa.max()*.6/CO))
         # nới màu ra ngoài mép mảnh UV để không lộ đường nối
         _,(yy,xx)=nd.distance_transform_edt(Mi==0,return_indices=True); return anh(sang)[yy,xx],pt[yy,xx],gi[yy,xx],gn
+def mem_khop(n,V,W,L):
+    """Trải rộng vùng chuyển trọng số quanh khớp vai, háng, gối, khuỷu và cột sống, để thịt đi theo khớp chứ không gãy nếp."""
+    a=np.zeros(len(V))
+    for b,r,k in (('upperarm01',.15,1.),('upperarm02',.10,.8),('upperleg01',.15,.7),('lowerleg01',.10,.6),('lowerarm01',.065,.5),('lowerarm02',.07,.6),('spine03',.16,.6),('spine05',.14,.6)):
+        for q in (['.L','.R'] if not b.startswith('spine') else ['']): a=np.maximum(a,k*np.exp(-(np.linalg.norm(V-n.head[b+q],axis=1)/r)**4))
+    a=a[:,None]
+    for _ in range(22): W=W*(1-a)+a*(L@W)
+    return W
 def chau(P):
     """Khoảng cách (m, dương là bên trong) tới mảng chậu để nhẵn: hình tam giác trước mu, đáy chậu và khe mông."""
     x,y,z=np.abs(P[:,0]),P[:,1],P[:,2]; ben=(y-.775-1.42*np.maximum(x-.014,0))*.57; tren=.872+.112*np.clip(x/.13,0,1.1)**1.25-y; truoc=np.minimum(np.minimum(ben,tren),z); day=np.minimum(.031-x-np.maximum(.785-y,0)*.9,.81-y); khe=np.minimum(np.minimum(.012-x,.90-y),-z)
@@ -185,13 +195,13 @@ def dau_tron(luoi,V,mat,DAU,o_uv,vong=30):
     F2T=np.concatenate([FT,tra[moi]]); uv2=np.concatenate([uv,u2]); T=np.concatenate([F2[:,[0,1,2]],F2[:,[0,2,3]]]); T=T[(T[:,1]!=T[:,2])&(T[:,0]!=T[:,2])]
     dung=np.unique(F2); tra=np.full(len(X),0); tra[dung]=np.arange(len(dung)); return X[dung],tra[F2],W2[dung],uv2,F2T,phap(X,T)[dung]
 def luoi_uv(P,F,W,uv,FT,N):
-    """Tách đỉnh theo UV, bỏ phần trong miệng và hốc mắt không thấy, giữ 4 xương mạnh nhất."""
-    q=np.concatenate([np.stack([F[:,a],FT[:,a]],2) if 0 else np.stack([F[:,[0,1,2]] if a==0 else F[:,[0,2,3]],FT[:,[0,1,2]] if a==0 else FT[:,[0,2,3]]],2) for a in (0,1)]).reshape(-1,2); k,i=np.unique(q,axis=0,return_inverse=True); v,t=k.T; w=W[v]; j=np.argsort(-w,1)[:,:4]; w=np.take_along_axis(w,j,1); w/=w.sum(1,keepdims=True)
+    """Tách đỉnh theo UV, bỏ phần trong miệng và hốc mắt không thấy, giữ 8 xương mạnh nhất."""
+    q=np.concatenate([np.stack([F[:,a],FT[:,a]],2) if 0 else np.stack([F[:,[0,1,2]] if a==0 else F[:,[0,2,3]],FT[:,[0,1,2]] if a==0 else FT[:,[0,2,3]]],2) for a in (0,1)]).reshape(-1,2); k,i=np.unique(q,axis=0,return_inverse=True); v,t=k.T; w=W[v]; j=np.argsort(-w,1)[:,:8]; w=np.take_along_axis(w,j,1); w/=w.sum(1,keepdims=True)
     return dict(P=P[v],N=N[v],UV=uv[t],J=j.astype('u1'),W=w,I=i.reshape(-1).astype('<u4'),src=v)
 def ghi(f,G,mau,pt):
-    from glb import Glb; from PIL import Image
-    n=G.n; g=Glb(); g.j['asset']['copyright']='Nguoi: MakeHuman (CC0). Co, gan: Ecorche (github.com/Charleeh/ecorche), CC BY-SA 4.0, da chinh sua. Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Tep nay: CC BY-SA 4.0'; g.skeleton(n,2.); m=luoi_uv(*G.luoi); a=Image.fromarray((mau*255).round().astype('u1')).convert('RGB'); b=Image.fromarray(((pt*.5+.5)*255).round().astype('u1'))
-    g.mesh('da',m,g.mat('da',g.tex(a,'WEBP',82),g.tex(b,'WEBP',86),rough=.62))
+    from glb import Glb; from PIL import Image; from giai_phau_co import tinh,DAY
+    n=G.n; g=Glb(); g.j['asset']['copyright']='Nguoi: MakeHuman (CC0). Co, gan: Ecorche (github.com/Charleeh/ecorche), CC BY-SA 4.0, da chinh sua. Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Tep nay: CC BY-SA 4.0'; g.skeleton(n,2.); m=luoi_uv(*G.luoi); C,so,day,doc_,co,na=tinh(G); v=m['src']; a=Image.fromarray((mau*255).round().astype('u1')).convert('RGB'); b=Image.fromarray(((pt*.5+.5)*255).round().astype('u1'))
+    g.mesh('da',m,g.mat('da',g.tex(a,'WEBP',82),g.tex(b,'WEBP',86),rough=.62),dict(_TAM=g.acc_buoc(np.round(C[v]/g.ti_le*32767).astype('<i2'),'VEC3',8),_CO=g.acc_byte(np.c_[so[v],np.round(np.clip(day[v]/DAY,0,1)*255),np.round(na[v]*255)]),_DOC=g.acc_buoc(np.round(np.clip(doc_[v],-1,1)*127).astype('i1'),'VEC3',4)),dict(day=DAY,co=co))
     g.save(f); print(f,os.path.getsize(f)//1024,'KB',len(m['P']),'đỉnh')
 def xuat(thu_muc):
     """Ghi người mẫu và bản đồ nhóm cơ của app."""
