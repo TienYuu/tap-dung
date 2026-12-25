@@ -96,7 +96,7 @@ dt { font-weight: 600; }
 .about dd { margin-bottom: 16px; overflow-wrap: anywhere; }
 .about h2 { margin: 28px 0 8px; }
 
-#toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 16px); z-index: 5; max-width: 480px; margin: auto; padding: 12px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 600; text-align: center; }
+#toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 76px); z-index: 5; max-width: 480px; margin: auto; padding: 12px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 600; text-align: center; }
 
 /* Màn hình thấp: chừa chỗ đọc chữ */
 @media (max-height: 640px) and (max-width: 899px) { .stage-side { position: static; } }

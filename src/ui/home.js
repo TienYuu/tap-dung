@@ -1,6 +1,7 @@
 import { loadIndex, loadMove, picture } from '../core/data.js';
 import { canInstall, install } from '../core/offline.js';
 import { esc } from './html.js';
+import { nav } from './nav.js';
 
 const card = move => `<a class="card" href="#${move.id}">
   <img src="${picture.cover(move.id)}" alt="" width="480" height="560" loading="lazy">
@@ -15,7 +16,7 @@ export async function homePage() {
   return {
     title: 'Tập Đúng',
     html: `<div class="home"><header class="home-head"><h1>Tập Đúng</h1><button class="install" type="button" hidden>Cài lên điện thoại</button></header>
-      ${blocks.join('')}<footer><a href="#nguon">Nguồn và giấy phép</a></footer></div>`,
+      ${blocks.join('')}<footer><a href="#nguon">Nguồn và giấy phép</a></footer></div>${nav('moves')}`,
     ready(root) {
       const button = root.querySelector('.install');
       const refresh = () => { button.hidden = !canInstall(); };

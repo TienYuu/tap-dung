@@ -1,5 +1,6 @@
 import { setupOffline } from './core/offline.js';
 import { aboutPage } from './ui/about.js';
+import { healthPage } from './ui/health.js';
 import { homePage } from './ui/home.js';
 import { movePage } from './ui/move.js';
 
@@ -21,6 +22,7 @@ function route() {
   const name = decodeURIComponent(location.hash.slice(1));
   if (!name) return homePage();
   if (name === 'nguon') return aboutPage();
+  if (name === 'suc-khoe') return healthPage();
   return openMove(name);
 }
 

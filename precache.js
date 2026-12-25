@@ -1,6 +1,6 @@
 // File này được tạo tự động, đừng sửa tay. Chạy: npm run build
 self.PRECACHE = {
-  "version": "6765af331f36",
+  "version": "68ec1b9d4fc9",
   "files": [
     "./",
     "index.html",
@@ -63,6 +63,7 @@ self.PRECACHE = {
     "assets/moves/keo-xa/step-4.webp",
     "assets/moves/keo-xa/step-5.webp",
     "css/app.css",
+    "css/health.css",
     "data/index.json",
     "data/motion/dip-vong.bin",
     "data/motion/don-tien.bin",
@@ -78,9 +79,11 @@ self.PRECACHE = {
     "data/people/muscles.png",
     "data/people/shirt.glb",
     "data/people/shorts.glb",
+    "src/core/body.js",
     "src/core/data.js",
     "src/core/offline.js",
     "src/core/prefs.js",
+    "src/core/profile.js",
     "src/core/speech.js",
     "src/main.js",
     "src/stage/motion.js",
@@ -89,10 +92,12 @@ self.PRECACHE = {
     "src/stage/stage.js",
     "src/stage/trails.js",
     "src/ui/about.js",
+    "src/ui/health.js",
     "src/ui/home.js",
     "src/ui/html.js",
     "src/ui/icons.js",
     "src/ui/move.js",
+    "src/ui/nav.js",
     "vendor/three.min.js"
   ]
 };
