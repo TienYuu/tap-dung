@@ -1,9 +1,11 @@
 """Người mẫu giải phẫu cơ: lấy bề mặt cơ thật (Écorché, CC BY-SA 4.0) in lên lưới người MakeHuman (CC0) đã có xương.
-Làm ba việc: khớp hai cơ thể, chép độ nổi, thớ cơ, gân lên lưới và ảnh, rồi ghi bản đồ 16 nhóm cơ."""
+Làm bốn việc: khớp hai cơ thể, chép độ nổi, thớ cơ, gân lên lưới và ảnh, thay đầu bằng đầu trơn không ngũ quan, rồi ghi bản đồ 16 nhóm cơ."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy import ndimage as nd, sparse as sp
+from scipy.sparse.linalg import spsolve
+from scipy.sparse.csgraph import connected_components
 from tu_the import U
 from nguoi import Nguoi
 from giai_phau_nguon import doc
@@ -130,33 +132,67 @@ class GiaiPhau:
         mua=mua*(.35+.65*tin); mt=U_(Nn+hp*tin[:,None]*(1.05*(1-.45*I(mat[:,None]))*(1-nh[:,None]))-bb*(doc_*.30*mua)[:,None])
         # ranh giữa hai cơ: rãnh hẹp
         ii=np.full(S,-1); ii[px]=i; ii=ii.reshape(CO,CO); ria=np.zeros((CO,CO),bool); ria[:,1:]|=(ii[:,1:]!=ii[:,:-1]); ria[1:]|=(ii[1:]!=ii[:-1]); ria&=Mi>0; ran=lay(nd.gaussian_filter(ria.astype(float),1.1))*1.6
-        xam=.635+.15*(so-.5)*2*mua; sang=xam*(1-gn)+(.86+.03*(so-.5))*gn; che=np.clip(1+lom*110,.66,1.10)*np.clip(1+lom2*30,.72,1.08)*(1-.26*np.clip(ran,0,1)*(1-.5*gn)); che=1+(che-1)*tin; sang=np.clip(sang*che,.05,.97); sang=sang*(1-nh)+.76*nh; sang=sang*(1-.8*vien)+.90*.8*vien
+        xam=.635+.15*(so-.5)*2*mua; sang=xam*(1-gn)+(.86+.03*(so-.5))*gn; che=np.clip(1+lom*110,.66,1.10)*np.clip(1+lom2*30,.72,1.08)*(1-.26*np.clip(ran,0,1)*(1-.5*gn)); che=1+(che-1)*tin; sang=np.clip(sang*che,.05,.97); sang=sang*(1-nh)+.76*nh; sang=sang*(1-.8*vien)+.90*.8*vien; dt=buoc(-.056,-.029,ranh_dau(I(P)))*(np.abs(I(P)[:,0])<.12); sang=sang*(1-dt)+.76*dt
         s.mau=dict(sang=anh(sang),nhom=i)
         # pháp tuyến theo hệ của three.js: T, B là hướng tăng của u, v trên bề mặt
         q0,q1=P2[T[:,1]]-P2[T[:,0]],P2[T[:,2]]-P2[T[:,0]]; s0,s1=uv[TT[:,1]]-uv[TT[:,0]],uv[TT[:,2]]-uv[TT[:,0]]; Nf=U_(I(N2)); a,b=q0[tr],q1[tr]; c0,c1=np.cross(b,Nf),np.cross(Nf,a); Tg=c0*s0[tr,:1]+c1*s1[tr,:1]; Bg=c0*s0[tr,1:]+c1*s1[tr,1:]; de=np.maximum((Tg**2).sum(1),(Bg**2).sum(1)); Tg,Bg=Tg/np.sqrt(de+1e-20)[:,None],Bg/np.sqrt(de+1e-20)[:,None]
         # chuyển pháp tuyến mong muốn (so với lưới chưa nổi) sang lưới đã nổi, giữ phần chi tiết
-        G=np.stack([Tg,Bg,Nf],2); z=np.linalg.solve(G+np.eye(3)*1e-9,mt[...,None])[...,0]; z[:,2]=np.maximum(z[:,2],.25); z=U_(z); pt=anh(z); pt[Mi==0]=[0,0,1]
+        G=np.stack([Tg,Bg,Nf],2); z=np.linalg.solve(G+np.eye(3)*1e-9,mt[...,None])[...,0]; z[:,2]=np.maximum(z[:,2],.25); z=U_(z)*(1-dt[:,None])+np.array([0,0,1.])*dt[:,None]; z=U_(z); pt=anh(z); pt[Mi==0]=[0,0,1]
         nhom=np.zeros(len(s.D),int)
         for a,t in enumerate(ten):
             if loai[a]:
                 for k,(_,_,ms) in enumerate(NHOM):
                     if any(hop(t,q) for q in ms): nhom[a]=k+1; break
-        gi=np.zeros(S,'u1'); ta=W[:,[a for a,b in enumerate(n.bones) if b.startswith(('upperarm','lowerarm','wrist'))]].sum(1); ta=I(np.clip(chia_nho(np.c_[ta,ta,ta],s.F,W,s.uv,s.FT)[0][:,0],0,1)); q=nhom[i]; gi[px]=np.where((nh>.5)|(np.isin(q,[6,7,8])&(ta<.5)),0,q); gi=gi.reshape(CO,CO)
+        gi=np.zeros(S,'u1'); ta=W[:,[a for a,b in enumerate(n.bones) if b.startswith(('upperarm','lowerarm','wrist'))]].sum(1); ta=I(np.clip(chia_nho(np.c_[ta,ta,ta],s.F,W,s.uv,s.FT)[0][:,0],0,1)); q=nhom[i]; gi[px]=np.where((nh>.5)|(dt>.5)|(np.isin(q,[6,7,8])&(ta<.5)),0,q); gi=gi.reshape(CO,CO)
+        xa=nd.distance_transform_edt(np.pad(anh(dt>.999)>.5,1))[1:-1,1:-1]; yy,xx=np.unravel_index(xa.argmax(),xa.shape); s.luoi=dau_tron(s.luoi,h,n.W[:13380,ix['head']],ix['head'],((xx+.5)/CO,(yy+.5)/CO,xa.max()*.6/CO))
         # nới màu ra ngoài mép mảnh UV để không lộ đường nối
         _,(yy,xx)=nd.distance_transform_edt(Mi==0,return_indices=True); return anh(sang)[yy,xx],pt[yy,xx],gi[yy,xx],gn
 def chau(P):
     """Khoảng cách (m, dương là bên trong) tới mảng chậu để nhẵn: hình tam giác trước mu, đáy chậu và khe mông."""
     x,y,z=np.abs(P[:,0]),P[:,1],P[:,2]; ben=(y-.775-1.42*np.maximum(x-.014,0))*.57; tren=.872+.112*np.clip(x/.13,0,1.1)**1.25-y; truoc=np.minimum(np.minimum(ben,tren),z); day=np.minimum(.031-x-np.maximum(.785-y,0)*.9,.81-y); khe=np.minimum(np.minimum(.012-x,.90-y),-z)
     return np.maximum(np.maximum(truoc,day),khe)
+TAM=np.array([0,1.522,.044])
+def buoc(a,b,x): x=np.clip((x-a)/(b-a),0,1); return x*x*(3-2*x)
+def ranh_dau(P):
+    """Độ cao (m) so với đường cằm, góc hàm, chân sọ; dương là phần đầu."""
+    return P[:,1]-(1.424+(.10-P[:,2])*.30)+.9*np.maximum(P[:,2]-.092,0)
+def hinh_dau(V,mat,bac=5):
+    """Mặt cong bậc thấp quanh tâm sọ, khớp với vòm sọ, má, cằm; bỏ qua mắt, mũi, miệng, tai. Trả về hàm hướng -> bán kính."""
+    x,y,z=np.abs(V[:,0]),V[:,1],V[:,2]; d=V-TAM; r=np.linalg.norm(d,axis=1); d=d/r[:,None]; k=np.flatnonzero((mat>.5)&(ranh_dau(V)>-.012)); t=cKDTree(d[k]); ngoai=np.zeros(len(V),bool); ngoai[k]=[r[i]>r[k[q]].max()-.004 for i,q in zip(k,t.query_ball_point(d[k],.05))]
+    tot=ngoai&~((x>.062)&(z<.085)&(z>-.03)&(y<1.56)&(y>1.44))&~((x<.026)&(z>.12)&(y>1.468)&(y<1.525))&~((np.abs(y-1.522)<.02)&(z>.09))&~((np.abs(y-1.458)<.016)&(x<.034)&(z>.1))
+    mu=[(a,b,e) for a in range(0,bac+1,2) for b in range(bac+1-a) for e in range(bac+1-a-b)]; H=lambda q:np.stack([q[:,0]**a*q[:,1]**b*q[:,2]**e for a,b,e in mu],1)
+    e=np.array([[g*b,yy,zz] for g in (-1,1) for yy,b in ((1.485,.0645),(1.50,.0665),(1.515,.0685),(1.53,.0695)) for zz in (.0,.02,.04,.06)]*2)-TAM   # chỗ hai tai
+    re=np.linalg.norm(e,axis=1); h,rr=np.concatenate([H(d[tot]),H(e/re[:,None])]),np.r_[r[tot],re]; w=np.ones(len(h))
+    for _ in range(12): q=np.linalg.solve(h.T@(h*w[:,None])+np.eye(len(mu))*4e-6*len(h),h.T@(rr*w)); w=1/(1+((rr-h@q)/.003)**2)
+    return lambda d:H(d)@q
+def dau_tron(luoi,V,mat,DAU,o_uv,vong=30):
+    """Cắt đầu ở đường hàm, thay bằng đầu trơn có lưới riêng, nối liền cổ. DAU: số thứ tự xương đầu. o_uv: tâm và bán kính ô ảnh phẳng dành cho đầu."""
+    P,F,W,uv,FT,_=luoi; r=hinh_dau(V,mat); cao=ranh_dau(P); mp=W[:,DAU]; bo=(cao>0)&(mp>.02); g=~bo[F].any(1); e=np.concatenate([F[g][:,[a,(a+1)%4]] for a in range(4)]); c,l=connected_components(sp.coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(P),)*2),False); chinh=np.bincount(l).argmax(); g&=l[F[:,0]]==chinh; F,FT=F[g],FT[g]
+    e=np.concatenate([F[:,[a,(a+1)%4]] for a in range(4)]); co={(a,b) for a,b in e.tolist()}; sau={b:a for a,b in co if (b,a) not in co}; v=[next(iter(sau))]
+    while sau[v[-1]]!=v[0]: v.append(sau[v[-1]])
+    assert len(v)==len(sau),(len(v),len(sau)); v=np.array(v); m=len(v)   # viền cổ, một vòng
+    # các vòng từ cổ lên đỉnh đầu: vòng đầu đúng viền cổ, càng lên càng đều
+    dinh=np.array([0,1.,-.08]); dinh/=np.linalg.norm(dinh); e1=np.array([1.,0,0]); e2=np.cross(dinh,e1); d0=U_(P[v]-TAM); go=np.arccos(np.clip(d0@dinh,-1,1)); az=np.unwrap(np.arctan2(d0@e2,d0@e1)); deu=np.sign(az[-1]-az[0])*2*np.pi*np.arange(m)/m; em=lambda q:nd.gaussian_filter1d(q,m/24,mode='wrap')
+    t=(np.arange(1,vong)/vong)[:,None]; u=buoc(0,.2,t); gm=(go*(1-u)+em(go)*u)*(1-t); am=az*(1-u)+(deu+em(az-deu))*u; D=np.cos(gm)[...,None]*dinh+np.sin(gm)[...,None]*(np.cos(am)[...,None]*e1+np.sin(am)[...,None]*e2); D=np.concatenate([D.reshape(-1,3),dinh[None]]); S=TAM+D*r(D)[:,None]
+    n0=len(P); b=lambda i,j:v[j%m] if i==0 else n0+(i-1)*m+j%m; moi=np.array([[b(i,j),b(i,j+1),b(i+1,j+1),b(i+1,j)] for i in range(vong-1) for j in range(m)]+[[b(vong-1,j),b(vong-1,j+1),n0+len(D)-1,n0+len(D)-1] for j in range(m)])
+    X=np.concatenate([P,S]); F2=np.concatenate([F,moi]); e=np.concatenate([F2[:,[a,(a+1)%4]] for a in range(4)]); e=e[e[:,0]!=e[:,1]]; A=sp.coo_matrix((np.ones(2*len(e)),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(len(X),)*2).tocsr(); A.data[:]=1; L=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
+    # nối mềm: gần viền theo đà của cổ, càng lên cao càng bám mặt cong
+    k=np.arange(n0,len(X)); s=buoc(.004,.040,ranh_dau(S)); w=.05*s**2; M=(sp.identity(len(X))-L).tocsr(); B=(M.T@M).tocsr(); Bk=B[k]; f=np.setdiff1d(np.unique(Bk.indices),k); X[k]=spsolve((Bk[:,k]+sp.diags(w)).tocsc(),w[:,None]*S-Bk[:,f]@X[f])
+    # trọng số xương: lấy của da cũ gần nhất rồi làm mượt
+    da=np.flatnonzero((mp>.02)|(cao>-.03)); q=da[cKDTree(P[da]).query(X[k])[1]]; W2=np.concatenate([W,W[q]]); a=buoc(.0,.03,ranh_dau(X[k]))[:,None]; dau=np.zeros(W.shape[1]); dau[DAU]=1; W2[k]=W2[k]*(1-a)+dau*a
+    for _ in range(12): W2[k]=(L@W2)[k]
+    nu=len(uv); U=np.r_[v,k]; q=np.concatenate([d0,D]); q=np.stack([q@e1,q@e2],1)*(np.arccos(np.clip(q@dinh,-1,1))/np.maximum(np.linalg.norm(np.cross(q,dinh),axis=1),1e-6)/2.6)[:,None]; u2=np.array(o_uv[:2])+q*o_uv[2]; tra=np.full(len(X),-1); tra[U]=np.arange(len(U))+nu
+    F2T=np.concatenate([FT,tra[moi]]); uv2=np.concatenate([uv,u2]); T=np.concatenate([F2[:,[0,1,2]],F2[:,[0,2,3]]]); T=T[(T[:,1]!=T[:,2])&(T[:,0]!=T[:,2])]
+    dung=np.unique(F2); tra=np.full(len(X),0); tra[dung]=np.arange(len(dung)); return X[dung],tra[F2],W2[dung],uv2,F2T,phap(X,T)[dung]
 def luoi_uv(P,F,W,uv,FT,N):
     """Tách đỉnh theo UV, bỏ phần trong miệng và hốc mắt không thấy, giữ 4 xương mạnh nhất."""
     q=np.concatenate([np.stack([F[:,a],FT[:,a]],2) if 0 else np.stack([F[:,[0,1,2]] if a==0 else F[:,[0,2,3]],FT[:,[0,1,2]] if a==0 else FT[:,[0,2,3]]],2) for a in (0,1)]).reshape(-1,2); k,i=np.unique(q,axis=0,return_inverse=True); v,t=k.T; w=W[v]; j=np.argsort(-w,1)[:,:4]; w=np.take_along_axis(w,j,1); w/=w.sum(1,keepdims=True)
     return dict(P=P[v],N=N[v],UV=uv[t],J=j.astype('u1'),W=w,I=i.reshape(-1).astype('<u4'),src=v)
 def ghi(f,G,mau,pt):
-    from glb import Glb; from PIL import Image; from nguoi import AR
+    from glb import Glb; from PIL import Image
     n=G.n; g=Glb(); g.j['asset']['copyright']='Nguoi: MakeHuman (CC0). Co, gan: Ecorche (github.com/Charleeh/ecorche), CC BY-SA 4.0, da chinh sua. Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Tep nay: CC BY-SA 4.0'; g.skeleton(n,2.); m=luoi_uv(*G.luoi); a=Image.fromarray((mau*255).round().astype('u1')).convert('RGB'); b=Image.fromarray(((pt*.5+.5)*255).round().astype('u1'))
     g.mesh('da',m,g.mat('da',g.tex(a,'WEBP',82),g.tex(b,'WEBP',86),rough=.62))
-    P,W,T,F,_=n.proxy('proxies/eyes_high-poly.pack'); F=[q for q in F if not all(T[x[1]][0]>.84 and T[x[1]][1]<.16 for x in q)]; e=Image.open(AR+'textures/eyes_blackbrown.png').convert('L').resize((256,256)).convert('RGB').point(lambda v:int(70+v*.62)); g.mesh('mat',n._mesh(P,W,T,F),g.mat('mat',g.tex(e),rough=.3)); g.save(f); print(f,os.path.getsize(f)//1024,'KB',len(m['P']),'đỉnh')
+    g.save(f); print(f,os.path.getsize(f)//1024,'KB',len(m['P']),'đỉnh')
 def xuat(thu_muc):
     """Ghi người mẫu và bản đồ nhóm cơ của app."""
     from PIL import Image

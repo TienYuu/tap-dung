@@ -5,7 +5,7 @@
 - **Loại app:** PWA thuần HTML, CSS, JS (ES modules), không framework, không máy chủ. Chạy offline bằng service worker.
 - **Đưa lên:** GitHub Pages, nhánh `main`, thư mục gốc. Đẩy lên `main` là cập nhật app của người dùng.
 - **Lệnh:** `npm run build` (bắt buộc sau mọi lần sửa), `npm test`, `npm start`. Cần Node 22 trở lên.
-- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu giải phẫu xám thấy rõ thớ cơ, và hình tách từng bước.
+- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu giải phẫu xám thấy rõ thớ cơ, đầu trơn không có ngũ quan, và hình tách từng bước.
 
 ## Hiện trạng
 
@@ -67,12 +67,13 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 ## Thư viện và dữ liệu ngoài
 
 - `vendor/three.min.js`: three.js 0.186.1, chỉ gồm phần ghi trong `tools/three-entry.js`. Tạo lại: `npm i --no-save three@0.186.1 esbuild` rồi `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js`.
-- Dựng hình cần numpy, scipy, pillow và bốn bộ dữ liệu, chỉ đường bằng biến môi trường: `MAKEHUMAN` (kho makehumancommunity/makehuman), `ARA3D_DATA` (gói npm ara3d-data 1.4.0, giải nén), `NEODOJO` (kho MiaoDX/neodojo), `ECORCHE` (kho Charleeh/ecorche, CC BY-SA 4.0; chỉ cần khi xuất người mẫu).
-- Người mẫu: `python -I dung-hinh/xuat_app.py nguoi` (khoảng 1 phút). `giai_phau_nguon.py` đọc cơ, `giai_phau_khop.py` khớp hai cơ thể, `giai_phau.py` in thớ cơ, gân, độ nổi lên lưới MakeHuman có xương và ghi `muscles.png`. Vùng chậu là mảng nhẵn trung tính, giữ nguyên như vậy. Hai tệp này theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
+- Dựng hình cần numpy, scipy, pillow và ba bộ dữ liệu, chỉ đường bằng biến môi trường: `MAKEHUMAN` (kho makehumancommunity/makehuman), `NEODOJO` (kho MiaoDX/neodojo), `ECORCHE` (kho Charleeh/ecorche, CC BY-SA 4.0; chỉ cần khi xuất người mẫu).
+- Người mẫu: `python -I dung-hinh/xuat_app.py nguoi` (khoảng 1 phút). `giai_phau_nguon.py` đọc cơ, `giai_phau_khop.py` khớp hai cơ thể, `giai_phau.py` in thớ cơ, gân, độ nổi lên lưới MakeHuman có xương và ghi `muscles.png`. Vùng chậu là mảng nhẵn trung tính, giữ nguyên như vậy. Đầu trơn do `dau_tron` dựng: cắt ở đường hàm rồi thay bằng mặt cong có lưới riêng, còn cằm và gáy để thấy hướng quay đầu. Hai tệp này theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
 - Không dùng lại video gốc trong neodojo, chỉ dùng số liệu khớp.
 
 ## Nhật ký
 
+- **2026-12-25:** đầu người mẫu thành đầu trơn, không mắt, mũi, miệng, tai, theo yêu cầu.
 - **2026-12-25:** theo yêu cầu có ảnh mẫu, đổi sang một người mẫu giải phẫu xám cho cả app, cơ tác động tô cam đỏ; bỏ người mẫu mặc quần áo cùng `co.py`, `xuat.py`, `thu.py`. Ba bài dưỡng sinh dựng lại cho thức sau nối liền thức trước, Thái cực quyền làm đủ số lần lặp, thêm nút chạy liền cả bài.
 - **2026-12-25:** đủ 24 thức Thái cực quyền; trang đầu chia bốn phần, lọc theo dụng cụ, nhóm cơ, mức; nhắc khi bài dồn lực vào chỗ đau ghi trong hồ sơ; lưu offline từng file theo mã nội dung; sửa lỗi hình nhảy về đầu khi đứng lại ở cuối bài.
 - **2026-12-25:** 87 bài calisthenics, Bát đoạn cẩm và Ngũ cầm hí đủ bộ, phần Sức khoẻ. `xuat.py` giấu da dưới quần đùi và thêm cạp quần để không hở khi gập hông sâu.
