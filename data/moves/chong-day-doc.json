@@ -1,5 +1,5 @@
 {
-  "id": "chong-day-doc", "name": "Chống đẩy tay trên ghế", "origin": "Incline push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.7, 0.44, 0.4], "at": [0, 0.42]}],
+  "id": "chong-day-doc", "name": "Chống đẩy tay trên ghế", "origin": "Incline push-up", "group": "Tay không", "props": [{"type": "box", "size": [0.7, 0.44, 0.4], "at": [0, 0.42]}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.55, "height": 1.45, "width": 1.75}, "view": 0.95, "cover": {"time": 2.7},
   "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},

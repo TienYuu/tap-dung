@@ -1,5 +1,5 @@
 {
-  "id": "nang-chan-treo", "name": "Nâng chân thẳng trên xà", "origin": "Hanging leg raise", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "nang-chan-treo", "name": "Nâng chân thẳng trên xà", "origin": "Hanging leg raise", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 2,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 2.3},
   "muscles": {"main": ["bung", "dui_truoc"], "support": ["lien_suon", "cang_tay"]},

@@ -1,5 +1,5 @@
 {
-  "id": "sau-do", "name": "Sâu đo", "origin": "Inchworm", "group": "Tay không", "person": "shorts", "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "id": "sau-do", "name": "Sâu đo", "origin": "Inchworm", "group": "Tay không", "props": [{"type": "mat", "size": [0.72, 2.0]}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.85, "height": 1.9, "width": 1.8}, "view": 1.1, "cover": {"time": 5.5},
   "muscles": {"main": ["bung", "vai"], "support": ["dui_sau", "nguc", "tay_sau"]},

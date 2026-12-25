@@ -1,5 +1,5 @@
 {
-  "id": "keo-rong", "name": "Kéo xà tay rộng", "origin": "Wide-grip pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "keo-rong", "name": "Kéo xà tay rộng", "origin": "Wide-grip pull-up", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 3,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 3.3},
   "muscles": {"main": ["xo"], "support": ["vai_sau", "thang", "tay_truoc", "cang_tay"]},

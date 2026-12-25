@@ -1,5 +1,5 @@
 {
-  "id": "ha-the-phai", "name": "Hạ thế độc lập, bên phải", "origin": "Hạ thấp rồi đứng một chân (右下勢獨立)", "group": "Thái cực quyền 24 thức, thức 17", "person": "shirt",
+  "id": "ha-the-phai", "name": "Hạ thế độc lập, bên phải", "origin": "Hạ thấp rồi đứng một chân (右下勢獨立)", "group": "Thái cực quyền 24 thức, thức 17",
   "frame": {"y": 0.82, "height": 1.86, "width": 2.2}, "view": -0.75, "cover": {"time": 4.699999999999999, "angle": -0.2},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "caution": "Đau gối thì chỉ ngồi nửa chừng, không xuống phó bộ sâu.",

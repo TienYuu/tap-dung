@@ -1,5 +1,5 @@
 {
-  "id": "treo-nguoi", "name": "Treo người trên xà", "origin": "Dead hang và active hang", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "treo-nguoi", "name": "Treo người trên xà", "origin": "Dead hang và active hang", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 1,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 4.0},
   "muscles": {"main": ["cang_tay"], "support": ["xo", "vai_sau"]},

@@ -1,5 +1,5 @@
 {"sections":[
-{"id":"bat-doan-cam","name":"Bát đoạn cẩm","note":"Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.","moves":[
+{"id":"bat-doan-cam","chain":true,"name":"Bát đoạn cẩm","note":"Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.","moves":[
 {"id":"nang-troi","name":"Hai tay nâng trời","caption":"Thức 1","avoid":["shoulder","pressure"]},
 {"id":"giuong-cung","name":"Giương cung bắn điêu","caption":"Thức 2"},
 {"id":"don-cu","name":"Một tay nâng, một tay ấn","caption":"Thức 3","avoid":["shoulder"]},
@@ -7,8 +7,8 @@
 {"id":"lac-dau","name":"Lắc đầu vẫy đuôi","caption":"Thức 5","avoid":["knee","back","pressure","balance"]},
 {"id":"vin-chan","name":"Hai tay vịn chân","caption":"Thức 6","avoid":["back","pressure"]},
 {"id":"nam-dam","name":"Nắm tay, trợn mắt","caption":"Thức 7","avoid":["knee","pressure"]},
-{"id":"nhon-got","name":"Nhón gót bảy lần","caption":"Thức 8","avoid":["balance"]}]},
-{"id":"ngu-cam-hi","name":"Ngũ cầm hí","note":"Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.","moves":[
+{"id":"nhon-got","name":"Nhón gót bảy lần","caption":"Thức 8","avoid":["balance"]}],"seconds":201},
+{"id":"ngu-cam-hi","chain":true,"name":"Ngũ cầm hí","note":"Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.","moves":[
 {"id":"ho-cu","name":"Hổ nâng móng","caption":"Bài Hổ","avoid":["shoulder"]},
 {"id":"ho-vo-moi","name":"Hổ vồ mồi","caption":"Bài Hổ"},
 {"id":"loc-de","name":"Hươu húc","caption":"Bài Hươu","avoid":["back"]},
@@ -18,8 +18,8 @@
 {"id":"vuon-nhac","name":"Vượn nhấc tay","caption":"Bài Vượn","avoid":["balance","shoulder"]},
 {"id":"vuon-hai-qua","name":"Vượn hái quả","caption":"Bài Vượn","avoid":["knee","balance"]},
 {"id":"chim-vuon","name":"Chim vươn mình","caption":"Bài Chim","avoid":["balance","back"]},
-{"id":"chim-bay","name":"Chim bay","caption":"Bài Chim","avoid":["balance"]}]},
-{"id":"thai-cuc-quyen","name":"Thái cực quyền","note":"Bài 24 thức giản hoá. Học từng thức rồi mới nối lại.","moves":[
+{"id":"chim-bay","name":"Chim bay","caption":"Bài Chim","avoid":["balance"]}],"seconds":306},
+{"id":"thai-cuc-quyen","chain":true,"name":"Thái cực quyền","note":"Bài 24 thức giản hoá. Học từng thức, rồi chạy liền cả bài.","moves":[
 {"id":"khoi-the","name":"Khởi thế","caption":"Thức 1"},
 {"id":"ngua-bom","name":"Dã mã phân tung","caption":"Thức 2"},
 {"id":"hac-trang","name":"Bạch hạc lượng sí","caption":"Thức 3"},
@@ -43,7 +43,7 @@
 {"id":"ban-lan","name":"Chuyển thân ban lan chuỳ","caption":"Thức 21"},
 {"id":"nhu-phong","name":"Như phong tự bế","caption":"Thức 22"},
 {"id":"thap-tu","name":"Thập tự thủ","caption":"Thức 23"},
-{"id":"thu-the","name":"Thu thế","caption":"Thức 24"}]},
+{"id":"thu-the","name":"Thu thế","caption":"Thức 24"}],"seconds":278},
 {"id":"calisthenics","name":"Calisthenics","note":"Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.","moves":[
 {"id":"treo-nguoi","name":"Treo người trên xà","caption":"Xà đơn","equipment":"xa-don","level":1,"muscles":{"main":["cang_tay"],"support":["xo","vai_sau"]},"avoid":["shoulder"]},
 {"id":"keo-ba-vai","name":"Kéo bả vai trên xà","caption":"Xà đơn","equipment":"xa-don","level":1,"muscles":{"main":["xo","thang"],"support":["cang_tay","vai_sau"]},"avoid":["shoulder"]},

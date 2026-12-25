@@ -1,5 +1,5 @@
 // Chụp ảnh bìa, ảnh từng bước, ảnh nhìn gần và biểu tượng app từ người mẫu 3D.
-// Chạy: node tools/pictures.mjs [mã bài ...]. Cần Chrome và gói puppeteer-core (npm i --no-save puppeteer-core).
+// Chạy: node tools/pictures.mjs [mã bài ...]; không ghi mã thì chụp hết, `bieu-tuong` chỉ chụp biểu tượng. Cần Chrome và gói puppeteer-core (npm i --no-save puppeteer-core).
 // CHROME: đường dẫn Chrome, mặc định /usr/bin/google-chrome.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,8 +21,9 @@ async function save(file, options) {
 
 const index = JSON.parse(readFileSync(join(ROOT, 'data/index.json')));
 const all = index.sections.flatMap(section => section.moves);
-const chosen = process.argv.slice(2);
-for (const id of chosen.length ? chosen : all) {
+const chosen = process.argv.slice(2).filter(id => id !== 'bieu-tuong');
+const icons = process.argv.length === 2 || process.argv.includes('bieu-tuong');
+for (const id of process.argv.length > 2 ? chosen : all) {
   const move = await page.evaluate(name => window.openMove(name), id);
   const folder = `assets/moves/${id}`;
   mkdirSync(join(ROOT, folder), { recursive: true });
@@ -31,10 +32,10 @@ for (const id of chosen.length ? chosen : all) {
   for (const [i, closeup] of move.closeups.entries()) await save(`${folder}/closeup-${i + 1}.webp`, { width: 480, height: 480, time: closeup.time, closeup });
   console.log(id);
 }
-if (!chosen.length) {
+if (icons) {
   await page.evaluate(() => window.openMove('giuong-cung'));
   mkdirSync(join(ROOT, 'assets/icons'), { recursive: true });
-  const icon = { time: 8, angle: 0.15, type: 'image/png' };
+  const icon = { time: 10, angle: 0.15, type: 'image/png' };
   await save('assets/icons/icon-192.png', { ...icon, width: 192, height: 192, crop: [0.05, 0.1, 0.88, 0.88] });
   await save('assets/icons/icon-512.png', { ...icon, width: 512, height: 512, crop: [0.05, 0.1, 0.88, 0.88] });
   await save('assets/icons/icon-maskable.png', { ...icon, width: 512, height: 512 });

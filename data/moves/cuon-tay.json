@@ -1,5 +1,5 @@
 {
-  "id": "cuon-tay", "name": "Đảo quyển quăng", "origin": "Lùi bước, cuộn tay (倒捲肱)", "group": "Thái cực quyền 24 thức, thức 6", "person": "shirt",
+  "id": "cuon-tay", "name": "Đảo quyển quăng", "origin": "Lùi bước, cuộn tay (倒捲肱)", "group": "Thái cực quyền 24 thức, thức 6",
   "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": 0.75, "cover": {"time": 6.3},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "caution": "Dọn trống phía sau trước khi tập.",
@@ -19,9 +19,15 @@
     { "name": "Lùi chân phải", "time": [8, 10.2], "trails": ["wrist.L", "foot.R"],
       "do": ["Tay trái gập về cạnh tai. Nhấc nhẹ chân phải, lùi ra sau, mũi chân chạm đất trước."],
       "breath": "Bắt đầu thở ra.", "gaze": "Nhìn tay phải." },
-    { "name": "Đẩy tay trái, thu tay phải", "time": [10.2, 12.56], "still": 12.3, "trails": ["wrist.L", "wrist.R", "root"],
-      "do": ["Ngồi về chân phải. Tay trái đẩy ra trước, tay phải kéo về cạnh hông phải.", "Trong bài làm bốn lần, đổi bên. Hình chiếu hai lần đầu."],
-      "breath": "Thở ra.", "gaze": "Nhìn tay trái." }
+    { "name": "Đẩy tay trái, thu tay phải", "time": [10.2, 12.6], "still": 12.3, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Ngồi về chân phải. Tay trái đẩy ra trước, tay phải kéo về cạnh hông phải.", "Trong bài làm bốn lần, đổi bên."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay trái." },
+    { "name": "Lùi chân trái lần nữa", "time": [12.6, 18.4], "still": 18.1, "view": 0.2, "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Làm lại như lần đầu: tay phải vung ra sau, chân trái lùi, tay phải đẩy ra trước, tay trái thu về hông."],
+      "breath": "Hít vào khi vung tay, thở ra khi đẩy.", "gaze": "Nhìn tay phải khi đẩy." },
+    { "name": "Lùi chân phải lần nữa", "time": [18.4, 24.4], "still": 24, "view": 0.4, "trails": ["wrist.L", "wrist.R", "foot.R"],
+      "do": ["Tay trái vung ra sau, chân phải lùi, tay trái đẩy ra trước, tay phải thu về hông.", "Kết thúc với chân trái ở trước, sức nặng ở chân phải."],
+      "breath": "Hít vào khi vung tay, thở ra khi đẩy.", "gaze": "Nhìn tay trái khi đẩy." }
   ],
   "closeups": [
     { "name": "Tay về cạnh tai", "note": "Lòng bàn tay hướng ra trước, khuỷu gập, vai thả.", "time": 3.3, "bone": "wrist.R", "from": [0.6, 0.1, 0.45], "offset": [0.0, 0.05, 0.0] },

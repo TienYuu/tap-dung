@@ -1,10 +1,10 @@
 {
   "sections": [
-    { "id": "bat-doan-cam", "name": "Bát đoạn cẩm", "note": "Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.",
+    { "id": "bat-doan-cam", "chain": true, "name": "Bát đoạn cẩm", "note": "Tám thức, tập lần lượt mất 12 đến 15 phút. Thở chậm, không gắng sức.",
       "moves": ["nang-troi", "giuong-cung", "don-cu", "ngoai-nhin", "lac-dau", "vin-chan", "nam-dam", "nhon-got"] },
-    { "id": "ngu-cam-hi", "name": "Ngũ cầm hí", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
+    { "id": "ngu-cam-hi", "chain": true, "name": "Ngũ cầm hí", "note": "Mười thức mô phỏng hổ, hươu, gấu, vượn và chim.",
       "moves": ["ho-cu", "ho-vo-moi", "loc-de", "loc-ban", "gau-van", "gau-lac", "vuon-nhac", "vuon-hai-qua", "chim-vuon", "chim-bay"] },
-    { "id": "thai-cuc-quyen", "name": "Thái cực quyền", "note": "Bài 24 thức giản hoá. Học từng thức rồi mới nối lại.", "moves": ["khoi-the", "ngua-bom", "hac-trang", "lau-goi", "ty-ba", "cuon-tay", "lam-tuoc-trai", "lam-tuoc-phai", "don-tien", "van-tay", "don-tien-hai", "tham-ma", "dap-phai", "quan-nhi", "dap-trai", "ha-the-trai", "ha-the-phai", "thoi-toa", "kim-day-bien", "thiem-thong", "ban-lan", "nhu-phong", "thap-tu", "thu-the"] },
+    { "id": "thai-cuc-quyen", "chain": true, "name": "Thái cực quyền", "note": "Bài 24 thức giản hoá. Học từng thức, rồi chạy liền cả bài.", "moves": ["khoi-the", "ngua-bom", "hac-trang", "lau-goi", "ty-ba", "cuon-tay", "lam-tuoc-trai", "lam-tuoc-phai", "don-tien", "van-tay", "don-tien-hai", "tham-ma", "dap-phai", "quan-nhi", "dap-trai", "ha-the-trai", "ha-the-phai", "thoi-toa", "kim-day-bien", "thiem-thong", "ban-lan", "nhu-phong", "thap-tu", "thu-the"] },
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
       "moves": [
         "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",

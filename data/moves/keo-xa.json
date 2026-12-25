@@ -1,5 +1,5 @@
 {
-  "id": "keo-xa", "name": "Kéo xà", "origin": "Pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "keo-xa", "name": "Kéo xà", "origin": "Pull-up", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 2, "avoid": ["shoulder", "elbow"],
   "frame": { "y": 1.23, "height": 2.6, "width": 1.5 }, "cover": {"time": 4.9},
   "muscles": { "main": ["xo"], "support": ["tay_truoc", "cang_tay", "thang", "vai_sau"] },

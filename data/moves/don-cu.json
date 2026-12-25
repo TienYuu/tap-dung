@@ -1,30 +1,33 @@
 {
-  "id": "don-cu", "name": "Một tay nâng, một tay ấn", "origin": "Điều lý tỳ vị tu đơn cử (調理脾胃須單舉)", "group": "Bát đoạn cẩm, thức 3", "person": "shirt",
-  "frame": {"y": 1.08, "height": 2.35, "width": 1.6}, "view": 0.3, "cover": {"time": 5},
+  "id": "don-cu", "name": "Một tay nâng, một tay ấn", "origin": "Điều lý tỳ vị tu đơn cử (調理脾胃須單舉)", "group": "Bát đoạn cẩm, thức 3",
+  "frame": {"y": 1.08, "height": 2.35, "width": 1.6}, "view": 0.3, "cover": {"time": 7}, "lead": 2,
   "dose": "Mỗi bên 3 lần, trái phải xen kẽ.",
   "caution": "Đau vai thì nâng tay thấp hơn đầu.",
   "avoid": ["shoulder"],
   "steps": [
-    { "name": "Hai tay ôm trước bụng", "time": [0, 0.9], "trails": [],
+    { "name": "Nối từ Giương cung", "time": [0, 2], "trails": ["foot.L", "wrist.L", "wrist.R"],
+      "do": ["Thức trước dừng khi hai chân vừa thu về gần nhau, hai tay đang hạ xuống hai bên.", "Chân trái bước ngang sang trái, hai chân rộng bằng vai, gối hơi chùng.", "Hai tay gom về trước bụng, lòng bàn tay ngửa."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Hai tay ôm trước bụng", "time": [2, 2.9], "trails": [],
       "do": ["Đứng rộng bằng vai, gối hơi chùng.", "Hai tay ngửa trước bụng dưới, ngón tay hướng vào nhau."],
       "breath": "Thở ra hết.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Tay trái nâng, tay phải xoay", "time": [0.9, 2.8], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Tay trái nâng, tay phải xoay", "time": [2.9, 4.8], "trails": ["wrist.L", "wrist.R"],
       "do": ["Duỗi gối dần. Tay trái nâng dọc trước thân qua ngực lên ngang mặt.", "Cùng lúc tay phải xoay cho lòng bàn tay úp xuống, đưa về cạnh hông phải."],
       "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Đẩy lên và ấn xuống", "time": [2.8, 6.4], "still": 5, "trails": ["wrist.L", "wrist.R"],
+    { "name": "Đẩy lên và ấn xuống", "time": [4.8, 8.4], "still": 7, "trails": ["wrist.L", "wrist.R"],
       "do": ["Tay trái lật ngửa, đẩy lên phía trên bên trái đầu, ngón tay hướng sang phải.", "Tay phải ấn xuống cạnh hông phải, lòng bàn tay úp, ngón tay hướng trước.", "Hai gốc bàn tay đẩy ngược chiều nhau, khuỷu hơi cong. Giữ 2 giây."],
       "breath": "Hít nốt rồi giữ hơi rất ngắn.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Hạ tay về", "time": [6.4, 10.8], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Hạ tay về", "time": [8.4, 12.8], "trails": ["wrist.L", "wrist.R"],
       "do": ["Gối chùng xuống. Tay trái hạ theo đường cũ qua trước mặt, ngực, về trước bụng.", "Tay phải ngửa ra, đưa về trước bụng."],
       "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Đổi bên", "time": [11, 22.8], "still": 16, "trails": [],
+    { "name": "Đổi bên", "time": [13, 24.8], "still": 18, "trails": [],
       "do": ["Làm lại như trên, lần này tay phải nâng lên, tay trái ấn xuống."],
       "breath": "Hít vào khi nâng, thở ra khi hạ.", "gaze": "Nhìn thẳng ra trước." }
   ],
   "closeups": [
-    { "name": "Tay nâng", "note": "Lòng bàn tay hướng lên, ngón tay chỉ sang bên kia. Lực ở gốc bàn tay.", "time": 5, "bone": "wrist.L", "from": [0.3, 0.1, 0.8], "offset": [-0.04, 0.02, 0] },
-    { "name": "Tay ấn", "note": "Lòng bàn tay úp, ngón tay hướng trước, đặt cạnh hông.", "time": 5, "bone": "wrist.R", "from": [-0.75, 0.2, 0.5], "offset": [0, 0, 0.04] },
-    { "name": "Hai bên sườn", "note": "Ngực mở, thân thẳng. Bên tay nâng dài ra, vai không nhún.", "time": 5, "bone": "spine02", "from": [0.4, 0.1, 1.6], "offset": [0, 0.05, 0] }
+    { "name": "Tay nâng", "note": "Lòng bàn tay hướng lên, ngón tay chỉ sang bên kia. Lực ở gốc bàn tay.", "time": 7, "bone": "wrist.L", "from": [0.3, 0.1, 0.8], "offset": [-0.04, 0.02, 0] },
+    { "name": "Tay ấn", "note": "Lòng bàn tay úp, ngón tay hướng trước, đặt cạnh hông.", "time": 7, "bone": "wrist.R", "from": [-0.75, 0.2, 0.5], "offset": [0, 0, 0.04] },
+    { "name": "Hai bên sườn", "note": "Ngực mở, thân thẳng. Bên tay nâng dài ra, vai không nhún.", "time": 7, "bone": "spine02", "from": [0.4, 0.1, 1.6], "offset": [0, 0.05, 0] }
   ],
   "mistakes": [
     { "wrong": "Nghiêng người theo tay nâng", "fix": "Giữ thân thẳng, chỉ hai tay kéo ngược nhau." },

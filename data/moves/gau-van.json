@@ -1,30 +1,33 @@
 {
-  "id": "gau-van", "name": "Gấu xoay bụng", "origin": "Hùng vận (熊運)", "group": "Ngũ cầm hí, bài Gấu", "person": "shirt",
-  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 3, "angle": 0},
+  "id": "gau-van", "name": "Gấu xoay bụng", "origin": "Hùng vận (熊運)", "group": "Ngũ cầm hí, bài Gấu",
+  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 5, "angle": 0}, "lead": 2,
   "dose": "Mỗi chiều 2 vòng.",
   "caution": "Biên độ nhỏ là đủ. Đau lưng thì xoay vòng thật nhỏ.",
   "avoid": ["back"],
   "steps": [
-    { "name": "Tay gấu trước bụng", "time": [0, 1], "still": 0, "trails": [],
+    { "name": "Nối từ Hươu chạy", "time": [0, 2], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thức trước dừng ở thế đứng, hai tay cạnh thân.", "Hai tay nắm hờ kiểu tay gấu, đặt trước bụng dưới. Hai chân giữ rộng bằng vai."],
+      "breath": "Hít vào nhẹ.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Tay gấu trước bụng", "time": [2, 3], "still": 2, "trails": [],
       "do": ["Đứng rộng bằng vai. Hai tay nắm rỗng thành tay gấu, đặt trước bụng dưới, phía ngón cái đối nhau."],
       "breath": "Tự nhiên.", "gaze": "Nhìn hai tay." },
-    { "name": "Xoay sang phải", "time": [1, 3.6], "view": 0, "trails": ["head"],
+    { "name": "Xoay sang phải", "time": [3, 5.6], "view": 0, "trails": ["head"],
       "do": ["Thả lỏng eo. Thân trên nghiêng ra trước rồi vòng sang phải.", "Hai tay theo thân vẽ vòng tròn quanh bụng, qua sườn phải."],
       "breath": "Bắt đầu hít vào.", "gaze": "Nhìn theo hướng xoay." },
-    { "name": "Vòng lên trên", "time": [3.6, 7], "view": 0, "trails": ["head"],
+    { "name": "Vòng lên trên", "time": [5.6, 9], "view": 0, "trails": ["head"],
       "do": ["Thân dựng lên, bụng trên mở ra. Hai tay qua phía trên bụng."],
       "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Vòng sang trái, xuống trước", "time": [7, 11], "view": 0, "trails": ["head"],
+    { "name": "Vòng sang trái, xuống trước", "time": [9, 13], "view": 0, "trails": ["head"],
       "do": ["Thân nghiêng sang trái rồi vòng xuống phía trước. Hai tay qua sườn trái về bụng dưới.", "Hông và chân gần như đứng yên."],
       "breath": "Thở ra.", "gaze": "Nhìn theo hướng xoay." },
-    { "name": "Xoay ngược chiều", "time": [11.2, 20.6], "still": 13.6, "view": 0, "trails": ["head"],
+    { "name": "Xoay ngược chiều", "time": [13.2, 22.6], "still": 15.6, "view": 0, "trails": ["head"],
       "do": ["Làm lại theo chiều ngược: sang trái, lên trên, sang phải, xuống trước."],
       "breath": "Hít vào khi thân đi lên, thở ra khi thân đi xuống.", "gaze": "Nhìn theo hướng xoay." }
   ],
   "closeups": [
-    { "name": "Tay gấu", "note": "Đầu ngón cái chạm ngón trỏ, bốn ngón còn lại cong tự nhiên, lòng bàn tay rỗng.", "time": 5.6, "bone": "wrist.L", "from": [0.1, 0.25, 0.7], "offset": [-0.08, -0.02, 0.04] },
-    { "name": "Eo và bụng làm trục", "note": "Phần thắt lưng tới ngực chuyển động. Hông và chân giữ yên.", "time": 3, "bone": "root", "from": [0, 0.15, 2.2], "offset": [0, 0.15, 0] },
-    { "name": "Tay đi theo thân", "note": "Tay không tự quay. Thân kéo tay đi quanh bụng.", "time": 8.6, "bone": "spine02", "from": [0.2, 0.1, 1.7], "offset": [0, -0.1, 0] }
+    { "name": "Tay gấu", "note": "Đầu ngón cái chạm ngón trỏ, bốn ngón còn lại cong tự nhiên, lòng bàn tay rỗng.", "time": 7.6, "bone": "wrist.L", "from": [0.1, 0.25, 0.7], "offset": [-0.08, -0.02, 0.04] },
+    { "name": "Eo và bụng làm trục", "note": "Phần thắt lưng tới ngực chuyển động. Hông và chân giữ yên.", "time": 5, "bone": "root", "from": [0, 0.15, 2.2], "offset": [0, 0.15, 0] },
+    { "name": "Tay đi theo thân", "note": "Tay không tự quay. Thân kéo tay đi quanh bụng.", "time": 10.6, "bone": "spine02", "from": [0.2, 0.1, 1.7], "offset": [0, -0.1, 0] }
   ],
   "mistakes": [
     { "wrong": "Hai tay tự vẽ vòng còn thân đứng yên", "fix": "Nghĩ tới bụng và eo xoay, tay chỉ dính theo." },

@@ -1,5 +1,5 @@
 {
-  "id": "ngua-bom", "name": "Dã mã phân tung", "origin": "Ngựa hoang rẽ bờm (野馬分鬃)", "group": "Thái cực quyền 24 thức, thức 2", "person": "shirt",
+  "id": "ngua-bom", "name": "Dã mã phân tung", "origin": "Ngựa hoang rẽ bờm (野馬分鬃)", "group": "Thái cực quyền 24 thức, thức 2",
   "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": 0.75, "cover": {"time": 5.8},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [
@@ -22,8 +22,14 @@
       "do": ["Chân phải bước ra phía trước bên phải, gót chạm đất trước."],
       "breath": "Bắt đầu thở ra.", "gaze": "Nhìn sang hướng bước." },
     { "name": "Cung bộ phải, tách hai tay", "time": [10.6, 13.2], "still": 12.8, "trails": ["wrist.L", "wrist.R", "root"],
-      "do": ["Dồn sức nặng lên chân phải thành cung bộ phải.", "Tay phải đưa lên ngang mắt, lòng bàn tay chếch lên. Tay trái ấn xuống cạnh hông trái.", "Trong bài làm ba lần: trái, phải, trái. Hình chiếu hai lần đầu."],
-      "breath": "Thở ra.", "gaze": "Nhìn tay phải." }
+      "do": ["Dồn sức nặng lên chân phải thành cung bộ phải.", "Tay phải đưa lên ngang mắt, lòng bàn tay chếch lên. Tay trái ấn xuống cạnh hông trái.", "Trong bài làm ba lần: trái, phải, trái."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay phải." },
+    { "name": "Ôm bóng, bước chân trái lần nữa", "time": [13.2, 17.7], "still": 16.3, "view": 0.1, "trails": ["wrist.L", "wrist.R", "foot.L"],
+      "do": ["Ngồi về chân trái, mũi chân phải xoay ra ngoài, rồi dồn sức nặng lên chân phải.", "Tay phải lật úp ở trên, tay trái vòng xuống dưới, thành ôm bóng. Chân trái thu về cạnh chân phải.", "Chân trái bước ra phía trước bên trái, gót chạm đất trước."],
+      "breath": "Hít vào.", "gaze": "Nhìn tay phải, rồi nhìn sang hướng bước." },
+    { "name": "Cung bộ trái, tách hai tay lần ba", "time": [17.7, 20.23], "still": 19.9, "trails": ["wrist.L", "wrist.R", "root"],
+      "do": ["Dồn lên thành cung bộ trái, tay trái tách lên ngang mắt, tay phải ấn xuống cạnh hông.", "Dừng ở đây là đúng thế để vào Bạch hạc lượng sí."],
+      "breath": "Thở ra.", "gaze": "Nhìn tay trái." }
   ],
   "closeups": [
     { "name": "Tay trên khi tách", "note": "Cánh tay giữ hình cung, lòng bàn tay chếch lên, cao ngang mắt.", "time": 5.8, "bone": "wrist.L", "from": [0.65, 0.1, -0.2], "offset": [0.0, 0.05, 0.0] },

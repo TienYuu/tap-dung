@@ -1,5 +1,5 @@
 {
-  "id": "hac-trang", "name": "Bạch hạc lượng sí", "origin": "Hạc trắng xoè cánh (白鶴亮翅)", "group": "Thái cực quyền 24 thức, thức 3", "person": "shirt",
+  "id": "hac-trang", "name": "Bạch hạc lượng sí", "origin": "Hạc trắng xoè cánh (白鶴亮翅)", "group": "Thái cực quyền 24 thức, thức 3",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 6.4},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

@@ -1,5 +1,5 @@
 {
-  "id": "cau-mong-mot-chan", "name": "Cầu mông một chân", "origin": "Single-leg glute bridge", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "cau-mong-mot-chan", "name": "Cầu mông một chân", "origin": "Single-leg glute bridge", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
   "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_trong", "lung_duoi", "bung"]},

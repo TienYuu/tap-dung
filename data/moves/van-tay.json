@@ -1,5 +1,5 @@
 {
-  "id": "van-tay", "name": "Vân thủ", "origin": "Tay mây (雲手)", "group": "Thái cực quyền 24 thức, thức 10", "person": "shirt",
+  "id": "van-tay", "name": "Vân thủ", "origin": "Tay mây (雲手)", "group": "Thái cực quyền 24 thức, thức 10",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.1}, "view": 0.1, "cover": {"time": 5},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [
@@ -18,9 +18,12 @@
     { "name": "Bước chân trái sang ngang", "time": [8.5, 9.7], "view": 0.1, "trails": ["foot.L"],
       "do": ["Chân trái bước ngang sang trái, mũi chân chạm đất trước, hai chân vẫn song song."],
       "breath": "Thở tự nhiên.", "gaze": "Nhìn tay phải." },
-    { "name": "Lặp lại", "time": [9.7, 13.76], "still": 12.1, "view": 0.1, "trails": ["wrist.L", "wrist.R"],
-      "do": ["Lại quay sang trái: tay trái qua trước mặt, chân phải thu về.", "Trong bài làm ba lần. Hình chiếu hai lần."],
-      "breath": "Thở ra khi sang trái, hít vào khi sang phải.", "gaze": "Nhìn theo tay ở trên." }
+    { "name": "Vòng thứ hai", "time": [9.7, 15.6], "still": 12.1, "view": 0.1, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Quay sang trái: tay trái qua trước mặt, chân phải thu về.", "Quay sang phải: tay phải qua trước mặt, rồi chân trái lại bước ngang."],
+      "breath": "Thở ra khi sang trái, hít vào khi sang phải.", "gaze": "Nhìn theo tay ở trên." },
+    { "name": "Vòng thứ ba", "time": [15.6, 20.8], "still": 19.2, "view": 0.1, "trails": ["wrist.L", "wrist.R"],
+      "do": ["Chân trái bước ngang, thân quay sang trái, tay trái qua trước mặt.", "Chân phải thu về, sức nặng ở chân trái, sẵn sàng vào Đơn tiên lần hai."],
+      "breath": "Thở ra khi sang trái.", "gaze": "Nhìn tay trái." }
   ],
   "closeups": [
     { "name": "Tay trên", "note": "Đi qua trước mặt, lòng bàn tay hướng vào người, cách mặt hơn một gang tay.", "time": 3.8, "bone": "wrist.L", "from": [0.35, 0.1, 0.65], "offset": [0.0, 0.05, 0.0] },

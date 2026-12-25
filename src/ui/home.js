@@ -4,6 +4,7 @@ import { canInstall, download, install, storage } from '../core/offline.js';
 import { prefs, setPref } from '../core/prefs.js';
 import { ISSUES, profile } from '../core/profile.js';
 import { esc } from './html.js';
+import { icons } from './icons.js';
 import { nav } from './nav.js';
 
 const NO_FILTER = { equipment: [], muscle: '', level: 0 };
@@ -43,7 +44,8 @@ export async function homePage() {
   let section = sections.find(item => item.id === prefs.section) ?? sections[0];
   const hasFilters = () => section.moves.some(move => move.equipment);
   const tab = item => `<button type="button" data-section="${item.id}" aria-pressed="${item === section}"><b>${esc(item.name)}</b><span>${item.moves.length} ${item.moves.some(move => move.equipment) ? 'bài' : 'thức'}</span></button>`;
-  const body = () => `<h2>${esc(section.name)}</h2><p>${esc(section.note)}</p>${hasFilters() ? filters(groups) : ''}<div class="results">${results(section.moves)}</div>`;
+  const chainLink = () => (section.chain ? `<a class="chain" href="#${section.moves[0].id}/lien">${icons.play}<span>Chạy liền cả bài</span><small>${Math.round(section.seconds / 60)} phút</small></a>` : '');
+  const body = () => `<h2>${esc(section.name)}</h2><p>${esc(section.note)}</p>${chainLink()}${hasFilters() ? filters(groups) : ''}<div class="results">${results(section.moves)}</div>`;
   return {
     title: 'Tập Đúng',
     html: `<div class="home"><header class="home-head"><h1>Tập Đúng</h1><button class="install" type="button" hidden>Cài lên điện thoại</button></header>

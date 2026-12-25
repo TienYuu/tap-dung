@@ -1,5 +1,5 @@
 {
-  "id": "duoi-tay-vong", "name": "Duỗi tay sau với rings", "origin": "Ring triceps extension", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "id": "duoi-tay-vong", "name": "Duỗi tay sau với rings", "origin": "Ring triceps extension", "group": "Rings (vòng treo)", "props": [{"type": "ring", "count": 2}],
   "equipment": "vong", "level": 2,
   "frame": {"y": 0.7, "height": 1.7, "width": 1.9}, "view": 1.2, "cover": {"time": 2.6},
   "muscles": {"main": ["tay_sau"], "support": ["vai", "bung"]},

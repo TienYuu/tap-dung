@@ -1,5 +1,5 @@
 {
-  "id": "khoi-the", "name": "Khởi thế", "origin": "Mở đầu (起勢)", "group": "Thái cực quyền 24 thức, thức 1", "person": "shirt",
+  "id": "khoi-the", "name": "Khởi thế", "origin": "Mở đầu (起勢)", "group": "Thái cực quyền 24 thức, thức 1",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.4, "cover": {"time": 6.2},
   "dose": "Làm 1 lần khi bắt đầu bài. Tập riêng 5 lần.",
   "steps": [

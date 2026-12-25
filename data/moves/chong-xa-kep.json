@@ -1,5 +1,5 @@
 {
-  "id": "chong-xa-kep", "name": "Giữ thế chống trên xà kép", "origin": "Parallel bar support hold", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "id": "chong-xa-kep", "name": "Giữ thế chống trên xà kép", "origin": "Parallel bar support hold", "group": "Xà kép", "props": [{"type": "parallel", "x": 0.27}],
   "equipment": "xa-kep", "level": 1,
   "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.6, "cover": {"time": 4.0},
   "muscles": {"main": ["tay_sau", "nguc"], "support": ["vai", "xo", "bung"]},

@@ -1,5 +1,5 @@
 {
-  "id": "squat-ben", "name": "Squat sang bên", "origin": "Cossack squat", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "squat-ben", "name": "Squat sang bên", "origin": "Cossack squat", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.2, "cover": {"time": 2.4},
   "muscles": {"main": ["mong", "dui_truoc", "dui_trong"], "support": ["dui_sau"]},

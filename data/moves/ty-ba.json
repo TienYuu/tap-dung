@@ -1,5 +1,5 @@
 {
-  "id": "ty-ba", "name": "Thủ huy tỳ bà", "origin": "Tay gảy đàn tỳ bà (手揮琵琶)", "group": "Thái cực quyền 24 thức, thức 5", "person": "shirt",
+  "id": "ty-ba", "name": "Thủ huy tỳ bà", "origin": "Tay gảy đàn tỳ bà (手揮琵琶)", "group": "Thái cực quyền 24 thức, thức 5",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 6.4},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

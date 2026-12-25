@@ -1,5 +1,5 @@
 {
-  "id": "nghieng-suon", "name": "Nghiêng sườn với tạ", "origin": "Dumbbell side bend", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}],
+  "id": "nghieng-suon", "name": "Nghiêng sườn với tạ", "origin": "Dumbbell side bend", "group": "Tạ tay", "props": [{"type": "dumbbell"}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.1, "cover": {"time": 0.3},
   "muscles": {"main": ["lien_suon"], "support": ["cang_tay"]},

@@ -1,5 +1,5 @@
 {
-  "id": "cau-mong", "name": "Cầu mông", "origin": "Glute bridge", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "cau-mong", "name": "Cầu mông", "origin": "Glute bridge", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.15, "cover": {"time": 2.2},
   "muscles": {"main": ["mong"], "support": ["dui_sau", "dui_truoc", "lung_duoi"]},

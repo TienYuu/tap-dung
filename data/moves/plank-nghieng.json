@@ -1,5 +1,5 @@
 {
-  "id": "plank-nghieng", "name": "Plank nghiêng", "origin": "Side plank", "group": "Tay không", "person": "shorts", "props": [{"type": "mat", "size": [1.9, 0.72]}],
+  "id": "plank-nghieng", "name": "Plank nghiêng", "origin": "Side plank", "group": "Tay không", "props": [{"type": "mat", "size": [1.9, 0.72]}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.5, "height": 1.5, "width": 2.15}, "view": 0.25, "cover": {"time": 4.0},
   "muscles": {"main": ["lien_suon"], "support": ["bung", "vai", "mong"]},

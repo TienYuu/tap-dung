@@ -1,5 +1,5 @@
 {
-  "id": "thiem-thong", "name": "Thiểm thông tý", "origin": "Xoè tay như quạt (閃通臂)", "group": "Thái cực quyền 24 thức, thức 20", "person": "shirt",
+  "id": "thiem-thong", "name": "Thiểm thông tý", "origin": "Xoè tay như quạt (閃通臂)", "group": "Thái cực quyền 24 thức, thức 20",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": -0.75, "cover": {"time": 5.7},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

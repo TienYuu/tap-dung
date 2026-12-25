@@ -1,5 +1,5 @@
 {
-  "id": "goblet", "name": "Squat ôm tạ", "origin": "Goblet squat", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}],
+  "id": "goblet", "name": "Squat ôm tạ", "origin": "Goblet squat", "group": "Tạ tay", "props": [{"type": "dumbbell"}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.7, "cover": {"time": 2.8},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "lung_duoi", "bap_chan"]},

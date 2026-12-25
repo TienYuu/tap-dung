@@ -19,16 +19,16 @@ function warning(move) {
   return issues.length ? `<p class="caution warn"><b>Hồ sơ của bạn có ghi: ${issues.join(', ')}.</b> Chọn bản dễ hơn, làm chậm và dừng ngay khi thấy đau hoặc khó chịu.</p>` : '';
 }
 
-function template(move, muscleNames, next) {
+function template(move, muscleNames, next, isSet) {
   const legend = move.muscles ? `<p class="legend"><b class="main">Cơ chính:</b> ${muscleNames(move.muscles.main)}. <b class="support">Cơ phụ:</b> ${muscleNames(move.muscles.support)}.</p>` : '';
   const levels = [['Tập bao nhiêu', move.dose], ['Dễ hơn', move.easier], ['Khó hơn', move.harder]].filter(([, text]) => text);
   const sources = move.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.name)}</a></li>`).join('');
   return `<article class="move">
     <div class="stage-side">
-      <header class="move-head"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}${move.level ? `, mức ${nameOf(LEVELS, move.level).toLowerCase()}` : ''}</p></div></header>
+      <header class="move-head${isSet ? ' set' : ''}"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}${move.level ? `, mức ${nameOf(LEVELS, move.level).toLowerCase()}` : ''}</p></div></header>
       <div class="stage"><p class="stage-note">Đang tải người mẫu…</p></div>
       <div class="controls" role="group" aria-label="Điều khiển hình">
-        ${control('play', 'pause', 'Dừng')}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
+        ${control('play', 'pause', 'Dừng')}${isSet ? control('chain', 'chain', 'Liền bài') : ''}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
       </div>
     </div>
     <div class="text-side">
@@ -51,20 +51,21 @@ function stepText(step, index) {
     <dl><div><dt>Nhịp thở</dt><dd>${esc(step.breath)}</dd></div><div><dt>Mắt và đầu</dt><dd>${esc(step.gaze)}</dd></div></dl>`;
 }
 
-/** Trang một động tác. getStage trả về sân khấu 3D dùng chung, hoặc ném lỗi nếu máy không chạy được WebGL. */
-export async function movePage(id, getStage) {
+/** Trang một động tác. getStage trả về sân khấu 3D dùng chung, hoặc null nếu máy không chạy được WebGL. chained: đang chạy liền cả bài. */
+export async function movePage(id, getStage, chained = false) {
   const [move, { sections }] = await Promise.all([loadMove(id), loadCatalog()]);
-  const { moves } = sections.find(section => section.moves.some(item => item.id === id));
+  const { moves, chain: isSet = false } = sections.find(section => section.moves.some(item => item.id === id));
   const next = moves[moves.findIndex(item => item.id === id) + 1];
   const groups = move.muscles ? (await loadMuscles()).groups : [];
   const muscleNames = ids => ids.map(key => groups.find(group => group.id === key).name.toLowerCase()).join(', ');
-  return { title: move.name, html: template(move, muscleNames, next), ready: root => start(root, move, getStage) };
+  return { title: move.name, html: template(move, muscleNames, next, isSet), ready: root => start(root, move, getStage, isSet && { on: chained, next, first: moves[0] }) };
 }
 
-function start(root, move, getStage) {
+/** chain: bài nhiều thức thì có { on, next, first }, bài lẻ thì là false. */
+function start(root, move, getStage, chain) {
   const find = selector => root.querySelector(selector);
   const host = find('.stage'), note = find('.stage-note'), cards = [...root.querySelectorAll('[data-step]')];
-  let stage = null, selected = -1, shown = -1, view = 0, reading = false, open = true;
+  let stage = null, selected = -1, shown = -1, view = 0, reading = false, open = true, joining = false;
 
   function press(name, on) { find(`[data-control=${name}]`)?.setAttribute('aria-pressed', on); }
 
@@ -125,8 +126,31 @@ function start(root, move, getStage) {
     stopReading();
   }
 
+  /** Sang thức khác trong bài mà hình vẫn chạy tiếp. */
+  function join(item) {
+    joining = true;
+    location.replace(`#${item.id}/lien`);
+  }
+
+  function applyChain() {
+    press('chain', chain.on);
+    if (!stage) return;
+    stage.chained = Boolean(chain.on);
+    if (chain.on && chain.next) { stage.prepare(chain.next.id); loadMove(chain.next.id).catch(() => {}); }
+  }
+
   const actions = {
-    play() { if (stage) stage.playing = !stage.playing; showPlay(); },
+    play() {
+      if (chain.on && stage?.finished) { join(chain.first); return; }
+      if (stage) stage.playing = !stage.playing;
+      showPlay();
+    },
+    chain() {
+      chain.on = !chain.on;
+      history.replaceState(null, '', `#${move.id}${chain.on ? '/lien' : ''}`);
+      applyChain();
+      if (chain.on && selected >= 0) { stopReading(); select(-1); }
+    },
     slow() { setPref('slow', !prefs.slow); applyPrefs(); },
     view() {
       view = (view + 1) % VIEWS.length;
@@ -153,6 +177,7 @@ function start(root, move, getStage) {
   });
 
   press('speak', false);
+  if (chain) applyChain();
   applyPrefs();
   showText(0);
   markCards(0);
@@ -161,16 +186,21 @@ function start(root, move, getStage) {
   (async () => {
     try {
       const ready = getStage();
+      const continues = Boolean(ready.actor); // thức trước còn trên sân khấu
+      host.classList.toggle('ready', continues);
+      note.hidden = continues;
       ready.mount(host);
-      if (!await ready.open(move) || !open) return;
+      if (!await ready.open(move, continues) || !open) return;
       stage = ready;
+      stage.onEnd = () => { if (chain.next) join(chain.next); else showPlay(); };
+      if (chain) applyChain();
       stage.onStep = index => { showText(index); markCards(index); };
       note.hidden = true;
       host.classList.add('ready');
       host.style.backgroundImage = '';
       applyPrefs();
       if (selected >= 0) stage.setStep(selected);
-      stage.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      stage.playing = chain.on || !matchMedia('(prefers-reduced-motion: reduce)').matches;
       showPlay();
     } catch (error) {
       console.error(error);
@@ -182,9 +212,11 @@ function start(root, move, getStage) {
     leave() {
       open = false;
       stopReading();
-      stage?.unmount();
-      if (stage) stage.onStep = () => {};
-      stage?.clear();
+      if (!stage) return;
+      stage.unmount();
+      stage.onStep = stage.onEnd = () => {};
+      stage.chained = false;
+      if (!joining) stage.clear();
     },
   };
 }

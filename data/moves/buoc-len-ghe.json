@@ -1,5 +1,5 @@
 {
-  "id": "buoc-len-ghe", "name": "Bước lên ghế", "origin": "Step-up", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.6, 0.36, 0.4], "at": [0, 0.4]}],
+  "id": "buoc-len-ghe", "name": "Bước lên ghế", "origin": "Step-up", "group": "Tay không", "props": [{"type": "box", "size": [0.6, 0.36, 0.4], "at": [0, 0.4]}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 1.0, "height": 2.3, "width": 1.5}, "view": 0.9, "cover": {"time": 2.4},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau"]},

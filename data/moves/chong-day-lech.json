@@ -1,5 +1,5 @@
 {
-  "id": "chong-day-lech", "name": "Chống đẩy lệch một bên", "origin": "Archer push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "chong-day-lech", "name": "Chống đẩy lệch một bên", "origin": "Archer push-up", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 3,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 2.3},
   "muscles": {"main": ["nguc", "tay_sau"], "support": ["vai", "bung", "lien_suon"]},

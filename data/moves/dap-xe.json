@@ -1,5 +1,5 @@
 {
-  "id": "dap-xe", "name": "Gập bụng đạp xe", "origin": "Bicycle crunch", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "dap-xe", "name": "Gập bụng đạp xe", "origin": "Bicycle crunch", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.75, "cover": {"time": 0.9},
   "muscles": {"main": ["lien_suon"], "support": ["bung", "dui_truoc"]},

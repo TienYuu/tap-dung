@@ -1,5 +1,5 @@
 {
-  "id": "chong-day-pike", "name": "Chống đẩy chữ V ngược", "origin": "Pike push-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "chong-day-pike", "name": "Chống đẩy chữ V ngược", "origin": "Pike push-up", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 0.45, "height": 1.35, "width": 1.6}, "view": 1.1, "cover": {"time": 2.7},
   "muscles": {"main": ["vai"], "support": ["tay_sau", "nguc", "bung"]},

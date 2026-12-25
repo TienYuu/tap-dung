@@ -1,30 +1,33 @@
 {
-  "id": "nam-dam", "name": "Nắm tay, trợn mắt", "origin": "Toàn quyền nộ mục tăng khí lực (攢拳怒目增氣力)", "group": "Bát đoạn cẩm, thức 7", "person": "shirt",
-  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 4.8, "angle": 0.6},
+  "id": "nam-dam", "name": "Nắm tay, trợn mắt", "origin": "Toàn quyền nộ mục tăng khí lực (攢拳怒目增氣力)", "group": "Bát đoạn cẩm, thức 7",
+  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 6.8, "angle": 0.6}, "lead": 2,
   "dose": "Mỗi bên 3 lần, trái phải xen kẽ.",
   "caution": "Đau gối thì ngồi cao hơn. Huyết áp cao thì nắm tay nhẹ, không gồng và không nín hơi.",
   "avoid": ["knee", "pressure"],
   "steps": [
-    { "name": "Thế ngựa, nắm tay ở hông", "time": [0, 2.2], "still": 1, "trails": [],
+    { "name": "Nối từ Hai tay vịn chân", "time": [0, 2], "trails": ["foot.L", "wrist.L", "wrist.R"],
+      "do": ["Thức trước dừng ở thế đứng thẳng, hai tay úp trước bụng.", "Dồn sức nặng sang chân phải, chân trái bước ngang một bước rộng, rồi hạ thành mã bộ.", "Hai tay nắm lại, ngón cái ở trong, thu về cạnh hai sườn."],
+      "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Thế ngựa, nắm tay ở hông", "time": [2, 4.2], "still": 3, "trails": [],
       "do": ["Bước chân trái ngang ra, ngồi trung bình tấn.", "Hai tay nắm chặt, ngón cái nằm trong, đặt hai bên hông, phía ngón cái hướng lên."],
       "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Đấm tay trái ra chậm", "time": [2.2, 5.2], "trails": ["wrist.L"],
+    { "name": "Đấm tay trái ra chậm", "time": [4.2, 7.2], "trails": ["wrist.L"],
       "do": ["Tay trái đấm chậm và có lực ra trước, ngang vai, phía ngón cái hướng lên.", "Nắm chặt dần, mười ngón chân bám đất. Mắt mở to."],
       "breath": "Thở ra.", "gaze": "Trừng mắt nhìn nắm tay trái." },
-    { "name": "Mở tay, xoay cổ tay", "time": [5.2, 7.4], "view": 0.5, "trails": [],
+    { "name": "Mở tay, xoay cổ tay", "time": [7.2, 9.4], "view": 0.5, "trails": [],
       "do": ["Nắm tay mở ra, xoay cánh tay vào trong rồi ra ngoài thành một vòng, tới khi lòng bàn tay ngửa."],
       "breath": "Thở nốt.", "gaze": "Nhìn bàn tay trái." },
-    { "name": "Nắm lại, thu về", "time": [7.4, 9.9], "trails": ["wrist.L"],
+    { "name": "Nắm lại, thu về", "time": [9.4, 11.9], "trails": ["wrist.L"],
       "do": ["Nắm chặt tay như túm một vật, kéo về hông."],
       "breath": "Hít vào.", "gaze": "Nhìn theo tay rồi nhìn thẳng." },
-    { "name": "Đổi bên", "time": [9.9, 18.9], "still": 13.4, "trails": [],
+    { "name": "Đổi bên", "time": [11.9, 20.9], "still": 15.4, "trails": [],
       "do": ["Làm lại với tay phải."],
       "breath": "Thở ra khi đấm, hít vào khi thu.", "gaze": "Trừng mắt nhìn nắm tay phải." }
   ],
   "closeups": [
-    { "name": "Nắm tay", "note": "Ngón cái gấp vào trong, bốn ngón ôm ngoài. Phía ngón cái hướng lên khi đấm.", "time": 4.8, "bone": "wrist.L", "from": [0.55, 0.25, 0.55], "offset": [0, 0, 0.05] },
-    { "name": "Khuỷu và vai khi đấm", "note": "Khuỷu sát sườn đi ra, vai hạ. Nắm tay ngang vai.", "time": 4.8, "bone": "spine02", "from": [1.5, 0.25, 1], "offset": [0.05, 0.1, 0.1] },
-    { "name": "Thế ngựa", "note": "Lưng thẳng, hông thu, gối theo hướng mũi chân.", "time": 4.8, "bone": "root", "from": [0.4, 0.1, 2.3], "offset": [0, -0.25, 0.05] }
+    { "name": "Nắm tay", "note": "Ngón cái gấp vào trong, bốn ngón ôm ngoài. Phía ngón cái hướng lên khi đấm.", "time": 6.8, "bone": "wrist.L", "from": [0.55, 0.25, 0.55], "offset": [0, 0, 0.05] },
+    { "name": "Khuỷu và vai khi đấm", "note": "Khuỷu sát sườn đi ra, vai hạ. Nắm tay ngang vai.", "time": 6.8, "bone": "spine02", "from": [1.5, 0.25, 1], "offset": [0.05, 0.1, 0.1] },
+    { "name": "Thế ngựa", "note": "Lưng thẳng, hông thu, gối theo hướng mũi chân.", "time": 6.8, "bone": "root", "from": [0.4, 0.1, 2.3], "offset": [0, -0.25, 0.05] }
   ],
   "mistakes": [
     { "wrong": "Ngả người ra trước, nhún vai, vểnh khuỷu", "fix": "Thân thẳng, vai hạ, khuỷu sát sườn, hông thu." },

@@ -40,3 +40,7 @@ def nhon_got(rig):
     K=dict(he='vai',hong=g(lambda u:[0,Y+u*up,-.012+.020*u]),xoay_hong=[(0,[0,0,0])],xoay_nguc=[(0,[0,0,0])],dau=g(lambda u:[0,2-4*u]))
     for sd,sg in (('L',1),('R',-1)): K.update({'chan_'+sd:g(lambda u:[sg*.062,-.02,0,sg*5,0]),'tay_'+sd:g(lambda u:[sg*(.055+.01*u),-.525,.045]),'khuyu_'+sd:[(0,[sg*.5,0,-1])],'vai_'+sd:g(lambda u:[-3*u,0]),'ban_'+sd:[(0,([sg*.04,-1,.1],[-sg,0,.05],'thu')),(7.4,([sg*.04,-1,.1],[-sg,0,.05],'thu'))]})
     K['got']=g(lambda u:[u*30]); return theo_moc.dung(rig,7.4,K)
+THU_TU='nang_troi giuong_cung don_cu ngoai_nhin lac_dau vin_chan nam_dam nhon_got'.split()
+def ca_bai(rig):
+    import noi_tiep,giuong_cung as gc
+    return noi_tiep.ghep_bai(rig,[(k,gc.build if k=='giuong_cung' else globals()[k]) for k in THU_TU])

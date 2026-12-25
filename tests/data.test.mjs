@@ -15,13 +15,26 @@ const HELD = ['ring', 'dumbbell']; // dụng cụ cầm tay trong src/stage/prop
 const EQUIPMENT = KINDS.map(kind => kind.id);
 const ISSUES = PROFILE_ISSUES.map(issue => issue.id);
 
-/** Phần đầu của tệp chuyển động. */
-function motionHead(id) {
+/** Phần đầu của tệp chuyển động, và tư thế ở khung đầu, khung cuối. */
+function readMotion(id) {
   const buffer = readFileSync(join(ROOT, `data/motion/${id}.bin`));
   const length = buffer.readUInt32LE(0);
   const head = JSON.parse(buffer.subarray(4, 4 + length));
   const size = 4 + length + head.frames * (12 + head.bones.length * 8 + head.props * 28);
-  return { ...head, bones: [...head.bones, ...Object.keys(head.still)], duration: (head.frames - 1) / head.fps, fits: size === buffer.length };
+  const pose = frame => {
+    const turns = 4 + length + head.frames * 12 + frame * head.bones.length * 8;
+    const moving = head.bones.map((bone, i) => [bone, [0, 1, 2, 3].map(k => buffer.readInt16LE(turns + i * 8 + k * 2) / 32767)]);
+    return { height: buffer.readFloatLE(4 + length + frame * 12 + 4), turns: { ...head.still, ...Object.fromEntries(moving) } };
+  };
+  return { ...head, bones: [...head.bones, ...Object.keys(head.still)], duration: (head.frames - 1) / head.fps, fits: size === buffer.length, first: pose(0), last: pose(head.frames - 1) };
+}
+
+/** Góc lệch lớn nhất giữa hai tư thế, tính bằng độ. */
+function gapBetween(a, b) {
+  return Math.max(...Object.keys(a.turns).map(bone => {
+    const dot = a.turns[bone].reduce((sum, value, k) => sum + value * b.turns[bone][k], 0) / Math.hypot(...a.turns[bone]) / Math.hypot(...b.turns[bone]);
+    return 2 * Math.acos(Math.min(1, Math.abs(dot))) * 180 / Math.PI;
+  }));
 }
 
 test('mọi động tác trong thư mục đều có trong danh sách', () => {
@@ -30,12 +43,12 @@ test('mọi động tác trong thư mục đều có trong danh sách', () => {
 
 for (const id of ids) {
   test(`${id}: đủ nội dung, ảnh và chuyển động khớp nhau`, () => {
-    const move = json(`data/moves/${id}.json`), motion = motionHead(id);
+    const move = json(`data/moves/${id}.json`), motion = readMotion(id);
     assert.equal(move.id, id);
     assert.ok(motion.fits, 'tệp chuyển động sai kích thước');
-    assert.ok(existsSync(join(ROOT, `data/people/${move.person}.glb`)));
     assert.equal(motion.props, (move.props ?? []).reduce((sum, item) => sum + (HELD.includes(item.type) ? item.count ?? 1 : 0), 0));
     assert.ok(move.steps.length >= 4 && move.mistakes.length >= 3 && move.closeups.length === 3);
+    assert.ok(!move.lead || move.steps[0].time[1] === move.lead, 'lead phải bằng cuối bước vào thế');
     for (const [i, step] of move.steps.entries()) {
       const [from, to] = step.time;
       assert.ok(from < to && to <= motion.duration, `${step.name}: thời gian nằm ngoài chuyển động`);
@@ -52,6 +65,17 @@ for (const id of ids) {
     assert.ok((move.avoid ?? []).every(issue => ISSUES.includes(issue)), 'avoid có mã lạ');
     if (move.equipment) assert.ok(EQUIPMENT.includes(move.equipment) && [1, 2, 3].includes(move.level) && move.dose && move.muscles.main.length, 'thiếu dụng cụ, độ khó, số lần hoặc nhóm cơ');
     for (const group of [...move.muscles?.main ?? [], ...move.muscles?.support ?? []]) assert.ok(groups.includes(group), `không có nhóm cơ ${group}`);
+  });
+}
+
+for (const { id, name, moves } of json('data/index.json').sections.filter(section => section.chain)) {
+  test(`${id}: thức sau bắt đầu đúng tư thế cuối thức trước`, () => {
+    const motions = moves.map(readMotion);
+    for (const [i, motion] of motions.entries()) {
+      const before = motions.at(i - 1); // thức đầu nối với thức cuối, để chạy lại cả bài cũng liền
+      assert.ok(gapBetween(before.last, motion.first) < 0.5, `${name}: ${moves.at(i - 1)} sang ${moves[i]} bị lệch tư thế`);
+      assert.ok(Math.abs(before.last.height - motion.first.height) < 0.002, `${name}: ${moves.at(i - 1)} sang ${moves[i]} bị lệch độ cao`);
+    }
   });
 }
 

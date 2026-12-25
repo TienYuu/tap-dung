@@ -1,5 +1,5 @@
 {
-  "id": "chu-l-xa-kep", "name": "Giữ chữ L trên xà kép", "origin": "L-sit", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "id": "chu-l-xa-kep", "name": "Giữ chữ L trên xà kép", "origin": "L-sit", "group": "Xà kép", "props": [{"type": "parallel", "x": 0.27}],
   "equipment": "xa-kep", "level": 3,
   "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.95, "cover": {"time": 4.0},
   "muscles": {"main": ["bung", "dui_truoc"], "support": ["tay_sau", "lien_suon", "nguc"]},

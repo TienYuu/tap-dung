@@ -1,5 +1,5 @@
 {
-  "id": "nhun-vai-ta", "name": "Nhún vai với tạ", "origin": "Dumbbell shrug", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "nhun-vai-ta", "name": "Nhún vai với tạ", "origin": "Dumbbell shrug", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 1.9},
   "muscles": {"main": ["thang"], "support": ["cang_tay"]},

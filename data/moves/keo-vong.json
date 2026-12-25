@@ -1,5 +1,5 @@
 {
-  "id": "keo-vong", "name": "Kéo người trên rings", "origin": "Ring pull-up", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "id": "keo-vong", "name": "Kéo người trên rings", "origin": "Ring pull-up", "group": "Rings (vòng treo)", "props": [{"type": "ring", "count": 2}],
   "equipment": "vong", "level": 2,
   "frame": {"y": 1.2, "height": 2.7, "width": 1.6}, "view": 0.5, "cover": {"time": 3.3},
   "muscles": {"main": ["xo"], "support": ["tay_truoc", "vai_sau", "cang_tay"]},

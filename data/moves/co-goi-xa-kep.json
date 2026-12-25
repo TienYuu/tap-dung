@@ -1,5 +1,5 @@
 {
-  "id": "co-goi-xa-kep", "name": "Co gối trên xà kép", "origin": "Support knee raise", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "id": "co-goi-xa-kep", "name": "Co gối trên xà kép", "origin": "Support knee raise", "group": "Xà kép", "props": [{"type": "parallel", "x": 0.27}],
   "equipment": "xa-kep", "level": 1,
   "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.95, "cover": {"time": 2.0},
   "muscles": {"main": ["bung"], "support": ["dui_truoc", "lien_suon", "tay_sau"]},

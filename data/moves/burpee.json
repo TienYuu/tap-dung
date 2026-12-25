@@ -1,5 +1,5 @@
 {
-  "id": "burpee", "name": "Burpee", "origin": "Burpee", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "burpee", "name": "Burpee", "origin": "Burpee", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.8, "cover": {"time": 2.5},
   "muscles": {"main": ["dui_truoc", "mong", "nguc"], "support": ["vai", "bung", "tay_sau", "bap_chan"]},

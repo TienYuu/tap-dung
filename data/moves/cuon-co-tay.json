@@ -1,5 +1,5 @@
 {
-  "id": "cuon-co-tay", "name": "Cuốn cổ tay", "origin": "Dumbbell wrist curl", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "box", "size": [0.6, 0.44, 0.4], "at": [0, -0.26]}],
+  "id": "cuon-co-tay", "name": "Cuốn cổ tay", "origin": "Dumbbell wrist curl", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}, {"type": "box", "size": [0.6, 0.44, 0.4], "at": [0, -0.26]}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.9, "cover": {"time": 1.8},
   "muscles": {"main": ["cang_tay"], "support": []},

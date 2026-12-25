@@ -1,6 +1,6 @@
 import { CatmullRomCurve3, ConeGeometry, Group, Mesh, MeshBasicMaterial, TubeGeometry, Vector3 } from '../../vendor/three.min.js';
 
-const ink = new MeshBasicMaterial({ color: '#1d3f8f' });
+const ink = new MeshBasicMaterial({ color: '#1f5fd0' });
 const UP = new Vector3(0, 1, 0);
 const SAMPLES = 26, MIN_GAP = 0.035, HEAD = 0.09, RADIUS = 0.0085;
 

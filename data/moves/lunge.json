@@ -1,5 +1,5 @@
 {
-  "id": "lunge", "name": "Bước lùi khuỵu gối", "origin": "Reverse lunge", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "lunge", "name": "Bước lùi khuỵu gối", "origin": "Reverse lunge", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.2},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau"]},

@@ -1,5 +1,5 @@
 {
-  "id": "co-goi-treo", "name": "Co gối khi treo xà", "origin": "Hanging knee raise", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "co-goi-treo", "name": "Co gối khi treo xà", "origin": "Hanging knee raise", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 1,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 1.0, "cover": {"time": 2.0},
   "muscles": {"main": ["bung"], "support": ["lien_suon", "dui_truoc", "cang_tay"]},

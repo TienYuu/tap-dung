@@ -12,8 +12,8 @@ let stage = null;
 let toastTimer = 0;
 
 /** Phần 3D nặng nên chỉ nạp khi mở động tác đầu tiên. */
-async function openMove(id) {
-  const [content, module] = await Promise.all([movePage(id, () => stage), import('./stage/stage.js').catch(() => null)]);
+async function openMove(id, chained) {
+  const [content, module] = await Promise.all([movePage(id, () => stage, chained), import('./stage/stage.js').catch(() => null)]);
   if (!stage && module) try { stage = new module.Stage(); } catch (error) { console.error(error); }
   return content;
 }
@@ -23,7 +23,8 @@ function route() {
   if (!name) return homePage();
   if (name === 'nguon') return aboutPage();
   if (name === 'suc-khoe') return healthPage();
-  return openMove(name);
+  const [id, mode] = name.split('/'); // "giuong-cung/lien": đang chạy liền cả bài
+  return openMove(id, mode === 'lien');
 }
 
 async function show() {

@@ -1,5 +1,5 @@
 {
-  "id": "gap-bung", "name": "Gập bụng", "origin": "Crunch", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "gap-bung", "name": "Gập bụng", "origin": "Crunch", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 2.0},
   "muscles": {"main": ["bung"], "support": ["lien_suon"]},

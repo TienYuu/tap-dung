@@ -14,9 +14,17 @@ function captionOf(group) {
   return last[0].toUpperCase() + last.slice(1);
 }
 
+/** Số giây của một chuyển động, đọc từ phần đầu của tệp. */
+function secondsOf(id) {
+  const buffer = readFileSync(join(ROOT, `data/motion/${id}.bin`));
+  const { frames, fps } = JSON.parse(buffer.subarray(4, 4 + buffer.readUInt32LE(0)));
+  return (frames - 1) / fps;
+}
+
 export function createCatalog() {
   const sections = json('data/index.json').sections.map(section => ({
     ...section,
+    seconds: section.chain ? Math.round(section.moves.reduce((sum, id) => sum + secondsOf(id), 0)) : undefined,
     moves: section.moves.map(id => {
       const { name, group, equipment, level, muscles, avoid } = json(`data/moves/${id}.json`);
       return { id, name, caption: captionOf(group), equipment, level, muscles, avoid };

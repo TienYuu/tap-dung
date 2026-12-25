@@ -2,7 +2,7 @@
   "name": "Tập Đúng", "short_name": "Tập Đúng", "lang": "vi",
   "description": "Hướng dẫn động tác dưỡng sinh và calisthenics bằng người mẫu 3D",
   "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#e6ad3c", "theme_color": "#e6ad3c",
+  "background_color": "#f3f4f6", "theme_color": "#f3f4f6",
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

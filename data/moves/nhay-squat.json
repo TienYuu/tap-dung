@@ -1,5 +1,5 @@
 {
-  "id": "nhay-squat", "name": "Squat bật nhảy", "origin": "Jump squat", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "nhay-squat", "name": "Squat bật nhảy", "origin": "Jump squat", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 2,
   "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.8, "cover": {"time": 1.7},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["bap_chan", "dui_trong"]},

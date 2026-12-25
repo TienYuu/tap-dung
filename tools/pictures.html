@@ -16,7 +16,7 @@ window.shoot = ({ width, height, type = 'image/webp', crop = [0, 0, 1, 1], ...op
   Object.assign(paper, { width, height });
   const context = paper.getContext('2d');
   context.imageSmoothingQuality = 'high';
-  context.fillStyle = '#e6ad3c';
+  context.fillStyle = '#f3f4f6';
   context.fillRect(0, 0, width, height);
   context.drawImage(big, crop[0] * big.width, crop[1] * big.height, crop[2] * big.width, crop[3] * big.height, 0, 0, width, height);
   return paper.toDataURL(type, 0.86);

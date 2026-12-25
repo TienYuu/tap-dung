@@ -1,5 +1,5 @@
 {
-  "id": "rdl-ta", "name": "Gập hông với tạ", "origin": "Dumbbell Romanian deadlift", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "rdl-ta", "name": "Gập hông với tạ", "origin": "Dumbbell Romanian deadlift", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 2,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.8},
   "muscles": {"main": ["dui_sau", "mong"], "support": ["lung_duoi", "dui_trong", "thang", "cang_tay"]},

@@ -74,3 +74,7 @@ def chim_bay(rig):
     chap=[(0,[1,.17,0]),(.8,[0,.17,0]),(5.4,[0,.17,0]),(6.1,[1,.17,0]),(6.5,[1,.17,0]),(7.2,[0,.05,0]),(8.4,[0,.05,0]),(9.1,[1,.05,0]),(10,[1,.05,0]),(10.8,[0,.05,0]),(13,[0,.17,0]),(H,[1,.17,0])]
     chap=[q for q in hai(chap) if q[0]<n-.9]+[(n-.8,[0,.17,0]),(n,[1,.17,0])]
     return dung(rig,D,doi(k),Moc([(0,[0,6]),(3,[0,0]),(6,[0,6]),(9,[0,-2]),(n,[0,6])]),{'L':Moc(noi(ch,y,H)),'R':Moc([(0,[0,0]),(H-.1,[0,0])]+[q for q in hai(ch) if q[0]>H-.05])},chap=Moc(chap),dung_thang=(.6,.8),nhac_that=True,duoi=Moc(hai([(0,.1),(1.6,.8),(3,1),(4,.9),(5.8,.1),(6.6,.1),(8.4,1),(10.4,1),(12.4,.2),(H,.1)])+[(n,.1)]))
+THU_TU='ho_cu ho_vo_moi loc_de loc_ban gau_van gau_lac vuon_nhac vuon_hai_qua chim_vuon chim_bay'.split()
+def ca_bai(rig):
+    import noi_tiep,ho_vo_moi as hvm
+    return noi_tiep.ghep_bai(rig,[(k,hvm.build if k=='ho_vo_moi' else globals()[k]) for k in THU_TU],ve=True)

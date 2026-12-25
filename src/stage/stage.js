@@ -10,68 +10,51 @@ import { createTrail, trailTimes } from './trails.js';
 
 const FIELD = 28, CAMERA_LIFT = 0.22, DEFAULT_VIEW = 0.3;
 const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi lặp
+const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
-const people = new Map();
+const PERSON = 'data/people/giai-phau.glb';
 
-/** Tóc vẽ hai lượt: phần đặc, rồi phần rìa mờ. */
-function softenHair(hair) {
-  const solid = hair.material;
-  Object.assign(solid, { transparent: false, alphaTest: 0.6 });
-  const edge = hair.clone();
-  edge.material = Object.assign(solid.clone(), { transparent: true, alphaTest: 0.02, depthWrite: false });
-  edge.castShadow = false;
-  edge.renderOrder = 2;
-  hair.parent.add(edge);
-}
-
-async function loadPerson(name) {
+async function loadPerson() {
   const loader = new GLTFLoader();
   // Đọc ảnh trong GLB bằng thẻ <img>. Cách mặc định dùng fetch(blob:), bị chặn ở trang có chính sách bảo mật chặt.
   loader.register(parser => { parser.textureLoader = new TextureLoader(parser.options.manager); return { name: 'image-tag' }; });
-  const gltf = await loader.parseAsync(await loadBuffer(`data/people/${name}.glb`), '');
+  const gltf = await loader.parseAsync(await loadBuffer(PERSON), '');
   const person = { scene: gltf.scene, skin: null, plain: null };
-  let hair = null;
   gltf.scene.traverse(node => {
     if (!node.isMesh) return;
-    node.castShadow = !['mi', 'long_may'].includes(node.name);
-    node.receiveShadow = true;
+    node.castShadow = node.receiveShadow = true;
     node.frustumCulled = false;
-    if (node.material.map) node.material.map.anisotropy = 8;
-    if (node.name === 'quan_ao') node.material.normalScale.set(1.7, 1.7);
-    if (node.name === 'toc') hair = node;
+    node.material.map.anisotropy = 8;
     if (node.name === 'da') Object.assign(person, { skin: node, plain: node.material.map });
   });
-  softenHair(hair);
   return person;
 }
 
-/** Mỗi người mẫu chỉ tải một lần. Lỗi thì lần sau tải lại. */
-function getPerson(name) {
-  if (!people.has(name)) {
-    const task = loadPerson(name);
-    task.catch(() => people.delete(name));
-    people.set(name, task);
-  }
-  return people.get(name);
+/** Cả app dùng chung một người mẫu, chỉ tải một lần. Lỗi thì lần sau tải lại. */
+let personTask = null;
+function getPerson() {
+  personTask ??= loadPerson().catch(error => { personTask = null; throw error; });
+  return personTask;
 }
 
 function createScene(renderer) {
   const scene = new Scene();
   scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.5;
-  const sun = new DirectionalLight('#fff1dc', 2.7);
+  const sun = new DirectionalLight('#ffffff', 1.75);
   sun.position.set(1.7, 3.6, 2.7);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow, { radius: 6, bias: -0.0004, normalBias: 0.035 });
   Object.assign(sun.shadow.camera, { left: -1.8, right: 1.8, top: 2.6, bottom: -1.2 });
-  const rim = new DirectionalLight('#cfe0ff', 1.1);
+  const rim = new DirectionalLight('#eef3ff', 1.6);
   rim.position.set(-2.5, 2.4, -2.6);
-  const floor = new Mesh(new CircleGeometry(7, 64), new ShadowMaterial({ opacity: 0.26, color: '#5a3400' }));
+  const floor = new Mesh(new CircleGeometry(7, 64), new ShadowMaterial({ opacity: 0.2, color: '#1c222b' }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
-  scene.add(sun, rim, floor);
-  return scene;
+  const fill = new DirectionalLight('#ffffff', 0.6); // đi theo máy quay, để nhìn từ sau lưng cũng sáng
+  scene.add(sun, rim, fill, floor);
+  return { scene, fill };
 }
 
 /** Sân khấu 3D: một khung vẽ dùng chung cho mọi động tác. */
@@ -83,7 +66,7 @@ export class Stage {
     this.renderer.shadowMap.type = PCFShadowMap;
     this.renderer.setClearColor(0, 0);
     this.canvas = this.renderer.domElement;
-    this.scene = createScene(this.renderer);
+    Object.assign(this, createScene(this.renderer));
     this.camera = new PerspectiveCamera(FIELD, 1, 0.05, 40);
     this.controls = new OrbitControls(this.camera, this.canvas);
     Object.assign(this.controls, { enablePan: false, enableZoom: false, enableDamping: true, minPolarAngle: 0.5, maxPolarAngle: 1.62 });
@@ -98,6 +81,10 @@ export class Stage {
     this.speed = 1;
     this.onStep = () => {};
     this.onLoop = () => {};
+    this.onEnd = () => {};
+    this.chained = false; // chạy liền cả bài: hết thức này thì báo onEnd thay vì lặp lại
+    this.upcoming = null;
+    this.framing = null;
     this.resizer = new ResizeObserver(() => this.resize());
     this.last = 0;
     this.frame = this.frame.bind(this);
@@ -109,22 +96,35 @@ export class Stage {
     this.host = host;
     this.resizer.observe(host);
     this.resize();
-    if (!this.running) { this.running = true; requestAnimationFrame(this.frame); }
+    this.running = true;
+    this.ticket = requestAnimationFrame(this.frame);
   }
 
   unmount() {
     this.running = false;
+    cancelAnimationFrame(this.ticket);
     this.playing = false;
     this.resizer.disconnect();
     this.canvas.remove();
   }
 
-  async open(move) {
-    this.clear();
+  /** Tải trước chuyển động của thức sau. */
+  prepare(id) {
+    if (this.upcoming?.id === id) return;
+    this.upcoming = { id, buffer: loadBuffer(`data/motion/${id}.bin`) };
+    this.upcoming.buffer.catch(() => { this.upcoming = null; });
+  }
+
+  /** Mở một bài. continues: nối tiếp từ khung cuối của bài đang chiếu, máy quay không nhảy. */
+  async open(move, continues = false) {
+    if (!continues) this.clear();
     const token = this.token = Symbol(move.id);
-    const [person, buffer, muscles] = await Promise.all([getPerson(move.person), loadBuffer(`data/motion/${move.id}.bin`), move.muscles ? loadMuscles() : null]);
+    const motionFile = this.upcoming?.id === move.id ? this.upcoming.buffer : loadBuffer(`data/motion/${move.id}.bin`);
+    const [person, buffer, muscles] = await Promise.all([getPerson(), motionFile, move.muscles ? loadMuscles() : null]);
     const painted = muscles ? await paintMuscles(person.plain, muscles, move.muscles) : null;
     if (this.token !== token) return false;
+    const end = continues && this.actor ? this.standing(this.actor.duration) : null;
+    this.clear();
     const motion = readMotion(buffer);
     const props = createProps(move.props);
     person.scene.add(props);
@@ -133,14 +133,28 @@ export class Stage {
     this.move = move;
     this.actor = { person, mixer, props, painted, duration: motion.duration, trails: [] };
     this.scene.add(person.scene);
-    this.actor.trails = move.steps.map(step => this.createTrails(step));
     this.actor.cyclic = this.isCyclic();
     this.showMuscles(true);
-    Object.assign(this, { step: -1, time: 0, hold: 0, turnedByHand: false, swing: null });
-    this.pose(0);
-    this.controls.target.set(this.middle(), move.frame.y, 0);
-    this.look(move.view ?? DEFAULT_VIEW);
+    Object.assign(this, { step: -1, time: 0, hold: 0, swing: null });
+    const start = this.standing(0);
+    if (end) {
+      const moved = start.sub(end);
+      this.controls.target.add(moved);
+      this.camera.position.add(moved);
+      this.turnTo(this.turnedByHand ? this.controls.getAzimuthalAngle() : move.view ?? DEFAULT_VIEW, JOIN);
+    } else {
+      this.framing = { ...move.frame };
+      this.turnedByHand = false;
+      this.controls.target.set(this.middle(), move.frame.y, 0);
+      this.look(move.view ?? DEFAULT_VIEW);
+    }
     return true;
+  }
+
+  /** Chỗ đứng trên sàn (vị trí khớp gốc) tại một thời điểm. */
+  standing(time) {
+    this.pose(time);
+    return this.bone('root').getWorldPosition(new Vector3()).setY(0);
   }
 
   clear() {
@@ -150,8 +164,9 @@ export class Stage {
     mixer.stopAllAction();
     mixer.uncacheRoot(person.scene);
     this.scene.remove(person.scene);
-    person.scene.remove(props, ...trails);
-    for (const group of [props, ...trails]) group.traverse(node => node.geometry?.dispose());
+    const shown = trails.filter(Boolean);
+    person.scene.remove(props, ...shown);
+    for (const group of [props, ...shown]) group.traverse(node => node.geometry?.dispose());
     person.skin.material.map = person.plain;
     painted?.dispose();
     this.actor = this.move = null;
@@ -165,9 +180,9 @@ export class Stage {
     this.actor.person.scene.updateMatrixWorld(true);
   }
 
-  /** Tay và chân ở khung cuối có về đúng chỗ khung đầu không. */
+  /** Sau đoạn vào thế (lead), tay và chân ở khung cuối có về đúng chỗ khung đầu không. */
   isCyclic() {
-    const ends = [0, this.actor.duration].map(time => {
+    const ends = [this.move.lead ?? 0, this.actor.duration].map(time => {
       this.pose(time);
       return ['wrist.L', 'wrist.R', 'foot.L', 'foot.R'].map(name => this.bone(name).getWorldPosition(new Vector3()));
     });
@@ -184,9 +199,15 @@ export class Stage {
       const trail = createTrail(points, name === 'root' ? aside : null);
       if (trail) group.add(trail);
     }
-    group.visible = false;
     this.actor.person.scene.add(group);
     return group;
+  }
+
+  /** Chỉ hiện đường đi của một bước. Đường nào cần tới mới dựng. */
+  showTrail(index) {
+    const { trails } = this.actor, step = this.move.steps[index];
+    if (step) trails[index] ??= this.createTrails(step);
+    trails.forEach((group, i) => { group.visible = i === index; });
   }
 
   /** Điểm giữa người theo chiều ngang, để máy quay đi theo khi bước ngang. */
@@ -197,13 +218,13 @@ export class Stage {
 
   /** Khoảng cách vừa đủ để thấy cả người, ở mọi tỉ lệ khung hình. */
   distance(aspect) {
-    const { height, width } = this.move.frame;
+    const { height, width } = this.framing;
     return Math.max(height, width / aspect) / 2 / Math.tan(FIELD * Math.PI / 360) + 0.25;
   }
 
-  place(camera, angle, x) {
+  place(camera, angle, x, z = 0) {
     const distance = this.distance(camera.aspect);
-    camera.position.set(x + Math.sin(angle) * distance, this.move.frame.y + CAMERA_LIFT, Math.cos(angle) * distance);
+    camera.position.set(x + Math.sin(angle) * distance, this.framing.y + CAMERA_LIFT, z + Math.cos(angle) * distance);
   }
 
   look(angle) {
@@ -212,11 +233,11 @@ export class Stage {
     this.controls.update();
   }
 
-  /** Xoay máy quay êm tới một góc, đi đường ngắn hơn. */
-  turnTo(angle) {
+  /** Đưa máy quay êm về khung hình của bài, ở góc cho trước, đi đường ngắn hơn. */
+  turnTo(angle, seconds = TURN) {
     const from = this.controls.getAzimuthalAngle();
     const gap = Math.atan2(Math.sin(angle - from), Math.cos(angle - from));
-    this.swing = { from, gap, progress: 0 };
+    this.swing = { from, gap, seconds, progress: 0, z: this.controls.target.z, framing: { ...this.framing } };
   }
 
   setView(angle) { this.turnedByHand = true; this.turnTo(angle); }
@@ -227,9 +248,12 @@ export class Stage {
     this.step = index;
     this.hold = 0;
     this.time = step ? step.time[0] : 0;
-    this.actor.trails.forEach((trail, i) => { trail.visible = i === index; });
+    this.showTrail(index);
     if (!this.turnedByHand) this.turnTo(step?.view ?? this.move.view ?? DEFAULT_VIEW);
   }
+
+  /** Đã chạy hết và đang đứng ở khung cuối. */
+  get finished() { return Boolean(this.actor) && this.step < 0 && this.time >= this.actor.duration; }
 
   /** Bước đang diễn ra khi chạy cả bài. */
   currentStep() {
@@ -251,11 +275,12 @@ export class Stage {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
-    if (this.actor) this.look(this.controls.getAzimuthalAngle());
+    if (this.actor && !this.swing) this.look(this.controls.getAzimuthalAngle());
   }
 
   advance(delta) {
-    const [from, to] = this.step < 0 ? [0, this.actor.duration] : this.move.steps[this.step].time;
+    const { cyclic, duration } = this.actor;
+    const [from, to] = this.step < 0 ? [cyclic ? this.move.lead ?? 0 : 0, duration] : this.move.steps[this.step].time;
     if (this.hold > 0) {
       this.hold -= delta;
       if (this.hold <= 0) { this.time = from; this.onLoop(); }
@@ -263,13 +288,17 @@ export class Stage {
     }
     this.time += delta * this.speed;
     if (this.time < to) return;
-    if (this.step < 0 && this.actor.cyclic) this.time = from;
+    if (this.step < 0 && this.chained) {
+      this.time = to;
+      this.playing = false;
+      this.onEnd();
+    } else if (this.step < 0 && cyclic) this.time = from;
     else { this.time = to; this.hold = HOLD; }
   }
 
   frame(now) {
     if (!this.running) return;
-    requestAnimationFrame(this.frame);
+    this.ticket = requestAnimationFrame(this.frame);
     const delta = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     if (!this.actor || document.hidden) return;
@@ -281,20 +310,28 @@ export class Stage {
     this.controls.target.x += shift;
     this.camera.position.x += shift;
     if (this.swing) {
-      this.swing.progress = Math.min(1, this.swing.progress + delta / 0.6);
-      const ease = 1 - (1 - this.swing.progress) ** 3;
-      this.place(this.camera, this.swing.from + this.swing.gap * ease, this.controls.target.x);
+      const { from, gap, seconds, z, framing } = this.swing, { target } = this.controls;
+      this.swing.progress = Math.min(1, this.swing.progress + delta / seconds);
+      const rest = (1 - this.swing.progress) ** 3;
+      for (const key in framing) this.framing[key] = this.move.frame[key] + (framing[key] - this.move.frame[key]) * rest;
+      target.set(target.x, this.framing.y, z * rest);
+      this.place(this.camera, from + gap * (1 - rest), target.x, target.z);
       if (this.swing.progress === 1) this.swing = null;
     }
     this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    this.draw(this.camera);
+  }
+
+  draw(camera) {
+    this.fill.position.copy(camera.position);
+    this.renderer.render(this.scene, camera);
   }
 
   /** Chụp một hình tĩnh. Chỉ dùng cho tools/pictures.mjs. */
   shoot({ width, height, time, trail = -1, angle, closeup }) {
     const camera = new PerspectiveCamera(FIELD, width / height, 0.05, 40);
+    this.showTrail(trail);
     this.pose(time);
-    this.actor.trails.forEach((group, i) => { group.visible = i === trail; });
     if (closeup) {
       const target = this.bone(closeup.bone).getWorldPosition(new Vector3()).add(new Vector3(...closeup.offset));
       camera.position.copy(target).add(new Vector3(...closeup.from));
@@ -306,7 +343,7 @@ export class Stage {
     }
     this.renderer.setPixelRatio(1);
     this.renderer.setSize(width, height, false);
-    this.renderer.render(this.scene, camera);
+    this.draw(camera);
     return this.canvas;
   }
 }

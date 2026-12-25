@@ -1,5 +1,5 @@
 {
-  "id": "tham-ma", "name": "Cao thám mã", "origin": "Vươn cao dò ngựa (高探馬)", "group": "Thái cực quyền 24 thức, thức 12", "person": "shirt",
+  "id": "tham-ma", "name": "Cao thám mã", "origin": "Vươn cao dò ngựa (高探馬)", "group": "Thái cực quyền 24 thức, thức 12",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 6.4},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

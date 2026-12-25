@@ -1,5 +1,5 @@
 {
-  "id": "squat-vong", "name": "Squat một chân có rings đỡ", "origin": "Ring-assisted pistol squat", "group": "Rings (vòng treo)", "person": "shorts", "props": [{"type": "ring", "count": 2}],
+  "id": "squat-vong", "name": "Squat một chân có rings đỡ", "origin": "Ring-assisted pistol squat", "group": "Rings (vòng treo)", "props": [{"type": "ring", "count": 2}],
   "equipment": "vong", "level": 2,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.9},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau", "bung"]},

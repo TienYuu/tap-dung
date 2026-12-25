@@ -1,5 +1,5 @@
 {
-  "id": "nhu-phong", "name": "Như phong tự bế", "origin": "Như niêm phong, như đóng cửa (如封似閉)", "group": "Thái cực quyền 24 thức, thức 22", "person": "shirt",
+  "id": "nhu-phong", "name": "Như phong tự bế", "origin": "Như niêm phong, như đóng cửa (如封似閉)", "group": "Thái cực quyền 24 thức, thức 22",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.75, "cover": {"time": 6.7},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

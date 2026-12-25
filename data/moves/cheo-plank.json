@@ -1,5 +1,5 @@
 {
-  "id": "cheo-plank", "name": "Kéo tạ trong thế tấm ván", "origin": "Renegade row", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
+  "id": "cheo-plank", "name": "Kéo tạ trong thế tấm ván", "origin": "Renegade row", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
   "equipment": "ta", "level": 3,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.8, "cover": {"time": 1.8},
   "muscles": {"main": ["xo", "bung"], "support": ["thang", "vai_sau", "lien_suon", "tay_truoc"]},

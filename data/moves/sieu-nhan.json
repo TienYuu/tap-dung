@@ -1,5 +1,5 @@
 {
-  "id": "sieu-nhan", "name": "Nâng tay chân nằm sấp", "origin": "Superman", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "sieu-nhan", "name": "Nâng tay chân nằm sấp", "origin": "Superman", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.42, "height": 1.4, "width": 2.25}, "view": 1.1, "cover": {"time": 2.5},
   "muscles": {"main": ["mong", "lung_duoi"], "support": ["dui_sau", "thang", "vai_sau"]},

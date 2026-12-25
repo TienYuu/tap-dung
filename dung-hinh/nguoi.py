@@ -1,4 +1,4 @@
-"""Dựng mô hình người từ dữ liệu MakeHuman (CC0): lưới, da, quần áo, xương, trọng số."""
+"""Dựng mô hình người từ dữ liệu MakeHuman (CC0): lưới, mắt, xương, trọng số."""
 import json, gzip, struct, numpy as np, os
 MH=os.environ.get('MAKEHUMAN','/home/user/makehumancommunity/makehuman')+'/makehuman/data/'
 AR=os.environ.get('ARA3D_DATA','/tmp/npm/x-ara3d-data-1.4.0/package')+'/assets/'
@@ -52,10 +52,8 @@ class Nguoi:
         S=lambda p:(np.asarray(p)-[0,y0,0])*.1
         s.S=S; s.head={b:S(J[sk['bones'][b]['head']]) for b in s.bones}; s.tail={b:S(J[sk['bones'][b]['tail']]) for b in s.bones}
         s.height=(V[:13380,1].max()-y0)*.1
-    def body(s,hide=()):
-        hide=set(int(x) for x in hide); F=[f for f in s.F if not all(v in hide for v,_ in f)]
-        return s._mesh(s.V,s.W,s.T,F)
-    def proxy(s,f,grow=0):
+    def proxy(s,f):
+        """Vật gắn theo da (con mắt), đi theo ba đỉnh da gần nhất."""
         m,a=pack(f); r=a['refs'].reshape(-1,3); w=a['weights'].reshape(-1,3); o=a['offsets'].reshape(-1,3)
         sc=np.array([abs(s.V[i,k]-s.V[j,k])/d for k,(i,j,d) in enumerate(m['scale'])])
         P=(s.V[r]*w[...,None]).sum(1)+o*sc; W=(s.W[r]*w[...,None]).sum(1); W=np.clip(W,0,None); W/=W.sum(1,keepdims=True)
@@ -80,7 +78,3 @@ class Nguoi:
         j=np.argsort(-W[v],axis=1)[:,:4]; w=np.take_along_axis(W[v],j,1); w/=w.sum(1,keepdims=True)
         uv=T[t].copy(); uv[:,1]=1-uv[:,1]
         return dict(P=s.S(V[v]).astype('<f4'),N=N[v].astype('<f4'),UV=uv.astype('<f4'),J=j.astype('u1'),W=w.astype('<f4'),I=np.array(idx,'<u4'),src=v)
-if __name__=='__main__':
-    n=Nguoi(); print(n.height,len(n.bones)); print(n.bones)
-    for f in ('outfit_male_casualsuit04','shoes_shoes04','hair_short04','eyes_high-poly','eyebrows_eyebrow001','eyelashes_eyelashes01'):
-        P,W,T,F,d=n.proxy(f'proxies/{f}.pack'); print(f,P.shape,len(F),len(d),n.S(P.min(0)).round(2),n.S(P.max(0)).round(2))

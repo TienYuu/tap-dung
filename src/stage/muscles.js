@@ -1,8 +1,8 @@
 import { CanvasTexture, SRGBColorSpace } from '../../vendor/three.min.js';
 
-const MAIN = [214, 34, 44];
-const SUPPORT = [122, 92, 226];
-const BLUR = 6;
+const MAIN = [240, 62, 22];
+const SUPPORT = [248, 152, 104];
+const MASK = 1024, BLUR = 1;
 
 const loadImage = src => new Promise((resolve, reject) => {
   const image = new Image();
@@ -43,28 +43,33 @@ function blur(mask, size) {
 
 /** Ảnh da có tô nhóm cơ. Bản đồ cơ: giá trị điểm ảnh = 1 + thứ tự nhóm trong data/muscles.json. */
 export async function paintMuscles(skin, { map, groups }, { main, support }) {
-  const size = 1024;
-  const index = pixels(await loadImage(map), size).data.data;
-  const { canvas, context, data } = pixels(skin.image, size);
+  const area = pixels(await loadImage(map), MASK);
   const numbers = ids => new Set(ids.map(id => groups.findIndex(group => group.id === id) + 1));
   const [mainSet, supportSet] = [numbers(main), numbers(support)];
-  let strong = new Float32Array(size * size), weak = new Float32Array(size * size);
-  for (let i = 0; i < size * size; i++) {
-    if (mainSet.has(index[i * 4])) strong[i] = 1;
-    else if (supportSet.has(index[i * 4])) weak[i] = 1;
+  const index = area.data.data;
+  let strong = new Float32Array(MASK * MASK), weak = new Float32Array(MASK * MASK);
+  for (let i = 0; i < MASK * MASK; i++) {
+    if (mainSet.has(index[i * 4])) strong[i] = 255;
+    else if (supportSet.has(index[i * 4])) weak[i] = 255;
   }
-  strong = blur(strong, size);
-  weak = blur(weak, size);
+  strong = blur(strong, MASK);
+  weak = blur(weak, MASK);
+  for (let i = 0; i < MASK * MASK; i++) { index[i * 4] = strong[i]; index[i * 4 + 1] = weak[i]; }
+  area.context.putImageData(area.data, 0, 0);
+
+  const size = skin.image.width;
+  const mask = pixels(area.canvas, size).data.data;
+  const { canvas, context, data } = pixels(skin.image, size);
   const rgb = data.data;
-  for (let i = 0; i < size * size; i++) {
-    const total = strong[i] + weak[i];
-    if (total < 0.01) continue;
-    const share = strong[i] / total;
-    const cover = Math.min(1, total) * (0.8 * share + 0.62 * (1 - share));
-    const light = (rgb[i * 4] * 0.4 + rgb[i * 4 + 1] * 0.4 + rgb[i * 4 + 2] * 0.2) / 190;
+  for (let i = 0; i < rgb.length; i += 4) {
+    const total = mask[i] + mask[i + 1];
+    if (total < 3) continue;
+    const share = mask[i] / total, light = rgb[i];
+    const muscle = 1 - 0.75 * Math.min(1, Math.max(0, (light - 178) / 40)); // gân vẫn để trắng
+    const cover = Math.min(1, total / 255) * (0.94 * share + 0.8 * (1 - share)) * muscle;
     for (let c = 0; c < 3; c++) {
-      const tint = Math.min(255, (MAIN[c] * share + SUPPORT[c] * (1 - share)) * light);
-      rgb[i * 4 + c] = rgb[i * 4 + c] * (1 - cover) + tint * cover;
+      const tint = Math.min(255, (MAIN[c] * share + SUPPORT[c] * (1 - share)) * light / 160);
+      rgb[i + c] = light * (1 - cover) + tint * cover;
     }
   }
   context.putImageData(data, 0, 0);

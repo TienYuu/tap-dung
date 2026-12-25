@@ -1,5 +1,5 @@
 {
-  "id": "keo-qua-dau", "name": "Kéo tạ qua đầu", "origin": "Dumbbell pullover", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "mat"}],
+  "id": "keo-qua-dau", "name": "Kéo tạ qua đầu", "origin": "Dumbbell pullover", "group": "Tạ tay", "props": [{"type": "dumbbell"}, {"type": "mat"}],
   "equipment": "ta", "level": 2,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.2, "cover": {"time": 2.7},
   "muscles": {"main": ["nguc", "xo"], "support": ["tay_sau"]},

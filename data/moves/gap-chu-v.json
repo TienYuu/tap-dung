@@ -1,5 +1,5 @@
 {
-  "id": "gap-chu-v", "name": "Gập người chữ V", "origin": "V-up", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "gap-chu-v", "name": "Gập người chữ V", "origin": "V-up", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 3,
   "frame": {"y": 0.45, "height": 1.3, "width": 1.75}, "view": 1.15, "cover": {"time": 1.9},
   "muscles": {"main": ["bung", "dui_truoc"], "support": ["lien_suon"]},

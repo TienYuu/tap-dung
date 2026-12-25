@@ -1,5 +1,5 @@
 {
-  "id": "nhon-got-dung", "name": "Nhón gót", "origin": "Calf raise", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "nhon-got-dung", "name": "Nhón gót", "origin": "Calf raise", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.1, "cover": {"time": 2.0},
   "muscles": {"main": ["bap_chan"], "support": []},

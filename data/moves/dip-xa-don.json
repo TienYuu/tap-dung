@@ -1,5 +1,5 @@
 {
-  "id": "dip-xa-don", "name": "Dip trên xà đơn", "origin": "Straight bar dip", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar", "y": 1.15, "length": 1.5, "posts": true}],
+  "id": "dip-xa-don", "name": "Dip trên xà đơn", "origin": "Straight bar dip", "group": "Xà đơn", "props": [{"type": "bar", "y": 1.15, "length": 1.5, "posts": true}],
   "equipment": "xa-don", "level": 2,
   "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.8, "cover": {"time": 2.6},
   "muscles": {"main": ["nguc", "tay_sau"], "support": ["vai"]},

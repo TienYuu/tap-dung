@@ -1,5 +1,5 @@
 {
-  "id": "xoay-nga", "name": "Xoay thân cầm tạ", "origin": "Russian twist", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "mat"}],
+  "id": "xoay-nga", "name": "Xoay thân cầm tạ", "origin": "Russian twist", "group": "Tạ tay", "props": [{"type": "dumbbell"}, {"type": "mat"}],
   "equipment": "ta", "level": 2,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.5, "cover": {"time": 1.2},
   "muscles": {"main": ["lien_suon", "bung"], "support": ["lung_duoi"]},

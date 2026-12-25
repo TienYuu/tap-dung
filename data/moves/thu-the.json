@@ -1,5 +1,5 @@
 {
-  "id": "thu-the", "name": "Thu thế", "origin": "Kết thúc (收勢)", "group": "Thái cực quyền 24 thức, thức 24", "person": "shirt",
+  "id": "thu-the", "name": "Thu thế", "origin": "Kết thúc (收勢)", "group": "Thái cực quyền 24 thức, thức 24",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.4, "cover": {"time": 1.8},
   "dose": "Làm 1 lần khi kết thúc bài.",
   "steps": [

@@ -1,5 +1,5 @@
 {
-  "id": "thoi-toa", "name": "Tả hữu xuyên thoa", "origin": "Đưa thoi qua lại (左右穿梭)", "group": "Thái cực quyền 24 thức, thức 18", "person": "shirt",
+  "id": "thoi-toa", "name": "Tả hữu xuyên thoa", "origin": "Đưa thoi qua lại (左右穿梭)", "group": "Thái cực quyền 24 thức, thức 18",
   "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": -0.75, "cover": {"time": 6.4, "angle": -0.3},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

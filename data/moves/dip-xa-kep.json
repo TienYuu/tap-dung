@@ -1,5 +1,5 @@
 {
-  "id": "dip-xa-kep", "name": "Dip trên xà kép", "origin": "Parallel bar dip", "group": "Xà kép", "person": "shorts", "props": [{"type": "parallel", "x": 0.27}],
+  "id": "dip-xa-kep", "name": "Dip trên xà kép", "origin": "Parallel bar dip", "group": "Xà kép", "props": [{"type": "parallel", "x": 0.27}],
   "equipment": "xa-kep", "level": 2,
   "frame": {"y": 1.0, "height": 2.35, "width": 1.6}, "view": 0.6, "cover": {"time": 2.6},
   "muscles": {"main": ["nguc", "tay_sau"], "support": ["vai"]},

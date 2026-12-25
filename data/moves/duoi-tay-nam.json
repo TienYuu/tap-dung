@@ -1,5 +1,5 @@
 {
-  "id": "duoi-tay-nam", "name": "Duỗi tay sau nằm sàn", "origin": "Lying triceps extension", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
+  "id": "duoi-tay-nam", "name": "Duỗi tay sau nằm sàn", "origin": "Lying triceps extension", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}, {"type": "mat"}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 1.0, "cover": {"time": 2.4},
   "muscles": {"main": ["tay_sau"], "support": []},

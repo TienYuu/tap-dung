@@ -1,30 +1,33 @@
 {
-  "id": "ho-cu", "name": "Hổ nâng móng", "origin": "Hổ cử (虎舉)", "group": "Ngũ cầm hí, bài Hổ", "person": "shirt",
-  "frame": {"y": 1.08, "height": 2.35, "width": 1.6}, "view": 0.3, "cover": {"time": 7.5},
+  "id": "ho-cu", "name": "Hổ nâng móng", "origin": "Hổ cử (虎舉)", "group": "Ngũ cầm hí, bài Hổ",
+  "frame": {"y": 1.08, "height": 2.35, "width": 1.6}, "view": 0.3, "cover": {"time": 9.5}, "lead": 2,
   "dose": "Làm 4 lần.",
   "caution": "Đau vai hoặc cổ thì nâng tay thấp hơn, không ngửa đầu.",
   "avoid": ["shoulder"],
   "steps": [
-    { "name": "Xoè tay thành trảo hổ", "time": [0, 1], "trails": [],
+    { "name": "Mở chân, úp hai tay", "time": [0, 2], "trails": ["foot.L", "wrist.L", "wrist.R"],
+      "do": ["Bắt đầu ở thế đứng nghiêm: hai chân sát nhau, tay buông.", "Chân trái bước ngang sang trái, hai chân rộng bằng vai.", "Hai tay đưa ra trước hông, lòng bàn tay úp."],
+      "breath": "Thở tự nhiên, đều và sâu.", "gaze": "Cúi nhẹ, nhìn hai tay." },
+    { "name": "Xoè tay thành trảo hổ", "time": [2, 3], "trails": [],
       "do": ["Đứng rộng bằng vai. Hai tay úp trước bụng, xoè năm ngón rồi gập hai đốt ngoài thành trảo hổ."],
       "breath": "Tự nhiên.", "gaze": "Nhìn hai bàn tay." },
-    { "name": "Nắm tay, nâng tới vai", "time": [1, 3.4], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Nắm tay, nâng tới vai", "time": [3, 5.4], "trails": ["wrist.L", "wrist.R"],
       "do": ["Xoay tay ra ngoài, lần lượt từ ngón út nắm lại, hai nắm tay đối nhau.", "Nâng chậm dọc trước thân tới ngang vai như xách vật nặng."],
       "breath": "Hít vào.", "gaze": "Nhìn theo tay." },
-    { "name": "Mở tay, đẩy lên cao", "time": [3.4, 8.4], "view": 0.5, "trails": ["wrist.L", "wrist.R"],
+    { "name": "Mở tay, đẩy lên cao", "time": [5.4, 10.4], "view": 0.5, "trails": ["wrist.L", "wrist.R"],
       "do": ["Tới vai thì mở bàn tay, đẩy lên quá đầu rồi gập lại thành trảo hổ, lòng bàn tay hướng lên.", "Vươn hết người, ngực mở, bụng thu."],
       "breath": "Hít vào tiếp.", "gaze": "Ngửa đầu nhìn tay." },
-    { "name": "Nắm lại, kéo xuống", "time": [8.4, 11.6], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Nắm lại, kéo xuống", "time": [10.4, 13.6], "trails": ["wrist.L", "wrist.R"],
       "do": ["Xoay tay, nắm lại, hai nắm tay đối nhau, kéo xuống ngang vai như kéo một vật nặng."],
       "breath": "Bắt đầu thở ra.", "gaze": "Nhìn theo tay." },
-    { "name": "Mở tay, ấn xuống bụng", "time": [11.6, 15], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Mở tay, ấn xuống bụng", "time": [13.6, 17], "trails": ["wrist.L", "wrist.R"],
       "do": ["Mở nắm tay, lòng bàn tay úp, ấn xuống trước bụng rồi xoè ngón như lúc đầu."],
       "breath": "Thở ra.", "gaze": "Nhìn hai bàn tay." }
   ],
   "closeups": [
-    { "name": "Trảo hổ", "note": "Năm ngón xoè, hai đốt ngoài gập lại, hổ khẩu mở tròn. Lực ở đầu ngón.", "time": 0.95, "bone": "wrist.L", "from": [0.1, 0.45, 0.6], "offset": [-0.03, -0.01, 0.06] },
-    { "name": "Nắm tay khi nâng", "note": "Nắm lại lần lượt từ ngón út. Hai nắm tay đối nhau.", "time": 2.8, "bone": "wrist.L", "from": [0.15, 0.2, 0.75], "offset": [-0.05, 0.02, 0.03] },
-    { "name": "Tay ở điểm cao nhất", "note": "Lòng bàn tay hướng lên, ngón vẫn gập kiểu trảo.", "time": 7, "bone": "wrist.L", "from": [0.2, 0.05, 0.85], "offset": [-0.08, 0.03, 0] }
+    { "name": "Trảo hổ", "note": "Năm ngón xoè, hai đốt ngoài gập lại, hổ khẩu mở tròn. Lực ở đầu ngón.", "time": 2.95, "bone": "wrist.L", "from": [0.1, 0.45, 0.6], "offset": [-0.03, -0.01, 0.06] },
+    { "name": "Nắm tay khi nâng", "note": "Nắm lại lần lượt từ ngón út. Hai nắm tay đối nhau.", "time": 4.8, "bone": "wrist.L", "from": [0.15, 0.2, 0.75], "offset": [-0.05, 0.02, 0.03] },
+    { "name": "Tay ở điểm cao nhất", "note": "Lòng bàn tay hướng lên, ngón vẫn gập kiểu trảo.", "time": 9, "bone": "wrist.L", "from": [0.2, 0.05, 0.85], "offset": [-0.08, 0.03, 0] }
   ],
   "mistakes": [
     { "wrong": "Tay đi lên xuống mà không có lực", "fix": "Tưởng tượng nâng rồi kéo một vật nặng, trong căng ngoài mềm." },

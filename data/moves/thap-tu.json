@@ -1,5 +1,5 @@
 {
-  "id": "thap-tu", "name": "Thập tự thủ", "origin": "Tay chữ thập (十字手)", "group": "Thái cực quyền 24 thức, thức 23", "person": "shirt",
+  "id": "thap-tu", "name": "Thập tự thủ", "origin": "Tay chữ thập (十字手)", "group": "Thái cực quyền 24 thức, thức 23",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": 0.3, "cover": {"time": 8.6, "angle": 0.3},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

@@ -1,5 +1,5 @@
 {
-  "id": "dap-phai", "name": "Đặng cước phải", "origin": "Đạp gót phải (右蹬腳)", "group": "Thái cực quyền 24 thức, thức 13", "person": "shirt",
+  "id": "dap-phai", "name": "Đặng cước phải", "origin": "Đạp gót phải (右蹬腳)", "group": "Thái cực quyền 24 thức, thức 13",
   "frame": {"y": 0.86, "height": 1.9, "width": 2.0}, "view": 0.5, "cover": {"time": 8.7},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "caution": "Khó giữ thăng bằng thì đá thấp hơn, hoặc vịn một tay vào tường.",

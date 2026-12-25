@@ -1,5 +1,5 @@
 {
-  "id": "dip-ghe", "name": "Nhún tay sau với ghế", "origin": "Bench dip", "group": "Tay không", "person": "shorts", "props": [{"type": "box", "size": [0.9, 0.44, 0.36], "at": [0, -0.38]}],
+  "id": "dip-ghe", "name": "Nhún tay sau với ghế", "origin": "Bench dip", "group": "Tay không", "props": [{"type": "box", "size": [0.9, 0.44, 0.36], "at": [0, -0.38]}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.55, "height": 1.5, "width": 1.6}, "view": 0.9, "cover": {"time": 2.6},
   "muscles": {"main": ["tay_sau"], "support": ["nguc", "vai"]},

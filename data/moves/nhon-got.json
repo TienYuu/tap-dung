@@ -1,27 +1,30 @@
 {
-  "id": "nhon-got", "name": "Nhón gót bảy lần", "origin": "Bối hậu thất điên bách bệnh tiêu (背後七顛百病消)", "group": "Bát đoạn cẩm, thức 8", "person": "shirt",
-  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 3.5, "angle": 0.9},
+  "id": "nhon-got", "name": "Nhón gót bảy lần", "origin": "Bối hậu thất điên bách bệnh tiêu (背後七顛百病消)", "group": "Bát đoạn cẩm, thức 8",
+  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 5.5, "angle": 0.9}, "lead": 2,
   "dose": "Làm 7 lần.",
   "caution": "Loãng xương, đau gót hoặc mới chấn thương cột sống thì hạ gót thật êm. Dễ mất thăng bằng thì vịn tường.",
   "avoid": ["balance"],
   "steps": [
-    { "name": "Đứng khép chân", "time": [0, 0.6], "still": 0.2, "trails": [],
+    { "name": "Nối từ Nắm đấm trừng mắt", "time": [0, 2], "trails": ["foot.L", "wrist.L", "wrist.R"],
+      "do": ["Thức trước dừng ở mã bộ, hai nắm tay cạnh sườn.", "Dồn sức nặng sang chân phải, chân trái thu về sát chân phải rồi đứng thẳng lên.", "Hai nắm tay mở ra, buông xuống cạnh đùi."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Đứng khép chân", "time": [2, 2.6], "still": 2.2, "trails": [],
       "do": ["Hai chân khép, tay buông sát đùi. Đầu như có sợi dây kéo lên."],
       "breath": "Tự nhiên.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Nhón gót", "time": [0.6, 2.7], "view": 0.9, "trails": ["head"],
+    { "name": "Nhón gót", "time": [2.6, 4.7], "view": 0.9, "trails": ["head"],
       "do": ["Nhấc hai gót lên từ từ. Ngón chân bám đất, hai chân siết vào nhau, bụng và mông thu lại."],
       "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Giữ", "time": [2.7, 4.2], "view": 1.2, "trails": [],
+    { "name": "Giữ", "time": [4.7, 6.2], "view": 1.2, "trails": [],
       "do": ["Đứng trên mũi chân 1 đến 2 giây, vai thả xuống."],
       "breath": "Giữ hơi rất ngắn.", "gaze": "Nhìn một điểm cố định phía trước." },
-    { "name": "Hạ gót, chạm nhẹ", "time": [4.2, 6], "view": 1.2, "trails": ["head"],
+    { "name": "Hạ gót, chạm nhẹ", "time": [6.2, 8], "view": 1.2, "trails": ["head"],
       "do": ["Hạ gót chậm tới gần sàn, rồi cho gót chạm nhẹ xuống đất. Răng khép nhẹ, gối không khoá cứng."],
       "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." }
   ],
   "closeups": [
-    { "name": "Gót nhấc", "note": "Trọng lượng dồn về ngón cái và ngón trỏ, cổ chân không vẹo ra ngoài.", "time": 3.5, "bone": "foot.L", "from": [1, 0.25, 0.75], "offset": [-0.03, 0.02, 0.04] },
-    { "name": "Nhìn nghiêng", "note": "Cả người là một đường thẳng, không ngả ra trước.", "time": 3.5, "bone": "root", "from": [3.6, 0.1, 0.4], "offset": [0, 0, 0] },
-    { "name": "Lúc gót chạm đất", "note": "Hạ chậm nửa đầu, chạm nhẹ. Không giậm.", "time": 5.9, "bone": "foot.L", "from": [1, 0.2, 0.75], "offset": [-0.03, 0.02, 0.04] }
+    { "name": "Gót nhấc", "note": "Trọng lượng dồn về ngón cái và ngón trỏ, cổ chân không vẹo ra ngoài.", "time": 5.5, "bone": "foot.L", "from": [1, 0.25, 0.75], "offset": [-0.03, 0.02, 0.04] },
+    { "name": "Nhìn nghiêng", "note": "Cả người là một đường thẳng, không ngả ra trước.", "time": 5.5, "bone": "root", "from": [3.6, 0.1, 0.4], "offset": [0, 0, 0] },
+    { "name": "Lúc gót chạm đất", "note": "Hạ chậm nửa đầu, chạm nhẹ. Không giậm.", "time": 7.9, "bone": "foot.L", "from": [1, 0.2, 0.75], "offset": [-0.03, 0.02, 0.04] }
   ],
   "mistakes": [
     { "wrong": "Giậm gót mạnh", "fix": "Hạ chậm, chỉ để gót chạm nhẹ. Không cố tạo tiếng động." },

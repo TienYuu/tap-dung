@@ -1,5 +1,5 @@
 {
-  "id": "cheo-mot-tay", "name": "Kéo tạ một tay", "origin": "One-arm dumbbell row", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell"}, {"type": "box", "size": [0.4, 0.44, 0.6], "at": [0.2, 0.42]}],
+  "id": "cheo-mot-tay", "name": "Kéo tạ một tay", "origin": "One-arm dumbbell row", "group": "Tạ tay", "props": [{"type": "dumbbell"}, {"type": "box", "size": [0.4, 0.44, 0.6], "at": [0.2, 0.42]}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": -1.0, "cover": {"time": 2.2},
   "muscles": {"main": ["xo", "thang", "vai_sau"], "support": ["tay_truoc", "cang_tay"]},

@@ -50,6 +50,8 @@ class Rig:
             r['hip'],r['kn'],r['an']=h['upperleg01.'+sd],h['lowerleg01.'+sd],h['foot.'+sd]
             r['tu'],r['tl']=U(r['kn']-r['hip']),U(r['an']-r['kn']); r['T1'],r['T2']=np.linalg.norm(r['kn']-r['hip']),np.linalg.norm(r['an']-r['kn'])
             s.R[sd]=r
+        s.thu_tu=[]; con=[b for b in s.b if s.par[b] is None]
+        while con: b=con.pop(0); s.thu_tu.append(s.b.index(b)); con+=[c for c in s.b if s.par[c]==b]
         s.leg=np.mean([s.R[k]['T1']+s.R[k]['T2'] for k in 'LR'])
     def pos(s,G,P,b):
         q=s.par[b]; P[b]=P[q]+G[q]@(s.h[b]-s.h[q]); return P[b]
@@ -81,8 +83,11 @@ class Rig:
                 d=U(wr-sh); k=np.asarray(q['pole'],float); nn=U(cr)*w+U(np.cross(d,-k)*-1*-1)*(1-w)
             GU=frame(u,nn)@frame(r['u'],r['n']).T; GL=frame(l,nn)@frame(r['l'],r['n']).T
             G['upperarm02.'+sd]=GU; G['upperarm01.'+sd]=slerp(sw,GU,.5); P['upperarm02.'+sd]=sh+u*np.linalg.norm(s.h['upperarm02.'+sd]-r['sh'])
-            H=frame(q['f'],q['p'])@frame(r['f'],r['p']).T; tw=twist(GL.T@H,r['l'])
-            ref=q.get('tw0',0); tw=ref+(tw-ref+180)%360-180; q['tw']=tw
+            q['GL']=GL
+            if 'co' in q: tw=q['co'][1]; H=GL@q['co'][0]@rot(r['l'],tw)   # bàn tay tính theo cẳng tay: (gập cổ tay, sấp ngửa)
+            else:
+                H=frame(q['f'],q['p'])@frame(r['f'],r['p']).T; tw=twist(GL.T@H,r['l'])
+                ref=q.get('tw0',0); tw=ref+(tw-ref+180)%360-180; q['tw']=tw
             G['lowerarm01.'+sd]=GL@rot(r['l'],.3*tw); G['lowerarm02.'+sd]=GL@rot(r['l'],.72*tw); G['wrist.'+sd]=H
             P['lowerarm01.'+sd]=el; P['lowerarm02.'+sd]=el+l*np.linalg.norm(s.h['lowerarm02.'+sd]-r['el']); P['wrist.'+sd]=wr
             t=q['tay']; t=TAY[t] if isinstance(t,str) else t
@@ -95,13 +100,26 @@ class Rig:
             G[b[0]]=A; s.pos(G,P,b[0])
             for k in (1,2): A=A@rot(ax,t['c'][1]); G[b[k]]=A; s.pos(G,P,b[k])
             G['pelvis.'+sd]=c['Gp']; s.pos(G,P,'pelvis.'+sd); hp=s.pos(G,P,'upperleg01.'+sd)
-            k=np.asarray(q['goi'],float); kn,an=s.ik(hp,np.asarray(q['an'],float),r['T1'],r['T2'],k); d=U(an-hp); u,l=U(kn-hp),U(an-kn); nn=U(np.cross(k,d))
-            n0=np.array([1.,0,0]); GU=frame(u,nn)@frame(r['tu'],n0).T; GL=frame(l,nn)@frame(r['tl'],n0).T; sw=minrot(c['Gp']@r['tu'],u)@c['Gp']
-            G['upperleg02.'+sd]=GU; G['upperleg01.'+sd]=slerp(sw,GU,.5); s.pos(G,P,'upperleg02.'+sd)
-            F=q['chan']; tw=twist(GL.T@F,r['tl']); tw=(tw+180)%360-180
-            G['lowerleg01.'+sd]=GL@rot(r['tl'],.2*tw); G['lowerleg02.'+sd]=GL@rot(r['tl'],.6*tw); G['foot.'+sd]=F
-            P['lowerleg01.'+sd]=kn; P['lowerleg02.'+sd]=kn+l*np.linalg.norm(s.h['lowerleg02.'+sd]-r['kn']); P['foot.'+sd]=an
+            s.chan(G,P,sd,np.asarray(q['an'],float),q['chan'],np.asarray(q['goi'],float))
         return G,P
+    def chan(s,G,P,sd,an,F,k):
+        """Giải một chân: hông đã có trong G, P; an là vị trí cổ chân, F hướng bàn chân, k hướng đầu gối."""
+        r=s.R[sd]; hp=P['upperleg01.'+sd]; kn,an=s.ik(hp,an,r['T1'],r['T2'],k); d=U(an-hp); u,l=U(kn-hp),U(an-kn); nn=U(np.cross(k,d))
+        n0=np.array([1.,0,0]); GU=frame(u,nn)@frame(r['tu'],n0).T; GL=frame(l,nn)@frame(r['tl'],n0).T; sw=minrot(G['root']@r['tu'],u)@G['root']
+        G['upperleg02.'+sd]=GU; G['upperleg01.'+sd]=slerp(sw,GU,.5); s.pos(G,P,'upperleg02.'+sd)
+        tw=twist(GL.T@F,r['tl']); tw=(tw+180)%360-180
+        G['lowerleg01.'+sd]=GL@rot(r['tl'],.2*tw); G['lowerleg02.'+sd]=GL@rot(r['tl'],.6*tw); G['foot.'+sd]=F
+        P['lowerleg01.'+sd]=kn; P['lowerleg02.'+sd]=kn+l*np.linalg.norm(s.h['lowerleg02.'+sd]-r['kn']); P['foot.'+sd]=an
+    def fk(s,Q,R):
+        """Từ góc xoay từng xương và vị trí khớp gốc ra hướng và vị trí toàn cục."""
+        G,P={},{'root':np.asarray(R,float)}
+        for i in s.thu_tu:
+            b=s.b[i]; q=Q[i]; M=s.mat(q); a=s.par[b]; G[b]=M if a is None else G[a]@M
+            if a is not None: s.pos(G,P,b)
+        return G,P
+    @staticmethod
+    def mat(q):
+        x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
     def local(s,G):
         Q=np.zeros((len(s.b),4))
         for i,b in enumerate(s.b):

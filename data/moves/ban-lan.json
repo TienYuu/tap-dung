@@ -1,5 +1,5 @@
 {
-  "id": "ban-lan", "name": "Chuyển thân ban lan chuỳ", "origin": "Quay người, gạt, chặn, đấm (轉身搬攔捶)", "group": "Thái cực quyền 24 thức, thức 21", "person": "shirt",
+  "id": "ban-lan", "name": "Chuyển thân ban lan chuỳ", "origin": "Quay người, gạt, chặn, đấm (轉身搬攔捶)", "group": "Thái cực quyền 24 thức, thức 21",
   "frame": {"y": 0.84, "height": 1.9, "width": 2.2}, "view": 0.75, "cover": {"time": 10.3},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

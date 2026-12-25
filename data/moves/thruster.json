@@ -1,5 +1,5 @@
 {
-  "id": "thruster", "name": "Squat đẩy tạ qua đầu", "origin": "Dumbbell thruster", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "thruster", "name": "Squat đẩy tạ qua đầu", "origin": "Dumbbell thruster", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 3,
   "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.5, "cover": {"time": 4.4},
   "muscles": {"main": ["dui_truoc", "mong", "vai"], "support": ["tay_sau", "bung", "bap_chan"]},

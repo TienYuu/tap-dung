@@ -1,5 +1,5 @@
 {
-  "id": "lam-tuoc-phai", "name": "Lãm tước vĩ, bên phải", "origin": "Nắm đuôi chim sẻ (右攬雀尾)", "group": "Thái cực quyền 24 thức, thức 8", "person": "shirt",
+  "id": "lam-tuoc-phai", "name": "Lãm tước vĩ, bên phải", "origin": "Nắm đuôi chim sẻ (右攬雀尾)", "group": "Thái cực quyền 24 thức, thức 8",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": -0.75, "cover": {"time": 18.4},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "steps": [

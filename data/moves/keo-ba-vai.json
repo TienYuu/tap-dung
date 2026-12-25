@@ -1,5 +1,5 @@
 {
-  "id": "keo-ba-vai", "name": "Kéo bả vai trên xà", "origin": "Scapular pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "keo-ba-vai", "name": "Kéo bả vai trên xà", "origin": "Scapular pull-up", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 1,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 2.6, "cover": {"time": 2.3},
   "muscles": {"main": ["xo", "thang"], "support": ["cang_tay", "vai_sau"]},

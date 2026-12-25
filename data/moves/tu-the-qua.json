@@ -1,5 +1,5 @@
 {
-  "id": "tu-the-qua", "name": "Thăng bằng con quạ", "origin": "Crow pose", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "tu-the-qua", "name": "Thăng bằng con quạ", "origin": "Crow pose", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 3,
   "frame": {"y": 0.45, "height": 1.2, "width": 1.2}, "view": 0.8, "cover": {"time": 4.5},
   "muscles": {"main": ["vai", "bung"], "support": ["tay_sau", "cang_tay"]},

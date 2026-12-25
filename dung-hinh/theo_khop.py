@@ -51,6 +51,14 @@ class Tay:
     def __init__(s,k): s.t=[t for t,_ in k]; s.k=[v for _,v in k]; s.R=[frame(np.array(a,float),np.array(b,float)) for a,b,_ in s.k]
     def __call__(s,t):
         i=int(np.clip(np.searchsorted(s.t,t)-1,0,len(s.t)-2)); x=ease(np.clip((t-s.t[i])/(s.t[i+1]-s.t[i]),0,1)); M=slerp(s.R[i],s.R[i+1],x); return M[:,0],M[:,1],tron(s.k[i][2],s.k[i+1][2],x)
+GAP=84; TAM=(-115,115)   # tầm gập cổ tay, tầm sấp ngửa cẳng tay (độ) so với tư thế gốc của người mẫu
+def co_tay(r,GL,x):
+    """Tách hướng bàn tay thành (gập cổ tay, sấp ngửa) so với cẳng tay."""
+    R=GL.T@frame(np.array(x[0],float),np.array(x[1],float))@frame(r['f'],r['p']).T; tw=twist(R,r['l']); tw=(tw+180)%360-180; S=R@rot(r['l'],-tw); w=logm(S); g=np.degrees(np.linalg.norm(w)); S=rot(w,min(g,GAP)) if g>1e-6 else S; return S,float(np.clip(tw,*TAM)),tw
+class CoTay:
+    def __init__(s,k): s.t=[t for t,_ in k]; s.k=[v for _,v in k]
+    def __call__(s,t):
+        i=int(np.clip(np.searchsorted(s.t,t)-1,0,len(s.t)-2)); x=ease(np.clip((t-s.t[i])/(s.t[i+1]-s.t[i]),0,1)); a,b=s.k[i],s.k[i+1]; return slerp(a[0],b[0],x),a[1]*(1-x)+b[1]*x
 def soi_tay(k): return [(t,([-a[0],*a[1:]],[-b[0],*b[1:]],c)) for t,(a,b,c) in k]
 def noi(k,k2,H): return [q for q in k if q[0]<H-1e-6]+[(t+H,v) for t,v in k2]
 def dung(rig,D,tay,dau,chan=None,dung_thang=(.35,.6),theo_than=.25,step=2,fps=25,nhac_that=False,nang=None,chap=None,goi=None,them=None,nhun=None,tay_nguc=0,tay_theo=0,rong=.15,duoi=None,can=None,cui=None,ban_chan=None,got=None,gu=None):
@@ -62,7 +70,7 @@ def dung(rig,D,tay,dau,chan=None,dung_thang=(.35,.6),theo_than=.25,step=2,fps=25
     dl=np.mean([np.linalg.norm(D[k+'_hip']-D[k+'_knee'],axis=1)+np.linalg.norm(D[k+'_knee']-D[k+'_ankle'],axis=1) for k in ('left','right')]); r=rig.leg/dl
     F={sd:foot_lock(an[sd].copy()) for sd in 'LR'}; gap=(F['L'][0][:,0]-F['R'][0][:,0])*r; need=np.maximum(0,rong-gap)/2/r; need=gauss(need[:,None],6)[:,0]; F['L'][0][:,0]+=need; F['R'][0][:,0]-=need
     h=rig.h; hip0=(h['upperleg01.L']+h['upperleg01.R'])/2; ank0=h['foot.L'][1]; Ts,Qs,Rs,Ps=[],[],[],[]; prev={'L':0,'R':0}
-    for i in range(0,n,step):
+    def khung(i,co=None):
         t=i/fps; g=lambda k:D[k][i]
         dt=dung_thang(t) if isinstance(dung_thang,Moc) else dung_thang; up=U(U(g('spine')-hip[i])+[0,dt[0],0]); x=U(g('left_hip')-g('right_hip')); f=U(np.cross(x,up)); Gp=np.stack([x,np.cross(f,x),f],1); Gp=slerp(np.eye(3),Gp,.9)
         up2=U(U(g('neck')-g('spine'))+[0,dt[1],0]); x=g('left_shoulder')-g('right_shoulder'); x=U(U(x)*[1,.5,1]); f=U(np.cross(x,up2)); Gc=np.stack([U(np.cross(up2,f)),up2,f],1); Gc[:,1]=np.cross(Gc[:,2],Gc[:,0]); Gc=slerp(np.eye(3),Gc,.95)
@@ -82,7 +90,7 @@ def dung(rig,D,tay,dau,chan=None,dung_thang=(.35,.6),theo_than=.25,step=2,fps=25
             if tay_nguc: M=slerp(np.eye(3),Gc,tay_nguc); hd[0],hd[1]=M@hd[0],M@hd[1]
             if tay_theo: hd[0]=U(hd[0]*(1-tay_theo)+l*tay_theo)
             el=g(k+'_elbow')[1]-g(k+'_shoulder')[1]
-            c[sd]=dict(u=g(k+'_elbow')-g(k+'_shoulder'),l=g(k+'_wrist')-g(k+'_elbow'),f=hd[0],p=hd[1],tay=hd[2],vai=(np.clip(el*70+4,-2,20)+(float(nhun(t)[0]) if nhun else 0),0),an=a,chan=euler(y=sg*3+float(xoay),p=float(gap_)+min(F[sd][1][i]*220,20)),goi=pole,tw0=prev[sd])
+            c[sd]=dict(**({'co':co[sd](t)} if co else {}),u=g(k+'_elbow')-g(k+'_shoulder'),l=g(k+'_wrist')-g(k+'_elbow'),f=hd[0],p=hd[1],tay=hd[2],vai=(np.clip(el*70+4,-2,20)+(float(nhun(t)[0]) if nhun else 0),0),an=a,chan=euler(y=sg*3+float(xoay),p=float(gap_)+min(F[sd][1][i]*220,20)),goi=pole,tw0=prev[sd])
         if duoi:   # nâng khớp gốc tới khi chân ngắn hơn vừa thẳng
             M=[]
             for sd in 'LR': q=rig.R[sd]; v=c['pelvis']+Gp@(h['upperleg01.'+sd]-h['root'])-c[sd]['an']; M.append(np.sqrt(max(((q['T1']+q['T2'])*.9965)**2-v[0]**2-v[2]**2,0))-v[1])
@@ -98,6 +106,16 @@ def dung(rig,D,tay,dau,chan=None,dung_thang=(.35,.6),theo_than=.25,step=2,fps=25
                 if ban_chan: w,*o=ban_chan(t); W[sd]=W[sd]*(1-w)+w*(P['foot.'+sd]+np.array(o)*[sg,1,1])
                 c[sd].update(wr=W[sd],pole=U(pole[sd])+[0,-.02,0])
             G,P=rig.solve(c)
-        for sd in 'LR': prev[sd]=c[sd]['tw']
-        Qs.append(rig.local(G)); Rs.append(P['root']); Ts.append(t); Ps.append(P)
+        return c,G,P
+    co=None
+    if not (tay_nguc or tay_theo):   # hai mốc tay cách nhau xa thì xoay theo cẳng tay, không vặn quá tầm khớp
+        co={}
+        for sd in 'LR':
+            m=[]
+            for t,x in zip(tay[sd].t,tay[sd].k): c=khung(int(np.clip(round(t*fps),0,n-1)))[0]; m.append((t,co_tay(rig.R[sd],c[sd]['GL'],x)))
+            co[sd]=CoTay(m)
+    for i in range(0,n,step):
+        c,G,P=khung(i,co)
+        for sd in 'LR': prev[sd]=c[sd].get('tw',0)
+        Qs.append(rig.local(G)); Rs.append(P['root']); Ts.append(i/fps); Ps.append(P)
     return np.array(Ts),np.array(Qs),np.array(Rs),Ps

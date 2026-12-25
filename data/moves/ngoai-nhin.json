@@ -1,29 +1,32 @@
 {
-  "id": "ngoai-nhin", "name": "Ngoái nhìn phía sau", "origin": "Ngũ lao thất thương vãng hậu tiều (五勞七傷往後瞧)", "group": "Bát đoạn cẩm, thức 4", "person": "shirt",
-  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 6},
+  "id": "ngoai-nhin", "name": "Ngoái nhìn phía sau", "origin": "Ngũ lao thất thương vãng hậu tiều (五勞七傷往後瞧)", "group": "Bát đoạn cẩm, thức 4",
+  "frame": {"y": 0.96, "height": 2.1, "width": 1.65}, "view": 0.3, "cover": {"time": 8}, "lead": 2,
   "dose": "Mỗi bên 3 lần, trái phải xen kẽ.",
   "caution": "Thoái hoá cổ hoặc hay chóng mặt thì quay đầu ít và chậm.",
   "steps": [
-    { "name": "Chùng gối, ấn tay", "time": [0, 0.6], "still": 0, "trails": [],
+    { "name": "Nối từ Đơn cử", "time": [0, 2], "trails": ["wrist.L", "wrist.R"],
+      "do": ["Thức trước dừng ở thế hai tay ngửa trước bụng.", "Hai tay tách ra, lật úp, ấn xuống cạnh hai hông, ngón tay hướng ra trước."],
+      "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước." },
+    { "name": "Chùng gối, ấn tay", "time": [2, 2.6], "still": 2, "trails": [],
       "do": ["Đứng rộng bằng vai, gối hơi chùng.", "Hai tay ấn cạnh hông, lòng bàn tay úp, ngón tay hướng trước."],
       "breath": "Thở ra hết.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Đứng dậy, xoay tay ra ngoài", "time": [0.6, 3.4], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Đứng dậy, xoay tay ra ngoài", "time": [2.6, 5.4], "trails": ["wrist.L", "wrist.R"],
       "do": ["Duỗi thẳng gối. Hai tay duỗi xuống rồi mở ra hai bên thân.", "Xoay cả cánh tay ra ngoài cho lòng bàn tay hướng ra trước và chếch lên."],
       "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Ngoái đầu sang trái", "time": [3.4, 7.2], "still": 6, "trails": [],
+    { "name": "Ngoái đầu sang trái", "time": [5.4, 9.2], "still": 8, "trails": [],
       "do": ["Quay đầu sang trái hết mức còn dễ chịu, nhìn chếch ra sau. Giữ 2 giây.", "Chỉ đầu quay, vai và thân vẫn hướng trước. Ngực mở, hai bả vai khép lại."],
       "breath": "Hít nốt rồi giữ hơi rất ngắn.", "gaze": "Nhìn ra phía sau bên trái." },
-    { "name": "Trở về", "time": [7.2, 10.6], "trails": ["wrist.L", "wrist.R"],
+    { "name": "Trở về", "time": [9.2, 12.6], "trails": ["wrist.L", "wrist.R"],
       "do": ["Xoay tay trở lại, lòng bàn tay úp xuống. Gối chùng dần, hai tay ấn xuống cạnh hông.", "Đầu quay về thẳng."],
       "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước." },
-    { "name": "Đổi bên", "time": [12, 23.8], "still": 18, "trails": [],
+    { "name": "Đổi bên", "time": [14, 25.8], "still": 20, "trails": [],
       "do": ["Làm lại như trên, lần này ngoái đầu sang phải."],
       "breath": "Hít vào khi mở tay, thở ra khi trở về.", "gaze": "Nhìn ra phía sau bên phải." }
   ],
   "closeups": [
-    { "name": "Ngoái đầu", "note": "Cằm ngang, không ngửa và không nghiêng đầu. Vai không quay theo.", "time": 6, "bone": "neck01", "from": [0.5, 0.1, 1.2], "offset": [0, 0.06, 0] },
-    { "name": "Tay xoay ra ngoài", "note": "Xoay cả cánh tay từ vai. Lòng bàn tay hướng ra trước và chếch lên.", "time": 6, "bone": "wrist.L", "from": [0.15, 0.3, 0.85], "offset": [0, 0, 0] },
-    { "name": "Tay ấn cạnh hông", "note": "Lòng bàn tay úp, ngón tay hướng trước, cổ tay bẻ nhẹ.", "time": 10.8, "bone": "wrist.L", "from": [0.7, 0.25, 0.5], "offset": [0, 0, 0.04] }
+    { "name": "Ngoái đầu", "note": "Cằm ngang, không ngửa và không nghiêng đầu. Vai không quay theo.", "time": 8, "bone": "neck01", "from": [0.5, 0.1, 1.2], "offset": [0, 0.06, 0] },
+    { "name": "Tay xoay ra ngoài", "note": "Xoay cả cánh tay từ vai. Lòng bàn tay hướng ra trước và chếch lên.", "time": 8, "bone": "wrist.L", "from": [0.15, 0.3, 0.85], "offset": [0, 0, 0] },
+    { "name": "Tay ấn cạnh hông", "note": "Lòng bàn tay úp, ngón tay hướng trước, cổ tay bẻ nhẹ.", "time": 12.8, "bone": "wrist.L", "from": [0.7, 0.25, 0.5], "offset": [0, 0, 0.04] }
   ],
   "mistakes": [
     { "wrong": "Quay cả thân theo đầu", "fix": "Giữ hai vai hướng trước, chỉ quay cổ." },

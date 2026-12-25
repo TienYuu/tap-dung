@@ -1,5 +1,5 @@
 {
-  "id": "ha-cham", "name": "Hạ xà chậm", "origin": "Negative pull-up", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar"}],
+  "id": "ha-cham", "name": "Hạ xà chậm", "origin": "Negative pull-up", "group": "Xà đơn", "props": [{"type": "bar"}],
   "equipment": "xa-don", "level": 1,
   "frame": {"y": 1.34, "height": 2.5, "width": 1.6}, "view": 0.45, "cover": {"time": 0.5},
   "muscles": {"main": ["xo"], "support": ["tay_truoc", "cang_tay", "vai_sau"]},

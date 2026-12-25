@@ -1,5 +1,5 @@
 {
-  "id": "squat-mot-chan", "name": "Squat một chân", "origin": "Pistol squat", "group": "Tay không", "person": "shorts", "props": [],
+  "id": "squat-mot-chan", "name": "Squat một chân", "origin": "Pistol squat", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 3,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 3.0},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_sau", "dui_trong", "bung"]},

@@ -1,5 +1,5 @@
 {
-  "id": "xach-ta", "name": "Xách tạ đi bộ", "origin": "Farmer's walk", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "xach-ta", "name": "Xách tạ đi bộ", "origin": "Farmer's walk", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.05},
   "muscles": {"main": ["cang_tay", "thang"], "support": ["bung", "lien_suon", "mong", "bap_chan"]},

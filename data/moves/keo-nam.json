@@ -1,5 +1,5 @@
 {
-  "id": "keo-nam", "name": "Kéo người dưới xà thấp", "origin": "Inverted row", "group": "Xà đơn", "person": "shorts", "props": [{"type": "bar", "y": 0.95, "z": -0.2, "length": 1.4, "posts": true}],
+  "id": "keo-nam", "name": "Kéo người dưới xà thấp", "origin": "Inverted row", "group": "Xà đơn", "props": [{"type": "bar", "y": 0.95, "z": -0.2, "length": 1.4, "posts": true}],
   "equipment": "xa-don", "level": 1,
   "frame": {"y": 0.6, "height": 1.6, "width": 1.8}, "view": 1.0, "cover": {"time": 2.0},
   "muscles": {"main": ["xo", "thang", "vai_sau"], "support": ["tay_truoc", "cang_tay"]},

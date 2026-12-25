@@ -1,5 +1,5 @@
 {
-  "id": "bulgarian-ta", "name": "Khuỵu gối, chân sau trên ghế", "origin": "Bulgarian split squat", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}, {"type": "box", "size": [0.6, 0.44, 0.4], "at": [0, -0.78]}],
+  "id": "bulgarian-ta", "name": "Khuỵu gối, chân sau trên ghế", "origin": "Bulgarian split squat", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}, {"type": "box", "size": [0.6, 0.44, 0.4], "at": [0, -0.78]}],
   "equipment": "ta", "level": 3,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 1.0, "cover": {"time": 2.8},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau"]},

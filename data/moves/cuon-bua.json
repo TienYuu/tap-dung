@@ -1,5 +1,5 @@
 {
-  "id": "cuon-bua", "name": "Cuốn tạ kiểu búa", "origin": "Hammer curl", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "cuon-bua", "name": "Cuốn tạ kiểu búa", "origin": "Hammer curl", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.4, "cover": {"time": 2.2},
   "muscles": {"main": ["tay_truoc", "cang_tay"], "support": []},

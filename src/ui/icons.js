@@ -4,6 +4,7 @@ export const icons = {
   back: icon('<path d="M15 5l-7 7 7 7"/>'),
   play: icon('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
   pause: icon('<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/>'),
+  chain: icon('<path d="M4.5 6l6 6-6 6M12.5 6l6 6-6 6"/>'),
   slow: icon('<circle cx="12" cy="13" r="7.5"/><path d="M12 13l3-3M9.5 2.5h5"/>'),
   view: icon('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 3v4.5H16"/>'),
   mirror: icon('<path d="M12 3v18" stroke-dasharray="2.5 2.5"/><path d="M8.5 7L3 17h5.500zM15.500 7L21 17h-5.500z"/>'),

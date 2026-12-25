@@ -1,5 +1,5 @@
 {
-  "id": "kim-day-bien", "name": "Hải để châm", "origin": "Kim dưới đáy biển (海底針)", "group": "Thái cực quyền 24 thức, thức 19", "person": "shirt",
+  "id": "kim-day-bien", "name": "Hải để châm", "origin": "Kim dưới đáy biển (海底針)", "group": "Thái cực quyền 24 thức, thức 19",
   "frame": {"y": 0.84, "height": 1.84, "width": 2.0}, "view": -0.75, "cover": {"time": 6.2},
   "dose": "Tập riêng thức này 5 đến 10 lần, thật chậm, trước khi nối vào bài.",
   "caution": "Đau lưng thì giữ thân thẳng, tay chỉ xuống ngang bụng.",

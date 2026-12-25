@@ -1,5 +1,5 @@
 {
-  "id": "leo-nui", "name": "Leo núi", "origin": "Mountain climber", "group": "Tay không", "person": "shorts", "props": [{"type": "mat"}],
+  "id": "leo-nui", "name": "Leo núi", "origin": "Mountain climber", "group": "Tay không", "props": [{"type": "mat"}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.42, "height": 1.25, "width": 1.75}, "view": 0.9, "cover": {"time": 0.7},
   "muscles": {"main": ["bung"], "support": ["lien_suon", "vai", "dui_truoc"]},

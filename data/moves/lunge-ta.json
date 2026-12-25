@@ -1,5 +1,5 @@
 {
-  "id": "lunge-ta", "name": "Bước lùi khuỵu gối với tạ", "origin": "Dumbbell reverse lunge", "group": "Tạ tay", "person": "shorts", "props": [{"type": "dumbbell", "count": 2}],
+  "id": "lunge-ta", "name": "Bước lùi khuỵu gối với tạ", "origin": "Dumbbell reverse lunge", "group": "Tạ tay", "props": [{"type": "dumbbell", "count": 2}],
   "equipment": "ta", "level": 2,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.8, "cover": {"time": 2.2},
   "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau", "cang_tay"]},

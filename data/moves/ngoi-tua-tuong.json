@@ -1,5 +1,5 @@
 {
-  "id": "ngoi-tua-tuong", "name": "Ngồi tựa tường", "origin": "Wall sit", "group": "Tay không", "person": "shorts", "props": [{"type": "wall", "z": -0.25}],
+  "id": "ngoi-tua-tuong", "name": "Ngồi tựa tường", "origin": "Wall sit", "group": "Tay không", "props": [{"type": "wall", "z": -0.25}],
   "equipment": "tay-khong", "level": 1,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.7, "cover": {"time": 4.5},
   "muscles": {"main": ["dui_truoc"], "support": ["mong", "bap_chan", "bung"]},
