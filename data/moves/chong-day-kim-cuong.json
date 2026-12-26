@@ -14,7 +14,7 @@
       "do": ["Hạ ngực về phía hai bàn tay, khuỷu trượt sát sườn.", "Hạ trong 2 giây."],
       "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
     { "name": "Ngực gần tay", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng một nhịp khi ngực gần chạm mu bàn tay.", "Khuỷu chỉ ra sau."],
+      "do": ["Dừng một nhịp khi ngực gần chạm mu bàn tay.", "Tay hẹp nên cẳng tay hơi ngả vào trong, khuỷu vẫn sát sườn.", "Khuỷu chỉ ra sau."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
     { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
       "do": ["Đẩy tới khi khoá khuỷu, siết tay sau.", "Hông không nhô lên trước."],

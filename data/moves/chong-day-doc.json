@@ -13,7 +13,7 @@
       "do": ["Hạ ngực về phía mép ghế trong 2 giây.", "Khuỷu chếch ra sau 45 độ."],
       "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
     { "name": "Ngực gần ghế", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng một nhịp khi ngực dưới gần chạm ghế.", "Bụng và mông siết."],
+      "do": ["Dừng một nhịp khi ngực dưới gần chạm ghế.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Bụng và mông siết."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống trước ghế." },
     { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
       "do": ["Đẩy ghế ra xa tới khi tay thẳng.", "Thân lên một khối."],

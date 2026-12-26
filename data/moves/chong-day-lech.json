@@ -14,7 +14,7 @@
       "do": ["Dồn người về một tay và gập khuỷu tay đó.", "Tay kia duỗi thẳng dần."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn." },
     { "name": "Giữ ở dưới", "time": [1.8, 2.6], "still": 2.3, "trails": [],
-      "do": ["Ngực ở gần bàn tay đang gập, tay kia thẳng.", "Hông không xoay."],
+      "do": ["Ngực ở gần bàn tay đang gập, tay kia thẳng.", "Cẳng tay bên chịu lực gần thẳng đứng.", "Hông không xoay."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Cổ thẳng." },
     { "name": "Đẩy về giữa", "time": [2.5, 4.0], "still": 3.2, "trails": ["root"],
       "do": ["Đẩy bằng tay đang gập để về giữa.", "Tay duỗi chỉ hỗ trợ nhẹ."],

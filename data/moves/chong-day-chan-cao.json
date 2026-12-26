@@ -14,7 +14,7 @@
       "do": ["Hạ thân trong 2 giây, đầu và ngực xuống cùng lúc.", "Khuỷu chếch ra sau 45 độ."],
       "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
     { "name": "Điểm thấp nhất", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng khi trán hoặc ngực gần sàn.", "Hông không võng xuống."],
+      "do": ["Dừng khi trán hoặc ngực gần sàn.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Hông không võng xuống."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
     { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
       "do": ["Đẩy sàn ra xa cho tới khi tay thẳng.", "Giữ thân thành một khối."],

@@ -15,7 +15,7 @@
       "do": ["Gập khuỷu ra sau, lưng trượt sát mép ghế.", "Hạ trong 2 giây, vai không nhún lên."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng." },
     { "name": "Khuỷu vuông góc", "time": [2.4, 3.2], "still": 2.6, "trails": [],
-      "do": ["Dừng khi cánh tay trên song song với sàn, không sâu hơn.", "Ngực vẫn mở."],
+      "do": ["Dừng khi cánh tay trên song song với sàn, không sâu hơn.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Ngực vẫn mở."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng." },
     { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
       "do": ["Ấn ghế xuống tới khi tay thẳng.", "Siết tay sau ở trên."],

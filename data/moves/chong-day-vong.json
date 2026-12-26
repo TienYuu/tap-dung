@@ -14,7 +14,7 @@
       "do": ["Hạ người trong 2 giây, khuỷu chếch ra sau khoảng 45 độ.", "Giữ hai vòng sát người."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn." },
     { "name": "Ngực ngang vòng", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng khi ngực ở ngang hai vòng.", "Thân vẫn thẳng, hông không võng."],
+      "do": ["Dừng khi ngực ở ngang hai vòng.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Thân vẫn thẳng, hông không võng."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Cổ thẳng hàng với lưng." },
     { "name": "Đẩy lên", "time": [3.0, 4.4], "still": 3.7, "trails": ["root"],
       "do": ["Đẩy vòng xuống và ép hai vòng lại gần nhau.", "Cuối đường xoay ngón cái ra ngoài, khoá khuỷu."],

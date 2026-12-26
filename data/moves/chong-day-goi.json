@@ -13,7 +13,7 @@
       "do": ["Hạ ngực và hông xuống cùng lúc trong 2 giây.", "Khuỷu chếch ra sau khoảng 45 độ."],
       "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng." },
     { "name": "Ngực gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng một nhịp khi ngực gần chạm thảm.", "Hông vẫn duỗi thẳng."],
+      "do": ["Dừng một nhịp khi ngực gần chạm thảm.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Hông vẫn duỗi thẳng."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
     { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
       "do": ["Đẩy sàn ra xa tới khi tay thẳng.", "Thân lên một khối, hông không lên sau."],

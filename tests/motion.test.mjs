@@ -11,7 +11,7 @@ const model = read('data/people/nguoi-mau.glb'), skeleton = Skeleton.fromGltf(JS
 
 // Những chỗ máy báo mà động tác vẫn đúng. Thêm vào đây thì phải ghi lý do.
 const FINE = {
-  'buoc-len-ghe': ['balance'], 'chong-day-chan-cao': ['balance', 'ankle.flex'], 'chong-day-doc': ['balance', 'ankle.flex'], 'ngoi-tua-tuong': ['balance'], 'trong-chuoi': ['balance'], 'dip-ghe': ['wrist.flex'], // tì lên ghế hoặc tường, máy chỉ biết sàn
+  'buoc-len-ghe': ['balance'], 'chong-day-chan-cao': ['balance', 'ankle.flex'], 'chong-day-doc': ['balance', 'ankle.flex', 'wrist.flex'], 'ngoi-tua-tuong': ['balance'], 'trong-chuoi': ['balance'], 'dip-ghe': ['wrist.flex'], // tì lên ghế hoặc tường, máy chỉ biết sàn
   'gap-bung': ['balance'], 'gap-chu-v': ['balance'], // lưng cong tì sàn, máy chỉ tính hai điểm ở mông
   'cuon-co-tay': ['collision'], 'lac-dau': ['collision'], 'vin-chan': ['collision'], // tay đặt lên đùi, xoa dọc lưng và chân
   'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau

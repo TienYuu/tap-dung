@@ -14,7 +14,7 @@
       "do": ["Xoay vòng về song song, gập khuỷu tay và hạ người có kiểm soát trong 2 giây.", "Khuỷu tay đi ra sau, sát thân. Vòng luôn ở gần người, không để dạt ra hai bên.", "Thân hơi ngả về trước."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn ra trước, hơi chếch xuống." },
     { "name": "Điểm thấp nhất", "time": [3.6, 4.5], "view": 1.35, "trails": [],
-      "do": ["Dừng khi mặt trước vai thấp hơn khuỷu tay một chút.", "Vai không nhô về trước, ngực mở, bụng vẫn siết."],
+      "do": ["Dừng khi mặt trước vai thấp hơn khuỷu tay một chút.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Vai không nhô về trước, ngực mở, bụng vẫn siết."],
       "breath": "Giữ hơi rất ngắn.", "gaze": "Giữ cổ thẳng với lưng." },
     { "name": "Đẩy lên", "time": [4.4, 6.4], "trails": ["root"],
       "do": ["Ấn hai vòng thẳng xuống sàn, duỗi khuỷu tay.", "Kéo vòng về sát hông, đừng để vòng trôi ra trước."],

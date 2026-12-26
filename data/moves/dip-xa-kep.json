@@ -15,7 +15,7 @@
       "do": ["Gập khuỷu ra sau, thân hơi nghiêng về trước.", "Hạ trong 2 giây, vai không nhún lên."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống phía trước." },
     { "name": "Điểm thấp nhất", "time": [2.4, 3.2], "still": 2.6, "trails": [],
-      "do": ["Dừng khi vai ngang khuỷu, hoặc cao hơn nếu vai còn cứng.", "Giữ căng, không thả lỏng để rơi sâu thêm."],
+      "do": ["Dừng khi vai ngang khuỷu, hoặc cao hơn nếu vai còn cứng.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Giữ căng, không thả lỏng để rơi sâu thêm."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống phía trước." },
     { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
       "do": ["Ấn hai thanh xuống tới khi khoá thẳng khuỷu.", "Giữ thân nghiêng như lúc hạ."],

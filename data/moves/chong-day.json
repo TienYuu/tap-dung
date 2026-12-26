@@ -14,7 +14,7 @@
       "do": ["Gập khuỷu, hạ cả thân cùng lúc trong 2 giây.", "Khuỷu chếch ra sau khoảng 45 độ so với thân."],
       "breath": "Hít vào khi hạ.", "gaze": "Cổ thẳng hàng với lưng." },
     { "name": "Ngực gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng khi ngực cách sàn vài centimet.", "Hông không võng, bụng vẫn siết."],
+      "do": ["Dừng khi ngực cách sàn vài centimet.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Hông không võng, bụng vẫn siết."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
     { "name": "Đẩy lên", "time": [3.0, 4.3], "still": 3.65, "trails": ["root"],
       "do": ["Đẩy sàn ra xa cho tới khi tay thẳng.", "Cuối đường ép hai bả vai mở ra."],
@@ -26,12 +26,14 @@
     { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [
+    { "wrong": "Cẳng tay ngả ra sau hoặc ra trước", "fix": "Đặt bàn tay ngang giữa ngực, để khuỷu nằm ngay trên cổ tay khi xuống thấp." },
     { "wrong": "Hông võng", "fix": "Siết mông, chuyển sang quỳ gối nếu mỏi." },
     { "wrong": "Khuỷu bè ngang vai", "fix": "Đưa khuỷu về gần sườn, khoảng 45 độ." },
     { "wrong": "Chỉ cúi đầu xuống", "fix": "Ngực phải chạm trước, cằm hơi thu." }
   ],
   "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
   "sources": [
+    { "name": "Đặt tay khi chống đẩy (Pushup Quest, tiếng Anh)", "url": "https://pushup.quest/blog/pushup-hand-placement" },
     { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/push-up/" }
   ]
 }

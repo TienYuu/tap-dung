@@ -14,7 +14,11 @@ Một thế là dict các kênh, thiếu kênh nào thì lấy theo thế đầu
   chan: chọn một   cd  cổ chân trong không gian (x, y, z) và bàn chân (xoay, cúi);  cg  góc (gập háng, dạng, gập gối, duỗi mũi chân, xoay đùi)
   goi              hướng đầu gối khi dùng cd
   thang            tay phải thẳng ở thế này: 1 dời thân ra xa chỗ nắm cho tới khi khuỷu duỗi, 'xoay' xoay người quanh chỗ tì chân (thế sap, ngua),
-                   'tay' dời bàn tay. Không truyền sang thế khác
+                   'tay' dời bàn tay. thang_ben='L' thì chỉ tính tay trái. Thêm gap (độ) thì khuỷu gập đúng chừng đó thay vì duỗi hết. Không truyền sang thế khác
+  dung             cẳng tay thẳng đứng ở thế này: (kiểu, hướng). kiểu 'tay' dời chỗ đặt tay dọc trục z cho mọi thế, 'minh' dời tay của riêng thế này, 'than' dời thân của riêng thế này;
+                   hướng 1: khuỷu ở trên cổ tay, vai ở phía +z của khuỷu; -1: khuỷu ở dưới cổ tay (treo, kéo), vai ở phía -z. Hướng khuỷu (kh) tự tính.
+                   nga (độ): cho cẳng tay ngả chừng đó về phía vai.
+                   Cả hai phần tử có thể thêm bên: ('tay', 1, 'L') chỉ tính theo tay trái
   that             1 nếu thế viết thẳng bằng số đo của người mẫu đang dùng, không qua so_do.py
 Thêm L hoặc R vào tên kênh để đặt riêng từng bên (ví dụ cgL)."""
 from theo_khop import *
@@ -103,15 +107,31 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
                     elif lan==0: fx=U(w-(goc0+S0)) if m!='tv' else Gc@U(w)
                     else: fx=U(P['wrist.'+sd]-P['lowerarm01.'+sd])
                 else: fx=U(f)
-                pp=U(p-fx*(p@fx)); q['f'],q['p']=fx,pp
+                pp=U(p-fx*(p@fx)); q['f'],q['p']=fx,pp; q['tai']=pp[1]<-.9
                 if m=='nam': q['wr']=w-fx*CO-pp*NG
             G,P=rig.solve(c)
             if all(c[sd]['_m'][2] is not None or c[sd]['_m'][0]=='tg' for sd in 'LR'): break
         return c,G,P
-    thang={n:min(int(round(t*fps)),len(Ts)-1) for t,n in nhip if the[n].get('thang')}; vi='vai' if 'vai' in goc else 'hong'
-    for _ in range(5 if thang else 0):   # bả vai xoay theo cánh tay nên chỗ khớp vai chỉ biết sau khi giải
+    thang={n:min(int(round(t*fps)),len(Ts)-1) for t,n in nhip if the[n].get('thang')}; dung_={n:min(int(round(t*fps)),len(Ts)-1) for t,n in nhip if the[n].get('dung')}; vi='vai' if 'vai' in goc else 'hong'
+    chong_mui={n:min(int(round(t*fps)),len(Ts)-1) for t,n in nhip if the[n].get('that') and the[n].get('tua') and the[n]['tua'][1]=='mui'}
+    for _ in range(8 if dung_ or chong_mui else 5 if thang else 0):   # bả vai xoay theo cánh tay nên chỗ khớp vai chỉ biết sau khi giải
+        for n,i in dung_.items():
+            c,G,P=khung(i); kieu,h,*ben=the[n]['dung']; ben=ben or 'LR'; doi_z=[]; q=moi[n]
+            for sd in ben:
+                r=rig.R[sd]; w,v=c[sd]['wr'],P['upperarm01.'+sd]; nga=np.radians(the[n].get('nga',0)); e=w+h*r['L2']*np.array([0,np.cos(nga),np.sin(nga)]); d=e-v; con=r['L1']**2-d[0]**2-d[1]**2; sau=max(con,0)**.5; doi_z.append(v[2]-e[2]-h*sau)   # dương: vai đang ở quá xa về phía trước
+                e=np.array([e[0],e[1],v[2]-h*sau]); q['kh'+sd]=U(e-(v+[w[0],w[1],e[2]])/2)
+            z=np.mean(doi_z)
+            if kieu=='than': q[vi]=q[vi]-[0,0,z]
+            else:
+                for m in ([q] if kieu=='minh' else moi.values()):
+                    for sd in 'LR':
+                        k=next((k for k in ('nam','co') if k+sd in m),None)
+                        if k: m[k+sd]=m[k+sd]+[0,0,z]
+        for n,i in chong_mui.items():   # cổ chân về đúng chỗ, để mũi chân không lún hay hở sàn
+            c,G,P=khung(i); moi[n]['vai']=moi[n]['vai']+(the[n]['tua'][0]-(P['foot.L']+P['foot.R'])/2)*[0,1,1]
+        if dung_ or chong_mui: dung_kenh()
         for n,i in thang.items():
-            c,G,P=khung(i); v={sd:c[sd].get('wr',P['wrist.'+sd])-P['upperarm01.'+sd] for sd in 'LR'}; thieu={sd:.996*(rig.R[sd]['L1']+rig.R[sd]['L2'])-np.linalg.norm(v[sd]) for sd in 'LR'}; u=U(v['L']+v['R']); d=(thieu['L']+thieu['R'])/2; q=moi[n]; kieu=the[n]['thang']
+            c,G,P=khung(i); v={sd:c[sd].get('wr',P['wrist.'+sd])-P['upperarm01.'+sd] for sd in 'LR'}; gap=np.radians(the[n].get('gap',10)); dai=lambda r:np.sqrt(r['L1']**2+r['L2']**2+2*r['L1']*r['L2']*np.cos(gap)); thieu={sd:dai(rig.R[sd])-np.linalg.norm(v[sd]) for sd in 'LR'}; ben=the[n].get('thang_ben','LR'); u=U(sum(v[b] for b in ben)); d=np.mean([thieu[b] for b in ben]); q=moi[n]; kieu=the[n]['thang']
             if kieu=='tay':
                 for sd in 'LR':
                     k=next((k for k in ('nam','co','tv') if k+sd in q),None)
@@ -149,6 +169,12 @@ def sap(vai_y,mui=-.78,cham='mui',nghieng=0,chan_y=0):
 def mui_chan(rig,pt,z=0,y=0):
     """Cổ chân (y, z) khi nhón gót pt độ mà mũi chân đứng yên; z, y là chỗ cổ chân nếu bàn chân áp sàn."""
     a=np.radians(pt); d=rig.h['toes.L']-rig.h['foot.L']; return y+rig.h['foot.L'][1]+nhac_got(rig,pt),z+d[2]*(1-np.cos(a))-d[1]*np.sin(a)
+def van(rig,vai_y,pt=60,z0=-.78,cao=0,**k):
+    """Người thẳng, mặt úp, theo số đo đang dùng: vai cao vai_y, mũi chân đứng yên ở z0 trên mặt cao `cao`, bàn chân dựng pt độ. pt lớn hơn thì cả người trườn ra trước."""
+    y,z=mui_chan(rig,pt,z0,cao); L=rig.h['upperarm01.L'][1]-rig.h['upperleg01.L'][1]+.997*rig.leg; a=np.arcsin((vai_y-y)/L); return dict(that=1,vai=(0,vai_y,z+L*np.cos(a)),than=(0,90-np.degrees(a),0),cg=(0,2,0,pt-90+np.degrees(a)),tua=(np.array([0,y,z]),'mui'),**k)
+def quy(rig,vai_y,z0=-.52,**k):
+    """Như van nhưng tì gối ở z0."""
+    y=.055; L=rig.h['upperarm01.L'][1]-rig.h['upperleg01.L'][1]+rig.R['L']['T1']; a=np.arcsin((vai_y-y)/L); return dict(that=1,vai=(0,vai_y,z0+L*np.cos(a)),than=(0,90-np.degrees(a),0),cg=(0,2,96,30),tua=(np.array([0,y,z0]),'goi'),**k)
 def tam_van(rig,vai=(.555,.30),pt=60,**k):
     """Tấm ván theo số đo đang dùng: vai (cao, z), người thẳng, tì mũi chân. Trả về thế và chỗ cổ chân (y, z)."""
     L=rig.h['upperarm01.L'][1]-rig.h['upperleg01.L'][1]+.997*rig.leg; c=mui_chan(rig,pt)[0]; a=np.arcsin((vai[0]-c)/L); cz=vai[1]-L*np.cos(a)

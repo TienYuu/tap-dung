@@ -14,7 +14,7 @@
       "do": ["Gập khuỷu, đưa đỉnh đầu xuống phía trước hai bàn tay.", "Khuỷu chếch ra sau 45 độ, hông vẫn cao."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn về phía bàn chân." },
     { "name": "Đầu gần sàn", "time": [2.5, 3.3], "still": 2.75, "trails": [],
-      "do": ["Dừng khi đỉnh đầu gần chạm sàn.", "Đầu và hai tay tạo hình tam giác."],
+      "do": ["Dừng khi đỉnh đầu gần chạm sàn.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Đầu và hai tay tạo hình tam giác."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn giữa hai tay và chân." },
     { "name": "Đẩy lên", "time": [3.0, 4.5], "still": 3.75, "trails": ["head"],
       "do": ["Đẩy sàn ra xa theo đường cũ.", "Kết thúc với tai nằm giữa hai cánh tay."],
@@ -32,6 +32,7 @@
   ],
   "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
   "sources": [
+    { "name": "Đặt tay khi chống đẩy (Pushup Quest, tiếng Anh)", "url": "https://pushup.quest/blog/pushup-hand-placement" },
     { "name": "Nhóm cơ và cách tập (NASM, tiếng Anh)", "url": "https://www.nasm.org/resource-center/exercise-library/pike-push-up" },
     { "name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/handstand-push-up/" }
   ]

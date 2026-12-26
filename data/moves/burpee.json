@@ -1,12 +1,12 @@
 {
   "id": "burpee", "name": "Burpee", "origin": "Burpee", "group": "Tay không", "props": [],
   "equipment": "tay-khong", "level": 2,
-  "frame": {"y": 1.08, "height": 2.4, "width": 1.5}, "view": 0.8, "cover": {"time": 2.5},
+  "frame": {"y": 1.22, "height": 2.7, "width": 1.5}, "view": 0.8, "cover": {"time": 3.4},
   "muscles": {"main": ["dui_truoc", "mong", "nguc"], "support": ["vai", "bung", "tay_sau", "bap_chan"]},
   "dose": "3 đến 5 hiệp, mỗi hiệp 5 đến 12 lần. Nghỉ 1 đến 2 phút.",
   "caution": "Nhịp tim tăng nhanh. Có bệnh tim hoặc huyết áp cao thì hỏi bác sĩ trước khi tập.",
   "avoid": ["knee", "shoulder", "pressure", "back"],
-  "easier": "Bước từng chân ra sau, bỏ cú nhảy ở cuối.", "harder": "Thêm một lần chống đẩy khi ở thế tấm ván.",
+  "easier": "Bước từng chân ra sau, chống gối khi chống đẩy, bỏ cú nhảy ở cuối.", "harder": "Nhảy cao hơn, hoặc làm hai lần chống đẩy mỗi lượt.",
   "steps": [
     { "name": "Ngồi xuống, chống tay", "time": [0.3, 1.6], "still": 1.45, "trails": ["root"],
       "do": ["Gập gối và hông, đặt hai tay xuống sàn trước chân.", "Lưng giữ thẳng nhất có thể."],
@@ -14,28 +14,36 @@
     { "name": "Bật chân ra sau", "time": [1.5, 2.4], "still": 2.1, "trails": ["foot.L"],
       "do": ["Dồn sức lên tay, bật hai chân ra sau.", "Hạ xuống bằng mũi chân."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn." },
-    { "name": "Thế tấm ván", "time": [2.2, 3.0], "still": 2.5, "trails": [],
-      "do": ["Thân thẳng từ đầu tới gót, bụng siết.", "Hông không võng."],
+    { "name": "Thế tấm ván", "time": [2.1, 2.6], "still": 2.35, "trails": [],
+      "do": ["Thân thẳng từ đầu tới gót, bụng siết.", "Tay thẳng, vai ở trên cổ tay."],
       "breath": "Thở ra ngắn.", "gaze": "Nhìn xuống sàn." },
-    { "name": "Thu chân về", "time": [2.9, 3.9], "still": 3.75, "trails": ["foot.L"],
+    { "name": "Hạ chống đẩy", "time": [2.5, 3.5], "still": 3.4, "trails": ["root"],
+      "do": ["Gập khuỷu, hạ cả thân cho tới khi ngực sát sàn.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay."],
+      "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Đẩy lên", "time": [3.5, 4.4], "still": 4.3, "trails": ["root"],
+      "do": ["Đẩy sàn cho tới khi tay thẳng.", "Hông và vai lên cùng lúc, lưng không võng."],
+      "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." },
+    { "name": "Thu chân về", "time": [4.4, 5.4], "still": 5.3, "trails": ["foot.L"],
       "do": ["Bật hai chân về gần tay, đặt cả bàn chân.", "Ngực nâng lên."],
       "breath": "Hít vào.", "gaze": "Nhìn ra trước." },
-    { "name": "Bật nhảy", "time": [3.8, 5.7], "still": 4.7, "trails": ["root"],
+    { "name": "Bật nhảy", "time": [5.4, 7.4], "still": 6.3, "trails": ["root"],
       "do": ["Đứng lên và nhảy, tay vươn qua đầu.", "Tiếp đất êm bằng gối mềm."],
       "breath": "Thở ra khi nhảy.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Thế tấm ván", "note": "Vai trên bàn tay, hông ngang vai.", "time": 2.5, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Đùi trước, mông và ngực làm việc chính. Vai trước và giữa, bụng, tay sau và bắp chân hỗ trợ.", "time": 2.5, "bone": "T12", "from": [1.47, 0.16, 1.03], "offset": [0, 0, -0.05] },
-    { "name": "Chống tay và thu chân", "note": "Tay dưới vai, chân đặt cả bàn.", "time": 3.75, "bone": "root", "from": [2.4, 0.39, 1.39], "offset": [0.0, 0.0, 0.0] }
+    { "name": "Đáy chống đẩy", "note": "Ngực sát sàn, cẳng tay thẳng đứng, thân thẳng.", "time": 3.4, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] },
+    { "name": "Cơ làm việc", "note": "Đùi trước, mông và ngực làm việc chính. Vai trước và giữa, bụng, tay sau và bắp chân hỗ trợ.", "time": 2.35, "bone": "T12", "from": [1.47, 0.16, 1.03], "offset": [0, 0, -0.05] },
+    { "name": "Chống tay và thu chân", "note": "Tay dưới vai, chân đặt cả bàn.", "time": 5.3, "bone": "root", "from": [2.4, 0.39, 1.39], "offset": [0.0, 0.0, 0.0] }
   ],
   "mistakes": [
+    { "wrong": "Chỉ chống tay rồi thu chân về", "fix": "Hạ ngực sát sàn và đẩy lên hết tay rồi mới thu chân." },
     { "wrong": "Lưng võng khi bật chân", "fix": "Siết bụng trước khi bật, hoặc bước từng chân." },
     { "wrong": "Làm nhanh nhưng ẩu", "fix": "Chậm lại cho đúng từng thế." },
     { "wrong": "Tiếp đất cứng", "fix": "Gập gối để đỡ lực." }
   ],
   "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
   "sources": [
+    { "name": "Đặt tay khi chống đẩy (Pushup Quest, tiếng Anh)", "url": "https://pushup.quest/blog/pushup-hand-placement" },
     { "name": "Cách tập và lỗi hay gặp (Healthline, tiếng Anh)", "url": "https://www.healthline.com/health/how-to-do-a-burpee" }
   ]
 }

@@ -14,7 +14,7 @@
       "do": ["Gập khuỷu, đưa ngực tới xà, chân đưa ra trước để giữ thăng bằng.", "Khuỷu hướng ra sau, không bè ra."],
       "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống phía trước." },
     { "name": "Ngực gần chạm xà", "time": [2.4, 3.2], "still": 2.6, "trails": [],
-      "do": ["Dừng khi ngực dưới gần chạm xà.", "Bả vai vẫn ép xuống, người căng."],
+      "do": ["Dừng khi ngực dưới gần chạm xà.", "Cẳng tay vuông góc với mặt đất, khuỷu ở ngay trên cổ tay.", "Bả vai vẫn ép xuống, người căng."],
       "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống phía trước." },
     { "name": "Đẩy lên", "time": [2.8, 4.2], "still": 3.5, "trails": ["root"],
       "do": ["Ấn xà xuống cho tới khi tay thẳng.", "Giữ người sát xà."],
