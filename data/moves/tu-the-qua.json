@@ -22,9 +22,9 @@
       "breath": "Hít vào.", "gaze": "Nhìn sàn trước tay." }
   ],
   "closeups": [
-    { "name": "Gối trên cánh tay", "note": "Gối tì lên phần trên khuỷu, tay hơi gập.", "time": 4.5, "bone": "spine02", "from": [1.29, 0.13, 0.75], "offset": [0.0, -0.1, -0.1] },
-    { "name": "Cơ làm việc", "note": "Vai trước và giữa và bụng làm việc chính. Tay sau và cẳng tay hỗ trợ.", "time": 4.5, "bone": "spine02", "from": [1.08, 0.3, 1.28], "offset": [0.0, -0.05, 0.0] },
-    { "name": "Nhìn bên", "note": "Vai ở trước cổ tay, hông cao.", "time": 4.5, "bone": "spine02", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.05, -0.1] }
+    { "name": "Gối trên cánh tay", "note": "Gối tì lên phần trên khuỷu, tay hơi gập.", "time": 4.5, "bone": "T12", "from": [1.29, 0.13, 0.75], "offset": [0.0, -0.1, -0.1] },
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa và bụng làm việc chính. Tay sau và cẳng tay hỗ trợ.", "time": 4.5, "bone": "T12", "from": [1.08, 0.3, 1.28], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nhìn bên", "note": "Vai ở trước cổ tay, hông cao.", "time": 4.5, "bone": "T12", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.05, -0.1] }
   ],
   "mistakes": [
     { "wrong": "Nhìn xuống chân", "fix": "Đầu nặng sẽ kéo ngã, hãy nhìn ra trước." },

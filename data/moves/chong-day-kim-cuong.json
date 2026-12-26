@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Hình thoi", "note": "Ngón cái và ngón trỏ hai tay gần chạm nhau.", "time": 0.4, "bone": "wrist.L", "from": [0.0, 0.66, 0.46], "offset": [-0.1, 0.0, 0.06] },
-    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực, vai trước và giữa và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.66, 0.35, -0.14], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực, vai trước và giữa và bụng hỗ trợ.", "time": 2.7, "bone": "T12", "from": [1.66, 0.35, -0.14], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Khuỷu sát sườn, thân thẳng.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

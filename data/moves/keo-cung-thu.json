@@ -26,8 +26,8 @@
   ],
   "closeups": [
     { "name": "Tay duỗi", "note": "Tay duỗi gần thẳng, cổ tay lật nhẹ lên trên xà.", "time": 3.0, "bone": "wrist.R", "from": [-0.29, 0.12, 0.62], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, vai sau và cẳng tay hỗ trợ.", "time": 3.0, "bone": "spine02", "from": [0.34, 0.35, -1.94], "offset": [0, 0.06, 0] },
-    { "name": "Nhìn từ trước", "note": "Một tay gập, một tay thẳng, vai ngang.", "time": 3.0, "bone": "spine02", "from": [0.0, 0.0, 2.2], "offset": [0.0, 0.2, 0.0] }
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, vai sau và cẳng tay hỗ trợ.", "time": 3.0, "bone": "T12", "from": [0.34, 0.35, -1.94], "offset": [0, 0.06, 0] },
+    { "name": "Nhìn từ trước", "note": "Một tay gập, một tay thẳng, vai ngang.", "time": 3.0, "bone": "T12", "from": [0.0, 0.0, 2.2], "offset": [0.0, 0.2, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Tay duỗi bị gập", "fix": "Kéo thấp hơn, giữ tay kia thẳng." },

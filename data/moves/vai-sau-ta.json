@@ -21,9 +21,9 @@
       "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
   ],
   "closeups": [
-    { "name": "Khuỷu hơi cong", "note": "Tay dang ngang vai, cổ tay thẳng.", "time": 2.2, "bone": "spine02", "from": [0.0, 0.6, 2.22], "offset": [0, 0.08, 0] },
-    { "name": "Cơ làm việc", "note": "Vai sau làm việc chính. Cơ thang và lưng dưới hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [0.51, 1.48, -1.4], "offset": [0, 0, -0.1] },
-    { "name": "Nhìn bên", "note": "Lưng thẳng, thân gần song song với sàn.", "time": 2.2, "bone": "spine02", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] }
+    { "name": "Khuỷu hơi cong", "note": "Tay dang ngang vai, cổ tay thẳng.", "time": 2.2, "bone": "T12", "from": [0.0, 0.6, 2.22], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Vai sau làm việc chính. Cơ thang và lưng dưới hỗ trợ.", "time": 2.2, "bone": "T12", "from": [0.51, 1.48, -1.4], "offset": [0, 0, -0.1] },
+    { "name": "Nhìn bên", "note": "Lưng thẳng, thân gần song song với sàn.", "time": 2.2, "bone": "T12", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] }
   ],
   "mistakes": [
     { "wrong": "Dùng tạ quá nặng", "fix": "Chọn mức làm được 12 lần thật chậm." },

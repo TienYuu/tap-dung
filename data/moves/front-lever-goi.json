@@ -23,8 +23,8 @@
   ],
   "closeups": [
     { "name": "Tay thẳng", "note": "Khuỷu khoá, lực đến từ lưng xô ép xà xuống.", "time": 4.0, "bone": "lowerarm01.L", "from": [0.95, 0.1, 0.55], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Vai sau, cơ thang và cẳng tay hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [0.98, -0.35, -1.71], "offset": [0.0, 0.0, 0.0] },
-    { "name": "Nhìn bên", "note": "Vai và hông cùng độ cao, gối gập sát.", "time": 4.0, "bone": "spine02", "from": [2.5, 0.13, 0.0], "offset": [0.0, 0.12, 0.0] }
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Vai sau, cơ thang và cẳng tay hỗ trợ.", "time": 4.0, "bone": "T12", "from": [0.98, -0.35, -1.71], "offset": [0.0, 0.0, 0.0] },
+    { "name": "Nhìn bên", "note": "Vai và hông cùng độ cao, gối gập sát.", "time": 4.0, "bone": "T12", "from": [2.5, 0.13, 0.0], "offset": [0.0, 0.12, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Hông thấp hơn vai", "fix": "Co gối chặt hơn để nhẹ bớt, giữ ít giây hơn." },

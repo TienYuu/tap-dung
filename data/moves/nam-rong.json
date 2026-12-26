@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Lưng dưới dính sàn", "note": "Không có khe hở giữa thắt lưng và sàn.", "time": 4.0, "bone": "root", "from": [1.7, 0.09, 0.0], "offset": [0.0, 0.05, -0.05] },
-    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn và đùi trước hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.42, 0.95, 0.82], "offset": [0.0, 0.0, 0.15] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn và đùi trước hỗ trợ.", "time": 4.0, "bone": "T12", "from": [1.42, 0.95, 0.82], "offset": [0.0, 0.0, 0.15] },
     { "name": "Nhìn bên", "note": "Vai và chân cùng nâng, thân cong nhẹ.", "time": 4.0, "bone": "root", "from": [3.89, 0.27, 0.0], "offset": [0.0, 0.15, 0.0] }
   ],
   "mistakes": [

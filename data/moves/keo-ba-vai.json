@@ -21,9 +21,9 @@
       "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Vai thả lỏng", "note": "Hai vai gần tai, bả vai mở rộng.", "time": 0.5, "bone": "spine02", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô và cơ thang làm việc chính. Cẳng tay và vai sau hỗ trợ.", "time": 2.3, "bone": "spine02", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
-    { "name": "Tay luôn thẳng", "note": "Chỉ bả vai di chuyển, khuỷu không gập.", "time": 2.3, "bone": "spine02", "from": [1.56, 0.09, 0.9], "offset": [0.0, 0.2, 0.0] }
+    { "name": "Vai thả lỏng", "note": "Hai vai gần tai, bả vai mở rộng.", "time": 0.5, "bone": "T12", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và cơ thang làm việc chính. Cẳng tay và vai sau hỗ trợ.", "time": 2.3, "bone": "T12", "from": [0.13, 0.21, -1.48], "offset": [0.0, 0.12, 0.0] },
+    { "name": "Tay luôn thẳng", "note": "Chỉ bả vai di chuyển, khuỷu không gập.", "time": 2.3, "bone": "T12", "from": [1.56, 0.09, 0.9], "offset": [0.0, 0.2, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Gập khuỷu", "fix": "Duỗi thẳng tay như hai sợi dây, chỉ kéo bằng bả vai." },

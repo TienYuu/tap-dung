@@ -20,8 +20,8 @@ def build(rig,fps=12.5,khoa=None):
     arm=rig.R['L']['L1']+rig.R['L']['L2']; sh=h['upperarm01.L']; prev={'L':0,'R':0}
     wy=XA-.088; drop=np.sqrt((arm*.985)**2-(NAM-sh[0])**2); base=wy-drop-(sh[1]-h['root'][1])-.035
     for c in C:
-        dy,dz,lean,vai,ex,ey,ez,ngua,hang=c; Gc=euler(p=lean); Gp=euler(p=lean*.7+hang*.2)
-        q=dict(Gp=Gp,Gc=Gc,Gh=Gc@euler(p=-ngua*.2-lean*.75+(-6)),pelvis=np.array([0,base+dy,h['root'][2]+dz-.005]))
+        dy,dz,lean,vai,ex,ey,ez,ngua,hang=c; dy*=arm/.4844; Gc=euler(p=lean); Gp=euler(p=lean*.7+hang*.2)
+        q=dict(Gp=Gp,Gc=Gc,Gh=Gc@euler(p=-ngua*.2-lean*.75+(-6)),pelvis=np.array([0,base+dy,-.02+dz]))
         for sd,sg in (('L',1),('R',-1)):
             hp=q['pelvis']+Gp@(h['upperleg01.'+sd]-h['root']); r=rig.R[sd]; d=euler(p=-hang)@np.array([-sg*.025,-1,0]); an=hp+d*(r['T1']+r['T2'])*.992
             q[sd]=dict(wr=[sg*NAM,wy,-.022],pole=[sg*ex,ey,ez],f=[-sg*.02,1,.22],p=[0,-.22,1],tay='nam_xa',vai=(vai,0),an=an,goi=[sg*.1,0,1],chan=euler(p=52,y=sg*4),tw0=prev[sd])

@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Khuỷu dẫn đường", "note": "Khuỷu hơi cong, cổ tay không cao hơn khuỷu.", "time": 2.0, "bone": "lowerarm01.L", "from": [0.12, 0.46, 1.42], "offset": [0.05, 0.0, 0.0] },
-    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Cơ thang hỗ trợ.", "time": 2.0, "bone": "spine02", "from": [0.54, 0.29, 2.01], "offset": [0.0, 0.1, 0.0] },
-    { "name": "Nhìn từ trước", "note": "Hai tay ngang vai, vai không nhún lên tai.", "time": 2.0, "bone": "spine02", "from": [0.0, 0.09, 2.6], "offset": [0.0, 0.05, 0.0] }
+    { "name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Cơ thang hỗ trợ.", "time": 2.0, "bone": "T12", "from": [0.54, 0.29, 2.01], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Nhìn từ trước", "note": "Hai tay ngang vai, vai không nhún lên tai.", "time": 2.0, "bone": "T12", "from": [0.0, 0.09, 2.6], "offset": [0.0, 0.05, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Vung người", "fix": "Giảm tạ còn một nửa, nâng chậm." },

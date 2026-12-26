@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Chân thẳng", "note": "Gối khoá, mũi chân duỗi.", "time": 4.0, "bone": "lowerleg01.L", "from": [1.21, 0.26, 0.85], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Tay sau, liên sườn và ngực hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.67, 0.31, 1.4], "offset": [0.0, -0.1, 0.15] },
-    { "name": "Nhìn bên", "note": "Thân thẳng đứng, chân ngang, tạo chữ L.", "time": 4.0, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.0, 0.3] }
+    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Tay sau, liên sườn và ngực hỗ trợ.", "time": 4.0, "bone": "T12", "from": [1.67, 0.31, 1.4], "offset": [0.0, -0.1, 0.15] },
+    { "name": "Nhìn bên", "note": "Thân thẳng đứng, chân ngang, tạo chữ L.", "time": 4.0, "bone": "T12", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.0, 0.3] }
   ],
   "mistakes": [
     { "wrong": "Cong gối", "fix": "Giãn đùi sau, hoặc duỗi từng chân một." },

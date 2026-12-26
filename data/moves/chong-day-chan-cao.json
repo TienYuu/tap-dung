@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Chân trên ghế", "note": "Mũi chân đặt chắc, hai chân gần nhau.", "time": 2.7, "bone": "foot.L", "from": [0.84, 0.26, 0.48], "offset": [0, 0, 0.03] },
-    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.37, 0.16, 1.15], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "T12", "from": [1.37, 0.16, 1.15], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Thân thẳng, dốc nhẹ về phía đầu.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

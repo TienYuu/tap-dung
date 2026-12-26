@@ -20,8 +20,8 @@
       "breath": "Hít vào.", "gaze": "Nhìn vào vòng." }
   ],
   "closeups": [
-    { "name": "Khuỷu cao", "note": "Khuỷu ngang vai, cẳng tay hướng lên.", "time": 2.4, "bone": "spine02", "from": [0.5, 0.39, 1.36], "offset": [0.0, 0.2, 0.0] },
-    { "name": "Cơ làm việc", "note": "Vai sau và cơ thang làm việc chính. Tay trước và cẳng tay hỗ trợ.", "time": 2.4, "bone": "spine02", "from": [0.74, 0.37, -1.6], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Khuỷu cao", "note": "Khuỷu ngang vai, cẳng tay hướng lên.", "time": 2.4, "bone": "T12", "from": [0.5, 0.39, 1.36], "offset": [0.0, 0.2, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai sau và cơ thang làm việc chính. Tay trước và cẳng tay hỗ trợ.", "time": 2.4, "bone": "T12", "from": [0.74, 0.37, -1.6], "offset": [0.0, 0.1, 0.0] },
     { "name": "Nhìn bên", "note": "Người thẳng, vòng ở cạnh trán.", "time": 2.4, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

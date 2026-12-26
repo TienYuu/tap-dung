@@ -21,9 +21,9 @@
       "breath": "Thở ra khi duỗi.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Khuỷu gần đầu", "note": "Hai khuỷu chỉ lên và ra trước, không bè rộng.", "time": 2.4, "bone": "spine02", "from": [0.39, 0.13, 1.44], "offset": [0.0, 0.3, 0.0] },
-    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính.", "time": 2.4, "bone": "spine02", "from": [0.9, 0.28, -1.29], "offset": [0.0, 0.25, 0.0] },
-    { "name": "Nhìn bên", "note": "Bắp tay thẳng đứng, thân không ưỡn.", "time": 2.4, "bone": "spine02", "from": [2.3, 0.12, 0.0], "offset": [0.0, 0.15, 0.0] }
+    { "name": "Khuỷu gần đầu", "note": "Hai khuỷu chỉ lên và ra trước, không bè rộng.", "time": 2.4, "bone": "T12", "from": [0.39, 0.13, 1.44], "offset": [0.0, 0.3, 0.0] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính.", "time": 2.4, "bone": "T12", "from": [0.9, 0.28, -1.29], "offset": [0.0, 0.25, 0.0] },
+    { "name": "Nhìn bên", "note": "Bắp tay thẳng đứng, thân không ưỡn.", "time": 2.4, "bone": "T12", "from": [2.3, 0.12, 0.0], "offset": [0.0, 0.15, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Khuỷu bè rộng", "fix": "Khép khuỷu, giảm tạ." },

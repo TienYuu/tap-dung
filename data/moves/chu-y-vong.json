@@ -21,8 +21,8 @@
       "breath": "Hít vào.", "gaze": "Nhìn vào vòng." }
   ],
   "closeups": [
-    { "name": "Hình chữ Y", "note": "Hai tay chếch khoảng 30 đến 45 độ so với đầu.", "time": 2.5, "bone": "spine02", "from": [0.0, 0.19, 2.19], "offset": [0.0, 0.2, 0.0] },
-    { "name": "Cơ làm việc", "note": "Vai sau và cơ thang làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.5, "bone": "spine02", "from": [0.32, 0.33, -1.84], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Hình chữ Y", "note": "Hai tay chếch khoảng 30 đến 45 độ so với đầu.", "time": 2.5, "bone": "T12", "from": [0.0, 0.19, 2.19], "offset": [0.0, 0.2, 0.0] },
+    { "name": "Cơ làm việc", "note": "Vai sau và cơ thang làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.5, "bone": "T12", "from": [0.32, 0.33, -1.84], "offset": [0.0, 0.1, 0.0] },
     { "name": "Nhìn bên", "note": "Tay thẳng hàng với thân, người không ưỡn.", "time": 2.5, "bone": "root", "from": [3.99, 0.28, 0.0], "offset": [0.0, 0.2, -0.1] }
   ],
   "mistakes": [

@@ -54,7 +54,7 @@
       "from": [-0.45, 0.3, -0.65],
       "offset": [0.08, 0, 0]
     },
-    {"name": "Hông và lưng", "note": "Lưng thẳng nghiêng nhẹ, không gù.", "time": 3.9, "bone": "spine03", "from": [-1.2, 0.1, -0.2], "offset": [0, 0, 0]},
+    {"name": "Hông và lưng", "note": "Lưng thẳng nghiêng nhẹ, không gù.", "time": 3.9, "bone": "L2", "from": [-1.2, 0.1, -0.2], "offset": [0, 0, 0]},
     {
       "name": "Bốn sáu",
       "note": "Gối trái hơi gập, gối phải gập nhiều hơn.",

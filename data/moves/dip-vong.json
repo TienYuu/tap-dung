@@ -25,8 +25,8 @@
   ],
   "closeups": [
     { "name": "Cách tì lên vòng", "note": "Vòng nằm chéo trong lòng bàn tay, dưới gốc ngón cái. Cổ tay không gập quá sâu.", "time": 0.6, "bone": "wrist.L", "from": [0.45, 0.18, 0.62], "offset": [0.03, -0.03, 0.02] },
-    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước hỗ trợ.", "time": 4, "bone": "spine02", "from": [1.15, 0.35, 1.5], "offset": [0, 0.1, 0.05] },
-    { "name": "Điểm thấp nhất, nhìn bên", "note": "Vai ngang hoặc thấp hơn khuỷu tay. Khuỷu tay hướng ra sau, không bè ra hai bên.", "time": 4, "bone": "spine02", "from": [2.1, 0.1, 0.15], "offset": [0, 0, 0] }
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước hỗ trợ.", "time": 4, "bone": "T12", "from": [1.15, 0.35, 1.5], "offset": [0, 0.1, 0.05] },
+    { "name": "Điểm thấp nhất, nhìn bên", "note": "Vai ngang hoặc thấp hơn khuỷu tay. Khuỷu tay hướng ra sau, không bè ra hai bên.", "time": 4, "bone": "T12", "from": [2.1, 0.1, 0.15], "offset": [0, 0, 0] }
   ],
   "mistakes": [
     { "wrong": "Vòng dạt ra hai bên khi hạ", "fix": "Ép nhẹ cánh tay vào thân, giảm độ sâu cho tới khi giữ được vòng." },

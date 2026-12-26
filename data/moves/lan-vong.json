@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Lưng không ưỡn", "note": "Từ gối tới vai là một đường, lưng dưới hơi tròn.", "time": 2.9, "bone": "root", "from": [3.19, 0.22, 0.0], "offset": [0.0, 0.1, 0.1] },
-    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Lưng xô, vai trước và giữa và liên sườn hỗ trợ.", "time": 2.9, "bone": "spine02", "from": [1.56, 0.0, 0.9], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Lưng xô, vai trước và giữa và liên sườn hỗ trợ.", "time": 2.9, "bone": "T12", "from": [1.56, 0.0, 0.9], "offset": [0, 0, -0.05] },
     { "name": "Tay và vai", "note": "Tay gần thẳng, vai ép xuống.", "time": 2.9, "bone": "lowerarm01.L", "from": [0.98, 0.23, 0.82], "offset": [0, 0, 0] }
   ],
   "mistakes": [

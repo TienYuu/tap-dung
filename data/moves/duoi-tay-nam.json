@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Khuỷu đứng yên", "note": "Hai khuỷu song song, chỉ cẳng tay di chuyển.", "time": 2.4, "bone": "lowerarm01.L", "from": [1.09, 0.34, 0.63], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính.", "time": 2.4, "bone": "spine02", "from": [1.52, 0.41, -0.27], "offset": [0.0, 0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính.", "time": 2.4, "bone": "T12", "from": [1.52, 0.41, -0.27], "offset": [0.0, 0.1, 0.0] },
     { "name": "Nhìn bên", "note": "Bắp tay thẳng đứng hoặc hơi ngả về phía đầu.", "time": 2.4, "bone": "root", "from": [3.39, 0.24, 0.0], "offset": [0.0, 0.15, -0.1] }
   ],
   "mistakes": [

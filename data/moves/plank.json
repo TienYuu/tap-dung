@@ -21,7 +21,7 @@
   ],
   "closeups": [
     { "name": "Khuỷu dưới vai", "note": "Cánh tay trên thẳng đứng, cẳng tay song song.", "time": 4.0, "bone": "lowerarm01.L", "from": [0.93, 0.23, 0.54], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn, mông và vai trước và giữa hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.56, 0.0, 0.9], "offset": [0.0, 0.0, -0.15] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn, mông và vai trước và giữa hỗ trợ.", "time": 4.0, "bone": "T12", "from": [1.56, 0.0, 0.9], "offset": [0.0, 0.0, -0.15] },
     { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 4.0, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

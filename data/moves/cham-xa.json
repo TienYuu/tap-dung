@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Điểm chạm", "note": "Mu bàn chân gần chạm xà giữa hai tay, chân khép.", "time": 2.6, "bone": "foot.L", "from": [0.84, 0.1, 0.7], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Lưng xô, liên sườn và cẳng tay hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.91, 0.0, 1.1], "offset": [0.0, 0.0, 0.1] },
-    { "name": "Nhìn bên", "note": "Lưng tròn, xương chậu cuộn lên, tay thẳng.", "time": 2.6, "bone": "spine02", "from": [2.3, 0.12, 0.0], "offset": [0.0, 0.1, 0.05] }
+    { "name": "Cơ làm việc", "note": "Bụng và đùi trước làm việc chính. Lưng xô, liên sườn và cẳng tay hỗ trợ.", "time": 2.6, "bone": "T12", "from": [1.91, 0.0, 1.1], "offset": [0.0, 0.0, 0.1] },
+    { "name": "Nhìn bên", "note": "Lưng tròn, xương chậu cuộn lên, tay thẳng.", "time": 2.6, "bone": "T12", "from": [2.3, 0.12, 0.0], "offset": [0.0, 0.1, 0.05] }
   ],
   "mistakes": [
     { "wrong": "Dùng đà để đá chân", "fix": "Tập nâng chân thẳng cho chắc trước." },

@@ -33,7 +33,7 @@
   "closeups": [
     { "name": "Tay đặt trên đùi", "note": "Đặt nhẹ ngay trên gối, ngón tay hướng vào trong. Không chống cả sức nặng lên tay.", "time": 11.6, "bone": "wrist.L", "from": [0.35, 0.5, 0.8], "offset": [-0.04, 0, 0.02] },
     { "name": "Thế ngựa", "note": "Đùi hạ tới mức còn vững. Gối không đổ vào trong, không vượt quá mũi chân.", "time": 11.8, "bone": "root", "from": [0.5, 0.1, 2.3], "offset": [0, -0.25, 0.05] },
-    { "name": "Đầu và cổ khi lượn", "note": "Cổ thả lỏng, đầu đi theo thân.", "time": 21.4, "bone": "neck01", "from": [0.5, 0.1, 1.4], "offset": [0, 0, 0] }
+    { "name": "Đầu và cổ khi lượn", "note": "Cổ thả lỏng, đầu đi theo thân.", "time": 21.4, "bone": "C7", "from": [0.5, 0.1, 1.4], "offset": [0, 0, 0] }
   ],
   "mistakes": [
     { "wrong": "Cổ gồng cứng, chỉ lắc cái đầu", "fix": "Thả lỏng cổ, bắt đầu từ xương cụt rồi để sóng chuyển lên đầu." },

@@ -22,9 +22,9 @@
       "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Lưng sát ghế", "note": "Hông trượt sát mép ghế, không trôi ra xa.", "time": 2.6, "bone": "spine02", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.1, 0.0] },
-    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực và vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.13, 0.37, -1.35], "offset": [0, 0.06, 0] },
-    { "name": "Khuỷu chỉ ra sau", "note": "Hai khuỷu song song, không bè ra.", "time": 2.6, "bone": "spine02", "from": [0.0, 0.3, -1.67], "offset": [0, 0.06, 0] }
+    { "name": "Lưng sát ghế", "note": "Hông trượt sát mép ghế, không trôi ra xa.", "time": 2.6, "bone": "T12", "from": [2.2, 0.12, 0.0], "offset": [0.0, -0.1, 0.0] },
+    { "name": "Cơ làm việc", "note": "Tay sau làm việc chính. Ngực và vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "T12", "from": [1.13, 0.37, -1.35], "offset": [0, 0.06, 0] },
+    { "name": "Khuỷu chỉ ra sau", "note": "Hai khuỷu song song, không bè ra.", "time": 2.6, "bone": "T12", "from": [0.0, 0.3, -1.67], "offset": [0, 0.06, 0] }
   ],
   "mistakes": [
     { "wrong": "Hạ quá sâu", "fix": "Dừng khi khuỷu gập 90 độ." },

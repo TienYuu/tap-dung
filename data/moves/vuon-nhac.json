@@ -29,7 +29,7 @@
   ],
   "closeups": [
     { "name": "Móc vượn", "note": "Cổ tay gập, năm đầu ngón chụm lại, đầu ngón chỉ xuống.", "time": 8, "bone": "wrist.L", "from": [0.2, 0.1, 0.75], "offset": [-0.05, -0.03, 0.03] },
-    { "name": "Vai và cổ", "note": "Vai nhún sát tai, cổ rụt lại. Đây là chỗ duy nhất của bài cần nhún vai.", "time": 6.4, "bone": "neck01", "from": [0.2, 0.05, 1.2], "offset": [0, 0.03, 0] },
+    { "name": "Vai và cổ", "note": "Vai nhún sát tai, cổ rụt lại. Đây là chỗ duy nhất của bài cần nhún vai.", "time": 6.4, "bone": "C7", "from": [0.2, 0.05, 1.2], "offset": [0, 0.03, 0] },
     { "name": "Nhón gót", "note": "Gót nhấc cao, trọng lượng ở phần trước bàn chân.", "time": 8.2, "bone": "foot.L", "from": [1, 0.25, 0.8], "offset": [-0.03, 0.02, 0.04] }
   ],
   "mistakes": [

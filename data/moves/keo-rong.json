@@ -22,9 +22,9 @@
       "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Độ rộng của tay", "note": "Ở điểm cao nhất, cẳng tay gần như thẳng đứng khi nhìn từ trước.", "time": 3.3, "bone": "spine02", "from": [0.17, 0.0, 1.99], "offset": [0.0, 0.25, 0.0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Vai sau, cơ thang, tay trước và cẳng tay hỗ trợ.", "time": 3.3, "bone": "spine02", "from": [0.17, 0.35, -1.96], "offset": [0, 0.06, 0] },
-    { "name": "Điểm cao nhất, nhìn bên", "note": "Ngực mở, lưng hơi ngả, chân không đá.", "time": 3.3, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.1, 0.0] }
+    { "name": "Độ rộng của tay", "note": "Ở điểm cao nhất, cẳng tay gần như thẳng đứng khi nhìn từ trước.", "time": 3.3, "bone": "T12", "from": [0.17, 0.0, 1.99], "offset": [0.0, 0.25, 0.0] },
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Vai sau, cơ thang, tay trước và cẳng tay hỗ trợ.", "time": 3.3, "bone": "T12", "from": [0.17, 0.35, -1.96], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Ngực mở, lưng hơi ngả, chân không đá.", "time": 3.3, "bone": "T12", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.1, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Nắm quá rộng", "fix": "Rộng hơn vai một bàn tay mỗi bên là đủ, rộng nữa chỉ hại vai." },

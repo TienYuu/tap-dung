@@ -21,8 +21,8 @@
       "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
   ],
   "closeups": [
-    { "name": "Vòng sát người", "note": "Dây thẳng đứng, vòng không dạt ra.", "time": 2.7, "bone": "spine02", "from": [0.62, 0.31, 1.33], "offset": [0, 0.08, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.2, 0.15, 1.2], "offset": [0, 0, -0.05] },
+    { "name": "Vòng sát người", "note": "Dây thẳng đứng, vòng không dạt ra.", "time": 2.7, "bone": "T12", "from": [0.62, 0.31, 1.33], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa và bụng hỗ trợ.", "time": 2.7, "bone": "T12", "from": [1.2, 0.15, 1.2], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Đầu, hông và gót trên một đường.", "time": 2.7, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

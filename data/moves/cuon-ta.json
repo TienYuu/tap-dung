@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Cổ tay thẳng", "note": "Bàn tay thẳng hàng với cẳng tay, lòng bàn tay hướng lên.", "time": 2.2, "bone": "wrist.L", "from": [0.43, 0.18, 0.52], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Tay trước làm việc chính. Cẳng tay hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [0.85, 0.15, 1.47], "offset": [0, 0.08, 0] },
-    { "name": "Khuỷu đứng yên", "note": "Nhìn bên, khuỷu ở sát sườn, chỉ cẳng tay di chuyển.", "time": 2.2, "bone": "spine02", "from": [1.9, 0.1, 0.0], "offset": [0, 0, 0] }
+    { "name": "Cơ làm việc", "note": "Tay trước làm việc chính. Cẳng tay hỗ trợ.", "time": 2.2, "bone": "T12", "from": [0.85, 0.15, 1.47], "offset": [0, 0.08, 0] },
+    { "name": "Khuỷu đứng yên", "note": "Nhìn bên, khuỷu ở sát sườn, chỉ cẳng tay di chuyển.", "time": 2.2, "bone": "T12", "from": [1.9, 0.1, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [
     { "wrong": "Đung đưa thân lấy đà", "fix": "Dùng tạ nhẹ hơn, tựa lưng vào tường để tập." },

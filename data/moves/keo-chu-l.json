@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Chân thẳng và ngang", "note": "Gối khoá, mũi chân duỗi, đùi song song với đất.", "time": 3.4, "bone": "lowerleg01.L", "from": [1.22, 0.21, 0.85], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Tay trước, cẳng tay và đùi trước hỗ trợ.", "time": 3.4, "bone": "spine02", "from": [1.76, 0.2, 1.47], "offset": [0.0, -0.1, 0.1] },
-    { "name": "Điểm cao nhất, nhìn bên", "note": "Thân và chân tạo thành chữ L.", "time": 3.4, "bone": "spine02", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.02, 0.3] }
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Tay trước, cẳng tay và đùi trước hỗ trợ.", "time": 3.4, "bone": "T12", "from": [1.76, 0.2, 1.47], "offset": [0.0, -0.1, 0.1] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Thân và chân tạo thành chữ L.", "time": 3.4, "bone": "T12", "from": [2.9, 0.15, 0.0], "offset": [0.0, 0.02, 0.3] }
   ],
   "mistakes": [
     { "wrong": "Chân rơi dần khi kéo", "fix": "Gập gối lại, giữ đùi ngang đã." },

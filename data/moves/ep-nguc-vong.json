@@ -22,8 +22,8 @@
       "breath": "Thở ra khi khép.", "gaze": "Nhìn xuống sàn." }
   ],
   "closeups": [
-    { "name": "Khuỷu hơi cong", "note": "Góc khuỷu giữ nguyên từ đầu tới cuối.", "time": 2.9, "bone": "spine02", "from": [0.3, 0.47, 1.71], "offset": [0, 0.08, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực làm việc chính. Vai trước và giữa, bụng và tay trước hỗ trợ.", "time": 2.9, "bone": "spine02", "from": [1.03, 0.16, 1.47], "offset": [0, 0, -0.05] },
+    { "name": "Khuỷu hơi cong", "note": "Góc khuỷu giữ nguyên từ đầu tới cuối.", "time": 2.9, "bone": "T12", "from": [0.3, 0.47, 1.71], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực làm việc chính. Vai trước và giữa, bụng và tay trước hỗ trợ.", "time": 2.9, "bone": "T12", "from": [1.03, 0.16, 1.47], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Thân thẳng, hông không võng khi mở tay.", "time": 2.9, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

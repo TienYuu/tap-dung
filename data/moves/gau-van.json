@@ -27,7 +27,7 @@
   "closeups": [
     { "name": "Tay gấu", "note": "Đầu ngón cái chạm ngón trỏ, bốn ngón còn lại cong tự nhiên, lòng bàn tay rỗng.", "time": 7.6, "bone": "wrist.L", "from": [0.1, 0.25, 0.7], "offset": [-0.08, -0.02, 0.04] },
     { "name": "Eo và bụng làm trục", "note": "Phần thắt lưng tới ngực chuyển động. Hông và chân giữ yên.", "time": 5, "bone": "root", "from": [0, 0.15, 2.2], "offset": [0, 0.15, 0] },
-    { "name": "Tay đi theo thân", "note": "Tay không tự quay. Thân kéo tay đi quanh bụng.", "time": 10.6, "bone": "spine02", "from": [0.2, 0.1, 1.7], "offset": [0, -0.1, 0] }
+    { "name": "Tay đi theo thân", "note": "Tay không tự quay. Thân kéo tay đi quanh bụng.", "time": 10.6, "bone": "T12", "from": [0.2, 0.1, 1.7], "offset": [0, -0.1, 0] }
   ],
   "mistakes": [
     { "wrong": "Hai tay tự vẽ vòng còn thân đứng yên", "fix": "Nghĩ tới bụng và eo xoay, tay chỉ dính theo." },

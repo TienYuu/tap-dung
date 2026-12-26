@@ -25,7 +25,7 @@
   ],
   "closeups": [
     { "name": "Chân thẳng, hông cao", "note": "Cảm nhận đùi sau căng khi tay ở gần chân.", "time": 2.6, "bone": "root", "from": [3.19, 0.22, 0.0], "offset": [0.0, -0.2, 0.1] },
-    { "name": "Cơ làm việc", "note": "Bụng và vai trước và giữa làm việc chính. Đùi sau, ngực và tay sau hỗ trợ.", "time": 5.5, "bone": "spine02", "from": [1.55, 0.17, 1.09], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Bụng và vai trước và giữa làm việc chính. Đùi sau, ngực và tay sau hỗ trợ.", "time": 5.5, "bone": "T12", "from": [1.55, 0.17, 1.09], "offset": [0, 0, -0.05] },
     { "name": "Thế tấm ván", "note": "Vai trên bàn tay, hông không võng.", "time": 5.5, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

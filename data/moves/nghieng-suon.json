@@ -21,8 +21,8 @@
       "breath": "Hít vào.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Nghiêng trong một mặt phẳng", "note": "Như đứng giữa hai tấm kính, không cúi, không ngửa.", "time": 0.2, "bone": "spine02", "from": [0.0, 0.12, 2.3], "offset": [0, 0.08, 0] },
-    { "name": "Cơ làm việc", "note": "Liên sườn làm việc chính. Cẳng tay hỗ trợ.", "time": 2.2, "bone": "spine02", "from": [-0.95, 0.17, 1.64], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nghiêng trong một mặt phẳng", "note": "Như đứng giữa hai tấm kính, không cúi, không ngửa.", "time": 0.2, "bone": "T12", "from": [0.0, 0.12, 2.3], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Liên sườn làm việc chính. Cẳng tay hỗ trợ.", "time": 2.2, "bone": "T12", "from": [-0.95, 0.17, 1.64], "offset": [0.0, -0.05, 0.0] },
     { "name": "Hông đứng yên", "note": "Nghiêng từ eo, hông không đẩy sang bên.", "time": 0.2, "bone": "root", "from": [0.0, 0.12, 2.3], "offset": [0.0, 0.1, 0.0] }
   ],
   "mistakes": [

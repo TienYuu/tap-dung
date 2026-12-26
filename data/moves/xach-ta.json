@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Nắm chặt giữa tạ", "note": "Tay nắm ở giữa, tạ không chúc đầu.", "time": 0.75, "bone": "wrist.L", "from": [0.69, 0.0, 0.4], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Cẳng tay và cơ thang làm việc chính. Bụng, liên sườn, mông và bắp chân hỗ trợ.", "time": 2.05, "bone": "spine02", "from": [1.2, 0.11, 1.72], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Cơ làm việc", "note": "Cẳng tay và cơ thang làm việc chính. Bụng, liên sườn, mông và bắp chân hỗ trợ.", "time": 2.05, "bone": "T12", "from": [1.2, 0.11, 1.72], "offset": [0.0, -0.05, 0.0] },
     { "name": "Nhìn bên", "note": "Tai, vai, hông trên một đường thẳng đứng.", "time": 2.05, "bone": "root", "from": [3.59, 0.25, 0.0], "offset": [0.0, 0.1, 0.0] }
   ],
   "mistakes": [

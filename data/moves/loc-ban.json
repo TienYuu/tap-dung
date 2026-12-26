@@ -28,7 +28,7 @@
       "breath": "Hít vào khi bước tới, thở ra khi ngồi sau.", "gaze": "Nhìn thẳng, rồi nhìn xuống khi cuộn lưng." }
   ],
   "closeups": [
-    { "name": "Lưng cuộn tròn", "note": "Lưng thành hai cánh cung: dọc theo cột sống và ngang qua hai vai.", "time": 10.4, "bone": "spine02", "from": [2.6, 0.1, 0.4], "offset": [0, 0, 0.1] },
+    { "name": "Lưng cuộn tròn", "note": "Lưng thành hai cánh cung: dọc theo cột sống và ngang qua hai vai.", "time": 10.4, "bone": "T12", "from": [2.6, 0.1, 0.4], "offset": [0, 0, 0.1] },
     { "name": "Sừng hươu ra trước", "note": "Mu bàn tay đối nhau. Ngón giữa và áp út gập, các ngón khác duỗi.", "time": 10.4, "bone": "wrist.L", "from": [0.3, 0.3, 0.8], "offset": [-0.1, 0, 0] },
     { "name": "Cổ tay gập khi tới trước", "note": "Tay ngang vai, nắm hờ, cổ tay thả xuống.", "time": 7, "bone": "wrist.L", "from": [0.6, 0.2, 0.7], "offset": [0, 0, 0.05] }
   ],

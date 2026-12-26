@@ -1,9 +1,9 @@
 """Xuất chuyển động cho app (tệp .bin nhỏ).
 Chạy: python -I dung-hinh/xuat_app.py [mã bài ...]   (không ghi mã nào thì xuất tất cả). Người mẫu dựng ở kho nguoi-mau-3d.
 Tệp .bin: u32 độ dài phần đầu, JSON phần đầu, rồi vị trí khớp gốc (f32), góc xoay (i16), dụng cụ (f32)."""
-import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(os.environ.get('NGUOI_MAU',os.path.join(HERE,'..','..','nguoi-mau-3d')),'dung-hinh')]   # nguoi.py, tu_the.py ở kho nguoi-mau-3d
+import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(os.environ.get('NGUOI_MAU',os.path.join(HERE,'..','..','nguoi-mau-3d')),'dung-hinh')]   # tu_the.py, khung.json ở kho nguoi-mau-3d
 import json,struct,importlib,numpy as np
-from nguoi import Nguoi; from tu_the import Rig; import noi_tiep
+from tu_the import Khung,Rig; import noi_tiep
 DATA=os.path.join(HERE,'..','data')
 # các bài liền: mỗi mô-đun có ca_bai(rig) dựng lần lượt các thức nối liền nhau
 CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc','bat_cuc']
@@ -32,7 +32,7 @@ def bo(m,rig,chon):
         truoc=Q[-1],R[-1]; k=ten.replace('_','-')
         if not chon or k in chon: ghi(f'{DATA}/motion/{k}.bin',rig,T,Q,R,do[0] if do else None)
 if __name__=='__main__':
-    chon=sys.argv[1:]; rig=Rig(Nguoi(.7))
+    chon=sys.argv[1:]; rig=Rig(Khung())
     bai={m:{f.replace('_','-') for f in importlib.import_module(m).THU_TU} for m in CA_BAI}; assert set(chon)<=set(BAI).union(*bai.values()),'không có bài này'; het=len(sys.argv)<2
     for m in CA_BAI:
         if het or bai[m]&set(chon): bo(m,rig,chon)

@@ -24,8 +24,8 @@
       "breath": "Hít vào khi hạ, thở ra khi đẩy.", "gaze": "Nhìn xuống sàn." }
   ],
   "closeups": [
-    { "name": "Một tay gập, một tay thẳng", "note": "Vai ở trên bàn tay đang gập.", "time": 2.3, "bone": "spine02", "from": [0.0, 0.48, 2.25], "offset": [0, 0.08, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa, bụng và liên sườn hỗ trợ.", "time": 2.3, "bone": "spine02", "from": [1.21, 0.26, 1.44], "offset": [0, 0, -0.05] },
+    { "name": "Một tay gập, một tay thẳng", "note": "Vai ở trên bàn tay đang gập.", "time": 2.3, "bone": "T12", "from": [0.0, 0.48, 2.25], "offset": [0, 0.08, 0] },
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa, bụng và liên sườn hỗ trợ.", "time": 2.3, "bone": "T12", "from": [1.21, 0.26, 1.44], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Hông ngang, thân thẳng.", "time": 2.3, "bone": "root", "from": [3.49, 0.24, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

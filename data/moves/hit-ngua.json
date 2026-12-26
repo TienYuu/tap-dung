@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Cách nắm", "note": "Lòng bàn tay hướng về mặt, hai tay cách nhau bằng vai.", "time": 0.6, "bone": "wrist.L", "from": [-0.21, -0.09, -0.58], "offset": [0.0, 0.07, 0.0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô và tay trước làm việc chính. Cẳng tay và vai sau hỗ trợ.", "time": 3.3, "bone": "spine02", "from": [0.97, 0.27, -1.67], "offset": [0, 0.06, 0] },
-    { "name": "Điểm cao nhất, nhìn bên", "note": "Khuỷu ở phía trước thân, ngực gần xà.", "time": 3.3, "bone": "spine02", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.12, 0.0] }
+    { "name": "Cơ làm việc", "note": "Lưng xô và tay trước làm việc chính. Cẳng tay và vai sau hỗ trợ.", "time": 3.3, "bone": "T12", "from": [0.97, 0.27, -1.67], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Khuỷu ở phía trước thân, ngực gần xà.", "time": 3.3, "bone": "T12", "from": [2.0, 0.1, 0.0], "offset": [0.0, 0.12, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Không duỗi hết tay ở dưới", "fix": "Duỗi thẳng tay mỗi lần, giảm số lần nếu cần." },

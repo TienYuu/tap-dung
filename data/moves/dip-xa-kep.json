@@ -23,8 +23,8 @@
   ],
   "closeups": [
     { "name": "Khuỷu hướng ra sau", "note": "Khuỷu cách thân một góc nhỏ, không bè ra.", "time": 2.6, "bone": "lowerarm01.L", "from": [0.61, 0.28, -0.87], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.2, 0.33, 1.43], "offset": [0, 0.08, 0] },
-    { "name": "Độ sâu, nhìn bên", "note": "Cánh tay trên song song với đất là đủ.", "time": 2.6, "bone": "spine02", "from": [2.1, 0.11, 0.0], "offset": [0, 0, 0] }
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "T12", "from": [1.2, 0.33, 1.43], "offset": [0, 0.08, 0] },
+    { "name": "Độ sâu, nhìn bên", "note": "Cánh tay trên song song với đất là đủ.", "time": 2.6, "bone": "T12", "from": [2.1, 0.11, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [
     { "wrong": "Hạ quá sâu", "fix": "Dừng khi cánh tay trên song song với đất." },

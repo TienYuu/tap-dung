@@ -11,7 +11,8 @@ K0=[(0,[1.680,.015,3,42,.275,.02,-7,-5,2]),(1.2,[1.680,.015,3,42,.275,.02,-7,-5,
 def quat(M):
     w=logm(M); n=np.linalg.norm(w); return [0,0,0,1] if n<1e-9 else [*(w/n*np.sin(n/2)),np.cos(n/2)]
 def build(rig):
-    q=lambda i:(lambda v:v[i]); col=lambda f:[(t,f(v)) for t,v in K0]; K=dict(he='dat',treo=1,vai_dat=col(lambda v:[0,v[0],v[1]]),xoay_hong=col(lambda v:[0,v[2]*.75,0]),xoay_nguc=col(lambda v:[0,v[2],0]),dau=col(lambda v:[0,v[8]]))
+    CT=1.19; ty=(rig.R['L']['L1']+rig.R['L']['L2'])/.4844   # cổ tay cao 1,19 m; vai cách cổ tay theo tay thật
+    q=lambda i:(lambda v:v[i]); col=lambda f:[(t,f(v)) for t,v in K0]; K=dict(he='dat',treo=1,vai_dat=col(lambda v:[0,CT+(v[0]-CT)*ty,v[1]*ty]),xoay_hong=col(lambda v:[0,v[2]*.75,0]),xoay_nguc=col(lambda v:[0,v[2],0]),dau=col(lambda v:[0,v[8]]))
     for sd,sg in (('L',1),('R',-1)):
         def co(v):
             f,p=tay(sg,v[3]); return np.array([sg*v[4],XA,v[5]])-f*CO-p*NG

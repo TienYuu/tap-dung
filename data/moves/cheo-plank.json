@@ -26,7 +26,7 @@
   ],
   "closeups": [
     { "name": "Hông đứng yên", "note": "Hai bên hông ngang nhau khi một tay rời sàn.", "time": 1.8, "bone": "root", "from": [0.5, 0.78, 2.85], "offset": [0.0, 0.0, 0.2] },
-    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Cơ thang, vai sau, liên sườn và tay trước hỗ trợ.", "time": 1.8, "bone": "spine02", "from": [1.26, 1.29, -0.88], "offset": [0, 0, -0.1] },
+    { "name": "Cơ làm việc", "note": "Lưng xô và bụng làm việc chính. Cơ thang, vai sau, liên sườn và tay trước hỗ trợ.", "time": 1.8, "bone": "T12", "from": [1.26, 1.29, -0.88], "offset": [0, 0, -0.1] },
     { "name": "Nhìn bên", "note": "Thân thẳng, tạ kéo về phía hông.", "time": 1.8, "bone": "root", "from": [-3.39, 0.24, 0.0], "offset": [0.0, 0.1, 0.1] }
   ],
   "mistakes": [

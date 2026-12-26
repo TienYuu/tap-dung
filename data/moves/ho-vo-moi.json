@@ -31,7 +31,7 @@
   ],
   "closeups": [
     { "name": "Trảo hổ", "note": "Năm ngón xoè rộng, hai đốt ngoài co lại, lòng bàn tay mở. Cứng ở đầu ngón, không gồng cổ tay.", "time": 19.4, "bone": "wrist.L", "from": [-0.1, 0.34, 0.55], "offset": [0.03, -0.01, 0.08] },
-    { "name": "Thân khi vươn ra trước", "note": "Mông đẩy ra sau, tay kéo về trước. Lưng thẳng, đầu ngẩng, không gù.", "time": 8.6, "bone": "spine02", "from": [3.3, 0.15, 0.3], "offset": [0, -0.2, 0.1] },
+    { "name": "Thân khi vươn ra trước", "note": "Mông đẩy ra sau, tay kéo về trước. Lưng thẳng, đầu ngẩng, không gù.", "time": 8.6, "bone": "T12", "from": [3.3, 0.15, 0.3], "offset": [0, -0.2, 0.1] },
     { "name": "Hư bộ", "note": "Trọng tâm ở chân sau. Chân trước chỉ chạm gót, mũi chân vểnh lên.", "time": 19.4, "bone": "foot.L", "from": [1.5, 0.35, 0.9], "offset": [-0.08, 0.16, -0.1] }
   ],
   "mistakes": [

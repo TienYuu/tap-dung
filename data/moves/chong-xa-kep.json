@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Cổ tay thẳng", "note": "Thanh nằm giữa lòng bàn tay, cổ tay thẳng hàng với cẳng tay.", "time": 4.0, "bone": "wrist.L", "from": [0.52, 0.05, 0.3], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Tay sau và ngực làm việc chính. Vai trước và giữa, lưng xô và bụng hỗ trợ.", "time": 4.0, "bone": "spine02", "from": [1.09, 0.17, 1.55], "offset": [0, 0.08, 0] },
-    { "name": "Vai ép xuống", "note": "Tai cách xa vai, khuỷu khoá.", "time": 4.0, "bone": "spine02", "from": [1.38, 0.08, 0.8], "offset": [0.0, 0.15, 0.0] }
+    { "name": "Cơ làm việc", "note": "Tay sau và ngực làm việc chính. Vai trước và giữa, lưng xô và bụng hỗ trợ.", "time": 4.0, "bone": "T12", "from": [1.09, 0.17, 1.55], "offset": [0, 0.08, 0] },
+    { "name": "Vai ép xuống", "note": "Tai cách xa vai, khuỷu khoá.", "time": 4.0, "bone": "T12", "from": [1.38, 0.08, 0.8], "offset": [0.0, 0.15, 0.0] }
   ],
   "mistakes": [
     { "wrong": "Vai nhô lên tai", "fix": "Ấn mạnh hai thanh xuống đất." },

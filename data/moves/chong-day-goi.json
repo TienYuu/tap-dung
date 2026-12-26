@@ -21,7 +21,7 @@
   ],
   "closeups": [
     { "name": "Điểm tựa ở gối", "note": "Sức nặng nằm ở phần ngay trên gối, không phải xương bánh chè.", "time": 2.7, "bone": "lowerleg01.L", "from": [0.94, 0.19, 0.54], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "spine02", "from": [1.52, 0.3, 0.81], "offset": [0, 0, -0.05] },
+    { "name": "Cơ làm việc", "note": "Ngực và vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.7, "bone": "T12", "from": [1.52, 0.3, 0.81], "offset": [0, 0, -0.05] },
     { "name": "Nhìn bên", "note": "Gối, hông, vai trên một đường.", "time": 2.7, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [

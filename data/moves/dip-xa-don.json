@@ -22,8 +22,8 @@
   ],
   "closeups": [
     { "name": "Cổ tay trên xà", "note": "Cổ tay nằm trên xà, không trượt ra sau.", "time": 0.6, "bone": "wrist.L", "from": [0.35, 0.05, 0.51], "offset": [0, 0, 0] },
-    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "spine02", "from": [1.32, 0.33, 1.32], "offset": [0, 0.08, 0] },
-    { "name": "Điểm thấp nhất, nhìn bên", "note": "Khuỷu chỉ ra sau, thân nghiêng, chân đưa ra trước.", "time": 2.6, "bone": "spine02", "from": [2.3, 0.12, 0.0], "offset": [0, 0, 0] }
+    { "name": "Cơ làm việc", "note": "Ngực và tay sau làm việc chính. Vai trước và giữa hỗ trợ.", "time": 2.6, "bone": "T12", "from": [1.32, 0.33, 1.32], "offset": [0, 0.08, 0] },
+    { "name": "Điểm thấp nhất, nhìn bên", "note": "Khuỷu chỉ ra sau, thân nghiêng, chân đưa ra trước.", "time": 2.6, "bone": "T12", "from": [2.3, 0.12, 0.0], "offset": [0, 0, 0] }
   ],
   "mistakes": [
     { "wrong": "Xà cách xa người", "fix": "Giữ xà trượt sát áo khi lên và xuống." },

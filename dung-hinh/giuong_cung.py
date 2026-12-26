@@ -1,6 +1,7 @@
 """Chuyển động 'Giương cung bắn điêu' từ dữ liệu khớp 3D, thêm bàn tay, ánh mắt và bàn chân."""
 import json,os,numpy as np
 from tu_the import *
+from so_do import co_tay_moi
 def data():
     s=open(os.environ.get('NEODOJO','/home/user/miaodx/neodojo')+'/samples/routines/baduanjin/html/phases/drawing_bow/report/public-demo/index.html',encoding='utf8').read(); i=s.index('const SCENE = ')+14
     fr=json.JSONDecoder().raw_decode(s[i:])[0]['tracks']['smplx']['frames']; D={}
@@ -80,7 +81,7 @@ def build(rig,fps=25,step=2):
             hd=hmix(*[(KL if sd=='L' else KR)(t,lambda a,b,x:(a,b,x))][0])
             el=(g(k+'_elbow')[1]-g(k+'_shoulder')[1]); vai=(np.clip(el*55+4,-2,16),0)
             d=(DL if sd=='L' else DR)(t,lambda a,b,x:tuple((1-x)*np.asarray(p,float)+x*np.asarray(q,float) for p,q in zip(a,b))); m3=np.array([sg,1,1])
-            c[sd]=dict(dich=(float(d[0]),d[1]*m3,d[2]*m3),u=g(k+'_elbow')-g(k+'_shoulder'),l=g(k+'_wrist')-g(k+'_elbow'),f=hd[0],p=hd[1],tay=hd[2],vai=vai,an=a,chan=euler(y=sg*3,p=F[sd][1][i]*220),goi=pole,tw0=prev[sd])
+            c[sd]=dict(ham=1,dich=(float(d[0]),co_tay_moi(rig,d[1])*m3,d[2]*m3),u=g(k+'_elbow')-g(k+'_shoulder'),l=g(k+'_wrist')-g(k+'_elbow'),f=hd[0],p=hd[1],tay=hd[2],vai=vai,an=a,chan=euler(y=sg*3,p=F[sd][1][i]*220),goi=pole,tw0=prev[sd])
         G,P=rig.solve(c)
         for sd in 'LR': prev[sd]=c[sd]['tw']
         Qs.append(rig.local(G)); Rs.append(P['root']); Ts.append(t); Ps.append(P)

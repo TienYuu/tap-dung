@@ -24,7 +24,7 @@
       "breath": "Hít vào khi mở tay, thở ra khi trở về.", "gaze": "Nhìn ra phía sau bên phải." }
   ],
   "closeups": [
-    { "name": "Ngoái đầu", "note": "Cằm ngang, không ngửa và không nghiêng đầu. Vai không quay theo.", "time": 8, "bone": "neck01", "from": [0.5, 0.1, 1.2], "offset": [0, 0.06, 0] },
+    { "name": "Ngoái đầu", "note": "Cằm ngang, không ngửa và không nghiêng đầu. Vai không quay theo.", "time": 8, "bone": "C7", "from": [0.5, 0.1, 1.2], "offset": [0, 0.06, 0] },
     { "name": "Tay xoay ra ngoài", "note": "Xoay cả cánh tay từ vai. Lòng bàn tay hướng ra trước và chếch lên.", "time": 8, "bone": "wrist.L", "from": [0.15, 0.3, 0.85], "offset": [0, 0, 0] },
     { "name": "Tay ấn cạnh hông", "note": "Lòng bàn tay úp, ngón tay hướng trước, cổ tay bẻ nhẹ.", "time": 12.8, "bone": "wrist.L", "from": [0.7, 0.25, 0.5], "offset": [0, 0, 0.04] }
   ],

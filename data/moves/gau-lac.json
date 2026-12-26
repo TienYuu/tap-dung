@@ -29,7 +29,7 @@
   ],
   "closeups": [
     { "name": "Nhấc bằng hông", "note": "Hông đi lên trước, chân bị kéo theo. Không co gối lên cao.", "time": 2.4, "bone": "root", "from": [0.3, 0.1, 2], "offset": [0.05, -0.15, 0] },
-    { "name": "Eo dẫn vai và tay", "note": "Eo xoay trước, vai và tay lắc theo. Khuỷu hơi cong.", "time": 9.6, "bone": "spine02", "from": [0.9, 0.15, 1.7], "offset": [0, 0, 0] },
+    { "name": "Eo dẫn vai và tay", "note": "Eo xoay trước, vai và tay lắc theo. Khuỷu hơi cong.", "time": 9.6, "bone": "T12", "from": [0.9, 0.15, 1.7], "offset": [0, 0, 0] },
     { "name": "Bước chân", "note": "Đặt cả bàn chân, gối chùng để giảm chấn.", "time": 6, "bone": "foot.L", "from": [1.1, 0.4, 1], "offset": [0, 0.05, 0] }
   ],
   "mistakes": [

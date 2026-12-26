@@ -27,7 +27,7 @@
   "closeups": [
     { "name": "Tay nâng", "note": "Lòng bàn tay hướng lên, ngón tay chỉ sang bên kia. Lực ở gốc bàn tay.", "time": 7, "bone": "wrist.L", "from": [0.3, 0.1, 0.8], "offset": [-0.04, 0.02, 0] },
     { "name": "Tay ấn", "note": "Lòng bàn tay úp, ngón tay hướng trước, đặt cạnh hông.", "time": 7, "bone": "wrist.R", "from": [-0.75, 0.2, 0.5], "offset": [0, 0, 0.04] },
-    { "name": "Hai bên sườn", "note": "Ngực mở, thân thẳng. Bên tay nâng dài ra, vai không nhún.", "time": 7, "bone": "spine02", "from": [0.4, 0.1, 1.6], "offset": [0, 0.05, 0] }
+    { "name": "Hai bên sườn", "note": "Ngực mở, thân thẳng. Bên tay nâng dài ra, vai không nhún.", "time": 7, "bone": "T12", "from": [0.4, 0.1, 1.6], "offset": [0, 0.05, 0] }
   ],
   "mistakes": [
     { "wrong": "Nghiêng người theo tay nâng", "fix": "Giữ thân thẳng, chỉ hai tay kéo ngược nhau." },

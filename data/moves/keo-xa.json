@@ -24,8 +24,8 @@
   ],
   "closeups": [
     { "name": "Cách nắm", "note": "Lòng bàn tay hướng ra trước, xà nằm ở gốc các ngón, ngón cái khoá vòng qua xà.", "time": 0.5, "bone": "wrist.L", "from": [0.34, -0.1, 0.5], "offset": [0, 0.07, 0] },
-    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, cẳng tay, cơ thang và vai sau hỗ trợ.", "time": 4.9, "bone": "spine02", "from": [-0.5, 0.25, -1.95], "offset": [0, 0.06, 0] },
-    { "name": "Điểm cao nhất, nhìn bên", "note": "Cằm qua xà, ngực gần xà, khuỷu tay chỉ xuống đất.", "time": 4.9, "bone": "spine02", "from": [1.75, 0.1, -0.85], "offset": [0, 0.16, 0.05] }
+    { "name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Tay trước, cẳng tay, cơ thang và vai sau hỗ trợ.", "time": 4.9, "bone": "T12", "from": [-0.5, 0.25, -1.95], "offset": [0, 0.06, 0] },
+    { "name": "Điểm cao nhất, nhìn bên", "note": "Cằm qua xà, ngực gần xà, khuỷu tay chỉ xuống đất.", "time": 4.9, "bone": "T12", "from": [1.75, 0.1, -0.85], "offset": [0, 0.16, 0.05] }
   ],
   "mistakes": [
     { "wrong": "Đung đưa lấy đà", "fix": "Siết bụng và mông, dừng hẳn ở dưới trước khi kéo." },

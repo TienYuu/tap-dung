@@ -21,8 +21,8 @@
       "breath": "Hít vào.", "gaze": "Nhìn xuống sàn." }
   ],
   "closeups": [
-    { "name": "Lưng thẳng", "note": "Từ đầu tới xương cụt là một đường.", "time": 2.1, "bone": "spine02", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] },
-    { "name": "Cơ làm việc", "note": "Lưng xô, cơ thang và vai sau làm việc chính. Tay trước, lưng dưới và cẳng tay hỗ trợ.", "time": 2.1, "bone": "spine02", "from": [1.33, 1.29, -0.77], "offset": [0, 0, -0.1] },
+    { "name": "Lưng thẳng", "note": "Từ đầu tới xương cụt là một đường.", "time": 2.1, "bone": "T12", "from": [2.4, 0.13, 0.0], "offset": [0.0, 0.0, -0.1] },
+    { "name": "Cơ làm việc", "note": "Lưng xô, cơ thang và vai sau làm việc chính. Tay trước, lưng dưới và cẳng tay hỗ trợ.", "time": 2.1, "bone": "T12", "from": [1.33, 1.29, -0.77], "offset": [0, 0, -0.1] },
     { "name": "Khuỷu sát sườn", "note": "Tạ đi về phía hông, không kéo lên ngực.", "time": 2.1, "bone": "lowerarm01.L", "from": [1.02, 0.21, 0.59], "offset": [0, 0, 0] }
   ],
   "mistakes": [

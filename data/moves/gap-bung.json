@@ -22,7 +22,7 @@
   ],
   "closeups": [
     { "name": "Tay cạnh tai", "note": "Đầu ngón tay chạm nhẹ, không đan sau gáy.", "time": 2.0, "bone": "head", "from": [0.71, 0.23, 0.5], "offset": [0, -0.05, 0] },
-    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn hỗ trợ.", "time": 2.0, "bone": "spine02", "from": [1.48, 0.76, 0.69], "offset": [0.0, -0.02, 0.15] },
+    { "name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn hỗ trợ.", "time": 2.0, "bone": "T12", "from": [1.48, 0.76, 0.69], "offset": [0.0, -0.02, 0.15] },
     { "name": "Nhìn bên", "note": "Chỉ vai và lưng trên rời sàn.", "time": 2.0, "bone": "root", "from": [2.99, 0.21, 0.0], "offset": [0.0, 0.15, -0.05] }
   ],
   "mistakes": [

@@ -24,9 +24,9 @@
       "breath": "Thở ra khi co, hít vào khi hạ.", "gaze": "Nhìn thẳng." }
   ],
   "closeups": [
-    { "name": "Hông xoay, vai không xoay", "note": "Gối chỉ chéo sang bên, ngực vẫn hướng ra trước.", "time": 1.9, "bone": "spine02", "from": [0.0, 0.0, 2.4], "offset": [0.0, -0.02, 0.0] },
-    { "name": "Cơ làm việc", "note": "Liên sườn và bụng làm việc chính. Đùi trước và cẳng tay hỗ trợ.", "time": 1.9, "bone": "spine02", "from": [-1.0, 0.17, 1.73], "offset": [0.0, -0.05, 0.0] },
-    { "name": "Nhìn chéo", "note": "Gối cao ngang hông hoặc hơn.", "time": 1.9, "bone": "spine02", "from": [1.53, 0.1, 1.28], "offset": [0.0, -0.1, 0.1] }
+    { "name": "Hông xoay, vai không xoay", "note": "Gối chỉ chéo sang bên, ngực vẫn hướng ra trước.", "time": 1.9, "bone": "T12", "from": [0.0, 0.0, 2.4], "offset": [0.0, -0.02, 0.0] },
+    { "name": "Cơ làm việc", "note": "Liên sườn và bụng làm việc chính. Đùi trước và cẳng tay hỗ trợ.", "time": 1.9, "bone": "T12", "from": [-1.0, 0.17, 1.73], "offset": [0.0, -0.05, 0.0] },
+    { "name": "Nhìn chéo", "note": "Gối cao ngang hông hoặc hơn.", "time": 1.9, "bone": "T12", "from": [1.53, 0.1, 1.28], "offset": [0.0, -0.1, 0.1] }
   ],
   "mistakes": [
     { "wrong": "Xoay cả vai", "fix": "Giữ hai vai song song với xà." },

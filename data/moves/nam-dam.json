@@ -26,7 +26,7 @@
   ],
   "closeups": [
     { "name": "Nắm tay", "note": "Ngón cái gấp vào trong, bốn ngón ôm ngoài. Phía ngón cái hướng lên khi đấm.", "time": 6.8, "bone": "wrist.L", "from": [0.55, 0.25, 0.55], "offset": [0, 0, 0.05] },
-    { "name": "Khuỷu và vai khi đấm", "note": "Khuỷu sát sườn đi ra, vai hạ. Nắm tay ngang vai.", "time": 6.8, "bone": "spine02", "from": [1.5, 0.25, 1], "offset": [0.05, 0.1, 0.1] },
+    { "name": "Khuỷu và vai khi đấm", "note": "Khuỷu sát sườn đi ra, vai hạ. Nắm tay ngang vai.", "time": 6.8, "bone": "T12", "from": [1.5, 0.25, 1], "offset": [0.05, 0.1, 0.1] },
     { "name": "Thế ngựa", "note": "Lưng thẳng, hông thu, gối theo hướng mũi chân.", "time": 6.8, "bone": "root", "from": [0.4, 0.1, 2.3], "offset": [0, -0.25, 0.05] }
   ],
   "mistakes": [

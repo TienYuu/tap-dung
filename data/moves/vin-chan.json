@@ -30,7 +30,7 @@
   "closeups": [
     { "name": "Tay trên bàn chân", "note": "Đặt lên mu bàn chân. Không tới được thì vịn cổ chân hoặc ống chân.", "time": 18.4, "bone": "foot.L", "from": [0.55, 0.35, 0.8], "offset": [-0.05, 0, 0.05] },
     { "name": "Tay sau lưng", "note": "Lòng bàn tay áp hai bên cột sống, xoa chậm từ trên xuống.", "time": 11.4, "bone": "wrist.L", "from": [0.35, 0.25, -0.95], "offset": [-0.1, 0.02, 0] },
-    { "name": "Tay dẫn thân lên", "note": "Tay vươn ra trước rồi lên cao, kéo thân dậy từ từ.", "time": 21.8, "bone": "spine02", "from": [2.6, 0.1, 0.6], "offset": [0, 0.05, 0.1] }
+    { "name": "Tay dẫn thân lên", "note": "Tay vươn ra trước rồi lên cao, kéo thân dậy từ từ.", "time": 21.8, "bone": "T12", "from": [2.6, 0.1, 0.6], "offset": [0, 0.05, 0.1] }
   ],
   "mistakes": [
     { "wrong": "Cong gối khi cúi", "fix": "Giữ gối thẳng, cúi tới mức tay chạm đâu thì dừng ở đó." },
