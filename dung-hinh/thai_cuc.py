@@ -11,7 +11,7 @@ TAY_TC=dict(
  chia=((.13,.02,.44),(-.12,.45,.9),(-.62,.62,-.35),(.5,-1,0)), an_hong=((.31,-.435,.12),(-.08,.12,1),(0,-1,.1),(.5,-.2,-1)), day=((.13,-.01,.445),(-.05,.95,.3),(0,-.3,.95),(.35,-1,0)),
  tai=((.27,.03,.13),(-.25,.55,.8),(-.45,-.45,.75),(1,-.8,-.2)), sau_tren=((.56,.0,-.13),(.85,.35,-.35),(-.1,.9,.3),(.1,-1,-.1)), vai_doi=((-.07,-.05,.29),(-.9,.15,.35),(0,-.95,-.2),(.9,-.5,.2)),
  bung_doi=((-.02,-.30,.29),(-.8,-.05,.6),(0,-1,0),(.9,-.3,0)), tran=((.20,.29,.26),(-.9,.35,.15),(.1,.45,.88),(1,-.1,.1)), tran_len=((.10,.08,.36),(-.7,.6,.35),(-.1,-.1,-1),(.9,-.5,0)),
- hac=((.30,.24,.24),(-.15,.97,.1),(-.75,0,-.65),(.8,-.6,0)), moc=((.60,.03,.13),(.25,-.95,.05),(-.95,-.25,0),(.2,-1,-.1),'moc'), moc_sau=((.60,.02,-.12),(.2,-.95,-.1),(-.85,-.2,.4),(.2,-1,-.1),'moc'), moc_nguoc=((.33,-.38,-.17),(.05,.05,-1),(0,1,.05),(.6,.2,-1),'moc'),
+ hac=((.30,.24,.24),(-.15,.97,.1),(-.75,0,-.65),(.8,-.6,0)), moc=((.60,.03,.13),(.25,-.95,.05),(-.95,-.25,0),(.2,-1,-.1),'moc'), moc_sau=((.60,.02,-.12),(.2,-.95,-.1),(-.85,-.2,.4),(.2,-1,-.1),'moc'), moc_xuoi=((.385,-.455,-.10),(.15,-.95,-.25),(-.75,-.1,-.65),(.7,.1,-1),'moc'), moc_nguoc=((.35,-.40,-.14),(.05,.0,-1),(0,1,0),(1,-.2,-.35),'moc'),
  ty_truoc=((.07,.0,.45),(-.05,.62,.78),(-1,0,0),(.4,-1,0)), ty_sau=((.05,-.14,.31),(-.25,.55,.8),(-1,0,-.2),(.6,-1,0)),
  ngua_truoc=((.15,-.02,.45),(0,.12,1),(-.1,1,-.1),(.5,-1,0)), ngua_lui=((.19,-.12,.35),(0,.12,1),(-.1,1,0),(.5,-1,-.2)), hong_ngua=((.25,-.36,.12),(-.15,.05,1),(-.1,1,0),(.5,-.3,-1)), hong_nam=((.26,-.34,.10),(-.1,.05,1),(-.1,1,0),(.5,-.3,-1),'nam'),
  bang=((.02,-.03,.39),(-.94,.12,.2),(0,.05,-1),(.9,-.55,.2)), bang_gan=((.03,-.06,.29),(-.94,.12,.15),(0,.05,-1),(.95,-.5,.1)), ji=((.06,-.05,.32),(-.5,.8,.2),(0,-.1,1),(.8,-.8,0)), ji_gan=((.08,-.07,.26),(-.5,.8,.2),(0,-.1,1),(.9,-.7,0)),
@@ -26,7 +26,7 @@ TAY_TC=dict(
 class Thuc:
     """Gom các tư thế mốc của một thức. k(giây, phần trọng tâm ở chân trái 0..1, hướng ngực, tay trái, tay phải, l/r = bàn chân (x, z, hướng, chúi mũi, nhấc))."""
     TAY=TAY_TC
-    def __init__(s,H,he=0): s.H=H; s.K=[]; s.he=he
+    def __init__(s,H,he=0): s.H=H; s.K=[]; s.he=he; s.them=[]
     def k(s,t,w,y,L,R,l=None,r=None,ha=.10,h=None,n=None,g=2,dn=2,mo=0):
         o=s.K[-1] if s.K else None; full=lambda c,cu:(tuple(c)+(0,)*(5-len(c))) if c is not None else cu
         s.K.append(dict(t=t,w=w,y=y,L=L,R=R,l=full(l,o and o['l']),r=full(r,o and o['r']),ha=ha,h=y if h is None else h,n=y if n is None else n,g=g,dn=dn,mo=mo)); return s
@@ -39,6 +39,7 @@ class Thuc:
             y=True
             for i in range(dung_yen[k]): x=s.K[i][k]; y=y and x[2]==goc[k][2]; s.K[i][k]=(*cuoi[k][:2],cuoi[k][2] if y else x[2],*(cuoi[k][3:] if i==0 else x[3:]))
         s.K[0].update({k:a[k] for k in ('w','L','R','ha','g','dn','mo')}|{k:gan(a[k]+d,q[k]) for k in 'yhn'}); return s
+    def tay(s,t,sd,ten): s.them.append((t,sd,ten)); return s   # mốc riêng cho một bàn tay, giữa hai tư thế
     def giu(s,t): s.K.append({**s.K[-1],'t':t}); return s
     def dung(s,rig):
         Rz=lambda d:np.array([[np.cos(np.radians(d)),0,np.sin(np.radians(d))],[0,1,0],[-np.sin(np.radians(d)),0,np.cos(np.radians(d))]]); H=s.H; ank=rig.h['foot.L'][1]; dai=rig.leg*.995; Y0=rig.h['root'][1]-.004; ty=rig.leg/.8005
@@ -63,6 +64,9 @@ class Thuc:
                 if isinstance(a,tuple): a,lech=a[0],a[1:]
                 v,f,pp,kh,*hinh=s.TAY[a]; M=np.array([sgn,1,1]); v=co_tay_moi(rig,np.array(v)+lech-[.191,0,0])*M; W=lambda x:list(G@(np.array(x,float)*M))
                 K['tay_'+sd].append((t,list(G@v))); K['khuyu_'+sd].append((t,W(kh))); K['ban_'+sd].append((t,(W(f),W(pp),hinh[0] if hinh else 'mo')))
+        for t,sd,ten in s.them:
+            i=next(j for j,q in enumerate(s.K) if q['t']>t); a,b=s.K[i-1],s.K[i]; x=(t-a['t'])/(b['t']-a['t']); G=euler(a['y']*(1-x)+b['y']*x+H,a['g']*(1-x)+b['g']*x); M=np.array([1 if sd=='L' else -1,1,1]); v,f,pp,kh,*hinh=s.TAY[ten]; W=lambda x:list(G@(np.array(x,float)*M))
+            for k,x in (('tay_',list(G@(co_tay_moi(rig,np.array(v)-[.191,0,0])*M))),('khuyu_',W(kh)),('ban_',(W(f),W(pp),hinh[0] if hinh else 'mo'))): K[k+sd]=sorted(K[k+sd]+[(t,x)],key=lambda m:m[0])
         P=np.array([v for _,v in K['hong']]); e=(P.max(0)+P.min(0))/2; K['hong']=[(t,[v[0]-e[0],v[1],v[2]-e[2]]) for t,v in K['hong']]
         for sd in 'LR': K['chan_'+sd]=[(t,[v[0]-e[0],v[1]-e[2],*v[2:]]) for t,v in K['chan_'+sd]]
         for m,v in K.items():   # bỏ mốc trùng thời gian, bước vai mặc định
@@ -113,9 +117,9 @@ def tham_ma(): return Thuc(90).k(0,.68,-18,'day','moc_sau',**CT,n=0).k(1.5,.96,-
 def dap_phai(): return (Thuc(60).k(0,.1,42,'hong_ngua',('day',.05,.05,0),l=(.12,.22,30,20),r=(0,-.08,-15),n=30).k(1.4,.08,25,'cheo_ngoai','cheo',n=20).k(2.8,.15,15,'dang','dang',l=(.26,.22,45,-13),n=15).k(4.1,.75,28,'ha_vong','ha_vong',l=(.26,.22,45),n=20).k(5.4,.98,22,'cheo','cheo_ngoai',r=(.13,.14,15,30),n=10,ha=.09).k(6.6,1,12,'cheo','cheo_ngoai',r=(.07,.42,0,30,.34),n=0,ha=.03).k(8.1,1,2,'dang_sau',('dang',-.12,0,.10),r=(.09,.88,0,-38,.64),n=0,ha=.02).giu(9.2))
 def quan_nhi(): return Thuc(60).k(0,1,2,'dang_sau',('dang',-.12,0,.10),l=(.10,0,45),r=(-.07,.66,0,-38,.64),n=0,ha=.02).k(1.4,1,0,'ngua_goi','ngua_goi',r=(-.07,.26,0,28,.38),ha=.03).k(2.5,1,0,'hong_ngua','hong_ngua',ha=.06).k(3.7,.85,0,'hong_nam','hong_nam',r=(-.17,.62,0,-15),ha=.12).k(5.7,.32,0,'quan_nhi','quan_nhi',r=(-.17,.62,0),dn=5).giu(6.8)
 def dap_trai(): return (Thuc(-120).k(0,.32,180,'quan_nhi','quan_nhi',l=(-.13,.35,225),r=(.13,-.35,180)).k(1.7,.85,232,'dang','dang',r=(.13,-.35,265,-13),l=(-.13,.35,240),n=240).k(3,.25,275,'ha_vong','ha_vong',r=(.13,-.35,300),n=300).k(4.4,.03,318,'cheo_ngoai','cheo',l=(.24,-.22,335,30),n=345,ha=.09).k(5.7,0,340,'cheo_ngoai','cheo',l=(.28,.02,360,30,.34),n=360,ha=.03).k(7.2,0,356,('dang',-.12,0,.10),'dang_sau',l=(.27,.46,360,-38,.64),r=(.13,-.35,315),n=360,ha=.02).giu(8.3))
-def ha_the_trai(): return (Thuc(-90).k(0,0,-25,('dang',-.12,0,.10),'dang_sau',l=(.10,.62,-20,-38,.62),r=(-.05,0,-65),n=-20,ha=.02).k(1.4,.0,-52,'vai_trong','moc',l=(.10,.22,-10,30,.28),n=-85,ha=.05).k(3.1,.02,-62,'vai_trong','moc',l=(.05,.80,-15),r=(-.05,0,-75),n=-80,ha=.33).k(4.6,.07,-34,'xuyen','moc_sau',g=16,ha=.37,n=-5,dn=14).k(6.1,.64,-8,'xien_len','moc_nguoc',l=(.05,.80,30),r=(-.05,0,-45),ha=.16,n=0)
+def ha_the_trai(): return (Thuc(-90).k(0,0,-25,('dang',-.12,0,.10),'dang_sau',l=(.10,.62,-20,-38,.62),r=(-.05,0,-65),n=-20,ha=.02).k(1.4,.0,-52,'vai_trong','moc',l=(.10,.22,-10,30,.28),n=-85,ha=.05).k(3.1,.02,-62,'vai_trong','moc',l=(.05,.80,-15),r=(-.05,0,-75),n=-80,ha=.33).k(4.6,.07,-34,'xuyen','moc_sau',g=16,ha=.37,n=-5,dn=14).tay(5.4,'R','moc_xuoi').k(6.1,.64,-8,'xien_len','moc_nguoc',l=(.05,.80,30),r=(-.05,0,-45),ha=.16,n=0)
     .k(7.8,1,8,'an_hong','doc',r=(-.09,1.05,0,32,.36),n=0,ha=.02).giu(9.2))
-def ha_the_phai(): return (Thuc(-90).k(0,1,8,'an_hong','doc',l=(.05,0,35),r=(-.09,.25,0,32,.36),n=0,ha=.02).k(1.6,.96,50,'moc','vai_trong',r=(-.07,.06,20,30),l=(.05,0,70),n=85,ha=.09).k(3.2,.98,62,'moc','vai_trong',r=(-.05,.80,15),l=(.05,0,75),n=80,ha=.33).k(4.7,.93,34,'moc_sau','xuyen',g=16,ha=.37,n=5,dn=14).k(6.2,.36,8,'moc_nguoc','xien_len',r=(-.05,.80,-30),l=(.05,0,45),ha=.16,n=0)
+def ha_the_phai(): return (Thuc(-90).k(0,1,8,'an_hong','doc',l=(.05,0,35),r=(-.09,.25,0,32,.36),n=0,ha=.02).k(1.6,.96,50,'moc','vai_trong',r=(-.07,.06,20,30),l=(.05,0,70),n=85,ha=.09).k(3.2,.98,62,'moc','vai_trong',r=(-.05,.80,15),l=(.05,0,75),n=80,ha=.33).k(4.7,.93,34,'moc_sau','xuyen',g=16,ha=.37,n=5,dn=14).tay(5.5,'L','moc_xuoi').k(6.2,.36,8,'moc_nguoc','xien_len',r=(-.05,.80,-30),l=(.05,0,45),ha=.16,n=0)
     .k(7.9,0,-8,'doc','an_hong',l=(.09,1.05,0,32,.36),n=0,ha=.02).giu(9.3))
 def thoi_toa(): return (Thuc(-90).k(0,0,-8,'doc','an_hong',l=(.09,.25,0,32,.36),r=(-.05,0,-35),n=0,ha=.02).k(1.6,.55,28,'om_tren','om_duoi',l=(.13,.34,40),n=20,ha=.10).k(2.8,.96,38,'om_tren','om_duoi',r=(.02,.26,10,30),n=20).k(4.2,.9,12,'hong_day','tran_len',r=(-.26,.86,-30,-14),n=-15).k(6,.32,-22,'day','tran',r=(-.26,.86,-30),l=(.13,.34,15),n=-30).giu(6.8)
     .k(7.8,.6,-28,('day',0,-.05,-.05),('tran',0,-.1,0),r=(-.26,.86,-45,-12),n=-30).k(9.2,.04,-48,'om_duoi','om_tren',r=(-.26,.86,-45),l=(-.13,.82,-15,30),n=-30).k(10.6,.1,-14,'tran_len','hong_day',l=(.04,1.42,30,-14),n=15).k(12.4,.68,22,'tran','day',l=(.04,1.42,30),r=(-.26,.86,-15),n=30).giu(13.2))

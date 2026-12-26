@@ -141,9 +141,11 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
 # ---- Thế dựng sẵn ----
 def sap(vai_y,mui=-.78,cham='mui',nghieng=0,chan_y=0):
     """Người thẳng, mặt úp, đầu về phía +z, tì mũi chân (hoặc gối) ở z=mui, vai cao vai_y."""
-    if cham=='mui': a=np.array([0,.125+chan_y,mui+.012]); L=NGUOI
+    if cham=='mui': a=np.array([0,.123+chan_y,mui+.012]); L=NGUOI
     else: a=np.array([0,.060,mui]); L=VAI+.402
-    th=np.arcsin(np.clip((vai_y-a[1])/L,-1,1)); return dict(vai=(0,vai_y,a[2]+L*np.cos(th)),than=(0,90-np.degrees(th),0),cg=(0,2,0,-22) if cham=='mui' else (0,2,96,30),tua=(a,cham))
+    th=np.arcsin(np.clip((vai_y-a[1])/L,-1,1))
+    if cham=='mui': a[1]+=.030*np.clip((22-np.degrees(th))/18,0,1); th=np.arcsin(np.clip((vai_y-a[1])/L,-1,1))   # người càng nằm ngang, bàn chân càng dựng đứng: cổ chân cao hơn để mũi chân không lún
+    return dict(vai=(0,vai_y,a[2]+L*np.cos(th)),than=(0,90-np.degrees(th),0),cg=(0,2,0,-22) if cham=='mui' else (0,2,96,30),tua=(a,cham))
 def mui_chan(rig,pt,z=0,y=0):
     """Cổ chân (y, z) khi nhón gót pt độ mà mũi chân đứng yên; z, y là chỗ cổ chân nếu bàn chân áp sàn."""
     a=np.radians(pt); d=rig.h['toes.L']-rig.h['foot.L']; return y+rig.h['foot.L'][1]+nhac_got(rig,pt),z+d[2]*(1-np.cos(a))-d[1]*np.sin(a)

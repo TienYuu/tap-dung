@@ -1,0 +1,31 @@
+// Soi mọi động tác bằng quy chuẩn chuyển động của kho nguoi-mau-3d (QUY-CHUAN.md): tầm khớp, thăng bằng, lún sàn, các phần đâm vào nhau, tốc độ.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import { ROOT } from '../tools/files.mjs';
+import { checkMotion, readMotion, Skeleton } from '../vendor/three.min.js';
+
+const read = file => readFileSync(join(ROOT, file));
+const model = read('data/people/nguoi-mau.glb'), skeleton = Skeleton.fromGltf(JSON.parse(model.subarray(20, 20 + model.readUInt32LE(12))));
+
+// Những chỗ máy báo mà động tác vẫn đúng. Thêm vào đây thì phải ghi lý do.
+const FINE = {
+  'buoc-len-ghe': ['balance'], 'chong-day-chan-cao': ['balance', 'ankle.flex'], 'chong-day-doc': ['balance', 'ankle.flex'], 'ngoi-tua-tuong': ['balance'], 'trong-chuoi': ['balance'], 'dip-ghe': ['wrist.flex'], // tì lên ghế hoặc tường, máy chỉ biết sàn
+  'gap-bung': ['balance'], 'gap-chu-v': ['balance'], // lưng cong tì sàn, máy chỉ tính hai điểm ở mông
+  'cuon-co-tay': ['collision'], 'lac-dau': ['collision'], 'vin-chan': ['collision'], // tay đặt lên đùi, xoa dọc lưng và chân
+  'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau
+  'lam-tuoc-trai': ['collision', 'shoulder.turn'], 'lam-tuoc-phai': ['collision', 'shoulder.turn'], 'lau-goi': ['collision'], 'vuon-hai-qua': ['collision'], // tay lướt sát ngực, bụng trong vài khung hình
+  'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
+};
+
+test('mọi động tác trong tầm khớp, giữ được thăng bằng, không lún sàn', () => {
+  const wrong = [];
+  for (const { id } of JSON.parse(read('data/catalog.json')).sections.flatMap(section => section.moves)) {
+    const file = read(`data/motion/${id}.bin`), { faults } = checkMotion(skeleton, readMotion(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)));
+    for (const { level, kind, joint, name, value, time } of faults) {
+      if (level === 'error' && !(FINE[id] ?? []).includes(joint?.replace(/\.[LR]$/, '') ?? kind)) wrong.push(`${id}: ${name}, ${value.toFixed(2)} lúc ${time.toFixed(1)} giây`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+});

@@ -43,6 +43,9 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `tools/build.mjs` | tạo `data/catalog.json` và `precache.js` |
 | `tools/pictures.mjs` | chụp bìa, ảnh từng bước, ảnh nhìn gần, biểu tượng từ chính người mẫu 3D |
 | `dung-hinh/` | mã Python dựng chuyển động, không được tải lên điện thoại |
+| `dung-hinh/can_bang.py` | bước sau khi dựng: dời thân êm để trọng tâm nằm trên chân trụ trước khi nhấc chân kia, hạ hông và nhấc gót khi chân với không tới, hạ bàn chân lơ lửng xuống sát sàn. Chạy cho cả bài liền và các bài trong `DUNG` của `xuat_app.py` |
+| `dung-hinh/khuyu_vai.py` | bước sau nữa, chỉ cho bài liền: xoay khuỷu và bàn tay để vai không vặn quá tầm |
+| `tests/motion.test.mjs` | soi cả 149 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
 
 ## Dữ liệu một động tác
 
@@ -95,11 +98,14 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 - Khớp vai: `Rig.nhip_vai` tự nâng xương đòn, ngửa bả vai khi giơ tay; `vai` hay `nhun` trong từng bài chỉ là phần cộng thêm. `Rig.bot_xoan` giữ cẳng tay sấp ngửa trong tầm khi tay đủ thẳng, phần dư do vai xoay. `Rig.tim_khuyu` tự chọn hướng khuỷu, `Rig.ham_co_tay` giữ cổ tay trong tầm. Người mẫu đọc `khung.json` của kho nguoi-mau-3d, không cần dữ liệu giải phẫu.
 - Số đo người mẫu: hông cao 0,888 m, chân 0,8155, tay 0,524, hông tới vai 0,505, khớp gốc `root` ở giữa hai khớp háng. Các bài calisthenics viết từ trước theo số đo người mẫu đời đầu, `so_do.py` đổi sang lúc dựng; bài viết mới thì đặt `that=1` và dùng thẳng số đo này. `thang` duỗi hết khuỷu ở thế phải thẳng tay.
 - `chan_dung.py` chỉnh hông để cổ chân, háng, gối ở trong tầm khi đứng tấn. Tầm khớp chuẩn và cách đo: `do_goc.py`, `thu_khop.py` trong kho nguoi-mau-3d.
+- `can_bang.py` đo cổ chân giống `ankle.flex` của quy chuẩn. Chân gốc không duỗi hết thì chừa gối gập khoảng 22 độ (`CHUA`), nếu không gối bật thẳng rồi gập lại trong một khung. Sửa tệp này xong nên so gia tốc góc gối với bản trước khi giữ thăng bằng.
+- Tư thế riêng của tay ở một nhịp Thái cực quyền: `Thuc.tay(t, bên, tên)`.
 - Tên xương cho `trails` và ảnh nhìn gần: đốt sống là `L5`…`L1`, `T12`…`T1`, `C7`…`C1`; giữa thân dùng `T12`, gáy dùng `C7`.
 - Không dùng lại video gốc trong neodojo, chỉ dùng số liệu khớp.
 
 ## Nhật ký
 
+- **2026-12-26:** đưa quy chuẩn chuyển động và người mẫu 3.0.0 (tỉ lệ đầu và thân mới) vào app. Máy soi 149 động tác, 82 bài có lỗi; đã sửa hết, phần còn báo là chỗ tì lên ghế, tường hoặc tay chạm người, ghi trong `FINE`. Bài dưỡng sinh và võ dồn trọng tâm sang chân trụ rồi mới nhấc chân, vai và cổ chân trong tầm; chống đẩy, burpee, lunge, hạ chậm và vài bài tạ, vòng, xà dựng lại chỗ sai. Thêm `tests/motion.test.mjs`. Dựng lại mọi chuyển động và ảnh. Phần dời trọng tâm do máy tính theo quy tắc, chưa có huấn luyện viên xem.
 - **2026-12-26:** người mẫu mới có khung xương đúng tỉ lệ người thật (đủ 24 đốt sống, xương sườn, bàn tay, bàn chân) và tầm khớp có giới hạn. Đo góc khớp cả 149 động tác rồi sửa: cổ tay, cổ chân, háng quá tầm ở các bài dưỡng sinh và võ; tay chưa thẳng ở thế treo, chống đẩy; dựng lại sâu đo, burpee, leo núi, plank, thế con quạ, lăn vòng, duỗi tay vòng. Dựng lại mọi chuyển động và ảnh.
 - **2026-12-25:** người mẫu mới: 167 cơ và tấm gân, mỗi cái là một khối 3D riêng tự co giãn, thay cho cơ in trên mặt da. Mã người mẫu chuyển sang kho riêng nguoi-mau-3d. Chụp lại mọi ảnh.
 - **2026-12-25:** khớp giữ được khối khi gập và xoắn, cơ phồng khi co, dẹt khi giãn; bả vai và xương đòn đi theo tay; cơ delta bám đúng giữa xương cánh tay; bỏ các chỗ cẳng tay xoắn quá tầm. Dựng lại mọi chuyển động và ảnh.
