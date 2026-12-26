@@ -1,5 +1,5 @@
 {
-  "id": "trong-chuoi", "name": "Trồng chuối dựa tường", "origin": "Wall handstand", "group": "Tay không", "props": [{"type": "wall", "z": -0.22}],
+  "id": "trong-chuoi", "name": "Trồng chuối dựa tường", "origin": "Wall handstand", "group": "Tay không", "props": [{"type": "wall", "z": -0.243}],
   "equipment": "tay-khong", "level": 3,
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5}, "view": 0.6, "cover": {"time": 4.0},
   "muscles": {"main": ["vai"], "support": ["tay_sau", "bung", "thang", "cang_tay"]},

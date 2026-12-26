@@ -94,7 +94,7 @@ test('catalog.json và precache.js khớp với các file hiện tại (quên th
 });
 
 test('người mẫu có đủ khối cơ cho mọi nhóm cơ của app', () => {
-  const buffer = readFileSync(join(ROOT, 'data/people/nguoi-mau.glb'));
+  const buffer = readFileSync(join(ROOT, 'data/people/khung.glb'));
   const { meshes } = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)));
   const { co: muscles, nhom: groups } = meshes.find(mesh => mesh.name === 'co').extras;
   assert.ok(muscles.length > 150);

@@ -12,15 +12,23 @@ const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi l
 const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
 const SPIN = 0.7; // giây ít nhất cho mỗi radian, để quay nửa vòng không bị giật
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
-const PERSON = 'data/people/nguoi-mau.glb', SKIN = 'data/people/lop-da.bin', CLOTHES = 'data/people/ao-luyen-cong.bin';
+const RIG = 'data/people/khung.glb', SKIN = 'data/people/lop-da.bin', MUSCLES = 'data/people/vo-co-nhe.bin', CLOTHES = 'data/people/ao-luyen-cong.bin';
+const VIEWS = { skin: 'skin', muscles: 'shell' }; // lớp cơ là vỏ cơ liền khối của nguoi-mau-3d
 const MAIN = { color: '#f03e16', strength: 0.95, tension: 0.18 }; // cơ chính, gồng thêm một chút cho cả bài giữ yên
 const SUPPORT = { color: '#f89868', strength: 0.8, tension: 0.06 };
 
 /** Cả app dùng chung một người mẫu, chỉ tải một lần. Lỗi thì lần sau tải lại. */
 let personTask = null, clothesTask = null;
 function getPerson() {
-  personTask ??= Promise.all([PERSON, SKIN].map(loadBuffer)).then(files => parseFigure(...files)).catch(error => { personTask = null; throw error; });
+  personTask ??= buildPerson().catch(error => { personTask = null; throw error; });
   return personTask;
+}
+
+async function buildPerson() {
+  const [rig, skin, muscles] = await Promise.all([RIG, SKIN, MUSCLES].map(loadBuffer));
+  const person = await parseFigure(rig, skin);
+  person.addShell(await unpack(muscles));
+  return person;
 }
 
 /** Mặc quần áo luyện công cho người mẫu. Chưa tải được thì người mẫu không mặc, lần sau thử lại. */
@@ -256,10 +264,10 @@ export class Stage {
   showBody(layer, painted = true, dressed = false) {
     if (!this.actor) return;
     const { person } = this.actor;
-    person.show(layer);
+    person.show(VIEWS[layer]);
     person.wear(dressed);
     if (dressed) dress(person).then(() => { if (this.actor) this.actor.person.wear(isDressed(this.move)); });
-    lightStage(this, layer);
+    lightStage(this, VIEWS[layer]);
     this.showMuscles(painted && layer !== 'skin');
   }
 

@@ -23,9 +23,9 @@ def chu_y_vong(rig):
     B={'thang':'tay',**ngua(1.06,.74),'nhun':(6,-6)}; b=B['vai']; B.update(nam=(.36,1.48,b[2]-.27),p=(-.5,.6,.6),kh=(1,-1,.2)); M={'thang':'tay',**ngua(.93,.74),'nhun':(5,-1),'p':(-.3,.1,.95),'kh':(.7,-1,.15)}; m=M['vai']; M['nam']=(.27,m[1]+.47,m[2]+.10); N={'thang':'tay',**ngua(1.01,.74),'nhun':(6,-4),'p':(-.4,.4,.8),'kh':(.9,-1,.2)}; m=N['vai']; N['nam']=(.33,m[1]+.46,m[2]-.10)
     return tap(rig,[(0,'A'),(.5,'A'),(1.1,'M'),(1.6,'N'),(2.1,'B'),(2.9,'B'),(3.6,'N'),(4.2,'M'),(4.9,'A'),(5.4,'A')],dict(A=A,M=M,N=N,B=B),dc='vong')
 def chong_day_vong(rig):
-    A={'thang':'xoay',**sap(.70),'kh':(.35,.1,-1),'nhun':(0,6),**nam_vong(20)}; z=A['vai'][2]; A['nam']=(.23,.16,z); B={**sap(.335),'nhun':(0,-4),**nam_vong(4)}; B['nam']=(.31,.165,B['vai'][2]-.10); B['dung']=('minh',1); return tap(rig,lap(2,.5,1.4,1),dict(A=A,B=B),dc='vong')
+    A={'thang':'xoay',**sap(.70),'cg':(0,2,0,-20),'kh':(.35,.1,-1),'nhun':(0,6),**nam_vong(20)}; z=A['vai'][2]; A['nam']=(.23,.16,z); B={**sap(.335),'nhun':(0,-4),**nam_vong(4)}; B['nam']=(.31,.165,B['vai'][2]-.10); B['dung']=('minh',1); return tap(rig,lap(2,.5,1.4,1),dict(A=A,B=B),dc='vong')
 def ep_nguc_vong(rig):
-    A={'thang':'xoay','gap':16,**sap(.70),'kh':(1,.1,-.4),'nhun':(0,8),**nam_vong(0)}; z=A['vai'][2]; A['nam']=(.23,.16,z); B={**sap(.45),'nhun':(0,-4)}; B.update(nam=(.60,.20,B['vai'][2]+.02),kh=(1,.7,-.6),f=(.75,-.66,0),p=(-.66,-.75,0),thang='tay',gap=26); M={**sap(.60),'nhun':(0,2)}; M.update(thang='tay',gap=24,nam=(.42,.18,M['vai'][2]+.01),kh=(1,.45,-.5),f=(.42,-.9,0),p=(-.9,-.42,0))
+    A={'thang':'xoay','gap':16,**sap(.70),'cg':(0,2,0,-20),'kh':(1,.1,-.4),'nhun':(0,8),**nam_vong(0)}; z=A['vai'][2]; A['nam']=(.23,.16,z); B={**sap(.45),'nhun':(0,-4)}; B.update(nam=(.60,.20,B['vai'][2]+.02),kh=(1,.7,-.6),f=(.75,-.66,0),p=(-.66,-.75,0),thang='tay',gap=26); M={**sap(.60),'nhun':(0,2)}; M.update(thang='tay',gap=24,nam=(.42,.18,M['vai'][2]+.01),kh=(1,.45,-.5),f=(.42,-.9,0),p=(-.9,-.42,0))
     return tap(rig,[(0,'A'),(.5,'A'),(1.6,'M'),(2.7,'B'),(3.2,'B'),(4.1,'M'),(5,'A'),(5.5,'A')],dict(A=A,M=M,B=B),dc='vong')
 def lan_vong(rig):
     L=rig.h['upperarm01.L'][1]-rig.h['upperleg01.L'][1]+rig.R['L']['T1']

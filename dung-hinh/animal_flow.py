@@ -45,7 +45,7 @@ def rieng(q):
         if k in q: v=np.array(q.pop(k),float); q.setdefault(k+'L',tuple(v)); q.setdefault(k+'R',tuple(v*[-1,1,1]))
     return q
 # ---- thế gốc, đầu về phía +z ----
-def gau(rig,goi_cao=.03,z=0,**k):
+def gau(rig,goi_cao=.010,z=0,**k):
     """Beast: tay dưới vai, gối dưới hông và cách sàn goi_cao."""
     h=.055+goi_cao+rig.R['L']['T1']; v=.05+rig.R['L']['L1']+rig.R['L']['L2']-.006; L,R=hai(chan(rig,CHAN_X,z-.545,0,74)); return the((0,v,z+.30),(0,v-h,.50),(0,-1,0),**tay(TAY_X,z+.30,-TAY_X,z+.30),cdL=L,cdR=R,goi=(0,-.6,1),f=(.05,0,1),kh=(.5,.1,-1),dau=(0,-6),nhun=(0,6),**SAN)|k
 def nap(rig,**k):
@@ -67,7 +67,7 @@ def af_gau_tinh(rig):
     K=gau(rig,0,goi_san=.06); B=gau(rig); L=B['cdL']; T=dict(coL=(TAY_X,.105,.30),cdR=chan(rig,-CHAN_X,-.545,0,74,.05)); P={**B,**doi(T)}; T={**B,**T}
     return tap(rig,nhip((0,'K'),(.8,'K'),(1,'B'),(2.4,'B'),(.9,'T'),(1.4,'T'),(.9,'B'),(.8,'B'),(.9,'P'),(1.4,'P'),(.9,'B'),(.6,'B'),(1,'K'),(.5,'K')),dict(K=K,B=B,T=T,P=P))
 def af_cua_tinh(rig):
-    K=cua(rig,0); B=cua(rig); T=dict(vai=tuple(np.array(B['vai'])+[-.05,0,0]),coL=(.21,.105,-.29),cdR=chan(rig,-CHAN_X-.02,.555,-6,0,.05)); P={**B,**doi(T)}; T={**B,**T}
+    K=cua(rig,0); B=cua(rig); T=dict(vai=tuple(np.array(B['vai'])+[-.08,0,0]),coL=(.21,.095,-.29),cdR=chan(rig,-CHAN_X-.02,.555,-6,0,.05)); P={**B,**doi(T)}; T={**B,**T}
     return tap(rig,nhip((0,'K'),(.8,'K'),(1,'B'),(2.4,'B'),(.9,'T'),(1.4,'T'),(.9,'B'),(.8,'B'),(.9,'P'),(1.4,'P'),(.9,'B'),(.6,'B'),(1,'K'),(.5,'K')),dict(K=K,B=B,T=T,P=P))
 # ---- kéo giãn theo thế ----
 def af_gau_nap(rig):
@@ -77,7 +77,7 @@ def dinh(rig,**k):
     """Peak: hông lên cao nhất, tay, lưng thẳng một hàng, gối duỗi, gót cao."""
     L,R=hai(chan(rig,CHAN_X,-.545,2,46)); return {**nap(rig),**the((0,.476,.20),(0,-.59,.80),(0,-.8,-.59)),'cong':(0,-4,0),'cdL':L,'cdR':R,'goi':(.05,0,1),'nhun':(12,0),'dau':(0,0),'kh':(.7,.2,-.6)}|k
 def af_song_lung(rig):
-    T=tay(TAY_X,.50,-TAY_X,.50); A=nap(rig,goi_san=.075,vai=(0,.315,.05),**T); D=dinh(rig,vai=(0,.476,.21),**T); D.update(than=than((0,-.72,.70),(0,-.70,-.72)),cdL=chan(rig,CHAN_X,-.545,2,56),cdR=chan(rig,-CHAN_X,-.545,-2,56)); L,R=hai(chan(rig,CHAN_X,-.545,2,70)); F={**A,**the((0,.555,.54),(0,-.12,1),(0,-1,-.1)),'cong':(0,-42,0),'cdL':L,'cdR':R,'goi':(.05,-.5,1),'nhun':(0,14),'dau':(0,16),'kh':(.5,.1,-1)}
+    T=tay(TAY_X,.50,-TAY_X,.50); A=nap(rig,goi_san=.075,vai=(0,.315,.05),**T); D=dinh(rig,vai=(0,.458,.195),**T); D.update(than=than((0,-.72,.70),(0,-.70,-.72)),cdL=chan(rig,CHAN_X,-.545,2,56),cdR=chan(rig,-CHAN_X,-.545,-2,56)); L,R=hai(chan(rig,CHAN_X,-.545,2,70)); F={**A,**the((0,.555,.54),(0,-.12,1),(0,-1,-.1)),'cong':(0,-42,0),'cdL':L,'cdR':R,'goi':(.05,-.5,1),'nhun':(0,14),'dau':(0,16),'kh':(.5,.1,-1)}
     L,R=hai(chan(rig,CHAN_X,-.545,2,74)); E={**F,**the((0,.565,.60),(0,.9,.7),(0,-.7,.9)),'cong':(0,38,0),'cdL':L,'cdR':R,'nhun':(-8,-8),'dau':(0,-36)}
     return tap(rig,nhip((0,'A'),(.7,'A'),(1.5,'D'),(.7,'D'),(1.4,'F'),(1.4,'E'),(1.1,'E'),(1.4,'F'),(1.7,'D'),(.5,'D'),(1.5,'A'),(.6,'A')),dict(A=A,D=D,F=F,E=E))
 def vuon(rig,x=0,z=0,**k):
@@ -92,7 +92,7 @@ def af_vuon_mo(rig):
     for sd,x in (('L',1),('R',-1)): B=tay_khong(rig,B,sd,(x*.665,.845,-.04),(0,-1,-.4),(0,1,.1))
     return tap(rig,nhip((0,'A'),(1,'A'),(1.1,'M'),(1.1,'B'),(1.4,'B'),(1.1,'M'),(1.1,'A'),(.8,'A')),dict(A=A,M=M,B=B))
 def af_cua_vuon(rig):
-    A=rieng(cua(rig)); O={**A,'vai':tuple(np.array(A['vai'])+[-.075,.0,0])}; O=tay_khong(rig,O,'L',(.27,.17,-.24),(.6,.1,-1),0,40); P={**A,**the((-.03,.56,-.28),(0,.95,-1),(-.7,.9,.75)),'cong':(0,6,0),'nhun':(0,-4)}; P=tay_khong(rig,P,'L',(.20,.62,.05),(1,-.6,-.2),0); P['khR']=(0,.1,-1)
+    A=rieng(cua(rig)); O={**A,'vai':tuple(np.array(A['vai'])+[-.068,.0,0])}; O=tay_khong(rig,O,'L',(.27,.13,-.24),(.6,.1,-1),0,40); P={**A,**the((-.05,.56,-.28),(0,.95,-1),(-.7,.9,.75)),'cong':(0,6,0),'nhun':(0,-4)}; P=tay_khong(rig,P,'L',(.20,.62,.05),(1,-.6,-.2),0); P['khR']=(0,.1,-1)
     H={**A,**the((-.05,.61,-.29),(0,.28,-1),(-.95,.6,.2)),'cong':(30,12,0),'nhun':(0,-4),'dau':(0,-4)}; H=tay_khong(rig,H,'L',(.06,.93,-.33),(1,-.1,.5),0); H['khR']=(.5,.1,-.85)
     B={**H,**the((-.08,.62,-.30),(-.03,.25,-1),(-.95,.32,.12)),'cong':(42,12,0),'dau':(-26,-6)}; B=tay_khong(rig,B,'L',(-.17,.90,-.74),(.6,.8,-.2),0); B['khR']=(.8,.1,-.6)
     q=dict(O=O,P=P,H=H,B=B); return tap(rig,nhip((0,'A'),(.6,'A'),(.5,'O'),(.7,'P'),(.8,'H'),(1.2,'B'),(1.1,'B'),(1.1,'H'),(.8,'P'),(.7,'O'),(.5,'A'),(.6,'A'),(.5,'O2'),(.7,'P2'),(.8,'H2'),(1.2,'B2'),(1.1,'B2'),(1.1,'H2'),(.8,'P2'),(.7,'O2'),(.5,'A'),(.4,'A')),dict(A=A,**q,**{k+'2':doi(v) for k,v in q.items()}))
@@ -115,8 +115,8 @@ def _di(rig,goc,buoc,tay_chan,d,nua=.42):
 BUOC=[('A',(1,0)),('B',(1,2)),('A',(3,2)),('B',(3,3)),('A',(2,3)),('B',(2,1)),('A',(0,1)),('B',(0,0))]   # tiến ba nấc rồi lùi về
 def af_gau_di(rig):
     def f(a,b,c):   # cặp A: tay trái chân phải; cặp B: tay phải chân trái
-        m=(a+b)/2; q=gau(rig,.02,m); q['vai']=tuple(np.array(q['vai'])+[{'A':-.05,'B':.05}.get(c,0),0,0]); n=lambda x:.055 if c==x else 0; q.update(tay(TAY_X,.30+a,-TAY_X,.30+b,.05+n('A'),.05+n('B')),cdR=chan(rig,-CHAN_X,-.545+a,0,74,n('A')*.8),cdL=chan(rig,CHAN_X,-.545+b,0,74,n('B')*.8)); return q
-    return _di(rig,gau(rig,.02),BUOC,f,.10)
+        m=(a+b)/2; q=gau(rig,.004,m); q['vai']=tuple(np.array(q['vai'])+[{'A':-.05,'B':.05}.get(c,0),0,0]); n=lambda x:.055 if c==x else 0; q.update(tay(TAY_X,.30+a,-TAY_X,.30+b,.05+n('A'),.05+n('B')),cdR=chan(rig,-CHAN_X,-.545+a,0,74,n('A')*.8),cdL=chan(rig,CHAN_X,-.545+b,0,74,n('B')*.8)); return q
+    return _di(rig,gau(rig,.004),BUOC,f,.10)
 def af_cua_di(rig):
     def f(a,b,c):
         m=(a+b)/2; q=cua(rig,.035,m); q['vai']=tuple(np.array(q['vai'])+[{'A':-.075,'B':.075}.get(c,0),0,0]); n=lambda x:.055 if c==x else 0; q.update(tay(.21,-.29+a,-.21,-.29+b,.05+n('A'),.05+n('B')),cdR=chan(rig,-CHAN_X-.02,.555+a,-6,-8 if c=='A' else 0,n('A')),cdL=chan(rig,CHAN_X+.02,.555+b,6,-8 if c=='B' else 0,n('B'))); return q
@@ -138,7 +138,7 @@ def af_ech(rig):
     d=.44; H=dict(hinh='mo',f=(.03,0,1),p=(0,-1,0),kh=(.5,.1,-1),nhun=(0,6)); T={}
     def g(z):
         A={**vuon(rig,0,z),'tay_thang':0,**H,**the((0,.585,z+.245),(0,.62,.8),(0,-.8,.62)),'cong':(0,-30,0),'dau':(0,-20),**tay(.12,z+.30,-.12,z+.30)}; F=lambda zz,pt,nh=0,x=.22:dict(cdL=chan(rig,x,zz,18,pt,nh),cdR=chan(rig,-x,zz,-18,pt,nh))
-        U_={**A,**the((0,.68,z+.42),(0,.55,.84),(0,-.84,.55)),**F(z+.12,56),**tay(.12,z+.56,-.12,z+.56,.30,.30),'f':(.03,-.1,1)}
+        U_={**A,**the((0,.68,z+.42),(0,.60,.80),(0,-.80,.60)),**F(z+.12,56,0,.235),**tay(.11,z+.66,-.11,z+.66,.34,.34),'f':(.03,-.1,1)}
         B={**A,**the((0,.56,z+d+.33),(0,.05,1),(0,-1,.05)),'cong':(0,-34,0),**F(z+.18,84,.03),**tay(.12,z+d+.30,-.12,z+d+.30),'nhun':(0,12),'dau':(0,-12)}
         J={**B,**the((0,.56,z+d+.37),(0,-.2,1),(0,-1,-.2)),'cong':(0,-60,0),**F(z+.27,68,.15,.32)}
         return dict(A=A,U=U_,B=B,J=J,N={**A,**the((0,.60,z+d+.33),(0,.36,.9),(0,-.9,.36)),'cong':(0,-46,0),**F(z+d+.12,34,.02),**tay(.12,z+d+.30,-.12,z+d+.30)})

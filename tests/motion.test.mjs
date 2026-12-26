@@ -7,11 +7,12 @@ import { ROOT } from '../tools/files.mjs';
 import { checkMotion, readMotion, Skeleton } from '../vendor/three.min.js';
 
 const read = file => readFileSync(join(ROOT, file));
-const model = read('data/people/nguoi-mau.glb'), skeleton = Skeleton.fromGltf(JSON.parse(model.subarray(20, 20 + model.readUInt32LE(12))));
+const model = read('data/people/khung.glb'), skeleton = Skeleton.fromGltf(JSON.parse(model.subarray(20, 20 + model.readUInt32LE(12))));
 
 // Những chỗ máy báo mà động tác vẫn đúng. Thêm vào đây thì phải ghi lý do.
 const FINE = {
   'buoc-len-ghe': ['balance'], 'chong-day-chan-cao': ['balance', 'ankle.flex'], 'chong-day-doc': ['balance', 'ankle.flex', 'wrist.flex'], 'ngoi-tua-tuong': ['balance'], 'trong-chuoi': ['balance'], 'dip-ghe': ['wrist.flex'], // tì lên ghế hoặc tường, máy chỉ biết sàn
+  'keo-nam': ['balance'], // hai tay nắm xà thấp, máy chỉ thấy gót chân tì sàn
   'gap-bung': ['balance'], 'gap-chu-v': ['balance'], // lưng cong tì sàn, máy chỉ tính hai điểm ở mông
   'cuon-co-tay': ['collision'], 'lac-dau': ['collision'], 'vin-chan': ['collision'], // tay đặt lên đùi, xoa dọc lưng và chân
   'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau

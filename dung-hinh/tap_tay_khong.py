@@ -8,17 +8,17 @@ def _day(rig,a,b,x,t=(2,.5,1.3,1),dung=('tay',1),**k):
 def chong_day(rig): return tap(rig,*_day(rig,van(rig,.55,54),van(rig,.185,74),.30))
 def chong_day_goi(rig): return tap(rig,*_day(rig,quy(rig,.55),quy(rig,.185),.30))
 def chong_day_doc(rig): return tap(rig,*_day(rig,van(rig,.99,36,-.62),van(rig,.665,52,-.62),.30,cao_tay=GHE+.05))
-def chong_day_chan_cao(rig): return tap(rig,*_day(rig,van(rig,.55,74,-.70,GHE),{**van(rig,.19,80,-.70,GHE),'nga':9},.33))
-def chong_day_kim_cuong(rig): return tap(rig,*_day(rig,van(rig,.53,54),van(rig,.225,74),.10,dung=None,kh=(.7,.1,-1),f=(-.42,0,.9)))
-def chong_day_rong(rig): return tap(rig,*_day(rig,van(rig,.50,54),van(rig,.185,72),.39,kh=(1,.1,-.5),f=(.3,0,.95)))
+def chong_day_chan_cao(rig): return tap(rig,*_day(rig,van(rig,.55,74,-.70,GHE),{**van(rig,.19,80,-.70,GHE),'nga':5},.33))
+def chong_day_kim_cuong(rig): return tap(rig,*_day(rig,van(rig,.53,54),van(rig,.225,74),.10,dung=None,kh=(.95,.1,-1),f=(-.42,0,.9)))
+def chong_day_rong(rig): return tap(rig,*_day(rig,van(rig,.50,54),van(rig,.185,72),.415,kh=(1,.1,-.5),f=(.3,0,.95)))
 def chong_day_lech(rig):
-    A={'thang':'xoay',**van(rig,.49,54),'kh':(.7,.1,-1),'dau':(0,-6),**SAN,'f':(1,0,.08)}; A['co']=(.47,.05,A['vai'][2]-.06)
-    def g(s): B=van(rig,.195,72); v=B['vai']; return {**B,'vai':(s*.18,v[1],v[2]),'than':(s*6,B['than'][1],0),'dung':('tay',1,'L' if s>0 else 'R')}
+    A={'thang':'xoay',**van(rig,.49,54),'kh':(.7,.1,-1),'dau':(0,-6),**SAN,'f':(1,0,.08)}; A['co']=(.495,.05,A['vai'][2]-.06)
+    def g(s): B=van(rig,.195,72); v=B['vai']; return {**B,'vai':(s*.188,v[1],v[2]),'than':(s*6,B['than'][1],0),'dung':('tay',1,'L' if s>0 else 'R')}
     return tap(rig,[(0,'A'),(.4,'A'),(2.1,'T'),(2.5,'T'),(3.8,'A'),(4.4,'A2'),(6.1,'P'),(6.5,'P'),(7.8,'A'),(8.2,'A')],dict(A=A,A2=A,T=g(1),P=g(-1)))
 def chong_day_pike(rig):
     """Chữ V ngược: hông gấp, đầu hạ xuống phía trước hai bàn tay, cẳng tay thẳng đứng."""
     y,z=mui_chan(rig,46,-.60); Y,Z=mui_chan(rig,64,-.60); g=lambda y,z,p:dict(that=1,vai=(0,y,z),than=(0,p,0))
-    A={'thang':1,**g(.475,.10,137),'cd':(.09,y,z,3,46),'co':(.27,.05,.37),'kh':(.8,.2,-1),'dau':(0,8),'nhun':(14,0),**SAN}; return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.5,'B'),(3,'B'),(3.75,'M'),(4.5,'A'),(5,'A')],dict(A=A,M={**g(.36,.42,137),'cd':(.09,*mui_chan(rig,56,-.60),3,56),'nhun':(8,0),'dau':(0,5)},B={**g(.235,.56,129),'cd':(.09,Y,Z,3,64),'nhun':(2,0),'dau':(0,2),'dung':('than',1)}))
+    A={'thang':1,**g(.475,.10,135),'cd':(.09,y,z,3,46),'co':(.27,.05,.37),'kh':(.8,.2,-1),'dau':(0,8),'nhun':(14,0),**SAN}; return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.5,'B'),(3,'B'),(3.75,'M'),(4.5,'A'),(5,'A')],dict(A=A,M={**g(.36,.42,136),'cd':(.09,*mui_chan(rig,56,-.60),3,56),'nhun':(8,0),'dau':(0,5)},B={**g(.235,.56,129),'cd':(.09,Y,Z,3,64),'nhun':(2,0),'dau':(0,2),'dung':('than',1)}))
 def dip_ghe(rig):
     A=dict(thang=1,vai=(0,.955,-.16),than=(0,2,0),cong=(0,-6,0),co=(.21,GHE+.05,-.24),f=(.1,-.2,1),p=(0,-1,-.2),hinh='mo',kh=(.12,.1,-1),cd=(.10,.080,.79,6,-14),goi=(.05,1,0),nhun=(-5,0)); return tap(rig,lap(1.9,.4,1.4,1),dict(A=A,B=dict(vai=(0,.775,-.02),than=(0,12,0),nhun=(5,-3),dung=('than',1))))
 # ---- thân ----
@@ -30,8 +30,8 @@ def plank(rig):
     A={**B,'than':(0,98,0),'dau':(0,-14),'cd':(.10,cy,cz+.15,2,60)}   # gối chạm sàn, hông hơi nhấc
     return tap(rig,[(0,'A'),(.8,'A'),(2.2,'B'),(4,'C'),(5.8,'B'),(7,'B'),(8.2,'A'),(8.6,'A')],dict(A=A,B=B,C={**B,'vai':(0,.326,.45)}))
 def plank_nghieng(rig):
-    B=dict(vai=(.55,.47,0),than=(0,0,-73.5),cong=(0,0,0),cg=(0,-4,0,0),coL=(.60,.055,.235),fL=(0,-.05,1),pL=(-.3,-1,0),khL=(.1,-1,-1),hinhL='mo',tgR=(86,88,6,0),pnR=(0,0,1),hinhR='thu',dau=(0,0)); A={**B,'than':(0,0,-55),'cong':(0,0,-19),'vai':(.53,.46,0),'cgL':(0,-9,0,0),'cgR':(0,0,0,0)}; A.pop('cg'); B.update(cgL=(0,-4,0,0),cgR=(0,-4,0,0)); B.pop('cg')
-    return tap(rig,[(0,'A'),(.7,'A'),(2,'B'),(4,'C'),(6,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B=B,C={**B,'vai':(.55,.474,0)}))
+    B=dict(vai=(.55,.466,0),than=(0,0,-72.6),cong=(0,0,0),cg=(0,-4,0,0),coL=(.60,.055,.235),fL=(0,-.05,1),pL=(-.3,-1,0),khL=(.1,-1,-1),hinhL='mo',tgR=(86,88,6,0),pnR=(0,0,1),hinhR='thu',dau=(0,0)); A={**B,'than':(0,0,-55),'cong':(0,0,-19),'vai':(.54,.452,0),'cgL':(0,-9,0,0),'cgR':(0,0,0,0)}; A.pop('cg'); B.update(cgL=(0,-4,0,0),cgR=(0,-4,0,0)); B.pop('cg')
+    return tap(rig,[(0,'A'),(.7,'A'),(2,'B'),(4,'C'),(6,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B=B,C={**B,'vai':(.55,.469,0)}))
 def nam_rong(rig):
     B=dict(hong=(0,.095,.02),than=(0,-66,0),cong=(0,-29,0),cg=(20,0,3,42),tg=(168,8,4,0),pn=(0,0,1),hinh='thu',dau=(0,10)); A={**B,'than':(0,-72,0),'cong':(0,-25,0),'cg':(108,1,112,30),'tg':(62,8,4,0)}
     return tap(rig,[(0,'A'),(.7,'A'),(2.2,'B'),(4,'C'),(5.8,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B=B,C={**B,'cg':(18,0,3,42)}))

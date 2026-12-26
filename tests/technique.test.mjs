@@ -6,7 +6,7 @@ import { ROOT } from '../tools/files.mjs';
 import { checkTechnique, readMotion, Skeleton, TECHNIQUE } from '../vendor/three.min.js';
 
 const read = file => readFileSync(join(ROOT, file));
-const model = read('data/people/nguoi-mau.glb'), skeleton = Skeleton.fromGltf(JSON.parse(model.subarray(20, 20 + model.readUInt32LE(12))));
+const model = read('data/people/khung.glb'), skeleton = Skeleton.fromGltf(JSON.parse(model.subarray(20, 20 + model.readUInt32LE(12))));
 const moves = JSON.parse(read('data/catalog.json')).sections.flatMap(section => section.moves).filter(move => move.muscles);
 
 test('bài calisthenics nào cũng có quy chuẩn kỹ thuật', () => {

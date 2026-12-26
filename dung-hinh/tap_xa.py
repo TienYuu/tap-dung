@@ -10,7 +10,7 @@ def hit_ngua(rig):
     return tap(rig,[(0,'A'),(.6,'A'),(1.2,'V'),(3,'B'),(3.6,'B'),(5.6,'V'),(6.2,'A'),(6.6,'A')],dict(A=treo(.19,1.595,**XA_NGUA,kh=(.1,-1,.5)),V=CHAC,B=dict(vai=(0,2.07,-.16),than=(0,-16,0),nhun=(-8,0),dau=(0,-2),cg=(12,1,8,45),kh=(.15,-1,.1))))
 def ha_cham(rig):
     B=dict(vai=(0,2.05,-.14),than=(0,-13,0),nhun=(-8,0),cg=(9,1,5,45),kh=(.6,-1,0)); return tap(rig,[(0,'B'),(1,'B'),(6,'V'),(6.8,'A'),(7.4,'A'),(8.6,'B2'),(9,'B')],dict(B={**treo(.28),'thang':0,**B},A=treo(.28,1.60),V=CHAC,B2=B))
-def keo_rong(rig): return tap(rig,[(0,'A'),(.6,'A'),(1.2,'V'),(3,'B'),(3.6,'B'),(5.6,'V'),(6.2,'A'),(6.6,'A')],dict(A=treo(.43,1.66,kh=(1,-1,.2),f=(.05,1,.22)),V=dict(thang=1,vai=(0,1.664,-.02),nhun=(-3,0)),B=dict(vai=(0,2.05,-.13),than=(0,-14,0),nhun=(-8,0),cg=(9,1,5,45),kh=(1,-1,-.1))))
+def keo_rong(rig): return tap(rig,[(0,'A'),(.6,'A'),(1.2,'V'),(3,'B'),(3.6,'B'),(5.6,'V'),(6.2,'A'),(6.6,'A')],dict(A=treo(.445,1.655,kh=(1,-1,.2),f=(.05,1,.22)),V=dict(thang=1,vai=(0,1.664,-.02),nhun=(-3,0)),B=dict(vai=(0,2.05,-.13),than=(0,-14,0),nhun=(-8,0),cg=(9,1,5,45),kh=(1,-1,-.1))))
 def keo_chu_l(rig):
     L=dict(cg=(88,2,2,35),cong=(0,-6,0)); return tap(rig,[(0,'A'),(.5,'A'),(1.4,'V'),(3.2,'B'),(3.7,'B'),(5.4,'V'),(6,'V'),(6.8,'A')],dict(A=treo(.24,1.60),V={**CHAC,**L,'than':(0,-10,0),'vai':(0,1.608,-.10)},B={**L,'vai':(0,2.05,-.20),'than':(0,-14,0),'nhun':(-8,0),'kh':(.5,-1,0)}))
 def keo_cung_thu(rig):
@@ -21,7 +21,7 @@ def co_goi_xoay(rig):
     g=lambda s:dict(cg=(96,3,110,20),cong=(s*38,-26,0),than=(s*6,-9,0),thang=1,vai=(0,1.606,-.07)); return tap(rig,[(0,'V'),(.4,'V'),(1.6,'T'),(2.2,'T'),(3.6,'V'),(4.1,'V2'),(5.3,'P'),(5.9,'P'),(7.3,'V'),(7.8,'V')],dict(V=treo(.24,1.602,-.02,-3),V2=treo(.24,1.602,-.02,-3),T=g(1),P=g(-1)))
 def nang_chan_treo(rig): return tap(rig,[(0,'V'),(.5,'V'),(2,'B'),(2.7,'B'),(4.7,'V'),(5.3,'V')],dict(V=treo(.24,1.602,-.02,-3),B=dict(thang=1,cg=(78,1,3,40),cong=(0,-20,0),than=(0,-12,0),vai=(0,1.608,-.10))))
 def cham_xa(rig): return tap(rig,[(0,'V'),(.5,'V'),(1.3,'M'),(2.4,'B'),(2.8,'B'),(3.9,'M'),(5,'V'),(5.6,'V')],dict(V=treo(.26,1.602,-.02,-3),M=dict(thang=1,cg=(80,1,4,40),cong=(0,-25,0),than=(0,-20,0),vai=(0,1.618,-.16)),B=dict(thang=1,cg=(103,2,40,30),cong=(0,-44,0),than=(0,-44,0),vai=(0,1.62,-.19),dau=(0,14))))
-def front_lever_goi(rig): return tap(rig,[(0,'V'),(.5,'V'),(1.4,'M'),(3,'B'),(5.4,'B'),(7,'M'),(7.8,'V'),(8.2,'V')],dict(V=treo(.23,1.602,-.02,-3),M=dict(thang=1,cg=(100,3,125,30),cong=(0,-30,0),than=(0,-15,0),vai=(0,1.608,-.1)),B=dict(thang=1,cg=(112,3,132,30),cong=(0,-26,0),than=(0,-74,0),vai=(0,1.690,-.31),nhun=(-8,-6),dau=(0,8))))
+def front_lever_goi(rig): return tap(rig,[(0,'V'),(.5,'V'),(1.4,'M'),(3,'B'),(5.4,'B'),(7,'M'),(7.8,'V'),(8.2,'V')],dict(V=treo(.23,1.602,-.02,-3),M=dict(thang=1,gap=7,cg=(100,3,125,30),cong=(0,-30,0),than=(0,-15,0),vai=(0,1.608,-.1)),B=dict(thang=1,gap=7,cg=(112,3,132,30),cong=(0,-26,0),than=(0,-74,0),vai=(0,1.690,-.31),nhun=(-8,-6),dau=(0,8))))
 def keo_nam(rig,ngua_tay=False):
     Y=.95; z=-.20; A={'thang':'xoay',**ngua(.415),'nam':(.27,Y,z),'kh':(.8,-.6,.5),'nhun':(0,6),**(dict(f=(0,1,-.1),p=(0,-.1,-1)) if ngua_tay else dict(f=(0,1,.1),p=(0,-.1,1)))}
     return tap(rig,lap(1.3,.7,1.9,1),dict(A=A,B={**ngua(.765),'nhun':(-4,-8),'dung':('tay',-1),'nga':14}))

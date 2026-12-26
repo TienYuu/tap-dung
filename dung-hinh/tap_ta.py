@@ -11,7 +11,7 @@ def nang_ngang(rig): return tap(rig,lap(1.3,.4,2,1),dict(A={**D,'tg':(8,75,14,0)
 def cheo_ta(rig):
     A=dict(hong=(0,.80,-.20),cd=(.13,.066,.02,8,0),than=(0,66,0),dau=(0,-18),tg=(66,6,4,0),pn=(-1,0,.2)); return tap(rig,lap(1.3,.6,1.9,1),dict(A=A,B=dict(tg=(-30,-28,92,0),nhun=(0,-8))),dc='ta')
 def cheo_mot_tay(rig):
-    A=dict(thang=1,thang_ben='L',hong=(-.03,.76,-.28),cdL=(.12,.066,.02,6,0),cdR=(-.14,.066,-.46,-10,0),than=(0,68,0),dau=(0,-16),coL=(.19,.485,.385),fL=(0,0,1),pL=(0,-1,0),hinhL='mo',khL=(.4,.2,-1),tgR=(68,6,4,0),pnR=(1,0,.2)); return tap(rig,lap(1.4,.6,2,1),dict(A=A,B=dict(thang=1,thang_ben='L',tgR=(-34,4,102,0),than=(-6,68,0))),dc='ta_phai')
+    A=dict(thang=1,thang_ben='L',hong=(-.03,.775,-.28),cdL=(.12,.066,.02,6,0),cdR=(-.14,.066,-.46,-10,0),than=(0,68,0),dau=(0,-16),coL=(.215,.485,.385),fL=(0,0,1),pL=(0,-1,0),hinhL='mo',khL=(.4,.2,-1),tgR=(68,6,4,0),pnR=(1,0,.2)); return tap(rig,lap(1.4,.6,2,1),dict(A=A,B=dict(thang=1,thang_ben='L',tgR=(-34,4,102,0),than=(-6,68,0))),dc='ta_phai')
 def vai_sau_ta(rig):
     A=dict(hong=(0,.79,-.21),cd=(.13,.066,.02,8,0),than=(0,72,0),dau=(0,-18),tg=(72,4,16,0),pn=(-1,0,0)); return tap(rig,lap(1.4,.5,2,1),dict(A=A,B=dict(tg=(88,86,18,0),pn=(0,-.2,1),nhun=(0,-10))),dc='ta')
 def nhun_vai_ta(rig): return tap(rig,lap(1,.9,1.6,1),dict(A={**D,**BUONG,'nhun':(-4,0)},B=dict(nhun=(22,0))),dc='ta')
@@ -32,7 +32,7 @@ NG=dict(cd=(.13,.066,.42,6,0),cong=(0,0,0))
 def _nam(**k): return {**nam(-.36),**NG,'tay_theo':1,**k}
 def ep_ta_san(rig): return tap(rig,lap(1.9,.6,1.4,1),dict(A=_nam(thang='tay',co=(.19,.59,-.36),kh=(1,-.4,.8),f=(0,1,0),p=(0,0,1)),B=dict(co=(.40,.275,-.255))),dc='ta')
 def duoi_tay_nam(rig): return tap(rig,lap(1.7,.5,1.4,1),dict(A=_nam(thang='tay',co=(.17,.59,-.37),kh=(.1,1,.2),f=(0,1,0),p=(-1,0,0)),B=dict(co=(.17,.335,-.60),kh=(.1,1,-.1),f=(0,-.15,-1),p=(-1,0,0))),dc='ta')
-def keo_qua_dau(rig): return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.5,'B'),(3,'B'),(3.85,'M'),(4.7,'A'),(5.2,'A')],dict(A=_nam(thang='tay',gap=28,co=(.045,.58,-.38),kh=(.6,.2,.6),f=(0,1,0),p=(-1,0,0)),M=dict(thang='tay',gap=30,co=(.045,.47,-.70),kh=(.6,.5,.3),f=(0,.75,-.66),nhun=(6,0)),B=dict(thang='tay',gap=32,co=(.045,.19,-.84),kh=(.6,.6,-.1),f=(0,.1,-1),nhun=(12,0))),dc='ta_doc')
+def keo_qua_dau(rig): return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.5,'B'),(3,'B'),(3.85,'M'),(4.7,'A'),(5.2,'A')],dict(A=_nam(goi=(.12,1,.3),thang='tay',gap=28,co=(.045,.58,-.38),kh=(.6,.2,.6),f=(0,1,0),p=(-1,0,0)),M=dict(thang='tay',gap=30,co=(.045,.47,-.70),kh=(.6,.5,.3),f=(0,.75,-.66),nhun=(6,0)),B=dict(thang='tay',gap=32,co=(.045,.19,-.84),kh=(.6,.6,-.1),f=(0,.1,-1),nhun=(12,0))),dc='ta_doc')
 def tay_sau_dau(rig): return tap(rig,lap(1.7,.5,1.4,1),dict(A={'thang':'tay',**dung(.14),'tv':(-.145,.455,.03),'kh':(.35,.5,1),'f':(0,1,0),'p':(-1,0,0),'nhun':(12,0)},B=dict(tv=(-.145,.20,-.15),kh=(.35,.8,.8),f=(0,-.35,-.94))),dc='ta_doc')
 def cheo_plank(rig):
     A={'thang':'xoay',**sap(.635),'kh':(.3,.1,-1),'f':(.5,-.86,0),'p':(-.86,-.5,0),'cg':(0,9,0,-16)}; z=A['vai'][2]; A['nam']=(.20,.075,z); A.pop('nam'); w=lambda s:(s*.146,.162,z)
