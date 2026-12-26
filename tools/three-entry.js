@@ -8,6 +8,6 @@ export {
 export { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // Người mẫu và cách đọc chuyển động: kho TienYuu/nguoi-mau-3d.
-export { createClip, parseFigure, readMotion } from 'nguoi-mau-3d';
+export { createClip, lightStage, parseFigure, readMotion } from 'nguoi-mau-3d';
 // Quy chuẩn chuyển động: dùng khi kiểm thử (tests/motion.test.mjs).
 export { checkMotion, Skeleton } from 'nguoi-mau-3d';

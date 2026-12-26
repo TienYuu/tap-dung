@@ -32,7 +32,7 @@ Cần Node.js 22 trở lên. Bản đồ file và cách thêm động tác: [PRO
 |---|---|---|
 | Da, đầu, bàn tay và bàn chân | [MakeHuman](http://www.makehumancommunity.org) | CC0 |
 | Chuyển động Bát đoạn cẩm, Ngũ cầm hí | [neodojo](https://github.com/MiaoDX/neodojo) | MIT |
-| Khối cơ và gân trên người mẫu (`data/people/nguoi-mau.glb`, dựng ở kho [nguoi-mau-3d](https://github.com/TienYuu/nguoi-mau-3d)), đã đặt vào bộ xương và chỉnh sửa | [Écorché](https://github.com/Charleeh/ecorche). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0 | CC BY-SA 4.0 |
+| Khối cơ và gân trên người mẫu (`data/people/nguoi-mau.glb`, lớp da `lop-da.bin`, dựng ở kho [nguoi-mau-3d](https://github.com/TienYuu/nguoi-mau-3d)), đã đặt vào bộ xương và chỉnh sửa | [Écorché](https://github.com/Charleeh/ecorche). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0 | CC BY-SA 4.0 |
 | Thuyết minh động tác | Ghi ở cuối mỗi bài | |
 | Hiển thị 3D | [three.js](https://threejs.org) | MIT |
 | Phông chữ | [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) | OFL |

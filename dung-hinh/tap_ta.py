@@ -9,7 +9,7 @@ def nang_ngang(rig): return tap(rig,lap(1.3,.4,2,1),dict(A={**D,'tg':(8,75,14,0)
 def cheo_ta(rig):
     A=dict(hong=(0,.80,-.20),cd=(.13,.066,.02,8,0),than=(0,66,0),dau=(0,-18),tg=(66,6,4,0),pn=(-1,0,.2)); return tap(rig,lap(1.3,.6,1.9,1),dict(A=A,B=dict(tg=(-30,-28,92,0),nhun=(0,-8))),dc='ta')
 def cheo_mot_tay(rig):
-    A=dict(hong=(-.03,.76,-.28),cdL=(.12,.066,.02,6,0),cdR=(-.14,.066,-.46,-10,0),than=(0,68,0),dau=(0,-16),coL=(.19,.485,.385),fL=(0,0,1),pL=(0,-1,0),hinhL='mo',khL=(.4,.2,-1),tgR=(68,6,4,0),pnR=(1,0,.2)); return tap(rig,lap(1.4,.6,2,1),dict(A=A,B=dict(tgR=(-34,10,102,0),than=(-6,68,0))),dc='ta_phai')
+    A=dict(hong=(-.03,.76,-.28),cdL=(.12,.066,.02,6,0),cdR=(-.14,.066,-.46,-10,0),than=(0,68,0),dau=(0,-16),coL=(.19,.485,.385),fL=(0,0,1),pL=(0,-1,0),hinhL='mo',khL=(.4,.2,-1),tgR=(68,6,4,0),pnR=(1,0,.2)); return tap(rig,lap(1.4,.6,2,1),dict(A=A,B=dict(tgR=(-34,4,102,0),than=(-6,68,0))),dc='ta_phai')
 def vai_sau_ta(rig):
     A=dict(hong=(0,.79,-.21),cd=(.13,.066,.02,8,0),than=(0,72,0),dau=(0,-18),tg=(72,4,16,0),pn=(-1,0,0)); return tap(rig,lap(1.4,.5,2,1),dict(A=A,B=dict(tg=(88,86,18,0),pn=(0,-.2,1),nhun=(0,-10))),dc='ta')
 def nhun_vai_ta(rig): return tap(rig,lap(1,.9,1.6,1),dict(A={**D,**BUONG,'nhun':(-4,0)},B=dict(nhun=(22,0))),dc='ta')

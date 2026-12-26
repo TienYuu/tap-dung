@@ -5,7 +5,7 @@
 - **Loại app:** PWA thuần HTML, CSS, JS (ES modules), không framework, không máy chủ. Chạy offline bằng service worker.
 - **Đưa lên:** GitHub Pages, nhánh `main`, thư mục gốc. Đẩy lên `main` là cập nhật app của người dùng.
 - **Lệnh:** `npm run build` (bắt buộc sau mọi lần sửa), `npm test`, `npm start`. Cần Node 22 trở lên.
-- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu giải phẫu xám, mỗi cơ là một khối nổi thấy rõ thớ, đầu trơn không có ngũ quan, và hình tách từng bước.
+- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu xám tượng có hai cách xem: lớp da nhẵn nổi khối, hoặc lớp cơ mỗi cơ một khối thấy rõ thớ; đầu có ngũ quan dạng khối, không giống ai cụ thể; và hình tách từng bước. Quần áo cho người mẫu: tạm hoãn theo ý người dùng.
 
 ## Hiện trạng
 
@@ -35,7 +35,7 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/{workouts,session}.js` | dữ liệu bài tự soạn, trải thành từng hiệp; máy trạng thái chuẩn bị, tập, nghỉ, xong. Không đụng tới trang nên kiểm thử được bằng Node |
 | `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
 | `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ và bài tự soạn |
-| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
+| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showBody(lớp, có tô cơ)`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
 | `src/stage/{props,trails}.js` | dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
 | `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
 | `src/core/{profile,body}.js` | hồ sơ lưu trên máy; công thức BMI, calories, nước |
@@ -51,7 +51,7 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 
 `data/index.json` xếp bài vào mục, chỉ dùng khi `npm run build` để tạo `data/catalog.json` cho trang đầu. `data/moves/<mã>.json`:
 
-- Cả app dùng một người mẫu `data/people/nguoi-mau.glb`. `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
+- Cả app dùng một người mẫu `data/people/nguoi-mau.glb` và lớp da `data/people/lop-da.bin` (nén gzip). Lớp da chỉ một màu xám tượng, không tô nhóm cơ. `layerFor(move)` trong `src/core/prefs.js` chọn lớp: người dùng bấm nút "Da" thì nhớ cho mọi bài, chưa bấm thì calisthenics mở lớp cơ, dưỡng sinh và võ mở lớp da. `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
 - Riêng calisthenics: `equipment` (mã trong `src/core/catalog.js`), `level` 1 đến 3, `muscles`. `avoid`: mã chỗ đau trong `src/core/profile.js`; chỉ ghi khi bài thật sự dồn lực vào chỗ đó, vì app sẽ hiện lời nhắc.
 - `frame`: tâm nhìn `y`, chiều cao và rộng cần thấy (mét). `view`: góc máy quay (radian, 0 là trước mặt, dương là nhìn từ bên trái người tập).
 - `travels`: true khi người mẫu bước tới, bước lui nhiều (Bát cực quyền), để máy quay đi theo cả chiều trước sau.
@@ -92,9 +92,9 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 ## Thư viện và dữ liệu ngoài
 
 - `vendor/three.min.js`: three.js 0.186.1 (chỉ phần ghi trong `tools/three-entry.js`) và thư viện nguoi-mau-3d. Tạo lại: `npm i --no-save three@0.186.1 esbuild github:TienYuu/nguoi-mau-3d` rồi `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=eof --outfile=vendor/three.min.js`.
-- Lấy người mẫu bản mới: chạy lệnh trên, chép `node_modules/nguoi-mau-3d/model/nguoi-mau.glb` vào `data/people/`, chụp lại ảnh, `npm run build`.
+- Lấy người mẫu bản mới: chạy lệnh trên, chép `nguoi-mau.glb` và `lop-da.bin` trong `node_modules/nguoi-mau-3d/model/` vào `data/people/` (hai tệp phải cùng một bản), chụp lại ảnh, `npm run build`.
 - Dựng chuyển động cần numpy, scipy và các kho đặt cạnh nhau hoặc chỉ đường bằng biến môi trường: `NGUOI_MAU` (kho nguoi-mau-3d, có `nguoi.py`, `tu_the.py`), `MAKEHUMAN` (kho makehumancommunity/makehuman), `NEODOJO` (kho MiaoDX/neodojo).
-- Vùng chậu nhẵn trung tính, đầu trơn không ngũ quan: giữ nguyên như vậy. Người mẫu theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
+- Vùng chậu nhẵn trung tính: giữ nguyên như vậy. Đầu có ngũ quan nằm trong `lop-da.bin`, người dùng đã duyệt. Người mẫu theo CC BY-SA 4.0, phải giữ dòng ghi nguồn ở `about.js` và README.
 - Khớp vai: `Rig.nhip_vai` tự nâng xương đòn, ngửa bả vai khi giơ tay; `vai` hay `nhun` trong từng bài chỉ là phần cộng thêm. `Rig.bot_xoan` giữ cẳng tay sấp ngửa trong tầm khi tay đủ thẳng, phần dư do vai xoay. `Rig.tim_khuyu` tự chọn hướng khuỷu, `Rig.ham_co_tay` giữ cổ tay trong tầm. Người mẫu đọc `khung.json` của kho nguoi-mau-3d, không cần dữ liệu giải phẫu.
 - Số đo người mẫu: hông cao 0,888 m, chân 0,8155, tay 0,524, hông tới vai 0,505, khớp gốc `root` ở giữa hai khớp háng. Các bài calisthenics viết từ trước theo số đo người mẫu đời đầu, `so_do.py` đổi sang lúc dựng; bài viết mới thì đặt `that=1` và dùng thẳng số đo này. `thang` duỗi hết khuỷu ở thế phải thẳng tay.
 - `chan_dung.py` chỉnh hông để cổ chân, háng, gối ở trong tầm khi đứng tấn. Tầm khớp chuẩn và cách đo: `do_goc.py`, `thu_khop.py` trong kho nguoi-mau-3d.
@@ -105,6 +105,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-26:** người mẫu 3.3.1: thêm lớp da xám tượng, đầu và bàn tay mới, thêm 80 cơ sâu, bả vai trượt theo tay. Nút "Da" ở trang động tác và trang tập để đổi giữa da và cơ, app nhớ lựa chọn. Dựng lại 149 chuyển động, chụp lại mọi ảnh. Sửa tay lấn vào bụng ở Nắm tay trợn mắt và Chèo tạ một tay, vai đưa ra sau quá tầm ở Hai tay vịn chân.
 - **2026-12-26:** đưa quy chuẩn chuyển động và người mẫu 3.0.0 (tỉ lệ đầu và thân mới) vào app. Máy soi 149 động tác, 82 bài có lỗi; đã sửa hết, phần còn báo là chỗ tì lên ghế, tường hoặc tay chạm người, ghi trong `FINE`. Bài dưỡng sinh và võ dồn trọng tâm sang chân trụ rồi mới nhấc chân, vai và cổ chân trong tầm; chống đẩy, burpee, lunge, hạ chậm và vài bài tạ, vòng, xà dựng lại chỗ sai. Thêm `tests/motion.test.mjs`. Dựng lại mọi chuyển động và ảnh. Phần dời trọng tâm do máy tính theo quy tắc, chưa có huấn luyện viên xem.
 - **2026-12-26:** người mẫu mới có khung xương đúng tỉ lệ người thật (đủ 24 đốt sống, xương sườn, bàn tay, bàn chân) và tầm khớp có giới hạn. Đo góc khớp cả 149 động tác rồi sửa: cổ tay, cổ chân, háng quá tầm ở các bài dưỡng sinh và võ; tay chưa thẳng ở thế treo, chống đẩy; dựng lại sâu đo, burpee, leo núi, plank, thế con quạ, lăn vòng, duỗi tay vòng. Dựng lại mọi chuyển động và ảnh.
 - **2026-12-25:** người mẫu mới: 167 cơ và tấm gân, mỗi cái là một khối 3D riêng tự co giãn, thay cho cơ in trên mặt da. Mã người mẫu chuyển sang kho riêng nguoi-mau-3d. Chụp lại mọi ảnh.

@@ -1,8 +1,9 @@
 import {
   ACESFilmicToneMapping, AnimationMixer, CircleGeometry, DirectionalLight, Group, Mesh, OrbitControls, PCFShadowMap,
-  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, Vector3, WebGLRenderer, createClip, parseFigure, readMotion,
+  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, Vector3, WebGLRenderer, createClip, lightStage, parseFigure, readMotion,
 } from '../../vendor/three.min.js';
 import { loadBuffer } from '../core/data.js';
+import { layerFor } from '../core/prefs.js';
 import { createProps } from './props.js';
 import { createTrail, trailTimes } from './trails.js';
 
@@ -11,35 +12,32 @@ const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi l
 const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
 const SPIN = 0.7; // giây ít nhất cho mỗi radian, để quay nửa vòng không bị giật
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
-const PERSON = 'data/people/nguoi-mau.glb';
+const PERSON = 'data/people/nguoi-mau.glb', SKIN = 'data/people/lop-da.bin';
 const MAIN = { color: '#f03e16', strength: 0.95, tension: 0.18 }; // cơ chính, gồng thêm một chút cho cả bài giữ yên
 const SUPPORT = { color: '#f89868', strength: 0.8, tension: 0.06 };
 
 /** Cả app dùng chung một người mẫu, chỉ tải một lần. Lỗi thì lần sau tải lại. */
 let personTask = null;
 function getPerson() {
-  personTask ??= loadBuffer(PERSON).then(parseFigure).catch(error => { personTask = null; throw error; });
+  personTask ??= Promise.all([PERSON, SKIN].map(loadBuffer)).then(files => parseFigure(...files)).catch(error => { personTask = null; throw error; });
   return personTask;
 }
 
 function createScene(renderer) {
   const scene = new Scene();
   scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
-  const sun = new DirectionalLight('#ffffff', 1.75);
-  sun.position.set(1.7, 3.6, 2.7);
+  const sun = new DirectionalLight(); // độ sáng, màu và chỗ đặt đèn: lightStage
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow, { radius: 6, bias: -0.0004, normalBias: 0.035 });
+  sun.shadow.radius = 6;
   Object.assign(sun.shadow.camera, { left: -1.8, right: 1.8, top: 2.6, bottom: -1.2 });
-  const rim = new DirectionalLight('#eef3ff', 1.6);
-  rim.position.set(-2.5, 2.4, -2.6);
+  const rim = new DirectionalLight();
   const floor = new Mesh(new CircleGeometry(7, 64), new ShadowMaterial({ opacity: 0.2, color: '#1c222b' }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
-  const fill = new DirectionalLight('#ffffff', 0.6); // đi theo máy quay, để nhìn từ sau lưng cũng sáng
+  const fill = new DirectionalLight(); // đi theo máy quay, để nhìn từ sau lưng cũng sáng
   scene.add(sun, rim, fill, floor);
-  return { scene, fill };
+  return { scene, sun, rim, fill };
 }
 
 /** Sân khấu 3D: một khung vẽ dùng chung cho mọi động tác. */
@@ -118,7 +116,7 @@ export class Stage {
     this.actor = { person, mixer, props, duration: motion.duration, trails: [] };
     this.scene.add(person.object);
     this.actor.cyclic = this.isCyclic();
-    this.showMuscles(true);
+    this.showBody(layerFor(move));
     Object.assign(this, { step: -1, time: 0, hold: 0, swing: null });
     const start = this.standing(0);
     if (end) {
@@ -247,8 +245,15 @@ export class Stage {
     return Math.max(0, this.move.steps.findLastIndex(step => this.time >= step.time[0] - 0.05));
   }
 
-  showMuscles(on) {
+  /** layer: 'skin' lớp da một màu, 'muscles' lớp cơ. painted: tô nhóm cơ tác động, chỉ ở lớp cơ. */
+  showBody(layer, painted = true) {
     if (!this.actor) return;
+    this.actor.person.show(layer);
+    lightStage(this, layer);
+    this.showMuscles(painted && layer !== 'skin');
+  }
+
+  showMuscles(on) {
     const { person } = this.actor, { main = [], support = [] } = (on && this.move.muscles) || {};
     person.unpaint();
     for (const id of support) person.paint(id, SUPPORT);

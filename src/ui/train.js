@@ -1,7 +1,7 @@
 import { indexMoves, loadCatalog } from '../core/catalog.js';
 import { beep, buzz, keepAwake } from '../core/cues.js';
 import { loadMove, picture } from '../core/data.js';
-import { prefs, setPref } from '../core/prefs.js';
+import { layerFor, prefs, setPref } from '../core/prefs.js';
 import { today, worriesOf } from '../core/profile.js';
 import { findSample, loadSamples, workoutOf } from '../core/samples.js';
 import { dropSession, keepSession, Session, unfinished } from '../core/session.js';
@@ -24,7 +24,7 @@ function template(workout, home, isResumed) {
       <header class="move-head"><a class="back" href="${home}" aria-label="Thoát buổi tập">${icons.back}</a><div><h1></h1><p class="where"></p></div></header>
       <div class="stage"><p class="stage-note" hidden></p></div>
       <div class="controls" role="group" aria-label="Điều khiển buổi tập">
-        ${control('play', 'pause', 'Dừng')}${control('previous', 'previous', 'Lùi')}${control('skip', 'skip', 'Bỏ qua')}${control('view', 'view', 'Góc nhìn')}${control('muscles', 'muscle', 'Nhóm cơ')}${control('sound', 'speak', 'Tiếng')}
+        ${control('play', 'pause', 'Dừng')}${control('previous', 'previous', 'Lùi')}${control('skip', 'skip', 'Bỏ qua')}${control('view', 'view', 'Góc nhìn')}${control('layer', 'body', 'Da')}${control('muscles', 'muscle', 'Nhóm cơ')}${control('sound', 'speak', 'Tiếng')}
       </div>
     </div>
     <div class="text-side">
@@ -121,8 +121,17 @@ function start(root, workout, home, moves, session, getStage) {
     warning.textContent = worries.length ? `Hồ sơ của bạn có ghi: ${worries.join(', ')}. Làm chậm và dừng ngay khi thấy đau.` : '';
     Object.assign(find('.details a'), { href: `#${current.move}`, textContent: `Xem kỹ ${info.name}` });
     find('[data-control=muscles]').hidden = !info.muscles;
+    showLayer();
     showCount();
     showPlay();
+  }
+
+  /** Lớp da hay lớp cơ, có tô nhóm cơ không. */
+  function showLayer() {
+    const layer = layerFor(infoOf(session.current));
+    press('layer', layer === 'skin');
+    press('muscles', layer !== 'skin' && prefs.muscles);
+    if (!loading) stage?.showBody(layer, prefs.muscles);
   }
 
   /** Người mẫu đứng chờ ở thế đầu (thức dưỡng sinh) hoặc làm mẫu trước (calisthenics). */
@@ -168,8 +177,8 @@ function start(root, workout, home, moves, session, getStage) {
       note.hidden = true;
       host.classList.add('ready');
       host.style.backgroundImage = '';
-      stage.showMuscles(prefs.muscles);
       loading = '';
+      showLayer();
       direct();
       const next = session.sets.slice(session.index + 1).find(set => set.move !== id);
       if (next) { stage.prepare(next.move); loadMove(next.move).catch(() => {}); }
@@ -243,10 +252,10 @@ function start(root, workout, home, moves, session, getStage) {
       view = (view + 1) % VIEWS.length;
       stage?.setView(VIEWS[view]);
     },
-    muscles() {
-      setPref('muscles', !prefs.muscles);
-      press('muscles', prefs.muscles);
-      stage?.showMuscles(prefs.muscles);
+    layer() { setPref('layer', layerFor(infoOf(session.current)) === 'skin' ? 'muscles' : 'skin'); showLayer(); },
+    muscles() { // lớp da không tô màu, nên bấm nút này thì chuyển sang lớp cơ
+      if (layerFor(infoOf(session.current)) === 'skin') { setPref('layer', 'muscles'); setPref('muscles', true); } else setPref('muscles', !prefs.muscles);
+      showLayer();
     },
     sound() {
       setPref('sound', !prefs.sound);
@@ -281,7 +290,6 @@ function start(root, workout, home, moves, session, getStage) {
     stage.clear();
   }
 
-  press('muscles', prefs.muscles);
   press('sound', prefs.sound);
   changed();
   return { leave };
