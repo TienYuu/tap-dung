@@ -1,9 +1,9 @@
 import {
   ACESFilmicToneMapping, AnimationMixer, CircleGeometry, DirectionalLight, Group, Mesh, OrbitControls, PCFShadowMap,
-  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, Vector3, WebGLRenderer, createClip, lightStage, parseFigure, readMotion,
+  PerspectiveCamera, PMREMGenerator, PropertyBinding, RoomEnvironment, Scene, ShadowMaterial, Vector3, WebGLRenderer, createClip, lightStage, parseFigure, readMotion, unpack,
 } from '../../vendor/three.min.js';
 import { loadBuffer } from '../core/data.js';
-import { layerFor } from '../core/prefs.js';
+import { isDressed, layerFor } from '../core/prefs.js';
 import { createProps } from './props.js';
 import { createTrail, trailTimes } from './trails.js';
 
@@ -12,15 +12,21 @@ const HOLD = 1.3; // giây đứng lại ở cuối mỗi bước trước khi l
 const TURN = 0.6, JOIN = 1.8; // giây máy quay xoay sang góc mới, và chuyển sang thức sau
 const SPIN = 0.7; // giây ít nhất cho mỗi radian, để quay nửa vòng không bị giật
 const BODY_TRAIL = 0.42; // mét, đường đi của thân dời sang phải màn hình
-const PERSON = 'data/people/nguoi-mau.glb', SKIN = 'data/people/lop-da.bin';
+const PERSON = 'data/people/nguoi-mau.glb', SKIN = 'data/people/lop-da.bin', CLOTHES = 'data/people/ao-luyen-cong.bin';
 const MAIN = { color: '#f03e16', strength: 0.95, tension: 0.18 }; // cơ chính, gồng thêm một chút cho cả bài giữ yên
 const SUPPORT = { color: '#f89868', strength: 0.8, tension: 0.06 };
 
 /** Cả app dùng chung một người mẫu, chỉ tải một lần. Lỗi thì lần sau tải lại. */
-let personTask = null;
+let personTask = null, clothesTask = null;
 function getPerson() {
   personTask ??= Promise.all([PERSON, SKIN].map(loadBuffer)).then(files => parseFigure(...files)).catch(error => { personTask = null; throw error; });
   return personTask;
+}
+
+/** Mặc quần áo luyện công cho người mẫu. Chưa tải được thì người mẫu không mặc, lần sau thử lại. */
+function dress(person) {
+  clothesTask ??= loadBuffer(CLOTHES).then(unpack).then(file => person.addOutfit(file)).catch(error => { clothesTask = null; console.error(error); });
+  return clothesTask;
 }
 
 function createScene(renderer) {
@@ -104,6 +110,7 @@ export class Stage {
     const token = this.token = Symbol(move.id);
     const motionFile = this.upcoming?.id === move.id ? this.upcoming.buffer : loadBuffer(`data/motion/${move.id}.bin`);
     const [person, buffer] = await Promise.all([getPerson(), motionFile]);
+    if (isDressed(move)) await dress(person);
     if (this.token !== token) return false;
     const end = continues && this.actor ? this.standing(this.actor.duration) : null;
     this.clear();
@@ -116,7 +123,7 @@ export class Stage {
     this.actor = { person, mixer, props, duration: motion.duration, trails: [] };
     this.scene.add(person.object);
     this.actor.cyclic = this.isCyclic();
-    this.showBody(layerFor(move));
+    this.showBody(layerFor(move), true, isDressed(move));
     Object.assign(this, { step: -1, time: 0, hold: 0, swing: null });
     const start = this.standing(0);
     if (end) {
@@ -156,11 +163,11 @@ export class Stage {
 
   bone(name) { return this.actor.person.object.getObjectByName(PropertyBinding.sanitizeNodeName(name)); }
 
-  /** Dừng ngay trước khung cuối, vì đúng khung cuối thì mixer quay về khung đầu. */
-  pose(time) {
+  /** Đặt người vào tư thế ở một thời điểm; delta là số giây thật cho vải chạy thêm. Dừng ngay trước khung cuối, vì đúng khung cuối thì mixer quay về khung đầu. */
+  pose(time, delta = 0) {
     this.actor.mixer.setTime(Math.min(time, this.actor.duration - 0.001));
     this.actor.person.object.updateMatrixWorld(true);
-    this.actor.person.update();
+    this.actor.person.update(delta);
   }
 
   /** Sau đoạn vào thế (lead), tay và chân ở khung cuối có về đúng chỗ khung đầu không. */
@@ -245,10 +252,13 @@ export class Stage {
     return Math.max(0, this.move.steps.findLastIndex(step => this.time >= step.time[0] - 0.05));
   }
 
-  /** layer: 'skin' lớp da một màu, 'muscles' lớp cơ. painted: tô nhóm cơ tác động, chỉ ở lớp cơ. */
-  showBody(layer, painted = true) {
+  /** layer: 'skin' lớp da một màu, 'muscles' lớp cơ. painted: tô nhóm cơ tác động, chỉ ở lớp cơ. dressed: mặc quần áo, chỉ thấy ở lớp da. */
+  showBody(layer, painted = true, dressed = false) {
     if (!this.actor) return;
-    this.actor.person.show(layer);
+    const { person } = this.actor;
+    person.show(layer);
+    person.wear(dressed);
+    if (dressed) dress(person).then(() => { if (this.actor) this.actor.person.wear(isDressed(this.move)); });
     lightStage(this, layer);
     this.showMuscles(painted && layer !== 'skin');
   }
@@ -301,7 +311,7 @@ export class Stage {
     const before = this.currentStep();
     if (this.playing) this.advance(delta);
     if (!this.actor) return; // hết bài, onEnd vừa dọn sân khấu
-    this.pose(this.time);
+    this.pose(this.time, delta);
     if (this.step < 0 && this.currentStep() !== before) this.onStep(this.currentStep());
     const middle = this.middle(), pace = Math.min(1, delta * 3);
     const shift = new Vector3(middle.x - this.controls.target.x, 0, middle.z - this.controls.target.z).multiplyScalar(pace);
@@ -330,6 +340,7 @@ export class Stage {
     const camera = new PerspectiveCamera(FIELD, width / height, 0.05, 40);
     this.showTrail(trail);
     this.pose(time);
+    this.actor.person.outfit?.settle();
     if (closeup) {
       const target = this.bone(closeup.bone).getWorldPosition(new Vector3()).add(new Vector3(...closeup.offset));
       camera.position.copy(target).add(new Vector3(...closeup.from));

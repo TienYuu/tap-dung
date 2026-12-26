@@ -1,0 +1,39 @@
+{
+  "id": "af-cua-di",
+  "name": "Cua bò",
+  "origin": "Traveling Crab",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 1},
+  "travels": true,
+  "muscles": {"main": ["tay_sau", "mong"], "support": ["vai_sau", "dui_sau", "dui_truoc", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 20 đến 40 giây, bò tới rồi lùi về. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Bước ngắn, ngồi nghỉ sau mỗi 4 bước.",
+  "harder": "Bò chậm gấp đôi, hoặc đi xa hơn.",
+  "steps": [
+    {"name": "Thế cua", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Tay sau lưng, ngón tay chỉ ra sau, hông cách sàn 2 đến 3 cm.", "Ngực mở."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Bước tay trái, chân phải", "time": [0.5, 1.5], "still": 1, "trails": ["wrist.L", "foot.R"], "do": ["Nhấc và đặt tay trái cùng chân phải một lúc.", "Khi đi tới, gót chạm sàn trước rồi tới cả bàn chân."], "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Bước tay phải, chân trái", "time": [1.5, 4.5], "still": 2, "trails": ["wrist.R", "foot.L"], "do": ["Đổi cặp tay chân, đi tới.", "Hông giữ một độ cao, không chạm sàn."], "breath": "Thở theo nhịp bước.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lùi về", "time": [4.5, 8.8], "still": 5.9, "trails": ["wrist.L", "foot.R"], "do": ["Đi ngược lại, bước đều nhau.", "Vai luôn kéo xa tai."], "breath": "Thở theo nhịp bước.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Tay và chân đi cùng lúc", "note": "Tay này đi cùng chân kia, nhấc vài cm.", "time": 1, "bone": "foot.R", "from": [-1.1, 0.3, 0.9], "offset": [0, 0.05, -0.1]},
+    {"name": "Cơ làm việc", "note": "Tay sau và mông làm việc chính. Vai sau, đùi sau, đùi trước và bụng hỗ trợ.", "time": 1, "bone": "T12", "from": [1.75, 0.45, 1.35], "offset": [0, -0.05, -0.1]},
+    {"name": "Nhìn bên", "note": "Hông vừa rời sàn, ngực mở.", "time": 2, "bone": "root", "from": [2.9, 0.25, 0.0], "offset": [0, -0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông chạm sàn", "fix": "Đẩy tay và gót mạnh hơn."},
+    {"wrong": "Bước quá dài", "fix": "Rút ngắn, để vai ở gần trên bàn tay."},
+    {"wrong": "Vai rụt, ngực xẹp", "fix": "Ấn tay xuống, mở ngực."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"},
+    {"name": "Animal Flow là gì, tập ra sao (GoodRx, tiếng Anh)", "url": "https://www.goodrx.com/well-being/movement-exercise/animal-flow-workout"}
+  ]
+}

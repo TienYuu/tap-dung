@@ -22,6 +22,11 @@
         "buoc-len-ghe", "nhon-got-dung", "ngoi-tua-tuong", "sau-do", "chong-day-chan-cao", "chong-day-kim-cuong", "chong-day-pike", "nam-rong",
         "dap-xe", "squat-ben", "cau-mong-mot-chan", "nhay-squat", "burpee", "chong-day-lech", "gap-chu-v", "squat-mot-chan",
         "tu-the-qua", "trong-chuoi"
+      ] },
+    { "id": "animal-flow", "name": "Animal Flow", "note": "Đi và xoay người sát sàn trên hai tay hai chân. Nên lắc cổ tay cho ấm trước, học các thế tĩnh rồi mới tới phần di chuyển và xoay.",
+      "moves": [
+        "af-co-tay", "af-gau-tinh", "af-cua-tinh", "af-gau-nap", "af-vuon-mo", "af-gau-di", "af-cua-di", "af-song-lung",
+        "af-cua-vuon", "af-gau-vuon", "af-buoc-truoc", "af-vuon-ngang", "af-ech", "af-xoay-duoi", "af-bo-cap", "af-da-ngang"
       ] }
   ]
 }

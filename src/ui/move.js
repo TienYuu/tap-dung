@@ -1,6 +1,6 @@
 import { LEVELS, loadCatalog, nameOf } from '../core/catalog.js';
 import { loadMove, loadMuscles, picture } from '../core/data.js';
-import { layerFor, prefs, setPref } from '../core/prefs.js';
+import { hasClothes, isDressed, layerFor, prefs, setPref, toggleClothes } from '../core/prefs.js';
 import { worriesOf } from '../core/profile.js';
 import { speak, stopSpeaking } from '../core/speech.js';
 import { esc } from './html.js';
@@ -28,7 +28,7 @@ function template(move, muscleNames, next, isSet) {
       <header class="move-head${isSet ? ' set' : ''}"><a class="back" href="#" aria-label="Về danh sách">${icons.back}</a><div><h1>${esc(move.name)} <span lang="${/[a-z]/i.test(move.origin) ? 'en' : 'zh'}">${esc(move.origin)}</span></h1><p>${esc(move.group)}${move.level ? `, mức ${nameOf(LEVELS, move.level).toLowerCase()}` : ''}</p></div></header>
       <div class="stage"><p class="stage-note">Đang tải người mẫu…</p></div>
       <div class="controls" role="group" aria-label="Điều khiển hình">
-        ${control('play', 'pause', 'Dừng')}${isSet ? control('chain', 'chain', 'Liền bài') : ''}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${control('layer', 'body', 'Da')}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
+        ${control('play', 'pause', 'Dừng')}${isSet ? control('chain', 'chain', 'Liền bài') : ''}${control('slow', 'slow', 'Chậm')}${control('view', 'view', 'Góc nhìn')}${control('mirror', 'mirror', 'Gương')}${control('layer', 'body', 'Da')}${hasClothes(move) ? control('clothes', 'shirt', 'Áo') : ''}${move.muscles ? control('muscles', 'muscle', 'Nhóm cơ') : ''}${control('speak', 'speak', 'Nghe')}
       </div>
     </div>
     <div class="text-side">
@@ -158,6 +158,7 @@ function start(root, move, getStage, chain) {
     },
     mirror() { setPref('mirror', !prefs.mirror); applyPrefs(); },
     layer() { setPref('layer', layerFor(move) === 'skin' ? 'muscles' : 'skin'); applyPrefs(); },
+    clothes() { toggleClothes(move); applyPrefs(); },
     muscles() { // lớp da không tô màu, nên bấm nút này thì chuyển sang lớp cơ
       if (layerFor(move) === 'skin') { setPref('layer', 'muscles'); setPref('muscles', true); } else setPref('muscles', !prefs.muscles);
       applyPrefs();
@@ -170,9 +171,10 @@ function start(root, move, getStage, chain) {
     for (const name of ['slow', 'mirror']) press(name, prefs[name]);
     press('layer', layer === 'skin');
     press('muscles', layer !== 'skin' && prefs.muscles);
+    press('clothes', layer === 'skin' && isDressed(move));
     if (!stage) return;
     stage.speed = prefs.slow ? 0.5 : 1;
-    stage.showBody(layer, prefs.muscles);
+    stage.showBody(layer, prefs.muscles, isDressed(move));
     stage.canvas.classList.toggle('mirrored', prefs.mirror);
     stage.controls.rotateSpeed = prefs.mirror ? -1 : 1;
   }

@@ -1,0 +1,40 @@
+{
+  "id": "af-ech",
+  "name": "Ếch bật tới",
+  "origin": "Forward Frog",
+  "group": "Animal Flow",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.48, "height": 1.4, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 2},
+  "travels": true,
+  "muscles": {"main": ["dui_truoc", "vai", "mong"], "support": ["bung", "tay_sau", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "shoulder", "pressure", "elbow"],
+  "easier": "Bước từng chân lên thay vì bật hai chân.",
+  "harder": "Bật xa hơn một chút, đáp không tiếng động.",
+  "steps": [
+    {"name": "Vượn ngồi, tay trong gối", "time": [0, 0.8], "still": 0.4, "trails": [], "do": ["Ngồi xổm sâu, hai tay ở giữa hai gối.", "Khuỷu hơi gập, gót áp sàn."], "breath": "Hít vào.", "gaze": "Nhìn sàn phía trước."},
+    {"name": "Đổ người, đặt tay", "time": [0.8, 1.8], "still": 1.7, "trails": ["wrist.L", "wrist.R"], "do": ["Dồn người ra trước, đặt hai tay cùng lúc phía trước.", "Đỡ người bằng tay, vai đi tới trên bàn tay."], "breath": "Thở ra.", "gaze": "Nhìn trước hai tay."},
+    {"name": "Bật chân tới", "time": [1.8, 2.5], "still": 2.1, "trails": ["foot.L", "foot.R"], "do": ["Đạp nhẹ, thu hai chân lên, hông giữ thấp.", "Hai chân đáp êm ở phía ngoài hai tay."], "breath": "Thở ra tiếp.", "gaze": "Nhìn trước hai tay."},
+    {"name": "Hạ gót, ngồi sâu", "time": [2.5, 3.8], "still": 3.4, "trails": [], "do": ["Hạ cả bàn chân xuống sàn, ngồi lại sâu.", "Lấy lại thăng bằng rồi mới bật tiếp."], "breath": "Hít vào.", "gaze": "Nhìn sàn phía trước."},
+    {"name": "Bật lần nữa", "time": [3.8, 6.8], "still": 5.1, "trails": ["foot.L", "foot.R"], "do": ["Lặp lại, mỗi lần đi một quãng ngắn.", "Dừng khi chân bắt đầu đáp nặng."], "breath": "Thở ra khi bật.", "gaze": "Nhìn trước hai tay."}
+  ],
+  "closeups": [
+    {"name": "Vai trên bàn tay khi chân rời sàn", "note": "Tay đỡ gần hết sức nặng, hông thấp.", "time": 2.1, "bone": "upperarm01.L", "from": [1.4, 0.2, 0.5], "offset": [0, -0.2, 0]},
+    {"name": "Cơ làm việc", "note": "Đùi trước, vai trước và giữa và mông làm việc chính. Bụng, tay sau và bắp chân hỗ trợ.", "time": 2, "bone": "T12", "from": [1.75, 0.45, 1.35], "offset": [0, -0.05, -0.1]},
+    {"name": "Nhìn bên", "note": "Bật ra trước, không bật lên cao.", "time": 2.1, "bone": "root", "from": [2.9, 0.25, 0.0], "offset": [0, -0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Bật hông lên cao", "fix": "Đẩy người ra trước, giữ hông ngang vai hoặc thấp hơn."},
+    {"wrong": "Đáp bằng gót hoặc đáp mạnh", "fix": "Chạm nửa bàn chân trước rồi mới hạ gót."},
+    {"wrong": "Chân đáp sau tay quá xa", "fix": "Thu gối sát hơn, đi quãng ngắn hơn."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"},
+    {"name": "Animal Flow là gì, tập ra sao (GoodRx, tiếng Anh)", "url": "https://www.goodrx.com/well-being/movement-exercise/animal-flow-workout"}
+  ]
+}

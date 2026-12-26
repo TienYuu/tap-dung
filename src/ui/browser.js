@@ -26,8 +26,10 @@ export function createBrowser({ sections, groups, state, card, intro = () => '',
 
   const countOf = item => item.count ?? `${item.moves.length} ${item.moves.some(move => move.equipment) ? 'bài' : 'thức'}`;
   const tab = item => `<button type="button" data-section="${item.id}" aria-pressed="${item === section()}"><b>${esc(item.name)}</b><span>${esc([item.kind, countOf(item)].filter(Boolean).join(', '))}</span></button>`;
+  /** Dụng cụ có trong mục. Chỉ có một loại thì không cần hàng nút lọc. */
+  const kinds = () => EQUIPMENT.filter(({ id }) => section().moves.some(move => move.equipment === id));
   const filters = () => `<div class="filters">
-    <div class="chips" role="group" aria-label="Dụng cụ">${EQUIPMENT.map(item => `<button type="button" data-equipment="${item.id}" aria-pressed="${state.filter.equipment.includes(item.id)}">${item.name}</button>`).join('')}</div>
+    ${kinds().length < 2 ? '' : `<div class="chips" role="group" aria-label="Dụng cụ">${kinds().map(item => `<button type="button" data-equipment="${item.id}" aria-pressed="${state.filter.equipment.includes(item.id)}">${item.name}</button>`).join('')}</div>`}
     <label class="field">Nhóm cơ<select name="muscle">${option('', 'Tất cả', state.filter.muscle)}${groups.map(group => option(group.id, group.name, state.filter.muscle)).join('')}</select></label>
     <label class="field">Mức<select name="level">${option(0, 'Tất cả', state.filter.level)}${LEVELS.map(level => option(level.id, level.name, state.filter.level)).join('')}</select></label></div>`;
 

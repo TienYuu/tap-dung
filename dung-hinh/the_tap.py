@@ -19,6 +19,9 @@ Một thế là dict các kênh, thiếu kênh nào thì lấy theo thế đầu
                    hướng 1: khuỷu ở trên cổ tay, vai ở phía +z của khuỷu; -1: khuỷu ở dưới cổ tay (treo, kéo), vai ở phía -z. Hướng khuỷu (kh) tự tính.
                    nga (độ): cho cẳng tay ngả chừng đó về phía vai.
                    Cả hai phần tử có thể thêm bên: ('tay', 1, 'L') chỉ tính theo tay trái
+  xoay_tron        1 ở thế đầu tiên: hướng ngực và bàn chân đi đường ngắn nhất giữa các thế (cd phải có roll), cho bài lật người
+  tay_thang        góc khuỷu còn lại (độ) của tay đang tì sàn, đặt ở thế đầu tiên: vai tự đẩy ra xa bàn tay suốt bài
+  goi_san          độ cao thấp nhất của khớp gối (m), đặt ở thế đầu tiên: gối sắp chạm sàn thì hông tự nâng
   that             1 nếu thế viết thẳng bằng số đo của người mẫu đang dùng, không qua so_do.py
 Thêm L hoặc R vào tên kênh để đặt riêng từng bên (ví dụ cgL)."""
 from theo_khop import *
@@ -43,6 +46,16 @@ def tru(rig,Gp,Gc,nhun):
     return vai,{sd:rig.pos(G,P,'upperleg01.'+sd) for sd in 'LR'}
 def quat(M):
     w=logm(M); n=np.linalg.norm(w); return [0,0,0,1] if n<1e-9 else [*(w/n*np.sin(n/2)),np.cos(n/2)]
+def ve_goc(M):
+    """Ma trận xoay về (xoay, cúi, nghiêng), ngược với euler."""
+    return np.degrees([np.arctan2(M[0,2],M[2,2]),np.arcsin(np.clip(-M[1,2],-1,1)),np.arctan2(M[1,0],M[1,1])])
+def xoay_tron(day,muot):
+    """Hướng ngực đi đường ngắn nhất giữa các mốc (nội suy quaternion). Dùng cho bài lật người, chỗ ba góc xoay, cúi, nghiêng lẫn vào nhau."""
+    q=[]
+    for _,g in day:
+        x=np.array(quat(euler(*g))); q.append(-x if q and x@q[-1]<0 else x)
+    Q=muot(Moc([(t,x) for (t,_),x in zip(day,q)])); Q/=np.linalg.norm(Q,axis=1,keepdims=True)
+    return np.array([ve_goc(rot(x[:3],2*np.degrees(np.arctan2(np.linalg.norm(x[:3]),x[3]))) if np.linalg.norm(x[:3])>1e-9 else np.eye(3)) for x in Q])
 def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
     """nhip: [(giây, tên thế)]; the: {tên: thế}; dc: dụng cụ đi theo tay ('ta', 'vong', 'ta_doc', 'ta_trai'); neo: điểm treo vòng, None là thẳng phía trên chỗ nắm lúc đầu."""
     goc={**MACDINH,**the[nhip[0][1]]}; day=[(t,{**goc,**the[n]}) for t,n in nhip]; Ts=np.arange(0,nhip[-1][0]+1e-6,1/fps); C={}
@@ -67,11 +80,32 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
         day=[(t,moi[n]) for t,n in nhip]
         for k in ('hong','vai','than','cong','dau','nhun'):
             if k in goc: C[k]=muot(Moc([(t,np.asarray(q[k],float)) for t,q in day]))
+        if goc.get('xoay_tron'): C['than']=xoay_tron([(t,q['than']) for t,q in day],muot)
         for sd in 'LR':
             for k in KENH:
                 if all(k+sd in q for _,q in day): C[k+sd]=muot(Moc([(t,q[k+sd]) for t,q in day]))
+            if goc.get('xoay_tron') and 'cd'+sd in C:   # nội suy chỗ ụ ngón chân chứ không phải cổ chân: bàn chân xoay hay nhón gót thì ụ ngón chân vẫn đứng yên trên sàn
+                w=C['cd'+sd]; d=rig.h['toes.'+sd]-rig.h['foot.'+sd]; w[:,3:]=xoay_tron([(t,q['cd'+sd][3:]) for t,q in day],muot)
+                w[:,:3]=muot(Moc([(t,q['cd'+sd][:3]+euler(*q['cd'+sd][3:])@d) for t,q in day]))-np.array([euler(*g)@d for g in w[:,3:]])
             C['hinh'+sd]=[(t,q.get('hinh'+sd,q['hinh'])) for t,q in day]
     dung_kenh()
+    def mang_theo(sd,i,hong,vai):
+        """Thân dời đi thì bàn chân, bàn tay đang ở trên không đi theo, còn chỗ nào tì sàn thì đứng yên."""
+        w=C['cd'+sd][i]; mui=(w[:3]+euler(*w[3:])@(rig.h['toes.'+sd]-rig.h['foot.'+sd]))[1]-rig.h['toes.'+sd][1]; w[:3]+=hong*np.clip((mui-.02)/.05,0,1); C['co'+sd][i]+=vai*np.clip((C['co'+sd][i][1]-.055)/.03,0,1)
+    def goi_khoi_san(cao):
+        """Đầu gối không được thấp hơn `cao`: chỗ nào thấp thì nâng hông lên quanh vai, tay và bàn chân đứng yên."""
+        for _ in range(12):
+            thieu=np.zeros(len(Ts))
+            for i in range(len(Ts)):
+                Gc=euler(*C['than'][i]); Gp=Gc@euler(*C['cong'][i]); S,H=tru(rig,Gp,Gc,C['nhun'][i]); g=C['vai'][i]-(S['L']+S['R'])/2
+                for sd in 'LR': r=rig.R[sd]; thieu[i]=max(thieu[i],cao-rig.ik(g+H[sd],C['cd'+sd][i][:3],r['T1'],r['T2'],C['goi'+sd][i])[0][1])
+            if thieu.max()<.002: break
+            nang=gauss(np.array([max(thieu[max(i-2,0):i+3]) for i in range(len(Ts))])[:,None],1.5)[:,0]
+            for i in range(len(Ts)):
+                Gc=euler(*C['than'][i]); d=Gc[:,1]; ngang=np.cross([0,1.,0],d); n=np.linalg.norm(ngang)
+                if n>.05 and nang[i]>1e-4:
+                    M=rot(ngang/n,np.degrees(nang[i]*1.6)); C['than'][i]=ve_goc(M@Gc)
+                    for sd in 'LR': mang_theo(sd,i,M@(-d*.5)+d*.5,0)
     chan_mode={sd:next((k for k in ('cd','cg') if k+sd in goc),'cd' if 'cd' in goc and 'cg'+sd not in goc else 'cg') for sd in 'LR'}
     tay_mode={sd:next((k for k in ('nam','co','tv','tg') if k+sd in goc),next((k for k in ('nam','co','tv','tg') if k in goc),'tg')) for sd in 'LR'}
     Qs,Rs,Ps,Ds=[],[],[],[]; prev={'L':0,'R':0}; treo=None; hut=hut_chan=0
@@ -96,7 +130,7 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
             j=next(n for n in range(len(day)) if n==len(day)-1 or day[n+1][0]>t); a,b=C['hinh'+sd][j],C['hinh'+sd][min(j+1,len(day)-1)]; x=ease(np.clip((t-a[0])/max(b[0]-a[0],1e-6),0,1)); q['tay']=tron(a[1],b[1],x)
             w=C[chan_mode[sd]+sd][i]; hp=goc0+Gp@(rig.h['upperleg01.'+sd]-rig.h['root'])
             if chan_mode[sd]=='cg': th,s,g,F=huong_chan(w,sg); q.update(an=hp+Gp@(th*r['T1']+s*r['T2']),goi=Gp@g,chan=Gp@F)
-            else: F=euler(w[3]*(1),w[4]); q.update(an=w[:3],chan=F,goi=v('goi'+sd,euler(y=w[3])@np.array([0,0,1.])))
+            else: F=euler(*w[3:]); q.update(an=w[:3],chan=F,goi=v('goi'+sd,euler(y=w[3])@np.array([0,0,1.])))
             c[sd]=q
         # bàn tay: thẳng với cẳng tay nếu không đặt f; với chỗ nắm thì suy ra cổ tay
         for lan in range(3):
@@ -140,6 +174,20 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
                 r=q['vai']-{**goc,**the[n]}['tua'][0]; tt=np.array([0,-r[2],r[1]]); g=np.clip(-d/(u@tt+1e-9),-.12,.12); q['vai']=q['vai']+np.array([0,r[1]*(np.cos(g)-1)-r[2]*np.sin(g),r[2]*(np.cos(g)-1)+r[1]*np.sin(g)]); q['than']=q['than']+[0,np.degrees(g),0]
             else: q[vi]=q[vi]-u*d
         dung_kenh()
+    def tay_chong_thang(gap):
+        """Tay nào đang tì sàn thì đẩy vai ra xa bàn tay cho tới khi khuỷu chỉ còn gập `gap` độ; hai tay cùng tì thì lấy trung bình."""
+        khong={sd:np.zeros((len(Ts),1)) for sd in 'LR'}; dai={sd:np.sqrt(rig.R[sd]['L1']**2+rig.R[sd]['L2']**2+2*rig.R[sd]['L1']*rig.R[sd]['L2']*np.cos(np.radians(gap))) for sd in 'LR'}
+        for _ in range(4):
+            day=np.zeros((len(Ts),3))
+            for i in range(len(Ts)):
+                P=khung(i,khong)[2]; w={sd:np.clip((.085-C['co'+sd][i][1])/.03,0,1) for sd in 'LR'}
+                for sd in 'LR': v=P['upperarm01.'+sd]-C['co'+sd][i]; n=np.linalg.norm(v); day[i]+=w[sd]*v/n*(dai[sd]-n)/max(w['L']+w['R'],1)
+            day=gauss(day,1.2); C['vai']+=day
+            for i in range(len(Ts)):
+                for sd in 'LR': mang_theo(sd,i,day[i],day[i])
+    for _ in range(2 if goc.get('goi_san') and goc.get('tay_thang') else 1):
+        if goc.get('goi_san'): goi_khoi_san(goc['goi_san'])
+        if goc.get('tay_thang'): tay_chong_thang(goc['tay_thang'])
     mocs=sorted({min(int(round(t*fps)),len(Ts)-1) for t,_ in nhip}); X=[khung(i)[0] for i in mocs]; xk={sd:muot(Moc([(Ts[i],c[sd]['xk']) for i,c in zip(mocs,X)])) for sd in 'LR'}
     for i,t in enumerate(Ts):
         c,G,P=khung(i,xk); Gc=G['nguc']
@@ -156,6 +204,9 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
                 elif dc=='ta' or (dc=='ta_trai' and sd=='L') or (dc=='ta_phai' and sd=='R'): x=T[sd]; M=np.stack([x,c[sd]['f'],np.cross(x,c[sd]['f'])],1); o.append([*N[sd],*quat(M)])
             if dc=='ta_doc': m=(N['L']+N['R'])/2; d=U(c['L']['f']+c['R']['f']); z=U(Gc[:,2]-d*(Gc[:,2]@d)); M=np.stack([d,np.cross(z,d),z],1); o=[[*(m+d*.0),*quat(M)]]
             Ds.append(o)
+    Qs=np.array(Qs)
+    if goc.get('xoay_tron'):   # rời sàn thì ngón chân duỗi ra từ từ, không bật trong một khung hình
+        for j in (rig.b.index('toes.'+sd) for sd in 'LR'): q=gauss(Qs[:,j]*np.sign(Qs[:,j,3:]+1e-9),.8); Qs[:,j]=q/np.linalg.norm(q,axis=1,keepdims=True)
     if max(hut,hut_chan)>.006: print(f'   với hụt: tay {hut*1000:.0f} mm, chân {hut_chan*1000:.0f} mm')
     return Ts,np.array(Qs),np.array(Rs),Ps,Ds or None
 # ---- Thế dựng sẵn ----

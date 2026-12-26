@@ -16,6 +16,7 @@ const FINE = {
   'cuon-co-tay': ['collision'], 'lac-dau': ['collision'], 'vin-chan': ['collision'], // tay đặt lên đùi, xoa dọc lưng và chân
   'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau
   'lam-tuoc-trai': ['collision', 'shoulder.turn'], 'lam-tuoc-phai': ['collision', 'shoulder.turn'], 'lau-goi': ['collision'], 'vuon-hai-qua': ['collision'], // tay lướt sát ngực, bụng trong vài khung hình
+  'af-vuon-ngang': ['collision'], 'af-ech': ['collision'], // ngồi xổm sâu chống tay: đùi và cẳng chân tì sát cánh tay
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

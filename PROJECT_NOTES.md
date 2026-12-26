@@ -5,7 +5,7 @@
 - **Loại app:** PWA thuần HTML, CSS, JS (ES modules), không framework, không máy chủ. Chạy offline bằng service worker.
 - **Đưa lên:** GitHub Pages, nhánh `main`, thư mục gốc. Đẩy lên `main` là cập nhật app của người dùng.
 - **Lệnh:** `npm run build` (bắt buộc sau mọi lần sửa), `npm test`, `npm start`. Cần Node 22 trở lên.
-- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu xám tượng có hai cách xem: lớp da nhẵn nổi khối, hoặc lớp cơ mỗi cơ một khối thấy rõ thớ; đầu có ngũ quan dạng khối, không giống ai cụ thể; và hình tách từng bước. Quần áo cho người mẫu: tạm hoãn theo ý người dùng.
+- **Người dùng:** tập một mình, ở miền Bắc (nước uống tính theo bốn mùa). Cần thuyết minh chi tiết, người mẫu xám tượng có hai cách xem: lớp da nhẵn nổi khối, hoặc lớp cơ mỗi cơ một khối thấy rõ thớ; đầu có ngũ quan dạng khối, không giống ai cụ thể; và hình tách từng bước. Dưỡng sinh và võ thuật mặc áo luyện công ở lớp da (người dùng đã duyệt mẫu); calisthenics và Animal Flow chưa cần quần áo.
 
 ## Hiện trạng
 
@@ -18,8 +18,9 @@
 | Thái cực quyền | 24 thức, nối liền, đủ số lần lặp | dựng tay theo bản thuyết minh từng nhịp, không phải số đo |
 | Bát cực quyền | bài lão giá 28 thức, gộp thành 18 đoạn (mã `bc-…`), nối liền, kết thúc đúng hướng ban đầu | dựng tay theo bản thuyết minh bằng chữ; góc quay ở thức 19 đến 24 và 27 là tự chọn |
 | Calisthenics | 89 bài: xà đơn 15, xà kép 4, rings 12, tạ tay 24, tay không 34 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
-| Bài của tôi | tự soạn bài từ 149 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
-| Bài mẫu | 54 bài: toàn thân 5, thân trên 4, thân dưới 4, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
+| Animal Flow | 16 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 của Animal Flow (2023); số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
+| Bài của tôi | tự soạn bài từ 165 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
+| Bài mẫu | 55 bài: toàn thân 6, thân trên 4, thân dưới 4, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
 Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền và các bài mẫu, lịch tập.
@@ -43,17 +44,19 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `tools/build.mjs` | tạo `data/catalog.json` và `precache.js` |
 | `tools/pictures.mjs` | chụp bìa, ảnh từng bước, ảnh nhìn gần, biểu tượng từ chính người mẫu 3D |
 | `dung-hinh/` | mã Python dựng chuyển động, không được tải lên điện thoại |
+| `dung-hinh/animal_flow.py` | 16 bài Animal Flow. Thế viết bằng vai, hướng từ hông lên vai và hướng ngực nhìn; chân tay trên không đặt bằng góc khớp (`co_chan`, `tay_khong`, `tay_nguc`). Bật các kênh `xoay_tron`, `goi_san`, `tay_thang` của `the_tap.py`: lật người không kẹt góc, gối không chạm sàn, tay chống tự thẳng |
 | `dung-hinh/can_bang.py` | bước sau khi dựng: dời thân êm để trọng tâm nằm trên chân trụ trước khi nhấc chân kia, hạ hông và nhấc gót khi chân với không tới, hạ bàn chân lơ lửng xuống sát sàn. Chạy cho cả bài liền và các bài trong `DUNG` của `xuat_app.py` |
 | `dung-hinh/khuyu_vai.py` | bước sau nữa, chỉ cho bài liền: xoay khuỷu và bàn tay để vai không vặn quá tầm |
-| `tests/motion.test.mjs` | soi cả 149 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
-| `tests/technique.test.mjs` | soi 89 bài calisthenics theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
+| `tests/motion.test.mjs` | soi cả 165 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
+| `tests/technique.test.mjs` | soi 89 bài calisthenics và 16 bài Animal Flow theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
 
 ## Dữ liệu một động tác
 
 `data/index.json` xếp bài vào mục, chỉ dùng khi `npm run build` để tạo `data/catalog.json` cho trang đầu. `data/moves/<mã>.json`:
 
 - Cả app dùng một người mẫu `data/people/nguoi-mau.glb` và lớp da `data/people/lop-da.bin` (nén gzip). Lớp da chỉ một màu xám tượng, không tô nhóm cơ. `layerFor(move)` trong `src/core/prefs.js` chọn lớp: người dùng bấm nút "Da" thì nhớ cho mọi bài, chưa bấm thì calisthenics mở lớp cơ, dưỡng sinh và võ mở lớp da. `props`: mảng `{ type, … }`, các loại ở `src/stage/props.js`.
-- Riêng calisthenics: `equipment` (mã trong `src/core/catalog.js`), `level` 1 đến 3, `muscles`. `avoid`: mã chỗ đau trong `src/core/profile.js`; chỉ ghi khi bài thật sự dồn lực vào chỗ đó, vì app sẽ hiện lời nhắc.
+- Quần áo `data/people/ao-luyen-cong.bin`, chép từ `model/` của kho nguoi-mau-3d. Chỉ bài không có `muscles` mới mặc (`hasClothes`, `isDressed` trong `src/core/prefs.js`), chỉ hiện ở lớp da, nút "Áo" nhớ lựa chọn. Cách may áo mới: `QUAN-AO.md` ở kho đó.
+- Calisthenics và Animal Flow: `equipment` (mã trong `src/core/catalog.js`), `level` 1 đến 3, `muscles`. `avoid`: mã chỗ đau trong `src/core/profile.js`; chỉ ghi khi bài thật sự dồn lực vào chỗ đó, vì app sẽ hiện lời nhắc.
 - `frame`: tâm nhìn `y`, chiều cao và rộng cần thấy (mét). `view`: góc máy quay (radian, 0 là trước mặt, dương là nhìn từ bên trái người tập).
 - `travels`: true khi người mẫu bước tới, bước lui nhiều (Bát cực quyền), để máy quay đi theo cả chiều trước sau.
 - `steps[]`: `time` [đầu, cuối] tính bằng giây trong chuyển động, `trails` là các khớp vẽ mũi tên, `still` là lúc chụp ảnh nếu khác cuối bước, `view` là góc máy riêng của bước. `cover`: `{ time, angle }` cho ảnh bìa.
@@ -106,6 +109,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-26:** người mẫu 3.7.0. Thêm áo luyện công cho dưỡng sinh và võ thuật, nút "Áo", chụp lại ảnh 60 thức. Thêm mục Animal Flow 16 bài và bài mẫu "Animal Flow nhập môn", kèm quy chuẩn kỹ thuật ở kho nguoi-mau-3d. Hàng nút lọc dụng cụ chỉ hiện loại có trong mục. Sửa `xuat_app.py` ghi nhầm khớp xoay gần trọn vòng thành khớp đứng yên (tràn số). Tốc độ vải trên điện thoại thật chưa đo.
 - **2026-12-26:** soi kỹ thuật cả 89 bài calisthenics và lập quy chuẩn kỹ thuật ở kho nguoi-mau-3d 3.4.0. Dựng lại các bài sai: cẳng tay vuông góc với mặt đất ở đáy các bài chống đẩy, dip, đẩy vai; burpee có một lần chống đẩy thật (thêm hai bước); sâu đo ra tới tấm ván thẳng; squat sang bên duỗi thẳng chân kia; tay thẳng khi vung tạ, kéo qua đầu, kéo tạ trong tấm ván, co gối xoay; cằm qua xà ở kéo lệch; nhón gót cao hơn; gập hông một chân bớt gập gối. Bàn tay tì sàn được ngửa tới 90 độ. Sửa lời các bài đẩy, dời xà của Kéo người dưới xà thấp vào đúng tay. Thêm `tests/technique.test.mjs`, chụp lại ảnh. Chưa có huấn luyện viên xem.
 - **2026-12-26:** người mẫu 3.3.1: thêm lớp da xám tượng, đầu và bàn tay mới, thêm 80 cơ sâu, bả vai trượt theo tay. Nút "Da" ở trang động tác và trang tập để đổi giữa da và cơ, app nhớ lựa chọn. Dựng lại 149 chuyển động, chụp lại mọi ảnh. Sửa tay lấn vào bụng ở Nắm tay trợn mắt và Chèo tạ một tay, vai đưa ra sau quá tầm ở Hai tay vịn chân.
 - **2026-12-26:** đưa quy chuẩn chuyển động và người mẫu 3.0.0 (tỉ lệ đầu và thân mới) vào app. Máy soi 149 động tác, 82 bài có lỗi; đã sửa hết, phần còn báo là chỗ tì lên ghế, tường hoặc tay chạm người, ghi trong `FINE`. Bài dưỡng sinh và võ dồn trọng tâm sang chân trụ rồi mới nhấc chân, vai và cổ chân trong tầm; chống đẩy, burpee, lunge, hạ chậm và vài bài tạ, vòng, xà dựng lại chỗ sai. Thêm `tests/motion.test.mjs`. Dựng lại mọi chuyển động và ảnh. Phần dời trọng tâm do máy tính theo quy tắc, chưa có huấn luyện viên xem.

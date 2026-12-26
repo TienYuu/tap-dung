@@ -1,0 +1,40 @@
+{
+  "id": "af-xoay-duoi",
+  "name": "Xoay người dưới",
+  "origin": "Underswitch",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.45, "height": 1.35, "width": 1.95},
+  "view": 0.9,
+  "cover": {"time": 2.1},
+  "muscles": {"main": ["vai", "bung", "lien_suon"], "support": ["mong", "tay_sau", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 6 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "back", "elbow"],
+  "easier": "Dừng ở giữa, đặt chân xuống rồi mới xoay tiếp.",
+  "harder": "Đi liền gấu, cua, gấu không dừng.",
+  "steps": [
+    {"name": "Thế gấu", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Tay dưới vai, gối cách sàn 2 đến 3 cm.", "Dồn sức nặng vào tay phải và chân trái."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Nhấc tay trái, chân phải", "time": [0.7, 1.5], "still": 1.4, "trails": ["wrist.L", "foot.R"], "do": ["Nhấc cùng lúc, thấp.", "Đạp nửa bàn chân trái, bắt đầu xoay hông."], "breath": "Bắt đầu thở ra.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Luồn chân qua dưới người", "time": [1.5, 2.6], "still": 2.1, "trails": ["foot.R"], "do": ["Luồn chân phải dưới người sang bên trái, gối đi thấp.", "Tay phải giữ thẳng, đẩy sàn."], "breath": "Thở ra.", "gaze": "Nhìn theo hướng xoay."},
+    {"name": "Đặt xuống thành thế cua", "time": [2.6, 3.9], "still": 3.4, "trails": ["wrist.L"], "do": ["Tay trái và chân phải chạm sàn cùng lúc.", "Hạ gót trái để dừng, hông cách sàn 2 đến 3 cm, ngực mở."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Xoay ngược về, đổi bên", "time": [3.9, 13.4], "still": 9, "trails": ["foot.R", "foot.L"], "do": ["Nhấc đúng tay và chân vừa đặt, xoay về thế gấu.", "Làm bên kia."], "breath": "Thở ra khi xoay.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Gối đi thấp dưới người", "note": "Chân luồn sát sàn, tay chống thẳng.", "time": 2.1, "bone": "root", "from": [1.9, 0.3, 0.6], "offset": [0, 0, 0.1]},
+    {"name": "Cơ làm việc", "note": "Vai trước và giữa, bụng và liên sườn làm việc chính. Mông, tay sau và đùi trước hỗ trợ.", "time": 2.1, "bone": "T12", "from": [1.75, 0.45, 1.35], "offset": [0, -0.05, -0.1]},
+    {"name": "Nhìn sau", "note": "Kết thúc ở thế cua, ngực mở.", "time": 3.4, "bone": "root", "from": [2.2, 0.4, -1.8], "offset": [0, 0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tay và chân chạm sàn lệch nhau", "fix": "Chậm lại, đặt cả hai trong một nhịp."},
+    {"wrong": "Hông nhổm cao khi xoay", "fix": "Giữ gối thấp, xoay sát sàn."},
+    {"wrong": "Vai chống sụp", "fix": "Đẩy sàn, tay thẳng."},
+    {"wrong": "Xoay quá đà", "fix": "Hạ gót chân trụ để hãm lại."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"},
+    {"name": "Animal Flow là gì, tập ra sao (GoodRx, tiếng Anh)", "url": "https://www.goodrx.com/well-being/movement-exercise/animal-flow-workout"}
+  ]
+}

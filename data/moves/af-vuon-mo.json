@@ -1,0 +1,38 @@
+{
+  "id": "af-vuon-mo",
+  "name": "Vượn vươn tay",
+  "origin": "Ape Reach",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.58, "height": 1.5, "width": 1.95},
+  "view": 0.55,
+  "cover": {"time": 3.8},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["vai_sau", "lung_duoi", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 8 lần. Nghỉ 1 phút.",
+  "avoid": ["knee", "balance"],
+  "easier": "Kê gót lên tấm thảm gấp, hoặc ngồi cao hơn.",
+  "harder": "Dừng 3 nhịp thở khi mở tay trên nửa bàn chân trước.",
+  "steps": [
+    {"name": "Ngồi xổm, vươn tay xuống", "time": [0, 1], "still": 0.5, "trails": [], "do": ["Ngồi xổm sâu, cả bàn chân áp sàn, chân rộng hơn hông.", "Vươn hai tay ra trước, xoay trong để hai mu bàn tay quay vào nhau, lưng tròn."], "breath": "Thở ra.", "gaze": "Nhìn xuống hai tay."},
+    {"name": "Lên nửa bàn chân trước", "time": [1, 2.4], "still": 2, "trails": ["wrist.L", "wrist.R"], "do": ["Dồn người lên ụ ngón chân, gót rời sàn.", "Gối đưa ra trước và mở sang hai bên."], "breath": "Bắt đầu hít vào.", "gaze": "Mắt đưa lên dần."},
+    {"name": "Mở ngực, dang tay", "time": [2.4, 4.6], "still": 3.8, "trails": ["wrist.L", "wrist.R"], "do": ["Thân dựng thẳng, hai tay dang ngang vai, lòng bàn tay ngửa.", "Hông vẫn thấp, không đứng lên."], "breath": "Hít vào sâu.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Hạ gót, cuộn lại", "time": [4.6, 7.5], "still": 6.6, "trails": ["wrist.L", "wrist.R"], "do": ["Đưa tay về trước, hạ gót xuống sàn.", "Cuộn lưng, trở lại thế đầu."], "breath": "Thở ra.", "gaze": "Nhìn xuống hai tay."}
+  ],
+  "closeups": [
+    {"name": "Gót dưới hông", "note": "Đứng trên nửa bàn chân trước, gối mở theo hướng mũi chân.", "time": 3.8, "bone": "foot.L", "from": [1.0, 0.25, 0.9], "offset": [0, 0.15, 0.1]},
+    {"name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Vai sau, lưng dưới và bắp chân hỗ trợ.", "time": 3.8, "bone": "T12", "from": [1.75, 0.45, 1.35], "offset": [0, -0.05, -0.1]},
+    {"name": "Nhìn bên", "note": "Thân thẳng đứng, hông thấp.", "time": 3.8, "bone": "root", "from": [2.9, 0.25, 0.0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Đứng nhổm lên khi mở tay", "fix": "Giữ hông gần gót."},
+    {"wrong": "Gối chụm vào trong", "fix": "Đẩy gối ra theo mũi chân."},
+    {"wrong": "Mất thăng bằng", "fix": "Lên thấp hơn, nhìn một điểm cố định."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"},
+    {"name": "Animal Flow là gì, tập ra sao (GoodRx, tiếng Anh)", "url": "https://www.goodrx.com/well-being/movement-exercise/animal-flow-workout"}
+  ]
+}
