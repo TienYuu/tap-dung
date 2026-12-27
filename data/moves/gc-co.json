@@ -1,0 +1,38 @@
+{
+  "id": "gc-co",
+  "name": "Nghiêng cổ",
+  "origin": "Neck side stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 0,
+  "cover": {"time": 3.5},
+  "muscles": {"main": ["thang"], "support": []},
+  "dose": "2 lần mỗi bên, mỗi lần 15 giây. Nghỉ 10 giây.",
+  "easier": "Nghiêng ít hơn, hoặc ngồi trên ghế.",
+  "harder": "Hạ vai bên căng xuống thêm.",
+  "hold": [{"side": "Bên phải", "from": 0.5, "loop": [1.9, 4.9]}, {"side": "Bên trái", "from": 6.1, "loop": [7.5, 10.5]}],
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Đứng hoặc ngồi thẳng lưng, hai vai thả xuống."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Nghiêng sang trái", "time": [0.5, 3.5], "still": 3.5, "trails": ["head"], "do": ["Đưa tai trái về phía vai trái.", "Mặt vẫn hướng thẳng trước."], "breath": "Thở ra khi nghiêng.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giữ yên", "time": [1.9, 4.9], "still": 3.5, "trails": [], "do": ["Vai phải thả xuống, thấy căng nhẹ bên phải cổ.", "Giữ 15 giây, không dùng tay kéo mạnh."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Về giữa, đổi bên", "time": [4.9, 11.68], "still": 9.1, "trails": ["head"], "do": ["Về giữa chậm rồi nghiêng sang phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Bên cổ căng", "note": "Căng từ sau tai xuống vai.", "time": 3.5, "bone": "head", "from": [-0.8, 0.1, 1.1], "offset": [0, -0.12, 0]},
+    {"name": "Vai thả", "note": "Vai không nhấc lên gặp tai.", "time": 3.5, "bone": "T6", "from": [0, 0.2, 1.7], "offset": [0, 0.2, 0]},
+    {"name": "Nhìn sau", "note": "Đầu nghiêng thẳng sang bên, không cúi.", "time": 3.5, "bone": "head", "from": [0, 0.1, -1.5], "offset": [0, -0.12, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Nhấc vai lên", "fix": "Thả vai xuống trước rồi mới nghiêng."},
+    {"wrong": "Xoay mặt", "fix": "Giữ mặt hướng trước."},
+    {"wrong": "Kéo đầu mạnh", "fix": "Để sức nặng của đầu tự kéo."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài giãn cơ cơ bản của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/basic-stretches"}
+  ]
+}

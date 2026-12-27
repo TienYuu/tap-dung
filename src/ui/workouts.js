@@ -2,6 +2,7 @@ import { indexMoves, loadCatalog } from '../core/catalog.js';
 import { picture } from '../core/data.js';
 import { doneSets } from '../core/journal.js';
 import { unfinished } from '../core/session.js';
+import { sessionSets } from '../core/warmup.js';
 import { secondsOf, setsOf, titleOf, withKnownMoves, workouts } from '../core/workouts.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -18,7 +19,7 @@ export function summary(workout, moves) {
 /** Một hàng trong danh sách bài: bấm vào hàng thì mở `href`, bấm nút thì tập luôn. hint: việc sẽ làm khi mở, để đọc cho người dùng trình đọc màn hình. record: buổi đã tập hôm nay, nếu có. */
 export function planRow(workout, moves, { href, hint, note = '', record = null }) {
   const more = workout.items.length - THUMBS, title = esc(titleOf(workout));
-  const isOpen = unfinished(workout.id, setsOf(workout).length), verb = isOpen ? 'Tập tiếp' : 'Tập', isDone = record && !isOpen;
+  const isOpen = unfinished(workout.id, sessionSets(workout, moves).length), verb = isOpen ? 'Tập tiếp' : 'Tập', isDone = record && !isOpen;
   if (isDone) note = `Đã tập hôm nay, ${doneSets(record)} trên ${record.total} hiệp`;
   const start = isDone ? `<a class="start done-today" href="#nhat-ky/${record.id}" aria-label="Xem buổi ${title} đã tập">${icons.check}<span>Đã tập</span></a>` : workout.items.length ? `<a class="start" href="#tap/${workout.id}" aria-label="${verb} ${title}">${icons.play}<span>${verb}</span></a>` : '';
   return `<li class="plan"><a class="plan-open" href="${href}" aria-label="${hint} ${title}"><h2>${title}</h2><p>${summary(workout, moves)}</p>${note ? `<span>${esc(note)}</span>` : ''}

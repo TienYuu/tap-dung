@@ -1,0 +1,38 @@
+{
+  "id": "kd-xoay-nguc",
+  "name": "Quỳ xoay ngực",
+  "origin": "Quadruped thoracic rotation",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.55, "height": 1.45, "width": 1.7},
+  "view": 0.9,
+  "cover": {"time": 3.6},
+  "muscles": {"main": ["lien_suon"], "support": ["xo", "lung_duoi", "vai"]},
+  "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder"],
+  "easier": "Mở khuỷu lên ngang vai là đủ.",
+  "harder": "Xoay thêm tới khi khuỷu chỉ lên trần.",
+  "steps": [
+    {"name": "Quỳ bốn điểm", "time": [0, 0.9], "still": 0.2, "trails": [], "do": ["Hai tay dưới vai, hai gối dưới hông.", "Dồn người nhẹ sang tay trái."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đặt tay cạnh đầu", "time": [0.9, 2.3], "still": 2.25, "trails": ["wrist.R"], "do": ["Đưa tay phải lên cạnh đầu, khuỷu chỉ xuống sàn."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Mở khuỷu lên trần", "time": [2.3, 3.8], "still": 3.6, "trails": ["lowerarm01.R"], "do": ["Xoay ngực, đưa khuỷu phải lên trần.", "Hông giữ yên, tay trái đẩy sàn."], "breath": "Thở ra khi xoay lên.", "gaze": "Nhìn theo khuỷu."},
+    {"name": "Hạ xuống, lặp lại, đổi bên", "time": [3.8, 18], "still": 12.8, "trails": ["lowerarm01.L"], "do": ["Hạ khuỷu về phía tay chống rồi mở lại.", "Đủ lần thì đổi sang tay trái."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn theo khuỷu."}
+  ],
+  "closeups": [
+    {"name": "Ngực xoay", "note": "Ngực mở sang bên, hông vẫn hướng xuống sàn.", "time": 3.6, "bone": "T6", "from": [-1.2, 0.4, 1.5], "offset": [0, 0, 0]},
+    {"name": "Hông yên", "note": "Hai gối chịu lực đều, hông không lắc.", "time": 3.6, "bone": "root", "from": [-0.6, 0.4, -1.8], "offset": [0, -0.1, 0.1]},
+    {"name": "Tay cạnh đầu", "note": "Tay chạm nhẹ, không kéo đầu.", "time": 3.6, "bone": "head", "from": [-1.0, 0.2, 1.0], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông xoay theo", "fix": "Giữ hai gối ép đều xuống sàn."},
+    {"wrong": "Kéo đầu bằng tay", "fix": "Tay chỉ chạm nhẹ."},
+    {"wrong": "Tay chống bị cong", "fix": "Đẩy sàn, khuỷu thẳng."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài làm dẻo khớp của Đại học Portland State (PDF, tiếng Anh)", "url": "https://www.pdx.edu/recreation/sites/g/files/znldhr2076/files/2020-12/Week%201%20Mobility%20Routine.pdf"}
+  ]
+}

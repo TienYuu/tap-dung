@@ -22,7 +22,8 @@ function warning(move) {
 }
 
 function template(move, muscleNames, next, isSet) {
-  const legend = move.muscles ? `<p class="legend"><b class="main">Cơ chính:</b> ${muscleNames(move.muscles.main)}. <b class="support">Cơ phụ:</b> ${muscleNames(move.muscles.support)}.</p>` : '';
+  const [main, support] = move.use === 'stretch' ? ['Cơ được giãn', 'Giãn thêm'] : ['Cơ chính', 'Cơ phụ'];
+  const legend = move.muscles ? `<p class="legend"><b class="main">${main}:</b> ${muscleNames(move.muscles.main)}.${move.muscles.support.length ? ` <b class="support">${support}:</b> ${muscleNames(move.muscles.support)}.` : ''}</p>` : '';
   const levels = [['Tập bao nhiêu', move.dose], ['Dễ hơn', move.easier], ['Khó hơn', move.harder]].filter(([, text]) => text);
   const sources = move.sources.map(source => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.name)}</a></li>`).join('');
   return `<article class="move">

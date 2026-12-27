@@ -15,8 +15,10 @@ BAI.update({k.replace('_','-'):f'{m}.{k}' for m,ds in {
  'tap_ta':'cuon_ta cuon_bua day_vai nang_ngang cheo_ta cheo_mot_tay vai_sau_ta nhun_vai_ta goblet rdl_ta rdl_mot_chan lunge_ta bulgarian_ta ep_ta_san duoi_tay_nam keo_qua_dau tay_sau_dau cheo_plank xach_ta xoay_nga thruster vung_ta cuon_co_tay nghieng_suon nang_truoc_ta',
  'tap_tay_khong':'chong_day chong_day_goi chong_day_doc chong_day_chan_cao chong_day_kim_cuong chong_day_rong chong_day_lech chong_day_pike dip_ghe plank plank_nghieng nam_rong bo_lat gap_bung nang_chan_nam dap_xe leo_nui sieu_nhan chim_cho gap_chu_v squat lunge squat_ben cau_mong cau_mong_mot_chan buoc_len_ghe nhon_got_dung ngoi_tua_tuong squat_mot_chan nhay_squat burpee sau_do tu_the_qua trong_chuoi chong_day_gia_planche chong_day_lan plank_cham_vai plank_ngua nang_dui_trong squat_sumo lunge_cheo lunge_nhay gap_hong ha_dui_sau cau_mong_buoc nhon_got_mot_chan',
  'animal_flow':'af_co_tay af_gau_tinh af_cua_tinh af_gau_nap af_song_lung af_vuon_mo af_cua_vuon af_bo_cap af_gau_vuon af_gau_di af_cua_di af_vuon_ngang af_ech af_xoay_duoi af_da_ngang af_buoc_truoc af_gau_lon af_bao af_gau_ngang af_vuon_tien af_cham_xoay af_buoc_xuyen af_da_truoc',
+ 'khoi_dong':'kd_nang_goi kd_nhay_dang kd_vong_tay kd_dang_tay kd_ba_vai kd_meo_bo kd_xoay_nguc kd_xoay_hong kd_vung_chan kd_lunge_xoay kd_co_chan',
+ 'gian_co':'gc_co gc_nguc_cua gc_vai_cheo gc_tay_sau gc_cang_tay gc_em_be gc_ran_ho_mang gc_dui_truoc gc_gap_hong gc_dui_sau gc_mong gc_buom gc_bap_chan gc_xoay_lung',
 }.items() for k in ds.split()})
-DUNG={'nhon-got-dung','nhon-got-mot-chan','lunge-cheo','lunge','lunge-ta'}   # bài lẻ cần giữ thăng bằng: chỉ hai chân tì sàn
+DUNG={'kd-nang-goi','nhon-got-dung','nhon-got-mot-chan','lunge-cheo','lunge','lunge-ta'}   # bài lẻ cần giữ thăng bằng: chỉ hai chân tì sàn
 def ghi(f,rig,T,Q,R,do):
     Q=Q.copy()
     for i in range(1,len(Q)): s=(Q[i]*Q[i-1]).sum(-1)<0; Q[i][s]*=-1

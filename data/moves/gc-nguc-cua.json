@@ -1,0 +1,40 @@
+{
+  "id": "gc-nguc-cua",
+  "name": "Giãn ngực ở khung cửa",
+  "origin": "Doorway chest stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "door"}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.7},
+  "view": 0.75,
+  "cover": {"time": 3.8},
+  "muscles": {"main": ["nguc"], "support": ["vai", "tay_truoc"]},
+  "dose": "2 lần, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder"],
+  "easier": "Đặt khuỷu thấp hơn vai, bước ngắn.",
+  "harder": "Bước dài hơn một chút, ngực vẫn thẳng.",
+  "hold": [{"from": 0.5, "loop": [2, 8.6]}],
+  "steps": [
+    {"name": "Đặt cẳng tay lên khung cửa", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Đứng giữa khung cửa, khuỷu gập vuông, ngang vai.", "Cẳng tay và lòng bàn tay áp vào hai bên khung."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Bước một chân lên", "time": [0.5, 2], "still": 1.9, "trails": ["foot.L"], "do": ["Bước chân trái qua cửa, người thẳng."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đưa ngực tới trước", "time": [2, 3.8], "still": 3.8, "trails": ["root"], "do": ["Dồn người lên chân trước tới khi ngực căng nhẹ.", "Bụng hơi gồng, không ưỡn thắt lưng."], "breath": "Thở ra khi đưa ngực tới.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giữ yên rồi lùi về", "time": [2, 10.08], "still": 7.2, "trails": [], "do": ["Vai hạ xa tai.", "Giữ 30 giây ở mức căng nhẹ, không nhún.", "Hết giờ thì bước lùi về."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Khuỷu ngang vai", "note": "Cẳng tay thẳng đứng, áp vào khung.", "time": 3.8, "bone": "lowerarm01.L", "from": [0.5, 0.2, 1.4], "offset": [0, 0.05, 0]},
+    {"name": "Ngực mở", "note": "Căng ở trước ngực, không đau ở khớp vai.", "time": 3.8, "bone": "T6", "from": [1.0, 0.2, 1.8], "offset": [0, 0.05, 0]},
+    {"name": "Nhìn bên", "note": "Cả người đưa tới như một khối.", "time": 3.8, "bone": "root", "from": [2.8, 0.3, 0.1], "offset": [0, 0.2, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn lưng", "fix": "Gồng bụng, bước ngắn lại."},
+    {"wrong": "Khuỷu cao hơn vai và thấy đau", "fix": "Hạ khuỷu xuống dưới ngang vai."},
+    {"wrong": "Rụt vai", "fix": "Hạ vai xuống trước khi bước."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Các kiểu giãn ngực (ACE, tiếng Anh)", "url": "https://www.acefitness.org/resources/everyone/blog/5657/5-chest-stretch-variations/"},
+    {"name": "Hướng dẫn giãn cơ năm 2026 (ACE, tiếng Anh)", "url": "https://www.acefitness.org/continuing-education/certified/april-2026/9104/new-expert-guidance-on-stretching-what-belongs-in-your-programs/"}
+  ]
+}

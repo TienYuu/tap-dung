@@ -13,6 +13,8 @@ function shaded(geometry, material, [x, y, z] = [0, 0, 0]) {
   return mesh;
 }
 
+const plaster = (size, at) => shaded(new BoxGeometry(...size), new MeshStandardMaterial({ color: '#dcdfe4', roughness: 0.95 }), at);
+
 /** Thanh tròn nằm ngang, dọc theo trục x hoặc z. */
 function rod(length, at, material, along = 'x') {
   const mesh = shaded(new CylinderGeometry(GRIP, GRIP, length, 28), material, at);
@@ -53,7 +55,10 @@ const FIXED = {
   ]),
   box: ({ size, at }) => [shaded(new BoxGeometry(...size), wood(), [at[0], size[1] / 2, at[1]])],
   mat: ({ size = [0.72, 1.9], at = [0, 0] }) => [shaded(new BoxGeometry(size[0], 0.008, size[1]), new MeshStandardMaterial({ color: '#6d7683', roughness: 0.95 }), [at[0], 0.0035, at[1]])],
-  wall: ({ z }) => [shaded(new BoxGeometry(1.5, 2.3, 0.05), new MeshStandardMaterial({ color: '#dcdfe4', roughness: 0.95 }), [0, 1.15, z - 0.025])],
+  // z: mặt tường ở sau lưng hoặc trước mặt; x: tường đứng bên cạnh.
+  wall: ({ z = 0, x }) => [x === undefined ? plaster([1.5, 2.3, 0.05], [0, 1.15, z + 0.025 * (z > 0 ? 1 : -1)]) : plaster([0.05, 2.3, 1.5], [x + 0.025 * Math.sign(x), 1.15, 0])],
+  // Khung cửa: người đứng ở giữa, cẳng tay tì vào mặt trước hai bên khung.
+  door: ({ x = 0.4, z = 0.035, width = 0.16, height = 2.08 }) => [...[-1, 1].map(side => plaster([width, height, 0.1], [side * (x + width / 2), height / 2, z + 0.05])), plaster([2 * (x + width), 0.12, 0.1], [0, height + 0.06, z + 0.05])],
 };
 /** Dụng cụ đi theo tay, mỗi cái là một nút prop0, prop1... trong tệp chuyển động. */
 const HELD = { ring, dumbbell };

@@ -1,0 +1,39 @@
+{
+  "id": "kd-vong-tay",
+  "name": "Xoay vòng cánh tay",
+  "origin": "Arm circles",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.7},
+  "view": 0.9,
+  "cover": {"time": 1.9},
+  "muscles": {"main": ["vai"], "support": ["thang", "vai_sau"]},
+  "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder"],
+  "easier": "Vẽ vòng nhỏ ở ngang vai, hoặc xoay từng tay.",
+  "harder": "Vẽ vòng rộng hết tầm, tay sát tai khi lên cao.",
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.3], "still": 0.1, "trails": [], "do": ["Hai chân rộng bằng vai, tay buông."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đưa tay ra trước, lên cao", "time": [0.3, 1.6], "still": 1.5, "trails": ["wrist.L", "wrist.R"], "do": ["Đưa hai tay thẳng ra trước rồi lên qua đầu.", "Vai nâng theo tay, không gồng cổ."], "breath": "Hít vào khi tay lên.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Vòng ra sau, hạ xuống", "time": [1.6, 5.8], "still": 2.2, "trails": ["wrist.L", "wrist.R"], "do": ["Mở tay sang ngang, ra sau rồi hạ xuống.", "Làm hai vòng, vòng sau rộng hơn vòng trước."], "breath": "Thở ra khi tay xuống.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi chiều", "time": [5.8, 11.2], "still": 7.1, "trails": ["wrist.L", "wrist.R"], "do": ["Xoay ngược lại: ra sau, lên cao, rồi về trước."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Tay lên hết tầm", "note": "Tay gần sát tai, sườn không bung ra trước.", "time": 1.6, "bone": "head", "from": [1.5, 0.2, 1.3], "offset": [0, 0.1, 0]},
+    {"name": "Bả vai nâng theo", "note": "Khi tay lên cao, bả vai xoay và nâng cùng.", "time": 1.6, "bone": "T6", "from": [-0.4, 0.3, -1.9], "offset": [0, 0.1, 0]},
+    {"name": "Nhìn bên", "note": "Lưng giữ nguyên, chỉ tay chuyển động.", "time": 1.6, "bone": "T12", "from": [2.6, 0.2, 0.1], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn lưng khi tay lên cao", "fix": "Vẽ vòng nhỏ lại, bụng hơi gồng."},
+    {"wrong": "Quay quá nhanh", "fix": "Mỗi vòng khoảng 2 đến 3 giây."},
+    {"wrong": "Rụt vai lên tai", "fix": "Thả lỏng cổ, để vai nâng tự nhiên."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài khởi động của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/warmups"},
+    {"name": "Giãn cơ động (Hinge Health, tiếng Anh)", "url": "https://www.hingehealth.com/resources/articles/dynamic-stretches"}
+  ]
+}

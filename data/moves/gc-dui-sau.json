@@ -1,0 +1,40 @@
+{
+  "id": "gc-dui-sau",
+  "name": "Ngồi gập một chân",
+  "origin": "Seated hamstring stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 0.95,
+  "cover": {"time": 4.6},
+  "muscles": {"main": ["dui_sau"], "support": ["lung_duoi", "bap_chan"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["back"],
+  "easier": "Ngồi lên gối kê, gập gối trước một chút, dùng khăn vòng qua bàn chân.",
+  "harder": "Đưa ngực lại gần đùi hơn, lưng vẫn dài.",
+  "hold": [{"side": "Bên trái", "from": 0.5, "loop": [3.0, 6.0]}, {"side": "Bên phải", "from": 8.4, "loop": [10.9, 13.9]}],
+  "steps": [
+    {"name": "Ngồi duỗi hai chân", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Ngồi thẳng, hai chân duỗi trước mặt."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Co chân phải", "time": [0.5, 1.6], "still": 1.6, "trails": ["foot.R"], "do": ["Đặt lòng bàn chân phải vào trong đùi trái.", "Gối phải thả sang ngang."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Gập người và giữ", "time": [1.6, 6], "still": 4.6, "trails": ["wrist.L", "wrist.R"], "do": ["Gập từ hông, đưa hai tay dọc theo chân trái.", "Dừng khi mặt sau đùi căng nhẹ.", "Giữ 30 giây, không nhún."], "breath": "Thở ra khi gập người, rồi thở chậm.", "gaze": "Nhìn về phía bàn chân."},
+    {"name": "Đổi chân", "time": [6, 16.07], "still": 12.5, "trails": ["foot.L"], "do": ["Ngồi thẳng dậy rồi đổi chân."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Mũi chân hướng lên", "note": "Bàn chân không đổ sang ngoài.", "time": 4.6, "bone": "foot.L", "from": [0.8, 0.4, 0.9], "offset": [0, 0, 0]},
+    {"name": "Gập từ hông", "note": "Đưa ngực ra trước, không chỉ cúi đầu.", "time": 4.6, "bone": "T12", "from": [2.0, 0.4, 0.2], "offset": [0, -0.05, 0.05]},
+    {"name": "Chân co", "note": "Bàn chân tựa vào trong đùi, không đè lên gối.", "time": 4.6, "bone": "lowerleg01.R", "from": [-0.8, 0.8, 1.1], "offset": [0.1, 0, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Gù lưng để với tay", "fix": "Với gần lại, đưa ngực ra trước."},
+    {"wrong": "Nhún người", "fix": "Giữ yên, thở chậm."},
+    {"wrong": "Khoá cứng gối", "fix": "Để gối mềm một chút."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Các thế yoga cho dẻo người (Healthline, tiếng Anh)", "url": "https://www.healthline.com/exercise-fitness/yoga-for-flexibility"},
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"}
+  ]
+}

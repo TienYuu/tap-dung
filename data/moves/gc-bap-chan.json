@@ -1,0 +1,39 @@
+{
+  "id": "gc-bap-chan",
+  "name": "Giãn bắp chân ở tường",
+  "origin": "Wall calf stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "wall", "z": 0.5}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 1.2,
+  "cover": {"time": 3.1},
+  "muscles": {"main": ["bap_chan"], "support": []},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "easier": "Đứng gần tường hơn.",
+  "harder": "Lùi chân sau ra xa hơn mà gót vẫn áp sàn.",
+  "hold": [{"side": "Bên trái", "from": 0.4, "loop": [1.5, 5.9]}, {"side": "Bên phải", "from": 7.5, "loop": [8.6, 13.0]}],
+  "steps": [
+    {"name": "Chống tay lên tường", "time": [0, 0.4], "still": 0.2, "trails": [], "do": ["Đứng gần tường, hai tay chống ngang vai."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Lùi chân trái", "time": [0.4, 1.5], "still": 1.5, "trails": ["foot.L"], "do": ["Lùi chân trái ra sau, mũi chân hướng thẳng vào tường."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Ép gót xuống và giữ", "time": [1.5, 5.9], "still": 3.1, "trails": [], "do": ["Gối sau thẳng, gót sau ép xuống sàn.", "Đưa hông về phía tường tới khi bắp chân căng nhẹ.", "Giữ 30 giây, không nhún."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi chân", "time": [5.9, 14.24], "still": 10.2, "trails": ["foot.R"], "do": ["Bước về rồi làm với chân phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Gót sau áp sàn", "note": "Mũi chân hướng thẳng vào tường.", "time": 3.1, "bone": "foot.L", "from": [1.1, 0.3, -0.4], "offset": [0, 0.1, 0]},
+    {"name": "Gối sau thẳng", "note": "Căng ở phần trên bắp chân.", "time": 3.1, "bone": "lowerleg01.L", "from": [1.4, 0.3, -0.8], "offset": [0, -0.05, 0]},
+    {"name": "Nhìn bên", "note": "Lưng, hông và chân sau thành một đường.", "time": 3.1, "bone": "root", "from": [2.8, 0.3, -0.2], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gót nhấc lên", "fix": "Bước ngắn lại."},
+    {"wrong": "Mũi chân xoay ra ngoài", "fix": "Xoay mũi chân thẳng vào tường."},
+    {"wrong": "Gập ở hông", "fix": "Đưa cả người về phía tường."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"},
+    {"name": "Hướng dẫn giãn cơ năm 2026 (ACE, tiếng Anh)", "url": "https://www.acefitness.org/continuing-education/certified/april-2026/9104/new-expert-guidance-on-stretching-what-belongs-in-your-programs/"}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kd-nhay-dang",
+  "name": "Nhảy dang tay chân",
+  "origin": "Jumping jack",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.7},
+  "view": 0.2,
+  "cover": {"time": 0.65},
+  "muscles": {"main": ["bap_chan", "vai"], "support": ["mong", "dui_trong"]},
+  "dose": "1 lần, mỗi lần 30 giây. Nghỉ 15 giây.",
+  "avoid": ["knee", "balance", "pressure"],
+  "easier": "Không nhảy: bước từng chân sang ngang và giơ tay cùng bên.",
+  "harder": "Nhảy nhanh hơn, giữ tiếp đất vẫn êm.",
+  "steps": [
+    {"name": "Đứng khép chân", "time": [0, 0.12], "still": 0.05, "trails": [], "do": ["Hai chân gần nhau, tay xuôi theo người."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Bật dang chân", "time": [0.12, 0.62], "still": 0.4, "trails": ["wrist.L", "wrist.R"], "do": ["Bật nhẹ, hai chân dang rộng hơn vai.", "Hai tay vung sang ngang rồi lên qua đầu."], "breath": "Thở ra khi bật.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Tiếp đất", "time": [0.62, 0.74], "still": 0.68, "trails": [], "do": ["Chạm đất bằng nửa trước bàn chân, gối hơi gập."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Bật khép về", "time": [0.74, 1.2], "still": 1.15, "trails": ["wrist.L", "wrist.R"], "do": ["Bật khép chân, hạ tay theo đường cũ.", "Nối liền sang lần sau, giữ nhịp đều."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Gối mềm", "note": "Lúc chạm đất gối hơi gập và hướng theo mũi chân.", "time": 0.68, "bone": "lowerleg01.L", "from": [0.7, 0.2, 1.5], "offset": [-0.15, 0, 0]},
+    {"name": "Tay lên cao", "note": "Hai tay lên gần thẳng, vai không rụt vào cổ.", "time": 0.68, "bone": "head", "from": [0.4, 0.2, 2.0], "offset": [0, 0.1, 0]},
+    {"name": "Nhìn bên", "note": "Thân thẳng, không gập ở hông.", "time": 0.68, "bone": "root", "from": [2.6, 0.3, 0.2], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tiếp đất bằng gót, gối cứng", "fix": "Đáp bằng nửa trước bàn chân, gối mềm."},
+    {"wrong": "Gối đổ vào trong", "fix": "Đẩy gối theo hướng mũi chân."},
+    {"wrong": "Nhảy khi gối đang đau", "fix": "Đổi sang nâng gối tại chỗ hoặc bước sang ngang."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nhảy dang tay chân (Healthline, tiếng Anh)", "url": "https://www.healthline.com/health/fitness-exercise/jumping-jacks"},
+    {"name": "Khởi động trước khi tập (NHS, tiếng Anh)", "url": "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/"}
+  ]
+}

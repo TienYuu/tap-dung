@@ -40,7 +40,7 @@ export function rangeOf(dose) {
 /** Thứ cần có ngoài dụng cụ chính, suy từ `props`. Xà có ghi độ cao riêng là xà hạ thấp. */
 function needsOf(props = []) {
   const has = (type, fits = () => true) => props.some(item => item.type === type && fits(item));
-  return [has('bar', item => item.y >= 0.4) && 'xà thấp', has('bar', item => item.y < 0.4) && 'chỗ móc gót chân', has('box') && 'ghế chắc', has('wall') && 'tường'].filter(Boolean);
+  return [has('bar', item => item.y >= 0.4) && 'xà thấp', has('bar', item => item.y < 0.4) && 'chỗ móc gót chân', has('box') && 'ghế chắc', has('wall') && 'tường', has('door') && 'khung cửa'].filter(Boolean);
 }
 
 export function createCatalog() {
@@ -49,9 +49,9 @@ export function createCatalog() {
     ...section,
     seconds: section.chain ? Math.round(section.moves.reduce((sum, id) => sum + secondsOf(id), 0)) : undefined,
     moves: section.moves.map(id => {
-      const { name, origin, group, equipment, level, muscles, avoid, dose, harder: hint = '', props } = json(`data/moves/${id}.json`);
+      const { name, origin, group, equipment, level, muscles, avoid, dose, harder: hint = '', props, use, hold } = json(`data/moves/${id}.json`);
       const seconds = equipment ? undefined : Math.round(secondsOf(id));
-      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, needs: equipment && needsOf(props), seconds, plan: planOf(dose, !equipment), ...(equipment && { range: rangeOf(dose), loads: equipment === 'ta' || /tạ(?= |,|\.|$)/.test(hint) || undefined, next: harder[id] }) };
+      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, needs: equipment && needsOf(props), seconds, plan: planOf(dose, !equipment), ...(equipment && { range: rangeOf(dose), loads: equipment === 'ta' || /tạ(?= |,|\.|$)/.test(hint) || undefined, next: harder[id] }), use, sides: hold && (hold.length > 1 ? hold.map(({ side }) => side) : ['']) };
     }),
   }));
   return `${JSON.stringify({ sections }).replaceAll('{"id"', '\n{"id"')}\n`;

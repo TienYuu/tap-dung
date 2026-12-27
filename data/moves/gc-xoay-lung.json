@@ -1,0 +1,39 @@
+{
+  "id": "gc-xoay-lung",
+  "name": "Nằm vặn lưng",
+  "origin": "Supine twist",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.38, "height": 1.25, "width": 2.0},
+  "view": 0.6,
+  "cover": {"time": 3.9},
+  "muscles": {"main": ["lung_duoi", "lien_suon"], "support": ["mong"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["back"],
+  "easier": "Kê gối dưới hai chân.",
+  "harder": "Duỗi thẳng chân trên.",
+  "hold": [{"side": "Gối sang trái", "from": 0.5, "loop": [2.3, 5.3]}, {"side": "Gối sang phải", "from": 6.9, "loop": [8.5, 11.5]}],
+  "steps": [
+    {"name": "Nằm ngửa, nhấc gối", "time": [0, 0.9], "still": 0.3, "trails": [], "do": ["Hai tay dang ngang, lòng bàn tay ngửa hoặc úp đều được.", "Gối gập vuông, ở trên hông."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn lên trần."},
+    {"name": "Thả gối sang trái", "time": [0.9, 2.3], "still": 2.3, "trails": ["lowerleg01.L"], "do": ["Thả hai gối cùng sang trái, chậm.", "Vai phải vẫn áp sàn."], "breath": "Thở ra khi thả gối.", "gaze": "Quay mặt sang phải."},
+    {"name": "Giữ yên", "time": [2.3, 5.3], "still": 3.9, "trails": [], "do": ["Hai gối chồng lên nhau, vai thả lỏng.", "Giữ 30 giây ở mức căng nhẹ, không nhún."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Quay mặt sang phải."},
+    {"name": "Đổi bên", "time": [5.3, 13.04], "still": 10.1, "trails": ["lowerleg01.R"], "do": ["Gồng bụng, đưa gối về giữa rồi thả sang phải."], "breath": "Hít vào khi về giữa.", "gaze": "Quay mặt sang trái."}
+  ],
+  "closeups": [
+    {"name": "Vai áp sàn", "note": "Hai vai giữ sát sàn.", "time": 3.9, "bone": "upperarm01.R", "from": [-0.5, 0.9, 0.9], "offset": [0.1, 0, 0]},
+    {"name": "Hai gối đi cùng", "note": "Gối gập vuông, chồng lên nhau.", "time": 3.9, "bone": "lowerleg01.L", "from": [0.9, 0.7, 1.0], "offset": [-0.1, 0.05, 0]},
+    {"name": "Lưng vặn đều", "note": "Vặn ở cả thân, không gắng thêm.", "time": 3.9, "bone": "T12", "from": [0.6, 1.5, 0.9], "offset": [0, 0, 0.1]}
+  ],
+  "mistakes": [
+    {"wrong": "Vai nhấc khỏi sàn", "fix": "Thả gối ít hơn, kê gối dưới chân."},
+    {"wrong": "Thả rơi chân", "fix": "Hạ chậm bằng cơ bụng."},
+    {"wrong": "Ấn gối xuống bằng tay", "fix": "Để sức nặng của chân tự kéo."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nằm vặn lưng (Healthline, tiếng Anh)", "url": "https://www.healthline.com/healthy/spinal-twist-how-to"}
+  ]
+}

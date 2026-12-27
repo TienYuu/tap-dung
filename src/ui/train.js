@@ -8,7 +8,8 @@ import { worriesOf } from '../core/profile.js';
 import { historyOf } from '../core/progress.js';
 import { dropSession, keepSession, Session, unfinished } from '../core/session.js';
 import { speak, stopSpeaking } from '../core/speech.js';
-import { amountText, findWorkout, isForm, saveWorkout, setsOf, titleOf, unitOf } from '../core/workouts.js';
+import { sessionSets } from '../core/warmup.js';
+import { amountText, findWorkout, isForm, saveWorkout, titleOf, unitOf } from '../core/workouts.js';
 import { setsText } from './format.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -17,9 +18,14 @@ import { bindSetEditors, setEditor } from './stepper.js';
 
 const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
 const PHASES = { ready: 'Chuẩn bị', work: 'Tập', rest: 'Nghỉ' };
+const PARTS = { // hai phần app ghép thêm vào đầu và cuối bài, xem core/warmup.js
+  warm: { name: 'Khởi động', skip: 'Bỏ khởi động, vào bài luôn', opening: 'Khởi động trước.' },
+  stretch: { name: 'Giãn cơ', skip: 'Bỏ giãn cơ, kết thúc buổi tập', opening: 'Xong phần tập. Giờ giãn cơ.' },
+};
 const TICK = 200, WARN = 3, MORE = 15; // mili giây mỗi nhịp đồng hồ; số giây cuối có tiếng bíp; giây nghỉ thêm
 
 const clock = seconds => (seconds < 60 ? String(seconds) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
+const swapSides = text => text.replace(/trái|phải/g, side => (side === 'trái' ? 'phải' : 'trái'));
 const control = (id, icon, label) => `<button type="button" data-control="${id}">${icons[icon]}<span>${label}</span></button>`;
 
 function template(workout, home, isResumed) {
@@ -35,6 +41,7 @@ function template(workout, home, isResumed) {
       <div class="bar" role="progressbar" aria-label="Đã tập" aria-valuemin="0"><i></i></div>
       <section class="now"><p class="phase" role="status"></p><p class="clock"></p>
         <div class="now-buttons"><button type="button" class="go"></button><button type="button" class="more">Thêm ${MORE} giây</button></div>
+        <button type="button" class="skip-part" hidden></button>
         <div class="did" hidden></div>
         <p class="upcoming"></p><p class="before" hidden></p></section>
       ${isResumed ? '<p class="caution resumed">Đang tập tiếp từ chỗ dừng lần trước. <button type="button" class="restart">Tập lại từ đầu</button></p>' : ''}
@@ -47,7 +54,7 @@ function template(workout, home, isResumed) {
 function finishedPage(workout, session, editor, saved) {
   const minutes = Math.max(1, Math.round(session.spent / 60));
   return `<div class="about finished"><h1>Đã tập xong</h1><p>${esc(titleOf(workout))}</p>
-    <dl class="rows"><dt>Thời gian</dt><dd>${minutes} phút</dd><dt>Số hiệp đã tập</dt><dd>${session.done} trên ${session.sets.length}</dd></dl>
+    <dl class="rows"><dt>Thời gian</dt><dd>${minutes} phút</dd><dt>Số hiệp đã tập</dt><dd>${session.done} trên ${session.total}</dd></dl>
     ${saveProblem(saved)}
     <p>Đi lại nhẹ nhàng vài phút, thở đều rồi mới ngồi nghỉ. Uống nước từng ngụm nhỏ.</p>
     ${editor?.html ?? ''}
@@ -61,7 +68,7 @@ const lastKg = move => historyOf(move, journal).at(-1)?.sets.at(-1).kg ?? null;
 export async function trainPage(id, getStage) {
   const plans = await loadPlans(), plan = findPlan(id, plans);
   if (!plan) return { title: 'Bài của tôi', html: '<div class="about"><h1>Bài tập này chưa có động tác nào</h1><p><a href="#bai-tap">Về bài của tôi</a></p></div>' };
-  const { workout, home } = plan, sets = setsOf(workout), kept = unfinished(id, sets.length);
+  const { workout, home } = plan, sets = sessionSets(workout, plans.moves), kept = unfinished(id, sets.length);
   return { title: titleOf(workout), html: template(workout, home, kept), ready: root => start(root, workout, plans.moves, new Session(sets, { ...kept, lastKg }), getStage) };
 }
 
@@ -70,7 +77,7 @@ function start(root, workout, moves, session, getStage) {
   const host = find('.stage'), note = find('.stage-note');
   const release = keepAwake();
   const infoOf = set => moves.get(set.move);
-  let stage = null, open = true, view = 0, shown = null, loading = '', before = '', turns = 0, last = performance.now(), beeped = 0, step = -1, saved = true;
+  let stage = null, open = true, view = 0, shown = null, loading = '', before = '', turns = 0, last = performance.now(), beeped = 0, step = -1, saved = true, kept = null, partBefore = '';
 
   const press = (name, on) => find(`[data-control=${name}]`).setAttribute('aria-pressed', on);
   /** Thức dưỡng sinh tính theo lượt: người mẫu làm đủ số lượt thì tự sang hiệp sau. */
@@ -78,11 +85,13 @@ function start(root, workout, moves, session, getStage) {
   /** "hiệp 2, 12 lần" khi vẫn là động tác vừa tập, còn không thì gọi tên động tác. */
   const taskOf = index => {
     const set = session.sets[index], info = infoOf(set);
+    if (set.part) return `${set.turn ? set.side.toLowerCase() : [info.name, set.side.toLowerCase()].filter(Boolean).join(', ')}, ${set.amount} giây`;
     return `${set.set > 1 ? `hiệp ${set.set}` : info.name}, ${amountText(set, info)}`;
   };
   const say = text => { if (prefs.sound) speak(text); };
 
   function label(set) {
+    if (set.part) return [PARTS[set.part].name, `Động tác ${set.place + 1} trên ${set.count}`, set.side].filter(Boolean).join(' · ');
     const parts = [`Hiệp ${set.set} trên ${workout.items[set.place].sets}`];
     if (workout.items.length > 1) parts.unshift(`Động tác ${set.place + 1} trên ${workout.items.length}`);
     if (workout.rounds > 1) parts.push(`Vòng ${set.round} trên ${workout.rounds}`);
@@ -104,8 +113,8 @@ function start(root, workout, moves, session, getStage) {
     const move = shown?.steps ? shown : null;
     if (!move || step === index) return;
     step = index;
-    const { name, do: lines, breath } = move.steps[index];
-    find('.step-text').innerHTML = `<h2>${esc(name)}</h2><ol>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ol><dl><div><dt>Nhịp thở</dt><dd>${esc(breath)}</dd></div></dl>`;
+    const { name, do: lines, breath } = move.steps[index], turned = session.current.turn ? swapSides : text => text;
+    find('.step-text').innerHTML = turned(`<h2>${esc(name)}</h2><ol>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ol><dl><div><dt>Nhịp thở</dt><dd>${esc(breath)}</dd></div></dl>`);
   }
 
   function showPlay() {
@@ -115,11 +124,11 @@ function start(root, workout, moves, session, getStage) {
 
   /** Lúc nghỉ: sửa số vừa làm của hiệp trước. Lúc chuẩn bị và tập: nhắc số của buổi trước. */
   function showDone() {
-    const at = session.index - 1, done = session.phase === 'rest' && session.log[at], info = done && infoOf(session.sets[at]);
+    const at = session.index - 1, done = session.phase === 'rest' && !session.sets[at].part && session.log[at], info = done && infoOf(session.sets[at]);
     find('.did').hidden = !done || isForm(info);
     if (done && !isForm(info)) find('.did').innerHTML = `<p>Hiệp vừa rồi làm được</p><div class="set-row" data-set="${at}">${setEditor(done, session.sets[at].kind, info, 'hiệp vừa rồi')}</div>`;
     const { move, kind } = session.current, past = historyOf(move, journal).filter(item => item.id !== session.entry && item.kind === kind).at(-1), line = find('.before');
-    line.hidden = !past || isForm(infoOf(session.current));
+    line.hidden = !past || session.current.part || isForm(infoOf(session.current));
     line.textContent = line.hidden ? '' : `Buổi trước: ${setsText(past.sets, kind, infoOf(session.current))}`;
   }
 
@@ -128,10 +137,13 @@ function start(root, workout, moves, session, getStage) {
     const { phase, current, index, sets, left } = session, info = infoOf(current), next = sets[index + 1];
     find('h1').textContent = info.name;
     find('.where').textContent = label(current);
-    find('.phase').textContent = PHASES[phase];
-    find('.go').textContent = phase === 'work' ? (left === null ? 'Xong hiệp này' : 'Xong sớm') : 'Tập luôn';
+    find('.phase').textContent = current.part && phase === 'rest' && sets[index - 1]?.part ? (current.turn ? 'Đổi bên' : 'Đổi động tác') : PHASES[phase];
+    const part = PARTS[current.part], skip = find('.skip-part');
+    skip.hidden = !part;
+    skip.textContent = part?.skip ?? '';
+    find('.go').textContent = phase === 'work' ? (left === null ? 'Xong hiệp này' : 'Xong sớm') : current.part ? 'Làm luôn' : 'Tập luôn';
     find('.more').hidden = phase !== 'rest';
-    find('.upcoming').textContent = phase !== 'work' ? `Tiếp theo: ${taskOf(index)}` : next ? `Sau đó: ${current.rest ? `nghỉ ${clock(current.rest)}${current.rest < 60 ? ' giây' : ''}, rồi ` : ''}${taskOf(index + 1)}` : 'Đây là hiệp cuối.';
+    find('.upcoming').textContent = phase !== 'work' ? `Tiếp theo: ${taskOf(index)}` : next ? `Sau đó: ${current.part && next.part ? '' : current.rest ? `nghỉ ${clock(current.rest)}${current.rest < 60 ? ' giây' : ''}, rồi ` : ''}${taskOf(index + 1)}` : 'Đây là hiệp cuối.';
     find('.bar').setAttribute('aria-valuemax', sets.length);
     find('.bar').setAttribute('aria-valuenow', index);
     find('.bar i').style.width = `${100 * index / sets.length}%`;
@@ -164,14 +176,23 @@ function start(root, workout, moves, session, getStage) {
     stage.playing = !session.paused && !waits;
   }
 
+  /** Cho người mẫu làm từ đầu. Giãn cơ thì vào thế của bên đang tập rồi giữ. */
+  function restart() {
+    const { part, turn } = session.current;
+    kept = part === 'stretch' ? turn : null;
+    step = -1;
+    if (kept === null) stage?.setStep(-1); else stage?.keep(turn);
+    showStep(0);
+  }
+
   /** Đưa động tác của hiệp hiện tại lên sân khấu. */
   async function load() {
     const id = session.current.move;
     turns = 0;
     if (loading === id) return; // tải xong sẽ tự theo pha lúc đó
     if (shown?.id === id && !loading) {
-      stage?.setStep(-1);
-      showStep(0);
+      // Giãn cơ: người mẫu đã vào thế từ lúc đổi động tác, tới giờ giữ thì đứng yên đó
+      if (session.current.part !== 'stretch' || kept !== session.current.turn) restart();
       direct();
       return;
     }
@@ -200,6 +221,7 @@ function start(root, workout, moves, session, getStage) {
       host.classList.add('ready');
       host.style.backgroundImage = '';
       loading = '';
+      if (session.current.part === 'stretch') restart();
       showLayer();
       direct();
       const next = session.sets.slice(session.index + 1).find(set => set.move !== id);
@@ -232,8 +254,11 @@ function start(root, workout, moves, session, getStage) {
     store();
     const { phase } = session;
     if (phase === 'done') { finish(); return; }
-    const task = taskOf(session.index);
-    if (phase === 'ready') say(`Chuẩn bị. ${task}.`);
+    const task = taskOf(session.index), { part = '' } = session.current, opening = part !== partBefore ? (PARTS[part]?.opening ?? 'Khởi động xong. Vào bài.') : '';
+    partBefore = part;
+    if (opening) say(`${opening} Chuẩn bị: ${task}.`);
+    else if (part && phase === 'rest') say(`Tiếp theo: ${task}.`);
+    else if (phase === 'ready') say(`Chuẩn bị. ${task}.`);
     else if (phase === 'rest') say(`Nghỉ ${session.left} giây. Tiếp theo: ${task}.`);
     else if (before === 'work') say(task);
     before = phase;
@@ -306,6 +331,7 @@ function start(root, workout, moves, session, getStage) {
     const button = event.target.closest('button');
     if (button?.dataset.control) actions[button.dataset.control]();
     else if (button?.matches('.go')) { const done = doneEarly(); session.paused = false; advance(done); }
+    else if (button?.matches('.skip-part')) { session.paused = false; session.skipPart(); changed(); }
     else if (button?.matches('.more')) { session.extend(MORE); showCount(); }
     else if (button?.matches('.restart')) {
       dropSession();

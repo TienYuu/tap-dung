@@ -1,0 +1,40 @@
+{
+  "id": "gc-dui-truoc",
+  "name": "Kéo gót về mông",
+  "origin": "Standing quad stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "wall", "z": 0.5}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 1.35,
+  "cover": {"time": 4.4},
+  "muscles": {"main": ["dui_truoc"], "support": []},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["knee", "balance"],
+  "easier": "Nằm nghiêng rồi kéo chân, hoặc móc khăn vào cổ chân.",
+  "harder": "Siết mông, đẩy hông ra trước một chút.",
+  "hold": [{"side": "Bên trái", "from": 0.4, "loop": [2.8, 5.8]}, {"side": "Bên phải", "from": 9.1, "loop": [11.5, 14.5]}],
+  "steps": [
+    {"name": "Vịn tường", "time": [0, 0.4], "still": 0.2, "trails": [], "do": ["Tay phải chống tường, đứng trên chân phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Gập gối trái", "time": [0.4, 1.4], "still": 1.4, "trails": ["foot.L"], "do": ["Gập gối, đưa gót trái về phía mông."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Nắm bàn chân và giữ", "time": [1.4, 5.8], "still": 4.4, "trails": [], "do": ["Tay trái nắm bàn chân, kéo nhẹ về mông.", "Hai gối gần nhau, gối trái chỉ xuống sàn.", "Giữ 30 giây, không nhún."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi chân", "time": [5.8, 17.76], "still": 13.1, "trails": ["foot.R"], "do": ["Thả chân xuống chậm, đổi tay vịn rồi làm chân phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Hai gối sát nhau", "note": "Gối trái không bè ra ngoài.", "time": 4.4, "bone": "lowerleg01.L", "from": [1.6, 0.2, 0.3], "offset": [-0.08, 0, 0]},
+    {"name": "Tay nắm bàn chân", "note": "Nắm mu bàn chân, không vặn cổ chân.", "time": 4.4, "bone": "foot.L", "from": [1.0, 0.3, -0.6], "offset": [0, 0, 0]},
+    {"name": "Hông thẳng", "note": "Mông siết nhẹ, lưng không ưỡn.", "time": 4.4, "bone": "root", "from": [2.3, 0.2, 0.1], "offset": [0, 0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn lưng", "fix": "Siết mông, đưa xương mu lên."},
+    {"wrong": "Gối bè ra ngoài", "fix": "Kéo hai gối lại gần nhau."},
+    {"wrong": "Kéo khi gối đau", "fix": "Thả bớt, hoặc đổi sang giãn cơ gập hông."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"},
+    {"name": "Bài giãn cơ cơ bản của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/basic-stretches"}
+  ]
+}

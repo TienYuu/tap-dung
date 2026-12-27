@@ -1,0 +1,38 @@
+{
+  "id": "kd-co-chan",
+  "name": "Đẩy gối qua mũi chân",
+  "origin": "Ankle mobility drill",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [{"type": "wall", "z": 0.5}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 1.2,
+  "cover": {"time": 1.5},
+  "muscles": {"main": ["bap_chan"], "support": ["dui_truoc"]},
+  "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
+  "avoid": ["knee"],
+  "easier": "Đẩy gối ít hơn, bàn chân đặt gần tường.",
+  "harder": "Đặt bàn chân xa tường hơn mà gót vẫn áp sàn.",
+  "steps": [
+    {"name": "Đứng chân trước chân sau", "time": [0, 0.3], "still": 0.1, "trails": [], "do": ["Hai tay chống tường ngang ngực.", "Chân trái ở trước, mũi chân hướng vào tường."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đẩy gối tới trước", "time": [0.3, 1.3], "still": 1.25, "trails": ["lowerleg01.L"], "do": ["Gập gối trước, đưa gối qua mũi chân.", "Gót chân trước không nhấc."], "breath": "Thở ra khi đẩy gối.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Dừng rồi lùi về", "time": [1.3, 2.7], "still": 1.5, "trails": ["lowerleg01.L"], "do": ["Dừng một nhịp khi thấy căng ở cổ chân.", "Lùi về, giữ gối đi theo hướng ngón chân thứ hai."], "breath": "Hít vào khi lùi.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Lặp lại rồi đổi chân", "time": [5.1, 13.44], "still": 8.1, "trails": ["lowerleg01.R"], "do": ["Mỗi chân 6 đến 8 lần rồi đổi bên."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Gót áp sàn", "note": "Gối vượt mũi chân nhưng gót chân trước vẫn sát sàn.", "time": 1.5, "bone": "foot.L", "from": [1.2, 0.3, 0.5], "offset": [0, 0.12, 0.05]},
+    {"name": "Gối theo mũi chân", "note": "Gối không đổ vào trong.", "time": 1.5, "bone": "lowerleg01.L", "from": [1.4, 0.5, -0.7], "offset": [0, -0.05, 0]},
+    {"name": "Nhìn bên", "note": "Thân nghiêng nhẹ, tay chỉ giữ thăng bằng.", "time": 1.5, "bone": "root", "from": [2.5, 0.3, -0.3], "offset": [0, 0.1, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Gót nhấc lên", "fix": "Đẩy gối ít hơn hoặc đứng gần tường hơn."},
+    {"wrong": "Gối đổ vào trong", "fix": "Đẩy gối theo hướng ngón chân thứ hai."},
+    {"wrong": "Nhún giật", "fix": "Đẩy chậm, dừng một nhịp."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Giãn cơ động (Hinge Health, tiếng Anh)", "url": "https://www.hingehealth.com/resources/articles/dynamic-stretches"}
+  ]
+}

@@ -19,12 +19,13 @@
 | Bát cực quyền | bài lão giá 28 thức, gộp thành 18 đoạn (mã `bc-…`), nối liền, kết thúc đúng hướng ban đầu | dựng tay theo bản thuyết minh bằng chữ; góc quay ở thức 19 đến 24 và 27 là tự chọn |
 | Calisthenics | 106 bài: xà đơn 16, xà kép 7, rings 12, tạ tay 25, tay không 46 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
 | Animal Flow | 23 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 (2023) và cấp 2 của Animal Flow; số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
-| Bài của tôi | tự soạn bài từ 189 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
+| Khởi động, giãn cơ | 11 động tác mã `kd-…`, 14 động tác mã `gc-…`; app tự ghép vào đầu và cuối buổi theo nhóm cơ, tắt được | dựng tay theo NHS, Mayo Clinic, ACE… ghi trong `sources`; số giây và cách chọn là của app, chưa có huấn luyện viên xem |
+| Bài của tôi | tự soạn bài từ 214 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
 | Bài mẫu | 64 bài: toàn thân 6, thân trên 4, thân dưới 4, Animal Flow 9, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
 | Lịch tập | lịch tuần gợi ý theo mục tiêu, nhật ký theo tháng, tiến bộ từng động tác | quy tắc xếp và tăng mức trong `src/core/{schedule,progress}.js`, dựa trên ACSM 2009 và 2026, chưa có huấn luyện viên duyệt |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
-Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, các bài mẫu và cách xếp lịch; khởi động và giãn cơ có hình; lộ trình kỹ năng; nhắc giờ tập.
+Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, các bài mẫu và cách xếp lịch; lộ trình kỹ năng; nhắc giờ tập.
 
 ## Bản đồ mã nguồn
 
@@ -38,10 +39,11 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
 | `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ, bài tự soạn, nhật ký và lịch |
 | `src/core/{journal,progress,schedule,dates}.js` | nhật ký; kỷ lục, số liệu biểu đồ và gợi ý buổi tới; lịch tuần và cách xếp; ngày tháng. Không đụng tới trang, kiểm thử ở `tests/plan.test.mjs` |
+| `src/core/warmup.js`, `src/ui/wrap.js` | chọn động tác khởi động, giãn cơ theo nhóm cơ của bài (`wrapOf`) và trải cả buổi thành từng hiệp (`sessionSets`); phần "App tự ghép thêm" có nút bật tắt ở trang bài mẫu và trang soạn bài. Kiểm thử ở `tests/warmup.test.mjs` |
 | `src/core/plans.js` | tra bài theo mã: bài tự soạn, bài mẫu, hoặc cả bài liền ở dạng bài tập (`ca-bai-…`) |
 | `src/ui/{schedule,journal,record,progress}.js` | lịch tuần, xếp lịch và thẻ "Hôm nay"; nhật ký tháng; sửa một buổi (dùng chung với trang tập xong); tiến bộ |
 | `src/ui/{chart,stepper,format}.js` | biểu đồ đường, ô sửa số đã làm, cách viết số hiệp và mức tạ |
-| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showBody(lớp, có tô cơ)`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
+| `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `keep(lượt)` (vào thế giãn cơ của một bên rồi giữ), `setView`, `showBody(lớp, có tô cơ)`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
 | `src/stage/{props,trails}.js` | dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
 | `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
 | `src/core/{profile,body}.js` | hồ sơ lưu trên máy; công thức BMI, calories, nước |
@@ -50,10 +52,11 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `tools/pictures.mjs` | chụp bìa, ảnh từng bước, ảnh nhìn gần, biểu tượng từ chính người mẫu 3D |
 | `dung-hinh/` | mã Python dựng chuyển động, không được tải lên điện thoại |
 | `dung-hinh/animal_flow.py` | 23 bài Animal Flow. Thế viết bằng vai, hướng từ hông lên vai và hướng ngực nhìn; chân tay trên không đặt bằng góc khớp (`co_chan`, `tay_khong`, `tay_nguc`). Bật các kênh `xoay_tron`, `goi_san`, `tay_thang` của `the_tap.py`: lật người không kẹt góc, gối không chạm sàn, tay chống tự thẳng |
+| `dung-hinh/{khoi_dong,gian_co}.py` | 11 động tác khởi động, 14 động tác giãn cơ. Viết bằng các hàm của `animal_flow.py`, thêm `tay_o`, `tay_dat` (tay theo trục ngực hoặc theo chỗ có thật như tường, sàn), `giu_hong` (hông đứng yên khi lưng cong hay vặn) |
 | `dung-hinh/can_bang.py` | bước sau khi dựng: dời thân êm để trọng tâm nằm trên chân trụ trước khi nhấc chân kia, hạ hông và nhấc gót khi chân với không tới, hạ bàn chân lơ lửng xuống sát sàn. Chạy cho cả bài liền và các bài trong `DUNG` của `xuat_app.py` |
 | `dung-hinh/khuyu_vai.py` | bước sau nữa, chỉ cho bài liền: xoay khuỷu và bàn tay để vai không vặn quá tầm |
-| `tests/motion.test.mjs` | soi cả 189 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
-| `tests/technique.test.mjs` | soi 106 bài calisthenics và 23 bài Animal Flow theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
+| `tests/motion.test.mjs` | soi cả 214 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
+| `tests/technique.test.mjs` | soi 106 bài calisthenics, 23 bài Animal Flow, 25 động tác khởi động và giãn cơ theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
 
 ## Dữ liệu một động tác
 
@@ -70,6 +73,8 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 - `data/index.json`: mục có `"chain": true` là một bài liền. `kind` là dòng nhỏ dưới tên mục, `count` thay cho số thức đếm được khi một đoạn gộp nhiều thức. **Khung đầu của mỗi thức phải trùng khung cuối thức trước**, thức cuối trùng thức đầu; `npm test` kiểm tra (dưới 0,5 độ, 2 mm).
 - `basis`: nói thật hình lấy từ dữ liệu đo hay tự dựng. `sources`: tài liệu đã đối chiếu.
 
+- Khởi động và giãn cơ: `use` là `'warm'` hoặc `'stretch'`. Động tác có `use` không tính vào nhóm cơ của bài khi chọn phần ghép. Ở giãn cơ, `muscles.main` là cơ được giãn. `hold`: mỗi bên một mục `{ side, from, loop: [đầu, cuối] }` (bài làm hai bên cùng lúc thì một mục, không có `side`): lúc tập theo bài, người mẫu chạy từ `from` vào thế rồi đưa qua đưa lại nhẹ trong `loop`. Lời của bên thứ hai lấy từ lời bên thứ nhất, đổi chữ trái và phải, nên trong ba bước đầu đừng dùng "phải" với nghĩa "cần".
+- `props` có thêm `wall` đứng bên cạnh (`x`) và `door` (khung cửa).
 - `dose`: ngoài để đọc, `planOf` trong `tools/build.mjs` còn lấy số hiệp gợi ý từ câu này. Viết đúng mẫu "3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút." hoặc "3 lần, mỗi lần 20 đến 40 giây. Nghỉ 1 phút."
 
 **Không đổi mã bài đã có**, vì bài người dùng tự soạn cũng trỏ tới mã đó. Tệp `data/motion/<mã>.bin`: xem đầu `src/motion.js` trong kho nguoi-mau-3d.
@@ -84,6 +89,14 @@ Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, round
 - Lịch ở khoá `tap-dung-lich`: `{ days, setup }`, `days` là bảy mảng mã bài từ thứ Hai, `setup` là lựa chọn lúc xếp gần nhất.
 - `data/harder.json`: động tác khó hơn kế tiếp, cùng nhóm cơ, không vòng lại. `npm run build` chép vào danh mục thành `next`. Danh mục còn có `range` (khoảng số lần hoặc giây, đọc từ `dose`) và `loads` (động tác ghi được mức tạ: dụng cụ là tạ, hoặc câu `harder` có nhắc tới tạ).
 - Gợi ý tăng: mọi hiệp đạt số cao nhất của `range` trong hai buổi liền ở cùng mức tạ. Có tạ thì tăng 2 đến 10%, không thì sang bài trong `next`. Động tác dồn lực vào chỗ đau trong hồ sơ thì không bao giờ gợi ý tăng.
+
+## Khởi động và giãn cơ tự ghép
+
+- Trang tập ghép `[khởi động, bài chính, giãn cơ]`. Hiệp ghép thêm có `part`; `Session.done`, `Session.total` và nhật ký bỏ qua các hiệp này, nên số hiệp và tiến bộ không đổi. Thời gian buổi tập thì có tính.
+- Khởi động nhiều nhất 6 động tác, luôn mở đầu bằng nâng gối tại chỗ; bài đẩy chống tay xuống sàn thêm Lắc cổ tay quỳ. Giãn cơ nhiều nhất 5 động tác, mỗi bên một lần 15 đến 30 giây.
+- Không ghép vào bài dưỡng sinh, võ thuật (không ghi nhóm cơ), và không ghép phần mà bài tự soạn đã có sẵn. Bỏ động tác có `avoid` trùng chỗ đau trong hồ sơ.
+- Bật tắt bằng `prefs.warmup`, `prefs.stretch`, chung cho mọi bài. Đổi giữa lúc có buổi đang dở thì buổi đó không tập tiếp được, vì số hiệp đã khác.
+- Lời trong app không hứa giãn cơ làm bớt đau hay hồi phục nhanh: nghiên cứu không cho thấy điều đó (Afonso 2021, ACE 2026).
 
 ## Dữ liệu bài mẫu
 
@@ -121,6 +134,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-27:** thêm 11 động tác khởi động và 14 động tác giãn cơ có hình 3D, tự ghép vào đầu và cuối buổi theo nhóm cơ. Giãn cơ thì người mẫu vào thế rồi giữ, từng bên một. Quy chuẩn kỹ thuật bản 4 ở kho nguoi-mau-3d 3.13.0. Mới thử trên màn hình điện thoại giả lập, chưa có huấn luyện viên xem.
 - **2026-12-27:** thêm 24 động tác: 17 calisthenics (treo chữ L, ba bài xà kép, nâng tạ ra trước, 12 bài tay không) và 7 Animal Flow (gấu đi ngang, gấu lớn, báo rình, vượn bật tới, xoay chạm nhanh, bước xuyên chân, đá trước). Thêm loại bài mẫu Animal Flow 9 bài, xen được vào ngày nghỉ của lịch tuần. Quy chuẩn kỹ thuật bản 3 ở kho nguoi-mau-3d 3.12.0. Thanh ngang thấp hơn 0,4 m trong `props` hiện là "chỗ móc gót chân" chứ không phải "xà thấp". Chưa có huấn luyện viên xem.
 - **2026-12-27:** thêm mục Lịch tập: lịch tuần, nhật ký tự ghi từng hiệp, tiến bộ từng động tác; bài hôm nay ở trang đầu; tập cả bài dưỡng sinh có ghi nhật ký. File sao lưu lên bản 3, vẫn mở được bản cũ. Mới thử trên màn hình điện thoại giả lập.
 - **2026-12-26:** người mẫu 3.11.1. Lớp da vẽ lại, nổi khối theo đúng ranh giới cơ của lớp cơ mới. Áo luyện công may gọn hơn (thân, tay áo, ống quần), hết vệt viền lạc sang quần. Chụp lại ảnh 60 thức mặc áo và biểu tượng app.

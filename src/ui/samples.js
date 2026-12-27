@@ -7,6 +7,7 @@ import { esc } from './html.js';
 import { icons } from './icons.js';
 import { nav } from './nav.js';
 import { planRow, summary } from './workouts.js';
+import { bindWrap, wrapView } from './wrap.js';
 
 const SOURCES = [
   ['Khuyến nghị tập sức mạnh năm 2026 của ACSM', 'https://acsm.org/resistance-training-guidelines-update-2026/'],
@@ -82,10 +83,13 @@ function previewPage(sample, groups, moves) {
       <p class="sum">${summary(workout, moves)}. ${demandText(workout, moves)}.${workout.rounds > 1 ? ` Lặp cả bài ${workout.rounds} vòng, nghỉ ${workout.roundRest} giây giữa các vòng.` : ''}</p>
       <div class="compose-end"><a class="chain" href="#tap/${sample.id}">${icons.play}<span>Tập ngay</span></a><button type="button" class="chain plain keep">${icons.plus}<span>Lưu về để sửa</span></button></div>
       <p class="save-note" role="status"></p>
+      <section class="wrap">${wrapView(workout, moves)}</section>
       <ol class="sample-items">${workout.items.map(row).join('')}</ol>
       <p class="legend"><b class="main">Cơ chính:</b> ${names('main', true)}.${support ? ` <b class="support">Cơ phụ:</b> ${support}.` : ''}</p>
-      <p class="caution">Khởi động 5 đến 10 phút trước khi vào hiệp đầu. Số lần ghi ở đây là mức bắt đầu. Khi hiệp cuối vẫn còn dư sức thì tăng dần, theo mục Luyện tập của từng động tác.</p></div>`,
+      <p class="caution">Số lần ghi ở đây là mức bắt đầu. Khi hiệp cuối vẫn còn dư sức thì tăng dần, theo mục Luyện tập của từng động tác.</p></div>`,
     ready(root) {
+      const wrap = root.querySelector('.wrap');
+      bindWrap(wrap, () => { wrap.innerHTML = wrapView(workout, moves); });
       root.querySelector('.keep').addEventListener('click', () => {
         const { name, items, rounds, roundRest } = workout, copy = { ...createWorkout(), name, items, rounds, roundRest };
         if (saveWorkout(copy)) location.hash = `#bai-tap/${copy.id}`;

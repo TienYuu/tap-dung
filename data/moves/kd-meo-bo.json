@@ -1,0 +1,38 @@
+{
+  "id": "kd-meo-bo",
+  "name": "Mèo bò",
+  "origin": "Cat-cow",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.55, "height": 1.45, "width": 1.7},
+  "view": 1.35,
+  "cover": {"time": 2.3},
+  "muscles": {"main": ["lung_duoi", "bung"], "support": ["xo", "thang"]},
+  "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
+  "easier": "Làm biên độ nhỏ, hoặc ngồi trên ghế, tay chống đùi.",
+  "harder": "Cuộn từng đốt sống, chậm hơn.",
+  "steps": [
+    {"name": "Quỳ bốn điểm", "time": [0, 0.4], "still": 0.2, "trails": [], "do": ["Hai tay dưới vai, hai gối dưới hông.", "Lưng phẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Cong lưng lên", "time": [0.4, 2.6], "still": 2.3, "trails": [], "do": ["Đẩy sàn, cong lưng lên trần như con mèo.", "Thả đầu xuống, hóp bụng."], "breath": "Thở ra khi cong lưng.", "gaze": "Nhìn về phía đùi."},
+    {"name": "Võng lưng xuống", "time": [2.6, 5.3], "still": 5.0, "trails": [], "do": ["Thả bụng xuống, mở ngực ra trước.", "Đầu ngẩng nhẹ, vai xa tai."], "breath": "Hít vào khi võng lưng.", "gaze": "Nhìn chếch ra trước, không ngửa gắt cổ."},
+    {"name": "Về lưng phẳng", "time": [5.3, 6.96], "still": 6.9, "trails": [], "do": ["Về lưng phẳng rồi lặp lại, mỗi nhịp theo một hơi thở."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Lưng cong", "note": "Cả lưng cong đều, bả vai mở ra.", "time": 2.3, "bone": "T12", "from": [1.8, 0.5, 0.4], "offset": [0, 0, 0]},
+    {"name": "Lưng võng", "note": "Cong nhẹ, không ép thắt lưng.", "time": 5.0, "bone": "T12", "from": [1.8, 0.5, 0.4], "offset": [0, 0, 0]},
+    {"name": "Tay thẳng", "note": "Tay thẳng đứng dưới vai, hông không trôi ra sau.", "time": 2.3, "bone": "wrist.L", "from": [1.5, 0.4, 0.8], "offset": [-0.1, 0.25, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập khuỷu", "fix": "Giữ tay thẳng, chỉ lưng chuyển động."},
+    {"wrong": "Ngửa cổ quá mức", "fix": "Để cổ đi theo lưng."},
+    {"wrong": "Làm vội", "fix": "Mỗi chiều kéo dài một hơi thở."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài khởi động của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/warmups"},
+    {"name": "Bài làm dẻo khớp của Đại học Portland State (PDF, tiếng Anh)", "url": "https://www.pdx.edu/recreation/sites/g/files/znldhr2076/files/2020-12/Week%201%20Mobility%20Routine.pdf"}
+  ]
+}

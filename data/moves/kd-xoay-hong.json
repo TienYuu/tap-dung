@@ -1,0 +1,39 @@
+{
+  "id": "kd-xoay-hong",
+  "name": "Xoay hông",
+  "origin": "Hip circles",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 0.6,
+  "cover": {"time": 2.2},
+  "muscles": {"main": ["mong"], "support": ["lien_suon", "lung_duoi"]},
+  "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
+  "avoid": ["back"],
+  "easier": "Vẽ vòng nhỏ và chậm.",
+  "harder": "Vẽ vòng rộng hơn, gối vẫn mềm.",
+  "steps": [
+    {"name": "Chống tay lên hông", "time": [0, 0.8], "still": 0.2, "trails": [], "do": ["Hai chân rộng hơn hông, gối hơi mềm.", "Hai tay chống hông."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Vẽ vòng theo một chiều", "time": [0.8, 3.7], "still": 2.2, "trails": ["root"], "do": ["Đưa hông ra trước, sang bên, ra sau thành vòng tròn.", "Vai gần như đứng yên."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Vòng thứ hai", "time": [3.7, 7.1], "still": 5.1, "trails": ["root"], "do": ["Làm tiếp một vòng, rộng hơn một chút nếu thấy dễ chịu."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi chiều", "time": [7.1, 13.76], "still": 9, "trails": ["root"], "do": ["Về giữa rồi xoay hai vòng theo chiều ngược lại."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Hông di chuyển", "note": "Hông vẽ vòng, ngực giữ hướng về trước.", "time": 2.2, "bone": "root", "from": [1.3, 0.3, 1.7], "offset": [0, 0.05, 0]},
+    {"name": "Bàn chân", "note": "Cả hai bàn chân áp sàn.", "time": 2.2, "bone": "foot.L", "from": [0.7, 0.4, 1.3], "offset": [-0.12, 0.05, 0]},
+    {"name": "Nhìn bên", "note": "Thắt lưng cong nhẹ theo hông, không gập mạnh.", "time": 2.9, "bone": "root", "from": [2.5, 0.3, 0.1], "offset": [0, 0.15, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vai lắc theo hông", "fix": "Giữ vai yên, vẽ vòng nhỏ lại."},
+    {"wrong": "Khoá thẳng gối", "fix": "Để gối mềm."},
+    {"wrong": "Xoay nhanh", "fix": "Mỗi vòng khoảng 3 giây."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài khởi động của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/warmups"},
+    {"name": "Khởi động trước khi tập (NHS, tiếng Anh)", "url": "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/"}
+  ]
+}

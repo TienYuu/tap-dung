@@ -21,6 +21,12 @@ const FINE = {
   'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau
   'lam-tuoc-trai': ['collision', 'shoulder.turn'], 'lam-tuoc-phai': ['collision', 'shoulder.turn'], 'lau-goi': ['collision'], 'vuon-hai-qua': ['collision'], // tay lướt sát ngực, bụng trong vài khung hình
   'af-vuon-ngang': ['collision'], 'af-ech': ['collision'], 'af-vuon-tien': ['collision'], // ngồi xổm sâu chống tay: đùi và cẳng chân tì sát cánh tay
+  'kd-nhay-dang': ['balance'], // đang bật trên không
+  'kd-co-chan': ['balance'], 'gc-dui-truoc': ['balance'], 'gc-bap-chan': ['balance'], 'gc-nguc-cua': ['balance'], // tay tì tường hoặc khung cửa
+  'gc-dui-sau': ['balance', 'collision'], 'gc-buom': ['balance'], // mông tì sàn; tay lướt sát đùi lúc đổi chân
+  'gc-gap-hong': ['balance'], // lúc đang đưa chân ra trước
+  'gc-tay-sau': ['shoulder.raise'], // tay giơ gần thẳng đứng nên máy không tách được giơ ra trước hay ra sau
+  'kd-lunge-xoay': ['collision', 'wrist.lean'], // tay nhấc lên sát cẳng chân trước, trong vài khung hình
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

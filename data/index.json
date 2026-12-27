@@ -7,6 +7,10 @@
     { "id": "thai-cuc-quyen", "chain": true, "name": "Thái cực quyền", "kind": "Dưỡng sinh", "note": "Bài 24 thức giản hoá. Học từng thức, rồi chạy liền cả bài.", "moves": ["khoi-the", "ngua-bom", "hac-trang", "lau-goi", "ty-ba", "cuon-tay", "lam-tuoc-trai", "lam-tuoc-phai", "don-tien", "van-tay", "don-tien-hai", "tham-ma", "dap-phai", "quan-nhi", "dap-trai", "ha-the-trai", "ha-the-phai", "thoi-toa", "kim-day-bien", "thiem-thong", "ban-lan", "nhu-phong", "thap-tu", "thu-the"] },
     { "id": "bat-cuc-quyen", "chain": true, "name": "Bát cực quyền", "kind": "Võ thuật", "count": "28 thức", "note": "Bài lão giá 28 thức, gộp thành 18 đoạn. Lúc đầu tập chậm cho đúng thế, chưa cần dùng sức.",
       "moves": ["bc-khoi-thuc", "bc-dinh-truu", "bc-khai-cung", "bc-thong-thien", "bc-mon-tam", "bc-sanh-chuy", "bc-suy-dang", "bc-hien-trao", "bc-phuc-ho", "bc-quy-tat", "bc-phan-dinh", "bc-trien-phai", "bc-trien-trai", "bc-thoi-song", "bc-suu-dang", "bc-quai-thap", "bc-tao-dang", "bc-thu-thuc"] },
+    { "id": "khoi-dong", "name": "Khởi động", "note": "Làm 5 đến 10 phút trước khi tập, đi từ nhẹ tới rộng. Khi bạn bấm tập một bài, app tự chọn vài động tác ở đây theo nhóm cơ của bài đó.",
+      "moves": ["kd-nang-goi", "kd-nhay-dang", "kd-vong-tay", "kd-dang-tay", "kd-xoay-hong", "kd-vung-chan", "kd-co-chan", "kd-meo-bo", "kd-xoay-nguc", "kd-ba-vai", "kd-lunge-xoay"] },
+    { "id": "gian-co", "name": "Giãn cơ", "note": "Làm sau buổi tập, lúc người còn ấm. Giãn đều đặn giúp dẻo dần, nhưng không làm bớt đau cơ hay hồi phục nhanh hơn.",
+      "moves": ["gc-co", "gc-nguc-cua", "gc-vai-cheo", "gc-tay-sau", "gc-cang-tay", "gc-dui-truoc", "gc-bap-chan", "gc-gap-hong", "gc-em-be", "gc-ran-ho-mang", "gc-dui-sau", "gc-buom", "gc-mong", "gc-xoay-lung"] },
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
       "moves": [
         "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",

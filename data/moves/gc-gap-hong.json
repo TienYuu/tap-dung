@@ -1,0 +1,40 @@
+{
+  "id": "gc-gap-hong",
+  "name": "Quỳ đẩy hông tới trước",
+  "origin": "Kneeling hip flexor stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.55, "height": 1.45, "width": 1.7},
+  "view": 1.15,
+  "cover": {"time": 5.3},
+  "muscles": {"main": ["dui_truoc"], "support": ["bung"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["knee"],
+  "easier": "Kê khăn dày dưới gối, đẩy hông ít hơn.",
+  "harder": "Giơ tay cùng bên chân sau lên cao.",
+  "hold": [{"side": "Bên trái", "from": 0.4, "loop": [3.7, 6.7]}, {"side": "Bên phải", "from": 9.9, "loop": [13.2, 16.2]}],
+  "steps": [
+    {"name": "Quỳ thẳng người", "time": [0, 0.4], "still": 0.2, "trails": [], "do": ["Quỳ hai gối, tay chống hông."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đặt chân phải ra trước", "time": [0.4, 2.3], "still": 2.2, "trails": ["foot.R"], "do": ["Bước chân phải ra trước, bàn chân áp sàn.", "Hai tay đặt lên đùi trước."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đẩy hông tới và giữ", "time": [2.3, 6.7], "still": 5.3, "trails": ["root"], "do": ["Siết mông trái, đẩy hông ra trước.", "Thấy căng ở mặt trước háng chân sau.", "Giữ 30 giây, thân thẳng."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi chân", "time": [6.7, 19.04], "still": 14.8, "trails": ["foot.L"], "do": ["Lùi hông về, rút chân lại rồi đổi bên."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Trước háng căng", "note": "Căng ở mặt trước háng chân đang quỳ.", "time": 5.3, "bone": "root", "from": [1.5, 0.1, 0.9], "offset": [0, -0.05, 0]},
+    {"name": "Gối trước", "note": "Cẳng chân trước gần thẳng đứng, cả bàn chân áp sàn.", "time": 5.3, "bone": "lowerleg01.R", "from": [-1.4, 0.3, 0.6], "offset": [0, -0.1, 0]},
+    {"name": "Nhìn bên", "note": "Thân thẳng đứng, không ưỡn lưng.", "time": 5.3, "bone": "root", "from": [2.4, 0.3, 0], "offset": [0, 0.15, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn thắt lưng", "fix": "Siết mông trước rồi mới đẩy hông."},
+    {"wrong": "Đổ người ra trước", "fix": "Giữ ngực thẳng đứng."},
+    {"wrong": "Gối sau đau vì tì sàn", "fix": "Kê khăn hoặc thảm dày."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Giãn cơ gập hông khi quỳ (ACE, tiếng Anh)", "url": "https://www.acefitness.org/resources/everyone/exercise-library/142/kneeling-hip-flexor-stretch/"},
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "gc-em-be",
+  "name": "Tư thế em bé",
+  "origin": "Child's pose",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.55, "height": 1.45, "width": 1.7},
+  "view": 1.25,
+  "cover": {"time": 4.9},
+  "muscles": {"main": ["xo"], "support": ["lung_duoi", "mong"]},
+  "dose": "2 lần, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["knee"],
+  "easier": "Kê gối giữa mông và gót, hoặc mở rộng hai gối.",
+  "harder": "Với hai tay xa hơn, hoặc đưa cả hai tay sang một bên.",
+  "hold": [{"from": 0.6, "loop": [3, 8.7]}],
+  "steps": [
+    {"name": "Ngồi trên gót", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Quỳ, mu bàn chân áp sàn, ngồi về phía gót."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Gập người ra trước", "time": [0.6, 3], "still": 2.9, "trails": ["wrist.L", "wrist.R"], "do": ["Đưa hai tay ra trước, hạ ngực về phía đùi."], "breath": "Thở ra khi hạ người.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Duỗi tay và giữ", "time": [3, 8.7], "still": 4.9, "trails": [], "do": ["Mông giữ gần gót, hai tay vươn xa.", "Để trán gần sàn, vai thả lỏng.", "Giữ 30 giây, thở sâu vào lưng."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn xuống sàn hoặc nhắm mắt."},
+    {"name": "Ngồi dậy", "time": [8.7, 11.28], "still": 10.8, "trails": [], "do": ["Lấy tay chống sàn, ngồi dậy chậm."], "breath": "Hít vào khi ngồi dậy.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Tay vươn xa", "note": "Lòng bàn tay úp, khuỷu gần thẳng.", "time": 4.9, "bone": "wrist.L", "from": [1.0, 0.4, 0.9], "offset": [-0.1, 0.03, 0]},
+    {"name": "Mông về gót", "note": "Hông lùi về sau, không nhổm lên.", "time": 4.9, "bone": "root", "from": [1.8, 0.4, -0.7], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Lưng dài và cong nhẹ.", "time": 4.9, "bone": "T12", "from": [2.4, 0.3, 0.1], "offset": [0, -0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Mông nhổm cao", "fix": "Kê gối giữa mông và gót."},
+    {"wrong": "Vai gồng", "fix": "Thả vai, để tay nằm trên sàn."},
+    {"wrong": "Ngồi dậy nhanh", "fix": "Dậy chậm để khỏi choáng."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Tư thế em bé (Cleveland Clinic, tiếng Anh)", "url": "https://health.clevelandclinic.org/childs-pose"},
+    {"name": "Bài giãn cơ cơ bản của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/basic-stretches"}
+  ]
+}

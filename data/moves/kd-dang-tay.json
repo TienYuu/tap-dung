@@ -1,0 +1,38 @@
+{
+  "id": "kd-dang-tay",
+  "name": "Vung tay mở ngực",
+  "origin": "Arm swings",
+  "group": "Khởi động",
+  "use": "warm",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 0.35,
+  "cover": {"time": 0.05},
+  "muscles": {"main": ["nguc", "vai_sau"], "support": ["vai", "xo"]},
+  "dose": "1 lần, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder"],
+  "easier": "Vung chậm, mở tay ít hơn.",
+  "harder": "Vung rộng hơn, đổi tay trên dưới mỗi lần.",
+  "steps": [
+    {"name": "Mở rộng hai tay", "time": [0, 0.25], "still": 0.1, "trails": [], "do": ["Hai tay dang ngang vai, lòng bàn tay hướng trước.", "Hai bả vai khép lại gần nhau."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Vung chéo trước ngực", "time": [0.25, 1.15], "still": 1.1, "trails": ["wrist.L", "wrist.R"], "do": ["Vung hai tay vào trong, bắt chéo trước ngực.", "Tay trái ở trên."], "breath": "Thở ra khi khép tay.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Mở ra", "time": [1.35, 2.25], "still": 2.2, "trails": ["wrist.L", "wrist.R"], "do": ["Mở tay trở lại, ngực mở theo."], "breath": "Hít vào khi mở tay.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi tay trên", "time": [2.5, 4.48], "still": 3.5, "trails": ["wrist.L", "wrist.R"], "do": ["Lần này tay phải ở trên.", "Vung đều, không giật."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Ngực mở", "note": "Bả vai khép lại, vai không nhún lên.", "time": 0.1, "bone": "T6", "from": [-0.3, 0.3, -1.9], "offset": [0, 0.05, 0]},
+    {"name": "Tay bắt chéo", "note": "Hai tay ôm qua người, khuỷu mềm.", "time": 1.25, "bone": "T6", "from": [0.5, 0.35, 1.9], "offset": [0, 0.05, 0.1]},
+    {"name": "Ngang vai", "note": "Tay giữ gần ngang vai.", "time": 0.1, "bone": "head", "from": [0.2, 0.1, 2.6], "offset": [0, -0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Giật mạnh ra sau", "fix": "Dừng khi thấy ngực căng nhẹ."},
+    {"wrong": "Nhún vai", "fix": "Hạ vai xuống, cổ dài."},
+    {"wrong": "Ưỡn thắt lưng", "fix": "Bụng hơi gồng, chỉ mở ở ngực."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài khởi động của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/warmups"}
+  ]
+}

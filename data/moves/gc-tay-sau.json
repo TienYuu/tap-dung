@@ -1,0 +1,40 @@
+{
+  "id": "gc-tay-sau",
+  "name": "Kéo khuỷu sau đầu",
+  "origin": "Overhead triceps stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.7},
+  "view": 2.7,
+  "cover": {"time": 5.3},
+  "muscles": {"main": ["tay_sau"], "support": ["xo"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Chỉ giơ tay gập sau đầu, không kéo.",
+  "harder": "Kéo khuỷu thêm về phía đầu.",
+  "hold": [{"side": "Bên trái", "from": 0.5, "loop": [3.7, 6.7]}, {"side": "Bên phải", "from": 8.5, "loop": [10.8, 13.8]}],
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Đứng hoặc ngồi thẳng, bụng hơi gồng."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giơ hai tay lên", "time": [0.5, 2.3], "still": 2.3, "trails": ["wrist.L", "wrist.R"], "do": ["Đưa hai tay lên qua đầu."], "breath": "Hít vào khi giơ tay.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Gập khuỷu, kéo nhẹ", "time": [2.3, 6.7], "still": 5.3, "trails": [], "do": ["Gập khuỷu trái cho bàn tay chạm lưng trên.", "Tay phải nắm khuỷu trái, kéo nhẹ về phía đầu.", "Giữ 30 giây ở mức căng nhẹ, không nhún."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, đầu không cúi gập."},
+    {"name": "Đổi tay", "time": [6.7, 16.48], "still": 12.4, "trails": ["wrist.R"], "do": ["Thả tay xuống phía trước, làm lại với tay phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Tay ở lưng trên", "note": "Bàn tay trái đặt giữa hai bả vai.", "time": 5.3, "bone": "T6", "from": [0.5, 0.3, -1.4], "offset": [0.05, 0.1, 0]},
+    {"name": "Tay kia kéo khuỷu", "note": "Kéo nhẹ, đủ thấy căng sau cánh tay.", "time": 5.3, "bone": "head", "from": [0.6, 0.5, 1.3], "offset": [0.05, 0.12, 0]},
+    {"name": "Nhìn bên", "note": "Lưng thẳng, sườn không bung ra.", "time": 5.3, "bone": "T12", "from": [2.6, 0.2, 0.2], "offset": [0, 0.2, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn lưng", "fix": "Gồng bụng, đứng tựa tường nếu cần."},
+    {"wrong": "Đẩy đầu ra trước", "fix": "Giữ đầu thẳng, kéo nhẹ lại."},
+    {"wrong": "Kéo giật", "fix": "Kéo từ từ rồi giữ yên."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Giãn tay sau (Peloton, tiếng Anh)", "url": "https://www.onepeloton.com/en-GB/blog/tricep-stretches"},
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"}
+  ]
+}

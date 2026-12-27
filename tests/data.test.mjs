@@ -63,6 +63,10 @@ for (const id of ids) {
     }
     assert.ok(existsSync(join(ROOT, `assets/moves/${id}/cover.webp`)));
     assert.ok((move.avoid ?? []).every(issue => ISSUES.includes(issue)), 'avoid có mã lạ');
+    if (move.use === 'stretch') assert.ok([1, 2].includes(move.hold?.length), 'giãn cơ phải có chỗ giữ');
+    for (const { from, loop: [start, end], side } of move.hold ?? []) {
+      assert.ok(from < start && start < end && end <= motion.duration && (move.hold.length === 1) === !side, 'hold sai');
+    }
     if (move.equipment) assert.ok(EQUIPMENT.includes(move.equipment) && [1, 2, 3].includes(move.level) && move.dose && move.muscles.main.length, 'thiếu dụng cụ, độ khó, số lần hoặc nhóm cơ');
     for (const group of [...move.muscles?.main ?? [], ...move.muscles?.support ?? []]) assert.ok(groups.includes(group), `không có nhóm cơ ${group}`);
   });

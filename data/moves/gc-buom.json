@@ -1,0 +1,38 @@
+{
+  "id": "gc-buom",
+  "name": "Con bướm",
+  "origin": "Butterfly stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 0.45,
+  "cover": {"time": 4.1},
+  "muscles": {"main": ["dui_trong"], "support": []},
+  "dose": "2 lần, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "easier": "Ngồi lên gối kê, đưa bàn chân ra xa người.",
+  "harder": "Kéo gót lại gần hơn, nghiêng người từ hông.",
+  "hold": [{"from": 0.8, "loop": [2.3, 7.7]}],
+  "steps": [
+    {"name": "Ngồi chụm hai bàn chân", "time": [0, 0.8], "still": 0.4, "trails": [], "do": ["Ngồi thẳng, hai lòng bàn chân áp vào nhau.", "Hai gối thả sang hai bên."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Nghiêng người tới", "time": [0.8, 2.3], "still": 2.3, "trails": [], "do": ["Hai tay giữ cổ chân, nghiêng người từ hông."], "breath": "Thở ra khi nghiêng.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giữ yên", "time": [2.3, 7.7], "still": 4.1, "trails": [], "do": ["Để gối tự hạ xuống, không dùng tay ấn mạnh.", "Giữ 30 giây ở mức căng nhẹ, không nhún."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn về phía trước, hơi xuống."},
+    {"name": "Ngồi thẳng dậy", "time": [7.7, 9.27], "still": 9.1, "trails": [], "do": ["Ngồi thẳng, nâng hai gối khép lại."], "breath": "Hít vào khi ngồi dậy.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Hai bàn chân", "note": "Lòng bàn chân áp nhau, gót gần người vừa phải.", "time": 4.1, "bone": "foot.L", "from": [0.2, 0.7, 1.0], "offset": [-0.05, 0, 0]},
+    {"name": "Đùi trong căng", "note": "Căng ở mặt trong đùi, không đau ở gối.", "time": 4.1, "bone": "root", "from": [0.4, 0.5, 1.7], "offset": [0, 0.05, 0.1]},
+    {"name": "Nhìn bên", "note": "Lưng nghiêng từ hông.", "time": 4.1, "bone": "T12", "from": [2.0, 0.3, 0.1], "offset": [0, -0.05, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Ấn gối xuống", "fix": "Để gối tự hạ theo hơi thở."},
+    {"wrong": "Gù lưng", "fix": "Ngồi lên gối kê cho hông cao hơn."},
+    {"wrong": "Nhún gối liên tục", "fix": "Giữ yên."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài giãn cơ cơ bản của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/basic-stretches"}
+  ]
+}

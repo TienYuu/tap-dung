@@ -1,0 +1,38 @@
+{
+  "id": "gc-mong",
+  "name": "Thế số 4 nằm ngửa",
+  "origin": "Figure four stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 0.75,
+  "cover": {"time": 4.8},
+  "muscles": {"main": ["mong"], "support": ["lung_duoi"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "easier": "Để bàn chân dưới trên sàn, chỉ gác chân.",
+  "harder": "Kéo đùi lại gần ngực hơn.",
+  "hold": [{"side": "Bên trái", "from": 0.4, "loop": [3.2, 6.2]}, {"side": "Bên phải", "from": 8.6, "loop": [11.4, 14.4]}],
+  "steps": [
+    {"name": "Nằm ngửa co gối", "time": [0, 0.4], "still": 0.2, "trails": [], "do": ["Nằm ngửa, hai bàn chân áp sàn."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn lên trần."},
+    {"name": "Gác chân trái", "time": [0.4, 1.8], "still": 1.7, "trails": ["foot.L"], "do": ["Gác cổ chân trái lên đùi phải, gần gối.", "Gối trái thả ra ngoài."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn lên trần."},
+    {"name": "Kéo chân về ngực, giữ", "time": [1.8, 6.2], "still": 4.8, "trails": [], "do": ["Tay phải giữ sau đùi phải, kéo nhẹ về ngực.", "Tay trái đặt lên gối trái, giữ gối mở.", "Giữ 30 giây, thấy căng ở mông trái."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn lên trần, đầu áp sàn."},
+    {"name": "Đổi chân", "time": [6.2, 16.48], "still": 13, "trails": ["foot.R"], "do": ["Hạ chân xuống sàn rồi đổi bên."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn lên trần."}
+  ],
+  "closeups": [
+    {"name": "Cổ chân trên đùi", "note": "Đặt cổ chân gần gối, bàn chân gập lên.", "time": 4.8, "bone": "foot.L", "from": [0.9, 0.7, 1.3], "offset": [0.05, 0, 0]},
+    {"name": "Gối mở", "note": "Gối trái hướng ra ngoài, không bị ép.", "time": 4.8, "bone": "lowerleg01.L", "from": [1.3, 0.5, 0.5], "offset": [0, 0, 0]},
+    {"name": "Lưng áp sàn", "note": "Đầu và lưng trên nằm yên trên sàn.", "time": 4.8, "bone": "T12", "from": [2.0, 0.3, 0.2], "offset": [0, 0.05, 0.1]}
+  ],
+  "mistakes": [
+    {"wrong": "Nhấc đầu và vai", "fix": "Hạ đầu xuống, kéo ít hơn."},
+    {"wrong": "Đau ở gối", "fix": "Thả ra, kéo ít hơn, gập bàn chân lên."},
+    {"wrong": "Hông lăn sang bên", "fix": "Giữ xương cùng áp sàn."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Thế số 4 (Hinge Health, tiếng Anh)", "url": "https://www.hingehealth.com/gb/en/resources/articles/figure-four/"}
+  ]
+}

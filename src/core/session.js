@@ -6,6 +6,7 @@ const KEEP = 3 * 3600 * 1000; // sau từng này thì không hỏi tập tiếp 
  * Một buổi tập, đi lần lượt qua các hiệp trong `sets` (xem setsOf ở workouts.js).
  * phase: 'ready' chuẩn bị, 'work' đang tập, 'rest' nghỉ trước hiệp `index`, 'done' xong.
  * left: số giây còn lại, null là chờ người tập bấm xong.
+ * Hiệp có `part` là khởi động hay giãn cơ (xem warmup.js): không tính vào số hiệp đã tập và không ghi nhật ký.
  * log: số đã làm của từng hiệp, { amount, kg }, hiệp chưa tập thì trống. entry: mã buổi này trong nhật ký.
  */
 export class Session {
@@ -15,7 +16,9 @@ export class Session {
   }
 
   get current() { return this.sets[this.index]; }
-  get done() { return this.log.filter(set => set?.amount).length; }
+  /** Số hiệp đã tập và số hiệp cả bài, không kể khởi động và giãn cơ. */
+  get done() { return this.log.filter((set, i) => set?.amount && !this.sets[i].part).length; }
+  get total() { return this.sets.filter(set => !set.part).length; }
 
   /** Mức tạ điền sẵn cho hiệp hiện tại: hiệp gần nhất của cùng động tác trong buổi này, chưa có thì hỏi lastKg(mã) về buổi trước. */
   get usualKg() {
@@ -58,6 +61,12 @@ export class Session {
     if (this.index + by >= this.sets.length) { this.enter('done', null); return; }
     this.index = Math.max(0, this.index + by);
     this.enter('ready', READY_AGAIN);
+  }
+
+  /** Bỏ phần khởi động hay giãn cơ đang tập: sang hiệp đầu của phần sau, không còn phần nào thì xong bài. */
+  skipPart() {
+    const { part } = this.current, next = this.sets.findIndex((set, i) => i > this.index && set.part !== part);
+    this.jump((next < 0 ? this.sets.length : next) - this.index);
   }
 
   extend(seconds) { if (this.left !== null) this.left += seconds; }

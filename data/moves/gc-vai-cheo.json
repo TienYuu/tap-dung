@@ -1,0 +1,40 @@
+{
+  "id": "gc-vai-cheo",
+  "name": "Kéo tay chéo ngực",
+  "origin": "Cross-body shoulder stretch",
+  "group": "Giãn cơ",
+  "use": "stretch",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 0.3,
+  "cover": {"time": 4.4},
+  "muscles": {"main": ["vai_sau"], "support": ["vai"]},
+  "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
+  "avoid": ["shoulder"],
+  "easier": "Kéo nhẹ hơn, tay để thấp dưới vai.",
+  "harder": "Hạ bả vai xuống rồi mới kéo.",
+  "hold": [{"side": "Bên trái", "from": 0.5, "loop": [2.8, 5.8]}, {"side": "Bên phải", "from": 7.9, "loop": [10.2, 13.2]}],
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Hai chân rộng bằng hông, vai thả lỏng."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đưa tay trái qua ngực", "time": [0.5, 2.8], "still": 2.7, "trails": ["wrist.L"], "do": ["Đưa tay trái ngang qua ngực, khuỷu gần thẳng.", "Tay phải đỡ phía trên khuỷu trái."], "breath": "Thở ra.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Kéo nhẹ và giữ", "time": [2.8, 5.8], "still": 4.4, "trails": [], "do": ["Tay phải kéo cánh tay trái sát ngực.", "Giữ 30 giây ở mức căng nhẹ, không nhún.", "Vai trái không nhô lên."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Đổi tay", "time": [5.8, 14.96], "still": 11.8, "trails": ["wrist.R"], "do": ["Thả tay xuống, làm lại với tay phải."], "breath": "Thở chậm bằng mũi, không nín thở.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Chỗ đỡ tay", "note": "Đỡ ở cánh tay gần khuỷu, không đè lên khớp.", "time": 4.4, "bone": "lowerarm01.L", "from": [0.3, 0.35, 1.2], "offset": [-0.05, 0, 0]},
+    {"name": "Sau vai căng", "note": "Căng ở mặt sau vai trái.", "time": 4.4, "bone": "upperarm01.L", "from": [1.1, 0.3, -0.9], "offset": [0, 0, 0]},
+    {"name": "Vai hạ", "note": "Hai vai ngang nhau, ngực hướng trước.", "time": 4.4, "bone": "T6", "from": [0, 0.2, 1.8], "offset": [0, 0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Xoay cả người theo", "fix": "Giữ ngực hướng thẳng trước."},
+    {"wrong": "Nhún vai", "fix": "Hạ vai rồi mới kéo."},
+    {"wrong": "Kéo ở khớp khuỷu", "fix": "Đặt tay đỡ phía trên khuỷu."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Bài giãn cơ cơ bản của Đại học Brigham Young (tiếng Anh)", "url": "https://hrs.byu.edu/stretching/basic-stretches"},
+    {"name": "Hướng dẫn giãn cơ của Mayo Clinic (tiếng Anh)", "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848"}
+  ]
+}

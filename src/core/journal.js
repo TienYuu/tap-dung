@@ -55,14 +55,14 @@ export const removeRecord = id => saveJournal(journal.filter(item => item.id !==
 export const saveRecord = record => saveJournal(findRecord(record.id) ? journal.map(item => (item.id === record.id ? record : item)) : [...journal, record]);
 export const doneSets = record => record.entries.reduce((sum, entry) => sum + entry.sets.length, 0);
 
-/** Buổi tập ở dạng để ghi vào nhật ký. Các hiệp của cùng một động tác gộp lại, dù tập xoay vòng. */
+/** Buổi tập ở dạng để ghi vào nhật ký. Các hiệp của cùng một động tác gộp lại, dù tập xoay vòng. Khởi động và giãn cơ không ghi. */
 export function recordOf(session, { id, name }, date = today()) {
   const entries = new Map();
-  session.sets.forEach(({ move, kind }, i) => {
+  session.sets.forEach(({ move, kind, part }, i) => {
     const done = session.log[i], key = `${move} ${kind}`;
-    if (!done) return;
+    if (!done || part) return;
     if (!entries.has(key)) entries.set(key, { move, kind, sets: [] });
     entries.get(key).sets.push({ ...done });
   });
-  return { id: session.entry, date: findRecord(session.entry)?.date ?? date, workout: id, name, seconds: Math.round(session.spent), total: session.sets.length, entries: [...entries.values()] };
+  return { id: session.entry, date: findRecord(session.entry)?.date ?? date, workout: id, name, seconds: Math.round(session.spent), total: session.total, entries: [...entries.values()] };
 }

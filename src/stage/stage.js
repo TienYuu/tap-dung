@@ -80,6 +80,7 @@ export class Stage {
     this.onLoop = () => {};
     this.onEnd = () => {};
     this.chained = false; // chạy liền cả bài: hết thức này thì báo onEnd thay vì lặp lại
+    this.stay = null; // giữ thế giãn cơ: xem hold
     this.upcoming = null;
     this.framing = null;
     this.resizer = new ResizeObserver(() => this.resize());
@@ -132,7 +133,7 @@ export class Stage {
     this.scene.add(person.object);
     this.actor.cyclic = this.isCyclic();
     this.showBody(layerFor(move), true, isDressed(move));
-    Object.assign(this, { step: -1, time: 0, hold: 0, swing: null });
+    Object.assign(this, { step: -1, time: 0, hold: 0, swing: null, stay: null });
     const start = this.standing(0);
     if (end) {
       const moved = start.sub(end);
@@ -244,11 +245,22 @@ export class Stage {
   setStep(index) {
     if (!this.actor) return;
     const step = this.move.steps[index];
+    this.stay = null;
     this.step = index;
     this.hold = 0;
     this.time = step ? step.time[0] : 0;
     this.showTrail(index);
     if (!this.turnedByHand) this.turnTo(step?.view ?? this.move.view ?? DEFAULT_VIEW);
+  }
+
+  /** Giãn cơ: vào thế của lượt `turn` rồi giữ ở đó, chỉ nhích nhẹ theo hơi thở. Lượt thứ hai là bên kia, nhìn từ phía đối diện. */
+  keep(turn) {
+    if (!this.actor) return;
+    const stay = this.move.hold[turn], view = this.move.view ?? DEFAULT_VIEW;
+    this.setStep(-1);
+    this.stay = { ...stay, ahead: stay.from - this.move.hold[0].from };
+    this.time = stay.from;
+    if (!this.turnedByHand) this.turnTo(turn ? -view : view);
   }
 
   /** Đã chạy hết và đang đứng ở khung cuối. */
@@ -257,7 +269,8 @@ export class Stage {
   /** Bước đang diễn ra khi chạy cả bài. */
   currentStep() {
     if (this.step >= 0) return this.step;
-    return Math.max(0, this.move.steps.findLastIndex(step => this.time >= step.time[0] - 0.05));
+    const time = this.time - (this.stay?.ahead ?? 0); // bên thứ hai làm giống bên thứ nhất, chỉ đổi trái phải
+    return Math.max(0, this.move.steps.findLastIndex(step => time >= step.time[0] - 0.05));
   }
 
   /** layer: 'skin' lớp da một màu, 'muscles' lớp cơ. painted: tô nhóm cơ tác động, chỉ ở lớp cơ. dressed: mặc quần áo, chỉ thấy ở lớp da. */
@@ -298,6 +311,13 @@ export class Stage {
       return;
     }
     this.time += delta * this.speed;
+    if (this.stay) {
+      const [start, end] = this.stay.loop;
+      if (this.time < start && !this.stay.swing) return;
+      this.stay.swing = (this.stay.swing ?? 0) + delta * Math.PI / (end - start); // đưa qua đưa lại êm giữa hai đầu, không nhảy hình
+      this.time = start + (end - start) * (1 - Math.cos(this.stay.swing)) / 2;
+      return;
+    }
     if (this.time < to) return;
     if (this.step < 0 && this.chained) {
       this.time = to;

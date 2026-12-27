@@ -6,6 +6,7 @@ import { cardBody, createBrowser, noFilter } from './browser.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { summary } from './workouts.js';
+import { bindWrap, wrapView } from './wrap.js';
 
 const DEFAULTS = { reps: 10, time: 30 };
 const EDGE = 90, SCROLL_STEP = 14; // px, kéo gần mép màn hình thì trang tự cuộn
@@ -42,6 +43,7 @@ export async function composePage(id) {
       <ol class="items"></ol>
       <button type="button" class="add">${icons.plus}<span>Thêm động tác</span></button>
       <div class="rounds"><div class="numbers">${number('rounds', 'Lặp cả bài (vòng)', workout.rounds)}${number('roundRest', 'Nghỉ giữa các vòng (giây)', workout.roundRest)}</div></div>
+      <section class="wrap"></section>
       <p class="save-note" role="status"></p>
       <div class="compose-end"><a class="chain" href="#tap/${workout.id}">${icons.play}<span>Tập bài này</span></a><button type="button" class="delete">Xoá bài tập</button></div>
       <dialog class="picker" aria-label="Thêm động tác"><header><h2>Thêm động tác</h2><button type="button" class="done"></button></header><div class="picker-body">${browser.html()}</div></dialog></div>`,
@@ -56,11 +58,14 @@ function start(root, workout, moves) {
   const find = selector => root.querySelector(selector);
   const list = find('.items'), dialog = find('.picker');
 
+  const showWrap = () => { find('.wrap').innerHTML = wrapView(workout, moves); };
+
   function showSummary() {
     const { items, rounds } = workout;
     find('.sum').textContent = items.length ? summary(workout, moves) : 'Bấm Thêm động tác để bắt đầu.';
     find('.rounds').hidden = find('.compose-end .chain').hidden = !items.length;
     find('[data-field=roundRest]').closest('.field').hidden = rounds < 2;
+    showWrap();
     find('.done').textContent = items.length ? `Xong (${items.length})` : 'Đóng';
   }
 
@@ -171,6 +176,7 @@ function start(root, workout, moves) {
 
   dialog.addEventListener('close', showItems); // cả khi đóng bằng nút quay lại của điện thoại
 
+  bindWrap(find('.wrap'), showWrap);
   showItems();
   showSummary();
 }
