@@ -13,11 +13,14 @@ const model = read('data/people/khung.glb'), skeleton = Skeleton.fromGltf(JSON.p
 const FINE = {
   'buoc-len-ghe': ['balance'], 'chong-day-chan-cao': ['balance', 'ankle.flex'], 'chong-day-doc': ['balance', 'ankle.flex', 'wrist.flex'], 'ngoi-tua-tuong': ['balance'], 'trong-chuoi': ['balance'], 'dip-ghe': ['wrist.flex'], // tì lên ghế hoặc tường, máy chỉ biết sàn
   'keo-nam': ['balance'], // hai tay nắm xà thấp, máy chỉ thấy gót chân tì sàn
+  'keo-xa-kep': ['balance'], 'ha-dui-sau': ['balance'], // tay nắm xà kép, hoặc gót móc dưới thanh giữ
+  'plank-ngua': ['balance'], 'nang-dui-trong': ['balance'], // lúc ngồi và lúc nằm nghiêng, mông và sườn tì sàn
+  'lunge-nhay': ['balance'], // đang bật trên không
   'gap-bung': ['balance'], 'gap-chu-v': ['balance'], // lưng cong tì sàn, máy chỉ tính hai điểm ở mông
   'cuon-co-tay': ['collision'], 'lac-dau': ['collision'], 'vin-chan': ['collision'], // tay đặt lên đùi, xoa dọc lưng và chân
   'tay-sau-dau': ['collision'], 'dap-trai': ['collision'], 'thap-tu': ['collision'], // hai cẳng tay chạm hoặc bắt chéo nhau
   'lam-tuoc-trai': ['collision', 'shoulder.turn'], 'lam-tuoc-phai': ['collision', 'shoulder.turn'], 'lau-goi': ['collision'], 'vuon-hai-qua': ['collision'], // tay lướt sát ngực, bụng trong vài khung hình
-  'af-vuon-ngang': ['collision'], 'af-ech': ['collision'], // ngồi xổm sâu chống tay: đùi và cẳng chân tì sát cánh tay
+  'af-vuon-ngang': ['collision'], 'af-ech': ['collision'], 'af-vuon-tien': ['collision'], // ngồi xổm sâu chống tay: đùi và cẳng chân tì sát cánh tay
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

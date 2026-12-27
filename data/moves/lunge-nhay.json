@@ -1,0 +1,38 @@
+{
+  "id": "lunge-nhay",
+  "name": "Bật đổi chân",
+  "origin": "Jumping lunge",
+  "group": "Tay không",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 1, "height": 2.3, "width": 1.6},
+  "view": 1,
+  "cover": {"time": 1.12},
+  "muscles": {"main": ["dui_truoc", "mong"], "support": ["dui_trong", "dui_sau", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần mỗi chân. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "balance", "pressure"],
+  "easier": "Bước đổi chân, không bật.",
+  "harder": "Bật cao hơn, dừng 1 giây khi tiếp đất.",
+  "steps": [
+    {"name": "Khuỵu gối", "time": [0, 0.4], "still": 0.15, "trails": [], "do": ["Chân trái trước, chân phải sau, hai gối gập vuông góc.", "Gối sau cách sàn vài centimet, thân thẳng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Bật lên", "time": [0.35, 1.0], "still": 0.75, "trails": ["root"], "do": ["Đạp cả hai chân, bật thẳng lên.", "Vung tay để lấy đà."], "breath": "Thở ra khi bật.", "gaze": "Nhìn thẳng."},
+    {"name": "Đổi chân trên không", "time": [0.9, 1.4], "still": 1.12, "trails": ["foot.L", "foot.R"], "do": ["Đổi chân trước chân sau khi người ở trên cao.", "Thân vẫn thẳng."], "breath": "Thở ra.", "gaze": "Nhìn thẳng."},
+    {"name": "Tiếp đất êm", "time": [1.4, 2.3], "still": 2.0, "trails": ["root"], "do": ["Chạm nửa bàn chân trước rồi hạ cả bàn.", "Khuỵu xuống ngay để đỡ lực, gối theo mũi chân."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Bật đổi lại", "time": [2.3, 3.9], "still": 3.05, "trails": ["foot.L", "foot.R"], "do": ["Lấy lại thăng bằng rồi bật tiếp.", "Dừng hiệp khi tiếp đất nặng."], "breath": "Thở ra khi bật.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Tiếp đất", "note": "Cả bàn chân trước bám sàn, gối ngay trên cổ chân.", "time": 2.0, "bone": "root", "from": [2.6, 0.1, 0.4], "offset": [0, -0.15, 0]},
+    {"name": "Cơ làm việc", "note": "Đùi trước và mông làm việc chính. Đùi trong, đùi sau và bắp chân hỗ trợ.", "time": 0.15, "bone": "root", "from": [1.55, 0.19, 1.55], "offset": [0, -0.1, 0]},
+    {"name": "Đổi chân", "note": "Hai chân đổi chỗ khi người ở cao nhất.", "time": 1.12, "bone": "root", "from": [2.9, 0.1, 0.3], "offset": [0, -0.15, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tiếp đất nặng", "fix": "Khuỵu gối đỡ lực, bật thấp lại."},
+    {"wrong": "Gối trước đổ vào trong", "fix": "Giữ chân rộng bằng hông."},
+    {"wrong": "Gối sau đập xuống sàn", "fix": "Dừng cách sàn vài centimet."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/jumping-lunges/"}
+  ]
+}

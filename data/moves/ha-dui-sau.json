@@ -1,0 +1,38 @@
+{
+  "id": "ha-dui-sau",
+  "name": "Quỳ hạ người chậm",
+  "origin": "Nordic hamstring curl",
+  "group": "Tay không",
+  "props": [{"type": "mat"}, {"type": "bar", "y": 0.19, "z": -0.74, "length": 0.9, "posts": true}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.6, "height": 1.6, "width": 1.8},
+  "view": 1,
+  "cover": {"time": 3.2},
+  "muscles": {"main": ["dui_sau"], "support": ["mong", "bap_chan", "nguc"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 6 lần. Nghỉ 2 đến 3 phút.",
+  "avoid": ["knee", "back"],
+  "easier": "Chỉ hạ nửa đường, hoặc kéo dây chun đỡ trước ngực.",
+  "harder": "Hạ chậm hơn, đẩy tay ít hơn khi lên.",
+  "steps": [
+    {"name": "Quỳ thẳng người", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Quỳ trên thảm mềm, gót móc chặt dưới thanh chắc hoặc nhờ người giữ.", "Người thẳng từ gối tới vai, hai tay trước ngực."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Ngả người chậm", "time": [0.6, 2.9], "still": 2.0, "trails": ["T12"], "do": ["Ngả cả người ra trước quanh khớp gối.", "Hông không gập, dùng đùi sau để hãm."], "breath": "Thở ra từ từ.", "gaze": "Nhìn ra trước."},
+    {"name": "Hãm tới cùng", "time": [2.6, 3.8], "still": 3.2, "trails": ["T12"], "do": ["Giữ người thẳng càng lâu càng tốt.", "Đưa hai tay ra sẵn để đỡ."], "breath": "Thở ra.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Tay đỡ ở dưới", "time": [3.8, 4.5], "still": 4.25, "trails": [], "do": ["Chạm tay xuống sàn, hạ như chống đẩy.", "Ngực gần sàn, hông vẫn thẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đẩy tay lên", "time": [4.5, 7.0], "still": 5.5, "trails": ["T12"], "do": ["Đẩy tay lấy đà, kéo gót để người về thế quỳ.", "Nghỉ một nhịp rồi hạ tiếp."], "breath": "Thở ra khi lên.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Gót được giữ chắc", "note": "Thanh giữ ở ngay trên gót, gối trên thảm mềm.", "time": 2.0, "bone": "lowerleg01.L", "from": [1.5, 0.4, -0.6], "offset": [0, 0, -0.2]},
+    {"name": "Cơ làm việc", "note": "Đùi sau làm việc chính. Mông, bắp chân và ngực hỗ trợ.", "time": 3.2, "bone": "root", "from": [1.7, 0.5, -1.2], "offset": [0, 0, -0.05]},
+    {"name": "Nhìn bên", "note": "Gối, hông và vai nằm trên một đường thẳng.", "time": 3.0, "bone": "root", "from": [3.0, 0.2, 0], "offset": [0, 0, 0.1]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập hông, chổng mông", "fix": "Siết mông, hạ ít hơn mà giữ thẳng."},
+    {"wrong": "Rơi tự do nửa sau", "fix": "Đẩy tay sớm hơn, tập tới chỗ còn hãm được."},
+    {"wrong": "Đau gối", "fix": "Kê thảm dày dưới gối, không để bánh chè tì cứng."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/nordic-hamstring-eccentric/"}
+  ]
+}

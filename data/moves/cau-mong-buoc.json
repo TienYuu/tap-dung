@@ -1,0 +1,38 @@
+{
+  "id": "cau-mong-buoc",
+  "name": "Cầu mông bước gót",
+  "origin": "Hamstring walkout",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 1.15,
+  "cover": {"time": 4.75},
+  "muscles": {"main": ["dui_sau", "mong"], "support": ["lung_duoi", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back"],
+  "easier": "Bước ra ít hơn, một bước rồi về.",
+  "harder": "Bước ra xa hơn, hoặc dừng 3 giây ở xa nhất.",
+  "steps": [
+    {"name": "Nằm co gối", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Nằm ngửa, bàn chân gần mông, tay xuôi hai bên.", "Siết bụng, thắt lưng gần sàn."], "breath": "Hít vào.", "gaze": "Nhìn lên trần."},
+    {"name": "Nâng hông", "time": [0.4, 1.8], "still": 1.5, "trails": ["root"], "do": ["Ấn gót, nâng hông cao thành cầu mông.", "Vai, hông, gối thẳng hàng."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn lên trần."},
+    {"name": "Bước gót ra xa", "time": [1.8, 4.6], "still": 3.2, "trails": ["foot.L", "foot.R"], "do": ["Bước từng gót ra xa bằng bước nhỏ.", "Hông giữ cao, không rơi khi nhấc chân."], "breath": "Thở đều.", "gaze": "Nhìn lên trần."},
+    {"name": "Xa nhất", "time": [4.6, 5.0], "still": 4.75, "trails": [], "do": ["Dừng một nhịp khi đùi sau căng nhất.", "Mông vẫn siết, thắt lưng không ưỡn."], "breath": "Thở ra.", "gaze": "Nhìn lên trần."},
+    {"name": "Bước về, hạ hông", "time": [5.0, 9.1], "still": 6.7, "trails": ["foot.L", "foot.R"], "do": ["Bước từng gót về gần mông.", "Hạ hông xuống sàn khi về hết."], "breath": "Thở đều.", "gaze": "Nhìn lên trần."}
+  ],
+  "closeups": [
+    {"name": "Gót bước nhỏ", "note": "Chỉ nhấc một gót mỗi lần, hông không lắc.", "time": 3.55, "bone": "lowerleg01.L", "from": [1.7, 0.25, 0.7], "offset": [0, -0.1, 0.1]},
+    {"name": "Cơ làm việc", "note": "Đùi sau và mông làm việc chính. Lưng dưới và bụng hỗ trợ.", "time": 4.75, "bone": "root", "from": [1.8, -0.05, 0.9], "offset": [0, 0, 0.1]},
+    {"name": "Nhìn bên", "note": "Hông vẫn cao khi gót ở xa.", "time": 4.75, "bone": "root", "from": [3.0, 0.2, 0], "offset": [0, 0, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông rơi khi bước", "fix": "Bước ngắn lại, siết mông."},
+    {"wrong": "Đau thắt lưng", "fix": "Cuộn nhẹ xương chậu, bước ra ít hơn."},
+    {"wrong": "Bước quá nhanh", "fix": "Đếm một nhịp cho mỗi gót."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Cách tập cầu mông bước gót (Catalyst Athletics, tiếng Anh)", "url": "https://catalystathletics.com/exercise/731/Glute-Ham-Bridge-Walkout"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "treo-chu-l",
+  "name": "Treo giữ chữ L",
+  "origin": "Hanging L-sit",
+  "group": "Xà đơn",
+  "props": [{"type": "bar", "length": 1.7}],
+  "equipment": "xa-don",
+  "level": 2,
+  "frame": {"y": 1.3, "height": 2.1, "width": 1.6},
+  "view": 0.8,
+  "cover": {"time": 3.5},
+  "muscles": {"main": ["bung"], "support": ["dui_truoc", "cang_tay", "xo"]},
+  "dose": "3 lần, mỗi lần 10 đến 20 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow", "back"],
+  "easier": "Co gối 90 độ, giữ đùi ngang.",
+  "harder": "Giữ chữ L rồi kéo xà.",
+  "steps": [
+    {"name": "Treo chủ động", "time": [0, 0.8], "still": 0.3, "trails": [], "do": ["Treo rộng hơn vai một chút, tay thẳng.", "Kéo vai xuống xa tai, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Nâng hai chân", "time": [0.6, 2], "still": 1.4, "trails": ["foot.L"], "do": ["Nâng hai chân thẳng, khép sát, không đu người.", "Cuộn nhẹ xương chậu ở cuối đường."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng."},
+    {"name": "Giữ chữ L", "time": [2, 6], "still": 3.5, "trails": [], "do": ["Giữ chân ngang hông, gối thẳng, mũi chân duỗi.", "Vai vẫn kéo xuống, thở đều."], "breath": "Thở nông và đều.", "gaze": "Nhìn thẳng hoặc nhìn mũi chân."},
+    {"name": "Hạ chân chậm", "time": [6, 7.6], "still": 6.8, "trails": ["foot.L"], "do": ["Hạ chân trong 2 giây.", "Dừng người đu rồi mới nâng tiếp."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Chân ngang hông", "note": "Đùi ngang mặt đất, hai chân khép, gối thẳng.", "time": 3.5, "bone": "root", "from": [2.6, 0.25, 0.6], "offset": [0, 0, 0.15]},
+    {"name": "Cơ làm việc", "note": "Bụng làm việc chính. Đùi trước, cẳng tay và lưng xô hỗ trợ.", "time": 3.5, "bone": "T12", "from": [1.5, 0.2, 1.5], "offset": [0, -0.05, 0.1]},
+    {"name": "Vai kéo xuống", "note": "Tay thẳng, vai không nhô lên tai.", "time": 3.5, "bone": "T12", "from": [0.4, 0.2, 2.0], "offset": [0, 0.25, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Đu người lấy đà", "fix": "Đợi người đứng yên rồi mới nâng."},
+    {"wrong": "Chân chùng dần", "fix": "Dừng lần giữ khi đùi xuống dưới ngang."},
+    {"wrong": "Vai nhô lên tai", "fix": "Kéo bả vai xuống trước khi nâng chân."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/hanging-leg-raise/"},
+    {"name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/l-sit/"}
+  ]
+}

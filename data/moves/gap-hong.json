@@ -1,0 +1,37 @@
+{
+  "id": "gap-hong",
+  "name": "Gập hông tay không",
+  "origin": "Bodyweight good morning",
+  "group": "Tay không",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 1,
+  "cover": {"time": 2.6},
+  "muscles": {"main": ["dui_sau", "mong"], "support": ["lung_duoi"]},
+  "dose": "3 hiệp, mỗi hiệp 12 đến 20 lần. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Đứng cách tường một gang, đẩy mông ra chạm tường.",
+  "harder": "Hạ trong 4 giây, hoặc chuyển sang tập với tạ.",
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.8], "still": 0.3, "trails": [], "do": ["Chân rộng bằng hông, hai tay trước ngực.", "Gối hơi chùng, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Đẩy mông ra sau", "time": [0.5, 2.5], "still": 1.6, "trails": ["T12"], "do": ["Đẩy hông ra sau, thân nghiêng dần ra trước.", "Lưng phẳng, gối giữ nguyên độ chùng."], "breath": "Hít vào khi gập.", "gaze": "Nhìn xuống sàn phía trước."},
+    {"name": "Căng đùi sau", "time": [2.5, 3.0], "still": 2.7, "trails": [], "do": ["Dừng khi đùi sau căng, thân gần ngang.", "Sức nặng ở giữa bàn chân."], "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đẩy hông tới", "time": [3.0, 4.5], "still": 3.8, "trails": ["T12"], "do": ["Siết mông, đẩy hông về trước để đứng lên.", "Không ưỡn lưng ở trên."], "breath": "Thở ra khi đứng.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Lưng phẳng", "note": "Từ đầu tới hông là một đường thẳng.", "time": 2.7, "bone": "T12", "from": [2.4, 0.3, 0.3], "offset": [0, -0.05, -0.1]},
+    {"name": "Cơ làm việc", "note": "Đùi sau và mông làm việc chính. Lưng dưới giữ thân.", "time": 2.7, "bone": "root", "from": [1.6, 0.1, -1.5], "offset": [0, -0.15, 0]},
+    {"name": "Nhìn bên", "note": "Mông ở sau gót, ống chân gần thẳng đứng.", "time": 2.7, "bone": "root", "from": [3.1, 0.1, 0], "offset": [0, -0.05, 0.15]}
+  ],
+  "mistakes": [
+    {"wrong": "Gù lưng", "fix": "Ưỡn ngực nhẹ, gập ít lại."},
+    {"wrong": "Ngồi xuống như squat", "fix": "Đẩy mông ra sau, gối gần đứng yên."},
+    {"wrong": "Ưỡn lưng ở trên", "fix": "Dừng khi đứng thẳng, siết mông."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Nhóm cơ và cách tập (NASM, tiếng Anh)", "url": "https://www.nasm.org/resource-center/exercise-library/good-mornings"}
+  ]
+}

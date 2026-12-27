@@ -5,7 +5,7 @@ import { DAY_NAMES, dayMonth, today, weekdayOf, weekOf } from '../core/dates.js'
 import { recordsOn } from '../core/journal.js';
 import { findPlan, loadPlans } from '../core/plans.js';
 import { profile, saveProfile } from '../core/profile.js';
-import { COUNTS, countFor, dayPlans, hasPull, hasSchedule, MOST_A_DAY, nextDay, saveSchedule, schedule, suggestWeek } from '../core/schedule.js';
+import { COUNTS, countFor, dayPlans, gentleFlows, hasPull, hasSchedule, MOST_A_DAY, nextDay, saveSchedule, schedule, suggestWeek } from '../core/schedule.js';
 import { titleOf, workouts } from '../core/workouts.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -117,7 +117,7 @@ function setupPage(plans) {
         <fieldset class="field wide"><legend>Số buổi tập mỗi tuần</legend><div class="checks">${COUNTS.map(count => choice('radio', 'count', count, count, count === setup.count)).join('')}</div></fieldset>
         <fieldset class="field wide"><legend>Dụng cụ bạn có</legend><div class="checks">${EQUIPMENT.filter(({ id }) => id !== 'tay-khong').map(({ id, name }) => choice('checkbox', 'equipment', id, name, setup.equipment.includes(id))).join('')}</div></fieldset>
         <fieldset class="field wide"><legend>Mức khó nhất</legend><div class="checks">${LEVELS.map(({ id, name }) => choice('radio', 'level', id, name, id === setup.level)).join('')}</div></fieldset>
-        <label class="field wide"><span>Những ngày còn lại</span><select name="gentle">${options([{ id: '', name: 'Nghỉ hẳn' }, ...plans.forms], setup.gentle)}</select></label>
+        <label class="field wide"><span>Những ngày còn lại</span><select name="gentle">${options([{ id: '', name: 'Nghỉ hẳn' }], setup.gentle)}<optgroup label="Dưỡng sinh và võ thuật">${options(plans.forms, setup.gentle)}</optgroup><optgroup label="Animal Flow mức dễ">${options(gentleFlows(plans), setup.gentle)}</optgroup></select></label>
       </div>
       <section class="group" aria-live="polite"><h2>Lịch gợi ý</h2><div class="preview">${preview()}</div></section></div>
       <button type="button" class="chain use">${icons.check}<span>Dùng lịch này</span></button>${again ? '<p class="fine">Lịch này sẽ thay lịch đang dùng. Nhật ký vẫn giữ nguyên.</p>' : ''}

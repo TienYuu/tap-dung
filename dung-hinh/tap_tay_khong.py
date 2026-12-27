@@ -31,7 +31,7 @@ def chong_day_lan(rig):
         for _ in range(0 if p is not None else 25):
             C=euler(p=q); S,B=tru(rig,C@euler(p=h),C,(0,0)); v=np.array([hy,hz])+((S['L']+S['R']-B['L']-B['R'])/2)[1:]; q+=np.clip((np.linalg.norm(v-w)-.985*(rig.R['L']['L1']+rig.R['L']['L2']))*90,-8,8)
         return dict(that=1,hong=(0,hy,hz),than=(0,q,0),cong=(0,h,0),cd=(.14,y,z,4,pt),goi=(.05,-.3,1),co=(.24,*w),**{**SAN,**k})
-    A=g(.72,42,-6,p=134,kh=(.5,.2,-1),dau=(0,8),nhun=(12,0)); M=g(.55,54,-10,p=124,kh=(.4,.3,-1),nhun=(0,0),dau=(0,-6)); D=g(.27,66,4,p=97,kh=(.25,.5,-1),nhun=(0,-4),dau=(0,-16)); U=g(.17,76,30,p=30,kh=(.4,.1,-1),nhun=(-6,-4),dau=(0,-10)); V=g(.44,60,-6,tu=80.,kh=(.4,.1,-1),nhun=(0,4),dau=(0,-6))
+    A=g(.72,42,-6,p=134,kh=(.5,.2,-1),dau=(0,8),nhun=(12,0)); M=g(.55,54,-10,p=124,kh=(.4,.3,-1),nhun=(0,0),dau=(0,-6)); D=g(.27,66,4,p=97,kh=(.25,.5,-1),nhun=(0,-4),dau=(0,-16)); U=g(.17,76,30,tu=35.,kh=(.4,.1,-1),nhun=(-6,-4),dau=(0,-10)); V=g(.44,60,-6,tu=80.,kh=(.4,.1,-1),nhun=(0,4),dau=(0,-6))
     return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.4,'D'),(3.4,'U'),(4,'U'),(5,'V'),(6,'A'),(6.5,'A')],dict(A=A,M=M,D=D,U=U,V=V))
 def dip_ghe(rig):
     A=dict(thang=1,vai=(0,.955,-.16),than=(0,2,0),cong=(0,-6,0),co=(.21,GHE+.05,-.24),f=(.1,-.2,1),p=(0,-1,-.2),hinh='mo',kh=(.12,.1,-1),cd=(.10,.080,.79,6,-14),goi=(.05,1,0),nhun=(-5,0)); return tap(rig,lap(1.9,.4,1.4,1),dict(A=A,B=dict(vai=(0,.775,-.02),than=(0,12,0),nhun=(5,-3),dung=('than',1))))
@@ -102,7 +102,7 @@ def squat_ben(rig):
     g=lambda s:{'hong':(s*.26,.47,-.17),'than':(0,36,0),'cong':(0,-10,-s*10),'dau':(0,-22),('cdL' if s>0 else 'cdR'):(s*.53,.066,0,s*30,0),('cdR' if s>0 else 'cdL'):(-s*.53,.080,0,-s*22,-24),('goiL' if s>0 else 'goiR'):(s*.55,0,1),('goiR' if s>0 else 'goiL'):(-s*.35,.6,.8)}
     A.update(goiL=(.3,0,1),goiR=(-.3,0,1)); return tap(rig,[(0,'A'),(.4,'A'),(2.1,'T'),(2.7,'T'),(4.1,'A'),(4.6,'A2'),(6.3,'P'),(6.9,'P'),(8.3,'A'),(8.7,'A')],dict(A=A,A2={},T=g(1),P=g(-1)))
 def squat_sumo(rig):
-    T=dict(tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu'); A={'hong':(0,.80,-.02),'cd':(.38,.066,0,38,0),'than':(0,3,0),'dau':(0,0),'goi':(.8,0,1),**T}; return tap(rig,lap(2,.7,1.5,1),dict(A=A,B=dict(hong=(0,.44,-.12),than=(0,20,0),cong=(0,-6,0),dau=(0,-10),goi=(.95,0,1))))
+    T=dict(tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu'); A={'hong':(0,.81,-.02),'cd':(.38,.066,0,38,0),'than':(0,3,0),'dau':(0,0),'goi':(.8,0,1),**T}; return tap(rig,lap(2,.7,1.5,1),dict(A=A,B=dict(hong=(0,.44,-.12),than=(0,20,0),cong=(0,-6,0),dau=(0,-10),goi=(.95,0,1))))
 TAYNGUC=dict(tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu')   # hai tay chắp trước ngực
 def lunge_cheo(rig):
     A={**dung(.10,4),**TAYNGUC,'cdL':(.10,.066,.0,4,0),'cdR':(-.10,.066,.0,-4,0)}

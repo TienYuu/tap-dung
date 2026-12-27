@@ -1,0 +1,37 @@
+{
+  "id": "chong-day-gia-planche",
+  "name": "Chống đẩy đổ vai trước",
+  "origin": "Pseudo planche push-up",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.75},
+  "view": 0.9,
+  "cover": {"time": 2.8},
+  "muscles": {"main": ["nguc", "vai"], "support": ["tay_sau", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần. Nghỉ 2 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Đặt tay gần vai hơn, đổ vai ít hơn.",
+  "harder": "Đặt tay lùi thêm về hông, hoặc kê chân cao.",
+  "steps": [
+    {"name": "Đổ vai ra trước", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Từ thế tấm ván, xoay ngón tay ra ngoài, đặt tay ngang sườn.", "Nhón chân đưa vai ra trước bàn tay, tay thẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ người", "time": [0.5, 2.6], "still": 1.6, "trails": ["T12"], "do": ["Gập khuỷu, vai vẫn ở trước bàn tay.", "Khuỷu đi sát sườn, không bè ngang."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Ngực gần sàn", "time": [2.6, 3.2], "still": 2.85, "trails": [], "do": ["Dừng khi ngực cách sàn vài centimet.", "Bụng và mông siết, hông không võng."], "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đẩy lên", "time": [3.1, 4.6], "still": 3.9, "trails": ["T12"], "do": ["Đẩy sàn ra xa, giữ nguyên độ đổ vai.", "Kết thúc với hai bả vai mở rộng."], "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Vai trước bàn tay", "note": "Vai đổ ra trước cổ tay khoảng một bàn tay.", "time": 0.3, "bone": "T12", "from": [2.3, 0.1, 0.1], "offset": [0, -0.15, 0]},
+    {"name": "Cơ làm việc", "note": "Ngực, vai trước và giữa làm việc chính. Tay sau và bụng hỗ trợ.", "time": 2.8, "bone": "T12", "from": [1.4, 0.45, 1.4], "offset": [0, 0, -0.05]},
+    {"name": "Nhìn bên", "note": "Vai, hông, gót là một đường thẳng.", "time": 0.3, "bone": "root", "from": [3.1, 0.2, 0], "offset": [0, 0, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Vai trôi về sau khi đẩy", "fix": "Đổ vai ít hơn mà giữ được suốt hiệp."},
+    {"wrong": "Hông võng", "fix": "Siết mông, đặt tay gần vai hơn."},
+    {"wrong": "Đau cổ tay", "fix": "Xoay ngón tay ra ngoài, hoặc dùng tay chống."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Cách tập chống đẩy đổ vai (Caliverse, tiếng Anh)", "url": "https://www.caliverse.app/exercises/18"}
+  ]
+}

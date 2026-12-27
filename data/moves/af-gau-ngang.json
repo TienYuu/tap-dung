@@ -1,0 +1,39 @@
+{
+  "id": "af-gau-ngang",
+  "name": "Gấu đi ngang",
+  "origin": "Lateral Traveling Beast",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [1.5, 1.4]}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.45, "height": 1.35, "width": 1.95},
+  "view": 0.4,
+  "cover": {"time": 2.0},
+  "travels": true,
+  "muscles": {"main": ["bung", "vai"], "support": ["mong", "dui_trong", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 20 đến 40 giây, đi sang rồi về. Nghỉ 1 phút.",
+  "avoid": ["pressure", "elbow"],
+  "easier": "Bước ngắn, nghỉ gối sau mỗi 2 bước.",
+  "harder": "Đi chậm gấp đôi, hoặc đi xa hơn.",
+  "steps": [
+    {"name": "Thế gấu", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Tay dưới vai, gối dưới hông, gối cách sàn 2 đến 3 cm.", "Lưng phẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Chụm tay, mở chân", "time": [0.6, 1.8], "still": 1.5, "trails": [], "do": ["Đưa hai tay lại gần nhau dưới ngực.", "Hai chân mở rộng hơn vai."], "breath": "Thở ra.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Sải sang trái", "time": [1.8, 2.8], "still": 2.2, "trails": ["wrist.L", "foot.R"], "do": ["Nhấc tay trái cùng chân phải, đặt sang trái một lúc.", "Bây giờ tay mở, chân gần lại."], "breath": "Thở ra khi bước.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Theo sang", "time": [2.8, 5.8], "still": 3.2, "trails": ["wrist.R", "foot.L"], "do": ["Tay phải và chân trái theo sang, về thế tay chụm chân mở.", "Hông không nhổm, gối vẫn sát sàn."], "breath": "Thở theo nhịp bước.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đi về bên phải", "time": [5.8, 9.8], "still": 6.9, "trails": ["wrist.R", "foot.L"], "do": ["Đi ngược lại đúng thứ tự.", "Kết thúc ở thế gấu, tay dưới vai."], "breath": "Thở theo nhịp bước.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Tay chụm, chân mở", "note": "Hai ngón cái gần chạm nhau, chân rộng hơn vai.", "time": 1.6, "bone": "T12", "from": [0.3, 0.5, 2.2], "offset": [0, -0.2, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng và vai trước và giữa làm việc chính. Mông, đùi trong và cẳng tay hỗ trợ.", "time": 2.2, "bone": "T12", "from": [1.75, 0.45, 1.35], "offset": [0, -0.05, -0.1]},
+    {"name": "Nhìn trước", "note": "Gối sát sàn, vai và hông đi ngang đều.", "time": 3.2, "bone": "root", "from": [0.2, 0.4, 3.0], "offset": [0, -0.1, 0.2]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông nhổm cao", "fix": "Dừng, hạ gối về 2 đến 3 cm rồi đi tiếp."},
+    {"wrong": "Tay và chân đặt lệch nhau", "fix": "Đếm một nhịp cho cả cặp."},
+    {"wrong": "Bước quá rộng", "fix": "Sải ngắn hơn, giữ hông ngang."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"}
+  ]
+}

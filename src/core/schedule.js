@@ -94,6 +94,9 @@ export function suggestWeek(setup, person, { moves, samples }) {
   });
 }
 
+/** Bài Animal Flow mức dễ, đủ nhẹ để xen vào những ngày không tập nặng. */
+export const gentleFlows = ({ moves, samples }) => samples.kinds.find(kind => kind.id === 'animal-flow').samples.filter(sample => demandsOf(workoutOf(sample, moves), moves).level === 1);
+
 /** Bài của một ngày kèm việc đã tập hay chưa. planOf(id) trả về bài hoặc null. records: các buổi trong ngày đó. */
 export const dayPlans = (weekday, planOf, records) => schedule.days[weekday].map(id => ({ id, plan: planOf(id), record: records.find(item => item.workout === id) })).filter(item => item.plan);
 

@@ -1,0 +1,37 @@
+{
+  "id": "keo-xa-kep",
+  "name": "Kéo người giữa hai xà kép",
+  "origin": "Parallel bar row",
+  "group": "Xà kép",
+  "props": [{"type": "parallel", "x": 0.27, "z": -0.3, "length": 1.1}],
+  "equipment": "xa-kep",
+  "level": 1,
+  "frame": {"y": 0.7, "height": 1.7, "width": 2},
+  "view": 1,
+  "cover": {"time": 2.2},
+  "muscles": {"main": ["xo"], "support": ["vai_sau", "thang", "tay_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["elbow"],
+  "easier": "Gập gối, đặt cả bàn chân xuống sàn.",
+  "harder": "Kê gót lên ghế, hoặc dừng 2 giây ở trên.",
+  "steps": [
+    {"name": "Nằm giữa hai xà", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Nắm hai xà, lòng bàn tay quay vào nhau, tay thẳng.", "Người thẳng từ vai tới gót, gót tì sàn."], "breath": "Hít vào.", "gaze": "Nhìn lên trời."},
+    {"name": "Kéo người lên", "time": [0.5, 1.9], "still": 1.4, "trails": ["T12"], "do": ["Kéo khuỷu xuống sát sườn, khép hai bả vai.", "Mông và bụng siết để hông không võng."], "breath": "Thở ra khi kéo.", "gaze": "Nhìn lên trời."},
+    {"name": "Ngực gần ngang xà", "time": [1.9, 2.7], "still": 2.2, "trails": [], "do": ["Dừng một nhịp khi ngực gần ngang tay.", "Vai xa tai, cổ thẳng với lưng."], "breath": "Thở ra hết.", "gaze": "Nhìn lên trời."},
+    {"name": "Hạ chậm", "time": [2.6, 4.6], "still": 3.6, "trails": ["T12"], "do": ["Hạ trong 2 giây tới khi tay thẳng.", "Người vẫn cứng như tấm ván."], "breath": "Hít vào.", "gaze": "Nhìn lên trời."}
+  ],
+  "closeups": [
+    {"name": "Khuỷu sát sườn", "note": "Khuỷu đi dọc thân, cẳng tay gần thẳng đứng.", "time": 2.2, "bone": "T12", "from": [1.7, 0.2, 0.9], "offset": [0, 0.05, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô làm việc chính. Vai sau, cơ thang và tay trước hỗ trợ.", "time": 2.2, "bone": "T12", "from": [1.1, -0.35, -1.6], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Vai, hông và gót nằm trên một đường thẳng.", "time": 2.2, "bone": "root", "from": [3.0, 0.2, 0], "offset": [0, 0.1, 0.1]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông võng xuống", "fix": "Siết mông và bụng, gập gối nếu cần."},
+    {"wrong": "Rướn cổ tới xà", "fix": "Kéo bằng khuỷu, cổ thẳng với lưng."},
+    {"wrong": "Nhún hông lấy đà", "fix": "Kéo chậm, giữ người thẳng."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Nhóm cơ và cách tập (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/inverted-row/"}
+  ]
+}

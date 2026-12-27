@@ -1,0 +1,36 @@
+{
+  "id": "nang-dui-trong",
+  "name": "Nằm nghiêng nâng đùi trong",
+  "origin": "Side-lying hip adduction",
+  "group": "Tay không",
+  "props": [{"type": "mat", "size": [2.1, 0.8], "at": [0, 0.1]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.3, "height": 1.15, "width": 2.7},
+  "view": 0.3,
+  "cover": {"time": 2.0},
+  "muscles": {"main": ["dui_trong"], "support": ["bung"]},
+  "dose": "3 hiệp, mỗi hiệp 10 đến 20 lần mỗi bên. Nghỉ 30 giây.",
+  "easier": "Nâng thấp hơn, nghỉ giữa mỗi lần.",
+  "harder": "Giữ 3 giây ở trên, hoặc đeo tạ cổ chân.",
+  "steps": [
+    {"name": "Nằm nghiêng", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Nằm nghiêng bên trái, đầu gối lên tay trái.", "Co chân phải ra trước, tay phải chống sàn trước ngực."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Nâng chân dưới", "time": [0.4, 1.6], "still": 1.1, "trails": ["foot.L"], "do": ["Nâng chân trái thẳng lên bằng đùi trong.", "Mũi chân hướng ra trước, không xoay lên trời."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng."},
+    {"name": "Giữ ở trên", "time": [1.6, 2.3], "still": 1.95, "trails": [], "do": ["Dừng một nhịp, siết đùi trong.", "Hông xếp thẳng, không đổ ra sau."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng."},
+    {"name": "Hạ chậm", "time": [2.3, 3.9], "still": 3.1, "trails": ["foot.L"], "do": ["Hạ trong 2 giây, gần chạm sàn thì nâng tiếp.", "Hết hiệp thì đổi bên."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Chân dưới nâng thẳng", "note": "Gối thẳng, chỉ cần cao hơn sàn một đến hai gang tay.", "time": 1.95, "bone": "lowerleg01.L", "from": [-0.3, 0.4, 1.7], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Đùi trong làm việc chính. Bụng giữ thân đứng yên.", "time": 1.95, "bone": "root", "from": [-0.9, 0.7, 1.6], "offset": [-0.1, 0, 0]},
+    {"name": "Nhìn từ trên", "note": "Người nằm trên một đường thẳng, chân trên co ra trước.", "time": 1.95, "bone": "root", "from": [0.1, 2.6, 1.2], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông đổ ra sau", "fix": "Chống tay trước ngực, siết bụng."},
+    {"wrong": "Xoay mũi chân lên trời", "fix": "Giữ mũi chân hướng ra trước."},
+    {"wrong": "Vung chân", "fix": "Nâng 1 giây, hạ 2 giây."}
+  ],
+  "basis": "Hình được dựng theo tư thế mốc, không phải đo từ người tập.",
+  "sources": [
+    {"name": "Cách tập nâng đùi trong (PureGym, tiếng Anh)", "url": "https://www.puregym.com/exercises/legs/inner-outer-thigh/side-lying-hip-adduction/"}
+  ]
+}

@@ -129,8 +129,8 @@ test('tìm theo tên không cần gõ dấu', () => {
   assert.deepEqual(names('không có đâu'), []);
 });
 
-test('có bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm cơ', () => {
-  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', ...groups].sort());
+test('có bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow và từng nhóm cơ', () => {
+  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', 'animal-flow', ...groups].sort());
   const all = samples.kinds.flatMap(kind => kind.samples);
   assert.equal(new Set(all.map(sample => sample.id)).size, all.length, 'trùng mã');
   assert.equal(new Set(all.map(sample => sample.name)).size, all.length, 'trùng tên');
@@ -147,7 +147,7 @@ test('có bài mẫu cho toàn thân, thân trên, thân dưới và từng nhó
 
 test('bài mẫu đánh đúng chỗ ghi trên tên', () => {
   const UPPER = ['nguc', 'xo', 'thang', 'vai_sau', 'vai', 'tay_truoc', 'tay_sau', 'cang_tay'], LOWER = ['lung_duoi', 'mong', 'dui_truoc', 'dui_sau', 'dui_trong', 'bap_chan'];
-  const LACKING = ['dui_trong', 'bap_chan']; // app chỉ có một động tác lấy nhóm này làm chính
+  const LACKING = ['dui_trong', 'bap_chan']; // app có rất ít động tác lấy nhóm này làm chính
   for (const { id: kind, samples: list } of samples.kinds) {
     for (const sample of list) {
       const made = workoutOf(sample, moves), main = new Map(muscleSets(made, moves, 'main')), all = new Set([...main.keys(), ...muscleSets(made, moves, 'support').map(([muscle]) => muscle)]);
@@ -162,6 +162,9 @@ test('bài mẫu đánh đúng chỗ ghi trên tên', () => {
       } else if (kind === 'than-duoi') {
         needs('mong'); needs('bap_chan');
         assert.ok(LOWER.every(muscle => all.has(muscle)), `${sample.id}: bỏ sót nhóm cơ thân dưới`);
+      } else if (kind === 'animal-flow') {
+        assert.ok(made.items.every(({ move }) => move.startsWith('af-')), `${sample.id}: có động tác ngoài Animal Flow`);
+        assert.ok(made.items[0].move === 'af-co-tay' || /cổ tay/.test(sample.about), `${sample.id}: chưa nhắc làm ấm cổ tay`);
       } else {
         assert.ok(made.items.every(({ move }) => [...moves.get(move).muscles.main, ...moves.get(move).muscles.support].includes(kind)), `${sample.id}: có động tác không dùng ${kind}`);
         assert.ok(main.get(kind) >= total * (LACKING.includes(kind) ? 0.4 : 0.6), `${sample.id}: ít hiệp chính cho ${kind}`);

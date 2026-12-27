@@ -1,7 +1,7 @@
 import { loadJson } from './data.js';
 import { itemFor } from './workouts.js';
 
-/** Bài mẫu xếp theo loại: ba phần thân rồi tới từng nhóm cơ. Loại không có `name` thì mã là mã nhóm cơ trong data/muscles.json. */
+/** Bài mẫu xếp theo loại: ba phần thân, Animal Flow rồi tới từng nhóm cơ. Loại không có `name` thì mã là mã nhóm cơ trong data/muscles.json. */
 export const loadSamples = () => loadJson('data/samples.json');
 
 /** Mã bài mẫu luôn có dấu gạch ngang nên không trùng với mã bài tự soạn. */
