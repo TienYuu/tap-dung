@@ -1,5 +1,6 @@
 import { indexMoves, loadCatalog } from '../core/catalog.js';
 import { picture } from '../core/data.js';
+import { doneSets } from '../core/journal.js';
 import { unfinished } from '../core/session.js';
 import { secondsOf, setsOf, titleOf, withKnownMoves, workouts } from '../core/workouts.js';
 import { esc } from './html.js';
@@ -14,11 +15,12 @@ export function summary(workout, moves) {
   return `${workout.items.length} động tác, ${setsOf(workout).length} hiệp, khoảng ${Math.max(1, Math.round(secondsOf(workout, moves) / 60))} phút`;
 }
 
-/** Một hàng trong danh sách bài: bấm vào hàng thì mở `href`, bấm nút thì tập luôn. hint: việc sẽ làm khi mở, để đọc cho người dùng trình đọc màn hình. */
-export function planRow(workout, moves, { href, hint, note = '' }) {
+/** Một hàng trong danh sách bài: bấm vào hàng thì mở `href`, bấm nút thì tập luôn. hint: việc sẽ làm khi mở, để đọc cho người dùng trình đọc màn hình. record: buổi đã tập hôm nay, nếu có. */
+export function planRow(workout, moves, { href, hint, note = '', record = null }) {
   const more = workout.items.length - THUMBS, title = esc(titleOf(workout));
-  const verb = unfinished(workout.id, setsOf(workout).length) ? 'Tập tiếp' : 'Tập';
-  const start = workout.items.length ? `<a class="start" href="#tap/${workout.id}" aria-label="${verb} ${title}">${icons.play}<span>${verb}</span></a>` : '';
+  const isOpen = unfinished(workout.id, setsOf(workout).length), verb = isOpen ? 'Tập tiếp' : 'Tập', isDone = record && !isOpen;
+  if (isDone) note = `Đã tập hôm nay, ${doneSets(record)} trên ${record.total} hiệp`;
+  const start = isDone ? `<a class="start done-today" href="#nhat-ky/${record.id}" aria-label="Xem buổi ${title} đã tập">${icons.check}<span>Đã tập</span></a>` : workout.items.length ? `<a class="start" href="#tap/${workout.id}" aria-label="${verb} ${title}">${icons.play}<span>${verb}</span></a>` : '';
   return `<li class="plan"><a class="plan-open" href="${href}" aria-label="${hint} ${title}"><h2>${title}</h2><p>${summary(workout, moves)}</p>${note ? `<span>${esc(note)}</span>` : ''}
     <span class="thumbs">${workout.items.slice(0, THUMBS).map(item => `<img src="${picture.cover(item.move)}" alt="" width="480" height="560" loading="lazy">`).join('')}${more > 0 ? `<b>+${more}</b>` : ''}</span></a>${start}</li>`;
 }

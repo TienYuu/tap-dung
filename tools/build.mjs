@@ -7,7 +7,7 @@ import { appFiles, ROOT } from './files.mjs';
 
 const json = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 const CATALOG = 'data/catalog.json';
-const REPS_BY_FEEL = 6; // bài ghi "dừng khi còn sức làm thêm 1 đến 2 lần" không có con số cụ thể
+const REPS_BY_FEEL = 6, RANGE_BY_FEEL = [3, 12]; // bài ghi "dừng khi còn sức làm thêm 1 đến 2 lần" không có con số cụ thể
 
 /** "Bát đoạn cẩm, thức 1" còn "Thức 1", vì trang đầu đã chia theo phần. */
 function captionOf(group) {
@@ -31,6 +31,12 @@ export function planOf(dose, isForm) {
   return { sets: sets * (eachSet ? 2 : 1), kind: unit === 'giây' ? 'time' : 'reps', amount: Number(amount), each, rest: rest * (restUnit === 'phút' ? 60 : 1) };
 }
 
+/** Khoảng số lần hoặc số giây nên làm trong một hiệp, để biết khi nào tăng mức. Đọc từ `dose`, câu chỉ có một số thì hai đầu bằng nhau. */
+export function rangeOf(dose) {
+  const [, low, top = low] = dose.match(/, mỗi (?:hiệp|lần|lượt)(?: hạ| giữ| đi)? (\d+)(?: đến (\d+))? (?:lần|giây)/) ?? [null, ...RANGE_BY_FEEL];
+  return [Number(low), Number(top)];
+}
+
 /** Thứ cần có ngoài dụng cụ chính, suy từ `props`. Xà có ghi độ cao riêng là xà hạ thấp. */
 function needsOf(props = []) {
   const has = (type, fits = () => true) => props.some(item => item.type === type && fits(item));
@@ -38,13 +44,14 @@ function needsOf(props = []) {
 }
 
 export function createCatalog() {
+  const harder = json('data/harder.json');
   const sections = json('data/index.json').sections.map(section => ({
     ...section,
     seconds: section.chain ? Math.round(section.moves.reduce((sum, id) => sum + secondsOf(id), 0)) : undefined,
     moves: section.moves.map(id => {
-      const { name, origin, group, equipment, level, muscles, avoid, dose, props } = json(`data/moves/${id}.json`);
+      const { name, origin, group, equipment, level, muscles, avoid, dose, harder: hint = '', props } = json(`data/moves/${id}.json`);
       const seconds = equipment ? undefined : Math.round(secondsOf(id));
-      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, needs: equipment && needsOf(props), seconds, plan: planOf(dose, !equipment) };
+      return { id, name, origin, caption: captionOf(group), equipment, level, muscles, avoid, dose, needs: equipment && needsOf(props), seconds, plan: planOf(dose, !equipment), ...(equipment && { range: rangeOf(dose), loads: equipment === 'ta' || /tạ(?= |,|\.|$)/.test(hint) || undefined, next: harder[id] }) };
     }),
   }));
   return `${JSON.stringify({ sections }).replaceAll('{"id"', '\n{"id"')}\n`;

@@ -21,21 +21,26 @@
 | Animal Flow | 16 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 của Animal Flow (2023); số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
 | Bài của tôi | tự soạn bài từ 165 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
 | Bài mẫu | 55 bài: toàn thân 6, thân trên 4, thân dưới 4, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
+| Lịch tập | lịch tuần gợi ý theo mục tiêu, nhật ký theo tháng, tiến bộ từng động tác | quy tắc xếp và tăng mức trong `src/core/{schedule,progress}.js`, dựa trên ACSM 2009 và 2026, chưa có huấn luyện viên duyệt |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
-Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền và các bài mẫu, lịch tập.
+Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, các bài mẫu và cách xếp lịch; khởi động và giãn cơ có hình; lộ trình kỹ năng; nhắc giờ tập.
 
 ## Bản đồ mã nguồn
 
 | File | Việc |
 |---|---|
-| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#bai-mau`, `#bai-mau/<mã>` (bài mẫu), `#tap/<mã>` (tập, nhận cả mã bài mẫu), `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
+| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#bai-mau`, `#bai-mau/<mã>` (bài mẫu), `#tap/<mã>` (tập, nhận cả mã bài mẫu và `ca-bai-<mã mục>`), `#lich`, `#lich/xep`, `#nhat-ky`, `#nhat-ky/<mã buổi>`, `#tien-bo`, `#tien-bo/<mã động tác>`, `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
 | `src/ui/{home,move,health,about}.js` | mỗi trang trả về `{ title, html, ready(root) }`; `ready` trả về `{ leave, refresh }` nếu cần |
 | `src/ui/browser.js` | danh sách động tác có chia phần, bộ lọc, ô tìm; trang đầu và bảng chọn lúc soạn bài dùng chung |
 | `src/ui/{workouts,compose,train}.js` | danh sách bài đã soạn; soạn và sửa (lưu ngay mỗi lần đổi); trang tập theo bài |
 | `src/core/{workouts,session}.js` | dữ liệu bài tự soạn, trải thành từng hiệp; máy trạng thái chuẩn bị, tập, nghỉ, xong. Không đụng tới trang nên kiểm thử được bằng Node |
 | `src/core/samples.js`, `src/ui/samples.js` | đọc bài mẫu, đổi sang dạng bài tự soạn, đếm hiệp theo nhóm cơ; trang danh sách và trang xem trước |
-| `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ và bài tự soạn |
+| `src/core/{cues,backup}.js` | tiếng bíp, rung, giữ sáng màn hình; file sao lưu gồm hồ sơ, bài tự soạn, nhật ký và lịch |
+| `src/core/{journal,progress,schedule,dates}.js` | nhật ký; kỷ lục, số liệu biểu đồ và gợi ý buổi tới; lịch tuần và cách xếp; ngày tháng. Không đụng tới trang, kiểm thử ở `tests/plan.test.mjs` |
+| `src/core/plans.js` | tra bài theo mã: bài tự soạn, bài mẫu, hoặc cả bài liền ở dạng bài tập (`ca-bai-…`) |
+| `src/ui/{schedule,journal,record,progress}.js` | lịch tuần, xếp lịch và thẻ "Hôm nay"; nhật ký tháng; sửa một buổi (dùng chung với trang tập xong); tiến bộ |
+| `src/ui/{chart,stepper,format}.js` | biểu đồ đường, ô sửa số đã làm, cách viết số hiệp và mức tạ |
 | `src/stage/stage.js` | `Stage`: `mount`, `open(move, continues)` (nối cảnh, không nhảy máy quay khi chạy liền), `chained` và `onEnd`, `setStep`, `setView`, `showBody(lớp, có tô cơ)`, `showMuscles`, `clear`; `shoot` chỉ để chụp ảnh. Người mẫu, cách cơ co giãn, tô nhóm cơ và cách đọc tệp chuyển động nằm ở kho `TienYuu/nguoi-mau-3d` (lớp `Figure`), gộp vào `vendor/three.min.js` |
 | `src/stage/{props,trails}.js` | dụng cụ (xà, vòng, tạ, ghế…); mũi tên đường đi |
 | `src/core/{data,catalog,prefs,speech}.js` | tải JSON, danh mục và lọc bài, nhớ lựa chọn, giọng đọc |
@@ -73,6 +78,13 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 
 Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, roundRest, last, items: [{ move, sets, kind, amount, rest }] }]`. `kind` là `reps` (calisthenics: lần, người tập tự bấm xong; dưỡng sinh: lượt của người mẫu, đủ lượt tự sang) hoặc `time` (giây). `rest` là giây nghỉ sau mỗi hiệp. Buổi đang dở ở khoá `tap-dung-dang-tap`, giữ 3 giờ. Đổi dạng dữ liệu thì `cleanWorkouts` phải đọc được dạng cũ.
 
+## Nhật ký và lịch
+
+- Nhật ký ở khoá `tap-dung-nhat-ky`: `[{ id, date, workout, name, seconds, total, entries: [{ move, kind, sets: [{ amount, kg }] }] }]`. Ghi lại sau từng hiệp, nên thoát giữa chừng vẫn còn; tập tiếp thì ghi vào đúng buổi đó (`entry` trong `Session`). `kg` null là không cầm tạ. `name` là tên bài lúc tập, để bài bị xoá vẫn đọc được.
+- Lịch ở khoá `tap-dung-lich`: `{ days, setup }`, `days` là bảy mảng mã bài từ thứ Hai, `setup` là lựa chọn lúc xếp gần nhất.
+- `data/harder.json`: động tác khó hơn kế tiếp, cùng nhóm cơ, không vòng lại. `npm run build` chép vào danh mục thành `next`. Danh mục còn có `range` (khoảng số lần hoặc giây, đọc từ `dose`) và `loads` (động tác ghi được mức tạ: dụng cụ là tạ, hoặc câu `harder` có nhắc tới tạ).
+- Gợi ý tăng: mọi hiệp đạt số cao nhất của `range` trong hai buổi liền ở cùng mức tạ. Có tạ thì tăng 2 đến 10%, không thì sang bài trong `next`. Động tác dồn lực vào chỗ đau trong hồ sơ thì không bao giờ gợi ý tăng.
+
 ## Dữ liệu bài mẫu
 
 `data/samples.json`: `kinds[]` gồm `toan-than`, `than-tren`, `than-duoi` (có `name`), rồi mỗi nhóm cơ một mục (mã lấy từ `data/muscles.json`, tên cũng lấy ở đó). Mỗi bài: `{ id, name, about, rounds?, roundRest?, items: [{ move, sets?, rest? }] }`. Số nào không ghi thì lấy số gợi ý của động tác, nên thường chỉ cần ghi `move`. Mã bài phải có dấu gạch ngang để không trùng mã bài tự soạn. Mức và thứ cần có (xà thấp, ghế chắc, tường) app tự suy từ động tác, đừng viết lại trong `about`.
@@ -109,6 +121,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-27:** thêm mục Lịch tập: lịch tuần, nhật ký tự ghi từng hiệp, tiến bộ từng động tác; bài hôm nay ở trang đầu; tập cả bài dưỡng sinh có ghi nhật ký. File sao lưu lên bản 3, vẫn mở được bản cũ. Mới thử trên màn hình điện thoại giả lập.
 - **2026-12-26:** người mẫu 3.11.1. Lớp da vẽ lại, nổi khối theo đúng ranh giới cơ của lớp cơ mới. Áo luyện công may gọn hơn (thân, tay áo, ống quần), hết vệt viền lạc sang quần. Chụp lại ảnh 60 thức mặc áo và biểu tượng app.
 - **2026-12-26:** người mẫu 3.10.0, lớp cơ mới liền khối thay lớp cơ cũ, vai dời ra đúng chỗ. Phần người mẫu phải tải giảm từ 15 xuống 9 MB. Xuất lại 165 chuyển động cho khung vai mới, chỉnh 20 bài bị lệch (độ rộng tay, cẳng tay, cổ chân, chỗ dồn trọng tâm), chụp lại mọi ảnh. Tốc độ trên điện thoại thật chưa đo.
 - **2026-12-26:** người mẫu 3.7.0. Thêm áo luyện công cho dưỡng sinh và võ thuật, nút "Áo", chụp lại ảnh 60 thức. Thêm mục Animal Flow 16 bài và bài mẫu "Animal Flow nhập môn", kèm quy chuẩn kỹ thuật ở kho nguoi-mau-3d. Hàng nút lọc dụng cụ chỉ hiện loại có trong mục. Sửa `xuat_app.py` ghi nhầm khớp xoay gần trọn vòng thành khớp đứng yên (tràn số). Tốc độ vải trên điện thoại thật chưa đo.

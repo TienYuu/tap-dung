@@ -6,14 +6,22 @@ const KEEP = 3 * 3600 * 1000; // sau từng này thì không hỏi tập tiếp 
  * Một buổi tập, đi lần lượt qua các hiệp trong `sets` (xem setsOf ở workouts.js).
  * phase: 'ready' chuẩn bị, 'work' đang tập, 'rest' nghỉ trước hiệp `index`, 'done' xong.
  * left: số giây còn lại, null là chờ người tập bấm xong.
+ * log: số đã làm của từng hiệp, { amount, kg }, hiệp chưa tập thì trống. entry: mã buổi này trong nhật ký.
  */
 export class Session {
-  constructor(sets, { index = 0, done = 0, spent = 0 } = {}) {
-    Object.assign(this, { sets, index, done, spent, paused: false });
+  constructor(sets, { index = 0, spent = 0, log = [], entry = Date.now().toString(36), lastKg = () => null } = {}) {
+    Object.assign(this, { sets, index, spent, log, entry, lastKg, paused: false });
     this.enter('ready', index ? READY_AGAIN : READY);
   }
 
   get current() { return this.sets[this.index]; }
+  get done() { return this.log.filter(set => set?.amount).length; }
+
+  /** Mức tạ điền sẵn cho hiệp hiện tại: hiệp gần nhất của cùng động tác trong buổi này, chưa có thì hỏi lastKg(mã) về buổi trước. */
+  get usualKg() {
+    for (let i = this.index - 1; i >= 0; i--) if (this.log[i] && this.sets[i].move === this.current.move) return this.log[i].kg;
+    return this.lastKg(this.current.move);
+  }
 
   enter(phase, left) {
     this.phase = phase;
@@ -33,11 +41,11 @@ export class Session {
     return true;
   }
 
-  /** Xong pha hiện tại, sang pha kế. */
-  next() {
+  /** Xong pha hiện tại, sang pha kế. done: số đã làm nếu khác số đặt ra, và mức tạ. */
+  next(done = {}) {
     if (this.phase !== 'work') { if (this.phase !== 'done') this.work(); return; }
-    this.done = Math.min(this.sets.length, this.done + 1);
-    const { rest } = this.current;
+    const { rest, amount } = this.current;
+    this.log[this.index] = { amount, kg: this.usualKg, ...done };
     if (this.index === this.sets.length - 1) this.enter('done', null);
     else {
       this.index++;
@@ -59,7 +67,7 @@ export class Session {
 export function keepSession(id, session, now = Date.now()) {
   try {
     if (session.phase === 'done') localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, JSON.stringify({ id, index: session.index, done: session.done, spent: Math.round(session.spent), total: session.sets.length, at: now }));
+    else localStorage.setItem(KEY, JSON.stringify({ id, entry: session.entry, index: session.index, log: Array.from(session.log, set => set ?? null), spent: Math.round(session.spent), total: session.sets.length, at: now }));
   } catch { /* không lưu được thì chỉ mất phần tập tiếp */ }
 }
 
@@ -67,11 +75,12 @@ export function keepSession(id, session, now = Date.now()) {
 export function unfinished(id, total, now = Date.now()) {
   try {
     const kept = JSON.parse(localStorage.getItem(KEY));
-    const fits = kept?.id === id && kept.total === total && now - kept.at < KEEP && kept.index < total && (kept.index > 0 || kept.done > 0);
-    return fits ? { index: kept.index, done: kept.done, spent: kept.spent } : null;
+    const fits = kept?.id === id && kept.total === total && now - kept.at < KEEP && kept.index < total && (kept.index > 0 || kept.log?.length > 0);
+    return fits ? { index: kept.index, spent: kept.spent, log: kept.log, entry: kept.entry } : null; // buổi giữ từ bản app cũ chưa có log và entry
   } catch { return null; }
 }
 
-export function dropSession() {
-  try { localStorage.removeItem(KEY); } catch { /* không có gì để xoá */ }
+/** entry: chỉ xoá khi buổi đang dở đúng là buổi này trong nhật ký. */
+export function dropSession(entry) {
+  try { if (!entry || JSON.parse(localStorage.getItem(KEY))?.entry === entry) localStorage.removeItem(KEY); } catch { /* không có gì để xoá */ }
 }

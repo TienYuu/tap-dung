@@ -3,8 +3,12 @@ import { aboutPage } from './ui/about.js';
 import { composePage } from './ui/compose.js';
 import { healthPage } from './ui/health.js';
 import { homePage } from './ui/home.js';
+import { journalPage } from './ui/journal.js';
 import { movePage } from './ui/move.js';
+import { progressPage } from './ui/progress.js';
+import { recordPage } from './ui/record.js';
 import { samplesPage } from './ui/samples.js';
+import { schedulePage } from './ui/schedule.js';
 import { trainPage } from './ui/train.js';
 import { workoutsPage } from './ui/workouts.js';
 
@@ -30,6 +34,9 @@ function route() {
   const [first, second] = name.split('/');
   if (first === 'bai-tap') return second ? composePage(second) : workoutsPage();
   if (first === 'bai-mau') return samplesPage(second);
+  if (first === 'lich') return schedulePage(second);
+  if (first === 'nhat-ky') return second ? recordPage(second) : journalPage();
+  if (first === 'tien-bo') return progressPage(second);
   if (first === 'tap') return withStage(trainPage(second, () => stage));
   return withStage(movePage(first, () => stage, second === 'lien')); // "giuong-cung/lien": đang chạy liền cả bài
 }

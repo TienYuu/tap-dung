@@ -11,6 +11,9 @@ App hướng dẫn động tác dưỡng sinh, võ thuật, calisthenics và Ani
 - Bài dưỡng sinh và võ thuật mặc áo luyện công, vải lay động theo người, tắt mở bằng nút Áo
 - 55 bài mẫu cho toàn thân, thân trên, thân dưới và từng nhóm trong 16 nhóm cơ. Tập ngay hoặc lưu về để sửa
 - Tự soạn bài tập: chọn động tác, đặt số hiệp, số lần hoặc giây, thời gian nghỉ, số vòng. Khi tập, app đếm giờ, báo bằng tiếng và tự sang động tác kế
+- Nhật ký tập tự ghi từng hiệp: số lần, số giây, mức tạ thật sự làm được, xem lại theo tháng
+- Tiến bộ từng động tác: biểu đồ, kỷ lục, gợi ý khi nào tăng số lần, tăng tạ hoặc sang bài khó hơn
+- Lịch tập tuần xếp theo mục tiêu, dụng cụ và chỗ đau, mở app là thấy bài hôm nay
 - Hồ sơ thể trạng, BMI, calories, lượng nước theo bốn mùa. Dữ liệu chỉ nằm trên máy người dùng
 
 ## Cài lên điện thoại

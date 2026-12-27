@@ -1,3 +1,5 @@
+import { journal } from '../core/journal.js';
+import { historyOf } from '../core/progress.js';
 import { LEVELS, loadCatalog, nameOf } from '../core/catalog.js';
 import { loadMove, loadMuscles, picture } from '../core/data.js';
 import { hasClothes, isDressed, layerFor, prefs, setPref, toggleClothes } from '../core/prefs.js';
@@ -40,7 +42,7 @@ function template(move, muscleNames, next, isSet) {
       ${move.caution ? `<p class="caution">${esc(move.caution)}</p>` : ''}
       <section><h2>Nhìn gần</h2><div class="closeups">${move.closeups.map((item, i) => `<figure><img src="${picture.closeup(move.id, i)}" alt="" width="480" height="480" loading="lazy"><figcaption><b>${esc(item.name)}</b>${esc(item.note)}</figcaption></figure>`).join('')}</div></section>
       <section><h2>Lỗi hay gặp</h2><dl class="mistakes">${move.mistakes.map(item => `<dt>${esc(item.wrong)}</dt><dd>${esc(item.fix)}</dd>`).join('')}</dl></section>
-      <section><h2>Luyện tập</h2><dl class="levels">${levels.map(([name, text]) => `<dt>${name}</dt><dd>${esc(text)}</dd>`).join('')}</dl></section>
+      <section><h2>Luyện tập</h2><dl class="levels">${levels.map(([name, text]) => `<dt>${name}</dt><dd>${esc(text)}</dd>`).join('')}</dl>${move.level && historyOf(move.id, journal).length ? `<p class="details"><a href="#tien-bo/${move.id}">Xem tiến bộ của bạn</a></p>` : ''}</section>
       ${next ? `<a class="next" href="#${next.id}"><img src="${picture.cover(next.id)}" alt="" width="480" height="560" loading="lazy"><span>Tiếp theo<b>${esc(next.name)}</b></span></a>` : ''}
       <section class="basis"><p>${esc(move.basis)}</p>${sources ? `<ul>${sources}</ul>` : ''}</section>
     </div></article>`;

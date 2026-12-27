@@ -1,13 +1,17 @@
+import { cleanJournal, journal, saveJournal } from './journal.js';
 import { profile, saveProfile } from './profile.js';
+import { saveSchedule, schedule } from './schedule.js';
 import { cleanWorkouts, saveWorkouts, workouts } from './workouts.js';
 
-export const exportBackup = () => JSON.stringify({ app: 'tap-dung', version: 2, profile, workouts }, null, 2);
+export const exportBackup = () => JSON.stringify({ app: 'tap-dung', version: 3, profile, workouts, journal, schedule }, null, 2);
 
-/** Mở file sao lưu. Bài trong file thay bài cùng mã, bài khác trên máy vẫn giữ. Trả về false nếu máy không cho lưu. */
+/** Mở file sao lưu. Bài và buổi tập trong file thay cái cùng mã, cái khác trên máy vẫn giữ. Lịch tuần thì thay cả. Trả về false nếu máy không cho lưu. */
 export function importBackup(text) {
   const data = JSON.parse(text);
   if (data?.app !== 'tap-dung' || !data.profile) throw new Error('Không phải file sao lưu của Tập Đúng');
   const added = cleanWorkouts(data.workouts); // bản 1 chưa có bài tập
   const kept = workouts.filter(item => !added.some(other => other.id === item.id));
-  return [saveProfile(data.profile), saveWorkouts([...kept, ...added])].every(Boolean);
+  const past = cleanJournal(data.journal); // bản 2 chưa có nhật ký và lịch
+  const keptPast = journal.filter(item => !past.some(other => other.id === item.id));
+  return [saveProfile(data.profile), saveWorkouts([...kept, ...added]), saveJournal([...keptPast, ...past]), !data.schedule || saveSchedule(data.schedule)].every(Boolean);
 }

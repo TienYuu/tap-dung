@@ -1,18 +1,22 @@
-import { indexMoves, loadCatalog } from '../core/catalog.js';
 import { beep, buzz, keepAwake } from '../core/cues.js';
 import { loadMove, picture } from '../core/data.js';
 import { hasClothes, isDressed, layerFor, prefs, setPref, toggleClothes } from '../core/prefs.js';
-import { today, worriesOf } from '../core/profile.js';
-import { findSample, loadSamples, workoutOf } from '../core/samples.js';
+import { today } from '../core/dates.js';
+import { findRecord, journal, recordOf, saveRecord } from '../core/journal.js';
+import { findPlan, loadPlans } from '../core/plans.js';
+import { worriesOf } from '../core/profile.js';
+import { historyOf } from '../core/progress.js';
 import { dropSession, keepSession, Session, unfinished } from '../core/session.js';
 import { speak, stopSpeaking } from '../core/speech.js';
-import { amountText, findWorkout, isForm, saveWorkout, setsOf, titleOf, unitOf, withKnownMoves } from '../core/workouts.js';
+import { amountText, findWorkout, isForm, saveWorkout, setsOf, titleOf, unitOf } from '../core/workouts.js';
+import { setsText } from './format.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
+import { recordEditor, saveProblem } from './record.js';
+import { bindSetEditors, setEditor } from './stepper.js';
 
 const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
 const PHASES = { ready: 'Chuẩn bị', work: 'Tập', rest: 'Nghỉ' };
-const MINE = '#bai-tap';
 const TICK = 200, WARN = 3, MORE = 15; // mili giây mỗi nhịp đồng hồ; số giây cuối có tiếng bíp; giây nghỉ thêm
 
 const clock = seconds => (seconds < 60 ? String(seconds) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
@@ -31,7 +35,8 @@ function template(workout, home, isResumed) {
       <div class="bar" role="progressbar" aria-label="Đã tập" aria-valuemin="0"><i></i></div>
       <section class="now"><p class="phase" role="status"></p><p class="clock"></p>
         <div class="now-buttons"><button type="button" class="go"></button><button type="button" class="more">Thêm ${MORE} giây</button></div>
-        <p class="upcoming"></p></section>
+        <div class="did" hidden></div>
+        <p class="upcoming"></p><p class="before" hidden></p></section>
       ${isResumed ? '<p class="caution resumed">Đang tập tiếp từ chỗ dừng lần trước. <button type="button" class="restart">Tập lại từ đầu</button></p>' : ''}
       <p class="caution warn worries" hidden></p>
       <section class="step-text"></section>
@@ -39,29 +44,33 @@ function template(workout, home, isResumed) {
     </div></article>`;
 }
 
-function finishedPage(workout, home, session) {
+function finishedPage(workout, session, editor, saved) {
   const minutes = Math.max(1, Math.round(session.spent / 60));
   return `<div class="about finished"><h1>Đã tập xong</h1><p>${esc(titleOf(workout))}</p>
     <dl class="rows"><dt>Thời gian</dt><dd>${minutes} phút</dd><dt>Số hiệp đã tập</dt><dd>${session.done} trên ${session.sets.length}</dd></dl>
+    ${saveProblem(saved)}
     <p>Đi lại nhẹ nhàng vài phút, thở đều rồi mới ngồi nghỉ. Uống nước từng ngụm nhỏ.</p>
-    <div class="compose-end"><a class="chain" href="${home}">${icons.check}<span>${home === MINE ? 'Về bài của tôi' : 'Về bài mẫu'}</span></a></div></div>`;
+    ${editor?.html ?? ''}
+    <div class="compose-end"><a class="chain" href="#">${icons.check}<span>Xong</span></a><a class="chain plain" href="#nhat-ky">${icons.calendar}<span>Xem nhật ký</span></a></div></div>`;
 }
 
-/** Trang tập theo một bài đã soạn hoặc một bài mẫu. getStage giống ở movePage. */
+/** Mức tạ của lần tập gần nhất, để điền sẵn. */
+const lastKg = move => historyOf(move, journal).at(-1)?.sets.at(-1).kg ?? null;
+
+/** Trang tập theo một bài đã soạn, một bài mẫu hoặc cả bài liền. getStage giống ở movePage. */
 export async function trainPage(id, getStage) {
-  const moves = indexMoves(await loadCatalog()), mine = findWorkout(id), sample = mine ? null : findSample(await loadSamples(), id);
-  const workout = mine ? withKnownMoves(mine, moves) : sample && workoutOf(sample, moves), home = mine ? MINE : `#bai-mau/${id}`;
-  if (!workout?.items.length) return { title: 'Bài của tôi', html: '<div class="about"><h1>Bài tập này chưa có động tác nào</h1><p><a href="#bai-tap">Về bài của tôi</a></p></div>' };
-  const sets = setsOf(workout), kept = unfinished(id, sets.length);
-  return { title: titleOf(workout), html: template(workout, home, kept), ready: root => start(root, workout, home, moves, new Session(sets, kept ?? {}), getStage) };
+  const plans = await loadPlans(), plan = findPlan(id, plans);
+  if (!plan) return { title: 'Bài của tôi', html: '<div class="about"><h1>Bài tập này chưa có động tác nào</h1><p><a href="#bai-tap">Về bài của tôi</a></p></div>' };
+  const { workout, home } = plan, sets = setsOf(workout), kept = unfinished(id, sets.length);
+  return { title: titleOf(workout), html: template(workout, home, kept), ready: root => start(root, workout, plans.moves, new Session(sets, { ...kept, lastKg }), getStage) };
 }
 
-function start(root, workout, home, moves, session, getStage) {
+function start(root, workout, moves, session, getStage) {
   const find = selector => root.querySelector(selector);
   const host = find('.stage'), note = find('.stage-note');
   const release = keepAwake();
   const infoOf = set => moves.get(set.move);
-  let stage = null, open = true, view = 0, shown = null, loading = '', before = '', turns = 0, last = performance.now(), beeped = 0, step = -1;
+  let stage = null, open = true, view = 0, shown = null, loading = '', before = '', turns = 0, last = performance.now(), beeped = 0, step = -1, saved = true;
 
   const press = (name, on) => find(`[data-control=${name}]`).setAttribute('aria-pressed', on);
   /** Thức dưỡng sinh tính theo lượt: người mẫu làm đủ số lượt thì tự sang hiệp sau. */
@@ -83,7 +92,7 @@ function start(root, workout, home, moves, session, getStage) {
   function showCount() {
     const { phase, left, current } = session, info = infoOf(current);
     let number, unit;
-    if (left !== null) [number, unit] = [clock(Math.max(0, Math.ceil(left))), left >= 59.5 ? '' : 'giây'];
+    if (left !== null) [number, unit] = [clock(Math.max(0, Math.ceil(left))), left > 59 ? '' : 'giây'];
     else if (isGuided() && stage) [number, unit] = [`${Math.min(turns + 1, current.amount)}/${current.amount}`, 'lượt'];
     else [number, unit] = [current.amount, `${unitOf(info, current.kind)}${info.plan.each ? ` ${info.plan.each}` : ''}`];
     const text = `<b>${number}</b> ${unit}`;
@@ -102,6 +111,16 @@ function start(root, workout, home, moves, session, getStage) {
   function showPlay() {
     find('[data-control=play]').innerHTML = `${session.paused ? icons.play : icons.pause}<span>${session.paused ? 'Tiếp' : 'Dừng'}</span>`;
     root.firstElementChild.classList.toggle('paused', session.paused);
+  }
+
+  /** Lúc nghỉ: sửa số vừa làm của hiệp trước. Lúc chuẩn bị và tập: nhắc số của buổi trước. */
+  function showDone() {
+    const at = session.index - 1, done = session.phase === 'rest' && session.log[at], info = done && infoOf(session.sets[at]);
+    find('.did').hidden = !done || isForm(info);
+    if (done && !isForm(info)) find('.did').innerHTML = `<p>Hiệp vừa rồi làm được</p><div class="set-row" data-set="${at}">${setEditor(done, session.sets[at].kind, info, 'hiệp vừa rồi')}</div>`;
+    const { move, kind } = session.current, past = historyOf(move, journal).filter(item => item.id !== session.entry && item.kind === kind).at(-1), line = find('.before');
+    line.hidden = !past || isForm(infoOf(session.current));
+    line.textContent = line.hidden ? '' : `Buổi trước: ${setsText(past.sets, kind, infoOf(session.current))}`;
   }
 
   /** Hiện chữ theo pha hiện tại. */
@@ -125,6 +144,7 @@ function start(root, workout, home, moves, session, getStage) {
     showLayer();
     showCount();
     showPlay();
+    showDone();
   }
 
   /** Lớp da hay lớp cơ, có tô nhóm cơ không. */
@@ -193,10 +213,23 @@ function start(root, workout, home, moves, session, getStage) {
     }
   }
 
+  /** Ghi vào nhật ký sau từng hiệp, nên thoát giữa chừng vẫn còn phần đã tập. */
+  function store() {
+    if (session.done) saved = saveRecord(recordOf(session, { id: workout.id, name: titleOf(workout) }));
+    keepSession(workout.id, session);
+  }
+
+  /** Số đã làm khi bấm xong trước lúc hết giờ hoặc hết lượt. */
+  function doneEarly() {
+    if (session.phase !== 'work') return {};
+    if (session.left !== null) return { amount: Math.max(1, Math.round(session.current.amount - session.left)) };
+    return isGuided() && stage ? { amount: Math.max(1, turns) } : {};
+  }
+
   /** Sau mỗi lần đổi pha. */
   function changed() {
     beeped = 0;
-    keepSession(workout.id, session);
+    store();
     const { phase } = session;
     if (phase === 'done') { finish(); return; }
     const task = taskOf(session.index);
@@ -208,8 +241,8 @@ function start(root, workout, home, moves, session, getStage) {
     load();
   }
 
-  function advance() {
-    session.next();
+  function advance(done) {
+    session.next(done);
     buzz();
     if (prefs.sound && session.phase !== 'done') beep(true);
     changed();
@@ -220,7 +253,9 @@ function start(root, workout, home, moves, session, getStage) {
     if (session.done && mine) saveWorkout({ ...mine, last: today() });
     say('Xong bài tập.');
     leave();
-    root.innerHTML = finishedPage(workout, home, session);
+    const record = findRecord(session.entry), editor = record && recordEditor(record, moves, true);
+    root.innerHTML = finishedPage(workout, session, editor, saved);
+    editor?.ready(root);
     scrollTo(0, 0);
   }
 
@@ -270,19 +305,26 @@ function start(root, workout, home, moves, session, getStage) {
   root.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (button?.dataset.control) actions[button.dataset.control]();
-    else if (button?.matches('.go')) { session.paused = false; advance(); }
+    else if (button?.matches('.go')) { const done = doneEarly(); session.paused = false; advance(done); }
     else if (button?.matches('.more')) { session.extend(MORE); showCount(); }
     else if (button?.matches('.restart')) {
       dropSession();
-      Object.assign(session, new Session(session.sets));
+      Object.assign(session, new Session(session.sets, { lastKg }));
       find('.resumed').remove();
       changed();
     }
   });
 
+  bindSetEditors(root, (row, change) => {
+    if (!open) return; // đã xong bài, phần sửa ở trang tổng kết tự lo
+    Object.assign(session.log[row.dataset.set], change);
+    store();
+  });
+
   function leave() {
     if (!open) return;
     open = false;
+    store();
     clearInterval(timer);
     release();
     stopSpeaking();

@@ -1,3 +1,5 @@
+import { today } from './dates.js';
+
 const KEY = 'tap-dung-ho-so';
 const EMPTY = { sex: 'male', birthYear: null, height: null, activity: 'light', goal: 'keep', minutes: 30, waist: null, pulse: null, issues: [], note: '', weights: [] };
 
@@ -39,11 +41,6 @@ export const worriesOf = move => ISSUES.filter(issue => profile.issues.includes(
 export function saveProfile(changes) {
   profile = clean({ ...profile, ...changes });
   try { localStorage.setItem(KEY, JSON.stringify(profile)); return true; } catch { return false; }
-}
-
-/** Ngày theo giờ trên máy, không phải giờ quốc tế. */
-export function today(now = new Date()) {
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-');
 }
 
 /** Mỗi ngày giữ một số cân, nhập lại thì thay số cũ. */

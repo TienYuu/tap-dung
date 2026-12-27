@@ -11,7 +11,7 @@ export function filesIn(folder, extension = '') {
     .sort();
 }
 
-const SOURCE_ONLY = ['data/index.json']; // chỉ dùng để tạo data/catalog.json
+const SOURCE_ONLY = ['data/index.json', 'data/harder.json']; // chỉ dùng để tạo data/catalog.json
 
 /** Những file app cần khi chạy. Sách hướng dẫn, công cụ và kiểm tra không nằm trong đây. */
 export const appFiles = () => ['index.html', 'manifest.webmanifest', ...['assets', 'css', 'data', 'src', 'vendor'].flatMap(folder => filesIn(folder))]

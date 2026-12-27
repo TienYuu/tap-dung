@@ -2,6 +2,7 @@ import {
   ACTIVITY, ageFrom, bmi, BMI_LEVELS, bmiLevel, dailyEnergy, GOALS, healthyWeight, SEASONS, seasonOf, waistIsHigh, water, WORKOUTS, workoutEnergy,
 } from '../core/body.js';
 import { exportBackup, importBackup } from '../core/backup.js';
+import { dayMonth as shortDate } from '../core/dates.js';
 import { currentWeight, ISSUES, profile, removeWeight, saveProfile, saveWeight } from '../core/profile.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
@@ -9,7 +10,6 @@ import { nav } from './nav.js';
 
 const number = (value, digits = 0) => value.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const kcal = value => number(Math.round(value / 10) * 10);
-const shortDate = date => date.split('-').slice(1).reverse().map(Number).join('/');
 const LIMITS = { birthYear: [1920, new Date().getFullYear() - 19], height: [120, 220], weight: [30, 250], waist: [40, 200], pulse: [30, 200], minutes: [0, 300] };
 
 const field = (id, label, unit, value, step = 1) => `<label class="field"><span>${label}</span><span class="input"><input id="${id}" type="number" inputmode="decimal" min="${LIMITS[id][0]}" max="${LIMITS[id][1]}" step="${step}" value="${value ?? ''}"><i>${unit}</i></span></label>`;
@@ -96,7 +96,7 @@ export async function healthPage() {
   return {
     title: 'Sức khoẻ',
     html: `<div class="health"><header><h1>Sức khoẻ</h1></header><div class="health-grid"><div>${form()}
-        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ và bài tập bạn soạn chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
+        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ, bài tập bạn soạn, lịch tập và nhật ký chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
         <div class="results">${results()}</div></div>
       <section class="basis"><p>Các con số là ước tính cho người khoẻ mạnh từ 19 tuổi, không thay lời khuyên của bác sĩ. Không dùng cho phụ nữ mang thai hoặc cho con bú.</p><ul>${SOURCES.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul></section></div>${nav('health')}`,
     ready: start,
@@ -129,7 +129,7 @@ function start(root) {
       const saved = importBackup(await input.files[0].text());
       find('.panel').outerHTML = form();
       refresh();
-      note.textContent = saved ? 'Đã mở lại hồ sơ và bài tập từ file.' : 'Máy không cho lưu. Hãy tắt chế độ ẩn danh rồi mở lại file.';
+      note.textContent = saved ? 'Đã mở lại hồ sơ, bài tập, lịch và nhật ký từ file.' : 'Máy không cho lưu. Hãy tắt chế độ ẩn danh rồi mở lại file.';
     } catch { note.textContent = 'File này không phải bản sao lưu của Tập Đúng.'; }
     input.value = '';
   }

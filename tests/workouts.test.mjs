@@ -11,7 +11,7 @@ const { exportBackup, importBackup } = await import('../src/core/backup.js');
 const { keepSession, Session, unfinished } = await import('../src/core/session.js');
 const { demandsOf, findSample, muscleSets, workoutOf } = await import('../src/core/samples.js');
 const { amountText, clamp, cleanWorkouts, findWorkout, itemFor, LIMITS, removeWorkout, saveWorkout, secondsOf, setsOf, withKnownMoves } = await import('../src/core/workouts.js');
-const { planOf } = await import('../tools/build.mjs');
+const { planOf, rangeOf } = await import('../tools/build.mjs');
 const { ROOT } = await import('../tools/files.mjs');
 
 const catalog = JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'));
@@ -26,6 +26,13 @@ test('số hiệp gợi ý đọc đúng từ câu dose', () => {
   assert.deepEqual(planOf('3 lần mỗi bên, mỗi lần 15 đến 45 giây. Nghỉ 30 giây.'), { sets: 6, kind: 'time', amount: 15, each: undefined, rest: 30 });
   assert.equal(planOf('3 hiệp, mỗi hiệp dừng khi còn sức làm thêm 2 lần. Nghỉ 2 phút.').amount, 6);
   assert.deepEqual(planOf('Mỗi bên 3 lần, trái phải xen kẽ.', true), { sets: 1, kind: 'reps', amount: 3, rest: 0 });
+});
+
+test('khoảng số lần đọc đúng từ câu dose', () => {
+  assert.deepEqual(rangeOf('3 hiệp, mỗi hiệp 8 đến 15 lần mỗi chân. Nghỉ 1 phút.'), [8, 15]);
+  assert.deepEqual(rangeOf('5 lần, mỗi lần giữ 5 đến 20 giây. Nghỉ 1 phút.'), [5, 20]);
+  assert.deepEqual(rangeOf('2 lần, mỗi lần 30 giây. Nghỉ 15 giây.'), [30, 30]);
+  assert.deepEqual(rangeOf('3 hiệp, mỗi hiệp dừng khi còn sức làm thêm 2 lần. Nghỉ 2 phút.'), [3, 12]);
 });
 
 test('động tác nào cũng thêm được vào bài mà không bị sửa số', () => {
@@ -82,7 +89,7 @@ test('tập tiếp được buổi dở, trừ khi bài đã sửa hoặc đã l
   assert.equal(unfinished('a1', 6, 2000), null, 'chưa xong hiệp nào thì coi như chưa tập');
   session.next();
   keepSession('a1', session, 1000);
-  assert.deepEqual(unfinished('a1', 6, 2000), { index: 1, done: 1, spent: 0 });
+  assert.deepEqual(unfinished('a1', 6, 2000), { index: 1, spent: 0, log: [{ amount: 12, kg: null }], entry: session.entry });
   assert.equal(unfinished('a1', 7, 2000), null);
   assert.equal(unfinished('b2', 6, 2000), null);
   assert.equal(unfinished('a1', 6, 1000 + 4 * 3600 * 1000), null);
