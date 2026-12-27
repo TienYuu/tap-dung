@@ -8,6 +8,7 @@ def cuon_bua(rig): return tap(rig,lap(1.4,.5,2,1),dict(A={**D,'tg':(5,50,10,0),'
 VAI=dict(tv=(.07,.0,.11),kh=(.14,-1,.22),f=(0,1,0),p=(0,0,1)); NUA=dict(tv=(.18,.24,.17),kh=(.9,-1.2,.85),nhun=(6,0)); DAU=dict(thang='tay',tv=(.045,.466,.01),kh=(.8,-.4,.3),nhun=(16,0))
 def day_vai(rig): return tap(rig,[(0,'A'),(.5,'A'),(1.2,'M'),(1.9,'B'),(2.4,'B'),(3.4,'M'),(4.4,'A'),(4.9,'A')],dict(A={**dung(.14),**VAI},M=NUA,B=DAU),dc='ta')
 def nang_ngang(rig): return tap(rig,lap(1.3,.4,2,1),dict(A={**D,'tg':(8,75,14,0),'pn':(-1,0,0)},B=dict(tg=(84,80,14,0),pn=(-.1,-1,0),nhun=(5,0))),dc='ta')
+def nang_truoc_ta(rig): return tap(rig,lap(1.3,.4,2,1),dict(A={**D,'tg':(10,8,8,0),'pn':(0,0,-1)},B=dict(tg=(88,6,8,0),pn=(0,-1,0),nhun=(5,0))),dc='ta')
 def cheo_ta(rig):
     A=dict(hong=(0,.80,-.20),cd=(.13,.066,.02,8,0),than=(0,66,0),dau=(0,-18),tg=(66,6,4,0),pn=(-1,0,.2)); return tap(rig,lap(1.3,.6,1.9,1),dict(A=A,B=dict(tg=(-30,-28,92,0),nhun=(0,-8))),dc='ta')
 def cheo_mot_tay(rig):

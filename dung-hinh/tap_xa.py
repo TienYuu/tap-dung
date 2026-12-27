@@ -27,6 +27,7 @@ def keo_nam(rig,ngua_tay=False):
     return tap(rig,lap(1.3,.7,1.9,1),dict(A=A,B={**ngua(.765),'nhun':(-4,-8),'dung':('tay',-1),'nga':14}))
 def dip_xa_don(rig):
     A=dict(vai=(0,1.688,.035),than=(0,10,0),thang=1,nam=(.235,1.15,.0),f=(0,-.55,.84),p=(0,-.84,-.55),kh=(.25,.2,-1),nhun=(-7,0),cg=(8,1,0,40),dau=(0,-4)); return tap(rig,lap(1.9,.4,1.4,1),dict(A=A,B=dict(dung=('than',1),vai=(0,1.43,.15),than=(0,34,0),nhun=(4,4),cg=(20,1,0,40),dau=(0,-14))))
+def treo_chu_l(rig): return tap(rig,[(0,'V'),(.6,'V'),(2,'B'),(4,'C'),(6,'B'),(7.6,'V'),(8.2,'V')],dict(V=treo(.24,1.602,-.02,-3),B=dict(thang=1,cg=(82,1,2,40),cong=(0,-20,0),than=(0,-10,0),vai=(0,1.608,-.10)),C=dict(thang=1,cg=(80,1,2,40),cong=(0,-20,0),than=(0,-10,0),vai=(0,1.608,-.10))))
 # ---- xà kép ----
 Y,X=1.1,.27; KEP=dict(nam=(X,Y,0),f=(.5,-.86,0),p=(-.86,-.5,0),kh=(.2,.1,-1))
 def chong(y=1.655,**k): return {**dict(thang=1,vai=(0,y,.02),than=(0,3,0),nhun=(-8,0),cg=(2,1,0,42),**KEP),**k}
@@ -34,3 +35,8 @@ def chong_xa_kep(rig): return tap(rig,[(0,'T'),(1,'T'),(2,'B'),(6,'B'),(7,'T'),(
 def dip_xa_kep(rig): return tap(rig,lap(1.9,.4,1.4,1),dict(A=chong(1.662),B=dict(dung=('than',1),vai=(0,1.40,.15),than=(0,26,0),nhun=(5,4),cg=(6,1,10,42),dau=(0,-8))))
 def co_goi_xa_kep(rig): return tap(rig,[(0,'A'),(.4,'A'),(1.6,'B'),(2.3,'B'),(3.8,'A'),(4.3,'A')],dict(A=chong(1.662),B=dict(thang=1,cg=(92,3,105,20),cong=(0,-26,0),than=(0,6,0))))
 def chu_l_xa_kep(rig): return tap(rig,[(0,'A'),(.5,'A'),(1.4,'M'),(2.4,'B'),(6,'B'),(7.2,'M'),(8,'A'),(8.4,'A')],dict(A=chong(1.662),M=dict(thang=1,cg=(80,3,95,30),cong=(0,-6,0)),B=dict(thang=1,cg=(92,1,0,38),cong=(0,-8,0),than=(0,8,0))))
+def hit_xa_kep(rig): return tap(rig,lap(1.4,.6,1.2,1),dict(A=chong(1.665,nhun=(-9,0)),B=dict(thang=1,vai=(0,1.60,.02),nhun=(18,0))))
+def nang_chan_xa_kep(rig): return tap(rig,[(0,'A'),(.5,'A'),(1.9,'B'),(2.4,'B'),(4.4,'A'),(4.9,'A')],dict(A=chong(1.662),B=dict(thang=1,cg=(90,1,2,38),cong=(0,-10,0),than=(0,8,0))))
+def keo_xa_kep(rig):
+    A={'thang':'xoay',**ngua(.50,.74),'kh':(.25,-1,.45),'nhun':(0,8),'f':(0,1,0),'p':(-1,0,0)}; z=A['vai'][2]; A['nam']=(X,Y,z+.13)
+    B={**ngua(.80,.74),'nhun':(-4,-8),'f':(0,1,-.15)}; return tap(rig,lap(1.4,.7,2,1),dict(A=A,B=B))

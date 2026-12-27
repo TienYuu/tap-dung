@@ -154,21 +154,75 @@ def _lat(rig):
     for k in ('f','kh','goi'):
         v=np.array(B.pop(k),float); B[k+'L']=tuple(v); B[k+'R']=tuple(v*[-1,1,1])
     return B,C,h
-def af_xoay_duoi(rig):
+def _nhip_xoay(rig):
+    """Các thế xoay người dưới, cả hai bên."""
     B,C,h=_lat(rig); yL=C['cdL'][3]; yR=C['cdR'][3]; yL=yL+360 if yL<0 else yL; yR=yR+360 if yR<0 else yR
     C['cdL']=chan(rig,CHAN_X,-.545,yL,0); r=C['cdR']; C['cdR']=(*r[:3],yR,0,0)
     G={**B,'coL':(.12,.16,.26),'cdR':chan(rig,.0,-.40,20,86,.19),'goiR':(.5,-.4,1),**the((-.02,.555,.27),(0,.12,.5),(.35,-1,0)),'cdL':chan(rig,CHAN_X,-.545,20,70)}; G=tay_khong(rig,G,'L',(.14,.24,.24),(1,.2,-.6),0)
     M={**B,**the((-.09,.52,.20),(-.14,.32,.45),(1,.05,.2)),'cong':(0,-16,0),'cdL':chan(rig,CHAN_X,-.545,92,40),'goiL':(1,.5,.1),'dau':(0,-4)}; M=co_chan(rig,M,'R',100,-6,118,10,0,80); M=tay_nguc(rig,M,'L',(.17,-.32,.04),(.5,0,-1))
     E={**C,'vai':tuple(np.array(C['vai'])+[-.01,.01,0]),'cdR':(r[0],r[1]+.09,r[2],yR,10,0),'cdL':chan(rig,CHAN_X,-.545,yL-14,12)}; E=tay_nguc(rig,E,'L',(.15,-.42,-.14),(.5,0,-1),0,40)
     S=dict(B=B,G=G,M=M,E=E,C=C); S2={k+'2':doi(q) for k,q in S.items()}; B2=S2['B2']; S2['B2']=B
-    k=lambda s:((.8,'G'+s),(.55,'M'+s),(.55,'E'+s),(.4,'C'+s),(.9,'C'+s),(.45,'E'+s),(.55,'M'+s),(.55,'G'+s),(.85,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),{**S,**S2},lam=.8)
+    return B,{**S,**S2},h
+def af_xoay_duoi(rig):
+    _,T,_=_nhip_xoay(rig); k=lambda s:((.8,'G'+s),(.55,'M'+s),(.55,'E'+s),(.4,'C'+s),(.9,'C'+s),(.45,'E'+s),(.55,'M'+s),(.55,'G'+s),(.85,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),T,lam=.8)
 def af_da_ngang(rig):
     B,C,h=_lat(rig); G={**B,'coL':(.12,.18,.26),'cdR':chan(rig,.0,-.40,20,86,.19),'goiR':(.5,-.4,1),**the((-.02,.555,.27),(0,.12,.5),(.35,-1,0)),'cdL':chan(rig,CHAN_X,-.545,24,66)}; G=tay_khong(rig,G,'L',(.14,.24,.24),(1,.2,-.6),0)
     M={**B,**the((-.15,.545,.20),(-.18,.62,.55),(1,.0,.0)),'cong':(0,-10,0),'cdL':chan(rig,CHAN_X,-.545,88,0),'goiL':(1,.7,-.1),'dau':(0,0)}; M=co_chan(rig,M,'R',112,-2,122,12,0,80); M=tay_khong(rig,M,'L',(.12,.74,.10),(-.5,.5,-1),(1,0,0),20)
     K={**M,'cong':(0,-4,0),**the((-.19,.545,.19),(-.26,.60,.55),(1,.15,.1))}; K=co_chan(rig,K,'R',92,-4,4,38,0,80)
     S=dict(G=G,M=M,K=K); S2={k+'2':doi(q) for k,q in S.items()}; k=lambda s:((.8,'G'+s),(.5,'M'+s),(.35,'K'+s),(.8,'K'+s),(.5,'M'+s),(.75,'G'+s),(.9,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),{'B':B,**S,**S2},lam=1.2)
-def af_buoc_truoc(rig):
+def _buoc(rig,x=.27,z=.70):
+    """Các thế bước chân trái lên chỗ tay trái, bàn chân đặt ở (x, z): gấu nạp lực, nhấc tay, đưa gối, bước xong."""
     A=rieng(nap(rig)); M={**A,**the((-.10,.553,.45),(0,-.08,1),(0,-1,-.08)),'cong':(0,-52,0),'cdR':chan(rig,-CHAN_X,-.545,-3,74),'goiR':(0,-.6,1),'nhun':(0,8),'dau':(0,-14)}; M=co_chan(rig,M,'L',114,26,132,-10,10); M=tay_khong(rig,M,'L',(.30,.34,.50),(1,.3,-.6),0); N=co_chan(rig,{**M,'cong':(0,-44,0)},'L',120,22,116,-8,6); N=tay_khong(rig,N,'L',(.31,.46,.52),(1,.0,-.8),0)
-    B={**M,**the((-.035,.555,.49),(0,.32,1),(0,-1,.32)),'cdR':chan(rig,-CHAN_X,-.545,-3,72),'cong':(0,-34,0),'cdL':chan(rig,.27,.70,4,0),'goiL':(.2,1,.6),'dau':(0,-46),'nhun':(0,0)}; B=tay_khong(rig,B,'L',(.37,.55,.60),(.75,-.55,-1),(0,.1,1),30)
+    B={**M,**the((-.035,.555,.49),(0,.32,1),(0,-1,.32)),'cdR':chan(rig,-CHAN_X,-.545,-3,72),'cong':(0,-34,0),'cdL':chan(rig,x,z,4,0),'goiL':(.2,1,.6),'dau':(0,-46),'nhun':(0,0)}; B=tay_khong(rig,B,'L',(.37,.55,.60),(.75,-.55,-1),(0,.1,1),30)
     S={**A,'vai':tuple((np.array(A['vai'])+M['vai'])/2+[-.05,0,0]),'than':than((0,-.2,1),(0,-1,-.2)),'cong':(0,-38,0),'cdL':chan(rig,CHAN_X+.03,-.44,4,92,.13)}; S=tay_khong(rig,S,'L',(.21,.16,.46),(1,.3,-.6),0,40)
-    q=dict(S=S,M=M,N=N,B=B); k=lambda s:((.8,'S'+s),(.5,'M'+s),(.35,'N'+s),(.4,'B'+s),(1.3,'B'+s),(.4,'N'+s),(.4,'M'+s),(.5,'S'+s),(.9,'A'),(.6,'A')); return tap(rig,nhip((0,'A'),(.7,'A'),*k(''),*k('2')),dict(A=A,**q,**{n+'2':doi(v) for n,v in q.items()}),lam=.8)
+    return A,dict(S=S,M=M,N=N,B=B)
+def af_buoc_truoc(rig):
+    A,q=_buoc(rig); k=lambda s:((.8,'S'+s),(.5,'M'+s),(.35,'N'+s),(.4,'B'+s),(1.3,'B'+s),(.4,'N'+s),(.4,'M'+s),(.5,'S'+s),(.9,'A'),(.6,'A')); return tap(rig,nhip((0,'A'),(.7,'A'),*k(''),*k('2')),dict(A=A,**q,**{n+'2':doi(v) for n,v in q.items()}),lam=.8)
+def _xuyen(rig,x,z):
+    """Tì tay phải và chân trái: chân phải co qua dưới người (H, G), rồi đá thẳng ra trước (K), tay trái thủ trước mặt."""
+    cao=lambda q,y,z:{**q,'cdR':(q['cdR'][0],y,z,*q['cdR'][3:])}   # bàn chân lướt qua cách sàn, gối tự gập theo
+    A,q=_buoc(rig,x,z); L=dict(cdL=chan(rig,x,z,10,0),goiL=(.35,1,.5)); B={**q['B'],**L}
+    H={**B,**the((-.07,.57,.46),(-.08,.17,.60),(.04,-1,.28)),'cong':(0,-42,0),'dau':(0,-10)}; H=cao(co_chan(rig,H,'R',112,0,126,10),.13,.03); H=tay_nguc(rig,H,'L',(.06,.02,.30),(1,-.5,0),0)
+    G={**B,**the((-.06,.62,.40),(-.38,.54,.30),(.15,-.35,.72)),'cong':(0,-44,0),'dau':(0,0),'nhun':(0,0)}; G=cao(co_chan(rig,G,'R',100,0,100,12),.14,.98); G=tay_nguc(rig,G,'L',(.06,.02,.30),(1,-.5,0),0)
+    K={**B,'cdL':chan(rig,x,z,10,8),**the((-.05,.59,.36),(-.22,.60,-.64),(.16,.70,.62)),'cong':(0,-10,0),'dau':(0,10),'nhun':(-2,-4)}; K=co_chan(rig,K,'R',34,-4,3,42,25); K=tay_nguc(rig,K,'L',(.05,.04,.29),(1,-.5,0),0)
+    return A,{**q,'B':B,'H':H,'G':G,'K':K}
+def af_buoc_xuyen(rig):
+    A,q=_xuyen(rig,.28,.80); k=lambda s:((.8,'S'+s),(.5,'M'+s),(.35,'N'+s),(.4,'B'+s),(.6,'B'+s),(.6,'H'+s),(.5,'G'+s),(.6,'K'+s),(1,'K'+s),(.6,'G'+s),(.5,'H'+s),(.6,'B'+s),(.4,'N'+s),(.4,'M'+s),(.5,'S'+s),(.9,'A'),(.6,'A')); return tap(rig,nhip((0,'A'),(.7,'A'),*k(''),*k('2')),dict(A=A,**q,**{n+'2':doi(v) for n,v in q.items()}),lam=.8)
+def af_da_truoc(rig):
+    A,q=_xuyen(rig,.28,.80); k=lambda s:((.7,'S'+s),(.4,'M'+s),(.3,'N'+s),(.35,'H'+s),(.35,'G'+s),(.4,'K'+s),(.9,'K'+s),(.45,'G'+s),(.4,'H'+s),(.4,'N'+s),(.35,'M'+s),(.45,'S'+s),(.8,'A'),(.8,'A')); return tap(rig,nhip((0,'A'),(.7,'A'),*k(''),*k('2')),dict(A=A,**q,**{n+'2':doi(v) for n,v in q.items()}),lam=.8)
+def af_cham_xoay(rig):
+    """Như af_xoay_duoi nhưng tay và chân chỉ chạm nhẹ sàn rồi xoay về ngay."""
+    _,T,_=_nhip_xoay(rig); k=lambda s:((.7,'G'+s),(.45,'M'+s),(.4,'E'+s),(.22,'C'+s),(.12,'C'+s),(.3,'E'+s),(.45,'M'+s),(.5,'G'+s),(.65,'B'),(.35,'B')); return tap(rig,nhip((0,'B'),(.6,'B'),*k(''),*k('2')),T,lam=.8)
+def af_gau_ngang(rig):
+    """Gấu đi ngang: hai tay chụm, hai chân mở, rồi đổi; tay này đi cùng chân kia."""
+    d=.24
+    def T(hL,hR,fL,fR,l=None):
+        """Chỗ đặt bốn chi theo chiều ngang; l: tay đang nhấc (chân bên kia nhấc theo)."""
+        n=lambda x:.055 if l==x else 0; m=(hL+hR+fL+fR)/4; q=gau(rig,.004); t=(hL+hR)/2; h=(fL+fR)/2; q.update(the((t+{'L':-.05,'R':.05}.get(l,0),q['vai'][1],.30),(t-h,.02,.42),(0,-1,0))); q['goi_san']=.075
+        q.update(tay(hL,.30,hR,.30,.05+n('L'),.05+n('R')),cdL=chan(rig,fL,-.545,0,74,n('R')*.8),cdR=chan(rig,fR,-.545,0,74,n('L')*.8)); return q
+    P=[(TAY_X,-TAY_X,CHAN_X,-CHAN_X)]; N=lambda c:(c+.065,c-.065,c+.22,c-.22); W=lambda c:(c+.065+d,c-.065,c+.22,c-.22+d); day=[('L',W(0)),('R',N(d)),('L',W(d)),('R',N(2*d)),('R',W(d)),('L',N(d)),('R',W(0)),('L',N(0))]
+    the_={'0':T(*P[0]),'n':T(*N(0))}; the_['x']=T(.12,-.12,.16,-.16,'L'); k=[(0,'0'),(.6,'0'),(.4,'x'),(.4,'n'),(.4,'n')]; tr=N(0)
+    for i,(l,s) in enumerate(day): the_[f'm{i}']=T(*[(a+b)/2 for a,b in zip(tr,s)],l); the_[f's{i}']=T(*s); k+=[(.42,f'm{i}'),(.42,f's{i}'),(.16,f's{i}')]; tr=s
+    return tap(rig,nhip(*k,(.4,'x'),(.4,'0'),(.4,'0')),the_,lam=.8)
+def af_gau_lon(rig):
+    """Bear: hông cao, gót cao, đầu giữa hai tay, đi tay này chân kia."""
+    def f(a,b,c):
+        m=(a+b)/2; q=dinh(rig,vai=(0,.476,.20+m)); q['vai']=tuple(np.array(q['vai'])+[{'A':-.05,'B':.05}.get(c,0),0,0]); n=lambda x:.05 if c==x else 0; q.update(tay(TAY_X,.475+a,-TAY_X,.475+b,.05+n('A'),.05+n('B')),cdR=chan(rig,-CHAN_X,-.545+a,-2,54+(6 if c=='A' else 0),n('A')),cdL=chan(rig,CHAN_X,-.545+b,2,54+(6 if c=='B' else 0),n('B'))); return q
+    return _di(rig,f(0,0,None),BUOC,f,.11,.5)
+def af_bao(rig):
+    """Leopard: người thấp, hai khuỷu gập, sải dài."""
+    def f(a,b,c):
+        m=(a+b)/2; q=gau(rig); q.update(the((0,.385,m+.31),(0,-.115,.41),(0,-1,-.28)),tay_thang=0,goi_san=.08,cong=(0,-8,0),kh=(.3,.5,-1),f=(-.36,0,1),dau=(0,-26),nhun=(4,2)); q['vai']=tuple(np.array(q['vai'])+[{'A':-.04,'B':.04}.get(c,0),0,0]); n=lambda x:.05 if c==x else 0
+        q.update(tay(TAY_X,.36+a,-TAY_X,.36+b,.05+n('A'),.05+n('B')),cdR=chan(rig,-CHAN_X,-.575+a,-2,74,n('A')*.8),cdL=chan(rig,CHAN_X,-.575+b,2,74,n('B')*.8)); return q
+    return _di(rig,f(0,0,None),BUOC,f,.15,.5)
+def af_vuon_tien(rig):
+    """Vượn bật tới: hai chân chụm ở giữa, hai tay đặt ngoài chân, gót nhấc."""
+    d=.40; X_=.30; H=dict(hinh='mo',f=(.03,0,1),p=(0,-1,0),kh=(1,.35,-.4),nhun=(0,6)); T={}
+    def g(z):
+        F=lambda zz,pt,nh=0:dict(cdL=chan(rig,.055,zz,3,pt,nh),cdR=chan(rig,-.055,zz,-3,pt,nh)); G=dict(goi=(.0,.1,1))
+        A={**vuon(rig,0,z),'tay_thang':0,**H,**G,**the((0,.60,z+.23),(0,.66,.75),(0,-.75,.66)),'cong':(0,-34,0),'dau':(0,-18),**F(z+.10,40,.012),**tay(X_,z+.29,-X_,z+.29)}
+        U_={**A,**the((0,.70,z+.40),(0,.60,.80),(0,-.80,.60)),**F(z+.10,58,.02),**tay(X_,z+.62,-X_,z+.62,.36,.36),'f':(.03,-.1,1)}
+        B={**A,**the((0,.56,z+d+.30),(0,.05,1),(0,-1,.05)),'cong':(0,-36,0),**F(z+.16,84,.03),**tay(X_,z+d+.29,-X_,z+d+.29),'nhun':(0,12),'dau':(0,-12)}
+        J={**B,**the((0,.56,z+d+.33),(0,-.2,1),(0,-1,-.2)),'cong':(0,-60,0),**F(z+.26,70,.15)}
+        return dict(A=A,U=U_,B=B,J=J,N={**A,**the((0,.60,z+d+.28),(0,.36,.9),(0,-.9,.36)),'cong':(0,-48,0),**F(z+d+.10,46,.02),**tay(X_,z+d+.29,-X_,z+d+.29)})
+    a,b=g(0),g(d); C=g(2*d)['A']; return tap(rig,nhip((0,'aA'),(.8,'aA'),(.55,'aU'),(.4,'aB'),(.34,'aJ'),(.4,'aN'),(.6,'bA'),(.6,'bA'),(.55,'bU'),(.4,'bB'),(.34,'bJ'),(.4,'bN'),(.6,'C'),(.8,'C')),{**{'a'+k:v for k,v in a.items()},**{'b'+k:v for k,v in b.items()},'C':C},lam=.7)

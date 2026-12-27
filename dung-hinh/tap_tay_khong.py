@@ -19,6 +19,20 @@ def chong_day_pike(rig):
     """Chữ V ngược: hông gấp, đầu hạ xuống phía trước hai bàn tay, cẳng tay thẳng đứng."""
     y,z=mui_chan(rig,46,-.60); Y,Z=mui_chan(rig,64,-.60); g=lambda y,z,p:dict(that=1,vai=(0,y,z),than=(0,p,0))
     A={'thang':1,**g(.475,.10,135),'cd':(.09,y,z,3,46),'co':(.27,.05,.37),'kh':(.8,.2,-1),'dau':(0,8),'nhun':(14,0),**SAN}; return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.5,'B'),(3,'B'),(3.75,'M'),(4.5,'A'),(5,'A')],dict(A=A,M={**g(.36,.42,136),'cd':(.09,*mui_chan(rig,56,-.60),3,56),'nhun':(8,0),'dau':(0,5)},B={**g(.235,.56,129),'cd':(.09,Y,Z,3,64),'nhun':(2,0),'dau':(0,2),'dung':('than',1)}))
+def chong_day_gia_planche(rig):
+    """Tay đặt ngang hông, vai đổ tới trước bàn tay."""
+    A={'thang':'xoay',**van(rig,.50,66),'kh':(.35,.1,-1),'nhun':(0,12),'dau':(0,-6),**SAN,'f':(.85,0,.5)}; z=A['vai'][2]; A['co']=(.22,.05,z-.21); return tap(rig,lap(2.1,.5,1.5,1),dict(A=A,B={**van(rig,.19,78),'nhun':(0,-2)}))
+def chong_day_lan(rig):
+    """Từ chữ V ngược hạ ngực sát sàn, trườn tới rồi ngẩng ngực lên. Bàn tay, mũi chân đứng yên, chân gần thẳng."""
+    w=np.array([.05,.66])   # cổ tay (y, z)
+    def g(hy,pt,h,p=None,tu=95.,**k):
+        """Hông cao hy, bàn chân dựng pt độ, thân cuộn h độ. Không cho p thì ngực nghiêng vừa đủ để tay thẳng."""
+        y,z=mui_chan(rig,pt,-.62); L=.985*rig.leg; hz=z+np.sqrt(L*L-(hy-y)**2); q=tu if p is None else p
+        for _ in range(0 if p is not None else 25):
+            C=euler(p=q); S,B=tru(rig,C@euler(p=h),C,(0,0)); v=np.array([hy,hz])+((S['L']+S['R']-B['L']-B['R'])/2)[1:]; q+=np.clip((np.linalg.norm(v-w)-.985*(rig.R['L']['L1']+rig.R['L']['L2']))*90,-8,8)
+        return dict(that=1,hong=(0,hy,hz),than=(0,q,0),cong=(0,h,0),cd=(.14,y,z,4,pt),goi=(.05,-.3,1),co=(.24,*w),**{**SAN,**k})
+    A=g(.72,42,-6,p=134,kh=(.5,.2,-1),dau=(0,8),nhun=(12,0)); M=g(.55,54,-10,p=124,kh=(.4,.3,-1),nhun=(0,0),dau=(0,-6)); D=g(.27,66,4,p=97,kh=(.25,.5,-1),nhun=(0,-4),dau=(0,-16)); U=g(.17,76,30,p=30,kh=(.4,.1,-1),nhun=(-6,-4),dau=(0,-10)); V=g(.44,60,-6,tu=80.,kh=(.4,.1,-1),nhun=(0,4),dau=(0,-6))
+    return tap(rig,[(0,'A'),(.5,'A'),(1.5,'M'),(2.4,'D'),(3.4,'U'),(4,'U'),(5,'V'),(6,'A'),(6.5,'A')],dict(A=A,M=M,D=D,U=U,V=V))
 def dip_ghe(rig):
     A=dict(thang=1,vai=(0,.955,-.16),than=(0,2,0),cong=(0,-6,0),co=(.21,GHE+.05,-.24),f=(.1,-.2,1),p=(0,-1,-.2),hinh='mo',kh=(.12,.1,-1),cd=(.10,.080,.79,6,-14),goi=(.05,1,0),nhun=(-5,0)); return tap(rig,lap(1.9,.4,1.4,1),dict(A=A,B=dict(vai=(0,.775,-.02),than=(0,12,0),nhun=(5,-3),dung=('than',1))))
 # ---- thân ----
@@ -32,6 +46,17 @@ def plank(rig):
 def plank_nghieng(rig):
     B=dict(vai=(.55,.466,0),than=(0,0,-72.6),cong=(0,0,0),cg=(0,-4,0,0),coL=(.60,.055,.235),fL=(0,-.05,1),pL=(-.3,-1,0),khL=(.1,-1,-1),hinhL='mo',tgR=(86,88,6,0),pnR=(0,0,1),hinhR='thu',dau=(0,0)); A={**B,'than':(0,0,-55),'cong':(0,0,-19),'vai':(.54,.452,0),'cgL':(0,-9,0,0),'cgR':(0,0,0,0)}; A.pop('cg'); B.update(cgL=(0,-4,0,0),cgR=(0,-4,0,0)); B.pop('cg')
     return tap(rig,[(0,'A'),(.7,'A'),(2,'B'),(4,'C'),(6,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B=B,C={**B,'vai':(.55,.469,0)}))
+def plank_cham_vai(rig):
+    A,(cy,cz)=tam_van(rig,(.590,.30)); z=A['vai'][2]; p=A['than'][1]; A.update(coL=(.19,.05,z),coR=(-.19,.05,z),khL=(.3,.1,-1),khR=(-.3,.1,-1),fL=(.08,0,1),fR=(-.08,0,1),pL=(0,-1,0),pR=(0,-1,0),hinh='mo',dau=(0,-8),cd=(.21,cy,cz,4,60),goi=(.05,-.3,1))
+    T=dict(vai=(-.05,.590,z),than=(0,p,0),coL=(-.09,.475,z+.10),khL=(.7,-.5,.6),fL=(-.8,.55,.1),pL=(.3,.8,-.5)); P=dict(vai=(.05,.590,z),coR=(.09,.475,z+.10),khR=(-.7,-.5,.6),fR=(.8,.55,.1),pR=(-.3,.8,-.5)); N=dict(vai=(-.04,.590,z),coL=(.12,.20,z+.06),fL=(-.3,-.6,.7),pL=(0,-.8,-.6),khL=(.8,.1,-.4)); O=dict(vai=(.04,.590,z),coR=(-.12,.20,z+.06),fR=(.3,-.6,.7),pR=(0,-.8,-.6),khR=(-.8,.1,-.4))
+    return tap(rig,[(0,'A'),(.4,'A'),(.9,'N'),(1.4,'T'),(1.9,'T'),(2.4,'N'),(2.9,'A'),(3.3,'A2'),(3.8,'O'),(4.3,'P'),(4.8,'P'),(5.3,'O'),(5.8,'A'),(6.2,'A')],dict(A=A,A2=A,N=N,T=T,O=O,P=P))
+def plank_ngua(rig):
+    H=dict(that=1,f=(.15,0,1),p=(0,-1,0),hinh='mo',kh=(.2,.1,-1),goi=(.05,1,.2)); c=np.array([.085,.80])   # cổ chân (y, z)
+    def g(hy,p,h,pt,**k):
+        """Hông cao hy, chân thẳng từ gót, ngực ngả ra sau p độ."""
+        C=euler(p=-p); S,B=tru(rig,C@euler(p=h),C,(0,0)); L=.999*rig.leg; v=np.array([hy,c[1]-np.sqrt(L*L-(hy-c[0])**2)])+((S['L']+S['R']-B['L']-B['R'])/2)[1:]; return dict(H,vai=(0,*v),than=(0,-p,0),cong=(0,h,0),cd=(.08,*c,2,pt),**k)
+    a=22.; B=g(c[0]+.992*rig.leg*np.sin(np.radians(a)),90-a,0,-42,nhun=(-4,-14),dau=(0,6)); co=(.21,.05,B['vai'][2]+.07); A=g(.10,26,-6,-58,nhun=(-2,-8),dau=(0,8)); B['co']=A['co']=co
+    return tap(rig,[(0,'A'),(.7,'A'),(2.1,'B'),(4,'C'),(5.8,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B={**B,'thang':1},C={**B,'thang':1}))
 def nam_rong(rig):
     B=dict(hong=(0,.095,.02),than=(0,-66,0),cong=(0,-29,0),cg=(20,0,3,42),tg=(168,8,4,0),pn=(0,0,1),hinh='thu',dau=(0,10)); A={**B,'than':(0,-72,0),'cong':(0,-25,0),'cg':(108,1,112,30),'tg':(62,8,4,0)}
     return tap(rig,[(0,'A'),(.7,'A'),(2.2,'B'),(4,'C'),(5.8,'B'),(7.2,'A'),(7.8,'A')],dict(A=A,B=B,C={**B,'cg':(18,0,3,42)}))
@@ -62,6 +87,9 @@ def chim_cho(rig):
     return tap(rig,[(0,'A'),(.4,'A'),(1.9,'T'),(3.1,'T'),(4.4,'A'),(4.9,'A2'),(6.4,'P'),(7.6,'P'),(8.9,'A'),(9.3,'A')],dict(A=A,A2={},T=T,P=P))
 def gap_chu_v(rig):
     A=dict(hong=(0,.10,.02),than=(0,-88,0),cong=(0,-4,0),cg=(8,0,3,42),tg=(168,6,4,0),pn=(0,0,1),hinh='thu',dau=(0,8)); return tap(rig,lap(1.2,.4,1.9,.9),dict(A=A,B=dict(than=(0,-34,0),cong=(0,-26,0),cg=(112,0,6,35),tg=(84,4,3,0),dau=(0,4))))
+def nang_dui_trong(rig):
+    """Nằm nghiêng bên trái, gối phải gác xuống sàn phía trước, chân trái ở dưới nhấc lên."""
+    A=dict(vai=(.52,.225,0),than=(0,0,-86),cong=(0,0,0),dau=(0,4),cgL=(4,0,2,10),cgR=(76,-29,84,20,-28),coL=(.98,.06,.09),khL=(0,.1,-1),pL=(0,1,.3),hinhL='mo',coR=(.40,.05,.30),khR=(-.3,1,.3),fR=(.8,0,.5),pR=(0,-1,0),hinhR='mo'); return tap(rig,lap(1.2,.7,1.6,1),dict(A=A,B=dict(cgL=(4,-23,2,10))))
 # ---- chân ----
 def squat(rig):
     A={**dung(.17,14),'tg':(20,0,4,0),'pn':(-1,0,0),'hinh':'thu'}; return tap(rig,lap(2,.6,1.4,1),dict(A=A,B=dict(hong=(0,.40,-.24),than=(0,34,0),cong=(0,-6,0),dau=(0,-22),tg=(100,0,2,0),goi=(.32,0,1))))
@@ -73,13 +101,41 @@ def squat_ben(rig):
     A=dict(hong=(0,.735,-.03),cdL=(.53,.066,0,18,0),cdR=(-.53,.066,0,-18,0),than=(0,6,0),dau=(0,-4),tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu')
     g=lambda s:{'hong':(s*.26,.47,-.17),'than':(0,36,0),'cong':(0,-10,-s*10),'dau':(0,-22),('cdL' if s>0 else 'cdR'):(s*.53,.066,0,s*30,0),('cdR' if s>0 else 'cdL'):(-s*.53,.080,0,-s*22,-24),('goiL' if s>0 else 'goiR'):(s*.55,0,1),('goiR' if s>0 else 'goiL'):(-s*.35,.6,.8)}
     A.update(goiL=(.3,0,1),goiR=(-.3,0,1)); return tap(rig,[(0,'A'),(.4,'A'),(2.1,'T'),(2.7,'T'),(4.1,'A'),(4.6,'A2'),(6.3,'P'),(6.9,'P'),(8.3,'A'),(8.7,'A')],dict(A=A,A2={},T=g(1),P=g(-1)))
+def squat_sumo(rig):
+    T=dict(tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu'); A={'hong':(0,.80,-.02),'cd':(.38,.066,0,38,0),'than':(0,3,0),'dau':(0,0),'goi':(.8,0,1),**T}; return tap(rig,lap(2,.7,1.5,1),dict(A=A,B=dict(hong=(0,.44,-.12),than=(0,20,0),cong=(0,-6,0),dau=(0,-10),goi=(.95,0,1))))
+TAYNGUC=dict(tv=(-.135,-.09,.25),kh=(.8,-1,.2),f=(-.3,.75,.55),pn=(-1,0,0),hinh='thu')   # hai tay chắp trước ngực
+def lunge_cheo(rig):
+    A={**dung(.10,4),**TAYNGUC,'cdL':(.10,.066,.0,4,0),'cdR':(-.10,.066,.0,-4,0)}
+    def g(s): t,k=('L','R') if s>0 else ('R','L'); return {'hong':(-s*.02,.50,-.20),'than':(-s*4,16,0),'dau':(0,-8),'cd'+k:(s*.30,.150,-.52,-s*2,64),'cd'+t:(s*.10,.066,0,s*8,0),'goi'+k:(-s*.1,-.2,1),'goi'+t:(s*.15,0,1)}
+    def n(s): k='R' if s>0 else 'L'; return {'hong':(s*.05,.74,-.08),'than':(0,8,0),'cd'+k:(-s*.02,.19,-.30,-s*3,44)}
+    A.update(goiL=(.05,0,1),goiR=(-.05,0,1)); return tap(rig,[(0,'A'),(.4,'A'),(1.2,'N'),(2.1,'T'),(2.6,'T'),(3.5,'N'),(4.2,'A'),(4.6,'A2'),(5.4,'M'),(6.3,'P'),(6.8,'P'),(7.7,'M'),(8.4,'A'),(8.8,'A')],dict(A=A,A2={},N=n(1),T=g(1),M=n(-1),P=g(-1)))
+def lunge_nhay(rig):
+    def t(s,h,kh,**k): a,b=('L','R') if s>0 else ('R','L'); return {'hong':(0,h,-.05),'than':(0,5,0),'cd'+a:(s*.10,.066,.30,s*2,0),'cd'+b:(-s*.11,.140,-.42,-s*2,64),'tg'+a:(-24,-50,62,0),'tg'+b:(38,10,80,0),'pn':(-1,0,0),'hinh':'nam',**k}
+    def b(s): a,c=('L','R') if s>0 else ('R','L'); return {**t(s,1.02,0),'than':(0,3,0),'cd'+a:(s*.10,.27,.17,s*2,36),'cd'+c:(-s*.10,.27,-.20,-s*2,62),'tgL':(20,14,60,0),'tgR':(20,14,60,0)}
+    def r(s): a,c=('L','R') if s>0 else ('R','L'); return {**t(s,.86,0),'than':(0,6,0),'cd'+a:(s*.10,.066,.30,s*2,0),'cd'+c:(-s*.11,.215,-.34,-s*2,74),'tgL':(10,14,60,0),'tgR':(10,14,60,0)}
+    A=t(1,.47,0); return tap(rig,[(0,'A'),(.35,'A'),(.75,'R'),(1.0,'J'),(1.2,'K'),(1.45,'S'),(1.95,'P'),(2.3,'P'),(2.7,'S'),(2.95,'K'),(3.15,'J'),(3.4,'R'),(3.9,'A'),(4.2,'A')],dict(A=A,R=r(1),J=b(1),K=b(-1),S=r(-1),P=t(-1,.47,0)),lam=.6)
+def gap_hong(rig):
+    H=dict(tv=(-.02,-.06,.16),kh=(1,-.6,.1),f=(-.6,.75,.2),pn=(0,0,-1),hinh='thu'); return tap(rig,lap(2,.5,1.5,1),dict(A={**dung(.13,8),**H},B=dict(hong=(0,.80,-.25),than=(0,70,0),cong=(0,-2,0),dau=(0,-12))))
+def ha_dui_sau(rig):
+    """Quỳ, cổ chân được giữ, người thẳng ngả tới trước quanh khớp gối, tay đỡ ở cuối."""
+    L=rig.h['upperarm01.L'][1]-rig.h['upperleg01.L'][1]+rig.R['L']['T1']; r=rig.R['L']
+    def g(a,**k): c,s=np.cos(np.radians(a)),np.sin(np.radians(a)); return dict(that=1,vai=(0,.055+L*s,-.35+L*c),than=(0,90-a,0),cg=(0,3,a+7,62),dau=(0,-4),**k)
+    A=g(88,co=(.17,.62,-.03),kh=(.5,-1,-.4),f=(-.1,.75,.65),p=(0,-.6,.75),hinh='mo',nhun=(0,0)); M=g(52); M['co']=(.19,.46,.44); N=g(33); N['co']=(.22,.22,.62); B=g(17,f=(0,0,1),p=(0,-1,0),kh=(.7,.2,-1)); B['co']=(.24,.05,.50); C=g(24,f=(0,0,1),p=(0,-1,0),kh=(.6,.1,-1)); C['co']=(.24,.05,.50)
+    return tap(rig,[(0,'A'),(.6,'A'),(2.4,'M'),(3.4,'N'),(4,'B'),(4.5,'B'),(4.9,'C'),(5.3,'N'),(6,'M'),(7,'A'),(7.5,'A')],dict(A=A,M=M,N=N,B=B,C=C))
 CAU=dict(vai=(0,.115,-.42),than=(0,-90,0),dau=(0,8),co=(.315,.045,.02),kh=(.8,-.7,-.1),f=(.12,0,1),p=(0,-1,0),hinh='mo')   # tay nằm yên trên sàn, dạng khỏi hông
 def cau_mong(rig): return tap(rig,lap(1.3,1,1.7,.9),dict(A={**CAU,'cd':(.11,.066,.40,5,0)},B=dict(vai=(0,.150,-.42),than=(0,-116,0),cong=(0,-10,0),dau=(0,28))))
 def cau_mong_mot_chan(rig): return tap(rig,lap(1.3,1,1.7,.9),dict(A={**CAU,'cdL':(.09,.066,.38,3,0),'cgR':(48,0,4,20)},B=dict(vai=(0,.150,-.42),than=(0,-116,0),cong=(0,-10,0),dau=(0,28),cgR=(5,0,3,20))))
+def cau_mong_buoc(rig):
+    """Giữ cầu mông, bước gót ra xa từng chân rồi bước về."""
+    T=dict(vai=(0,.150,-.42),dau=(0,28)); g=lambda l,r,h,nl=0,nr=0:{**T,'that':0,'than':(0,-90-h,0),'cong':(0,-8,0),'cdL':(.11,.080+nl,l,5,-8),'cdR':(-.11,.080+nr,r,-5,-8)}
+    A={**CAU,'cdL':(.11,.066,.40,5,0),'cdR':(-.11,.066,.40,-5,0)}; k=[(0,'A'),(.4,'A'),(1.5,'B'),(1.8,'B'),(2.15,'a'),(2.5,'C'),(2.85,'b'),(3.2,'D'),(3.55,'c'),(3.9,'E'),(4.25,'d'),(4.6,'F'),(5,'F'),(5.35,'d'),(5.7,'E'),(6.05,'c'),(6.4,'D'),(6.75,'b'),(7.1,'C'),(7.45,'a'),(7.8,'B'),(8,'B'),(9.1,'A'),(9.5,'A')]
+    return tap(rig,k,dict(A=A,B=g(.40,.40,26),a=g(.48,.40,25,.05),C=g(.56,.40,23),b=g(.56,.48,22,0,.05),D=g(.56,.56,20),c=g(.64,.56,18,.05),E=g(.70,.56,16),d=g(.70,.63,14,0,.05),F=g(.70,.70,12)),lam=.7)
 def buoc_len_ghe(rig):
     h=.36; A={**TAYXUOI,'cdL':(.09,h+.066,.36,3,0),'cdR':(-.09,.066,-.06,-3,0),'hong':(0,.845,.0),'than':(0,8,0)}; return tap(rig,[(0,'A'),(.5,'A'),(1.4,'M'),(2.1,'B'),(2.8,'B'),(3.6,'M'),(4.7,'A'),(5.1,'A')],dict(A=A,M=dict(hong=(.045,1.02,.20),than=(0,20,0),cdR=(-.09,.33,.02,-3,30)),B=dict(hong=(0,1.22,.35),than=(0,2,0),cdR=(-.09,h+.066,.36,-3,0))))
 def nhon_got_dung(rig):
     y,z=mui_chan(rig,44); return tap(rig,lap(1.1,.9,1.8,.9),dict(A={**dung(.10,4),**TAYXUOI},B=dict(that=1,hong=(0,y+.998*rig.leg,z+.005),cd=(.10,y,z,4,44))))
+def nhon_got_mot_chan(rig):
+    y,z=mui_chan(rig,42); A={**dung(.03,3),**TAYXUOI,'hong':(.0,.862,-.01),'cdL':(.03,.066,0,3,0),'cgR':(6,2,70,30)}; A.pop('cd'); return tap(rig,lap(1.2,.9,1.9,.9),dict(A=A,B=dict(that=1,hong=(.0,y+.998*rig.leg,z+.005),cdL=(.03,y,z,3,42))))
 def ngoi_tua_tuong(rig):
     B=dict(hong=(0,.475,-.13),cd=(.11,.066,.27,5,0),than=(0,-2,0),tg=(12,50,14,0),pn=(-1,0,0),hinh='thu'); return tap(rig,[(0,'A'),(.6,'A'),(2.4,'B'),(6.4,'B'),(8,'A'),(8.4,'A')],dict(A={**B,'hong':(0,.80,-.13),'tg':(8,40,12,0),'pn':(-1,0,0)},B=B))
 def squat_mot_chan(rig):

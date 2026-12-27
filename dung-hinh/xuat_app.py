@@ -10,13 +10,13 @@ CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc','bat_cuc']
 # bài tập lẻ: mã bài -> mô-đun hoặc mô-đun.hàm
 BAI={'keo-xa':'keo_xa','dip-vong':'dip_vong'}
 BAI.update({k.replace('_','-'):f'{m}.{k}' for m,ds in {
- 'tap_xa':'treo_nguoi keo_ba_vai hit_ngua ha_cham keo_rong keo_chu_l keo_cung_thu co_goi_treo co_goi_xoay nang_chan_treo cham_xa front_lever_goi keo_nam dip_xa_don chong_xa_kep dip_xa_kep co_goi_xa_kep chu_l_xa_kep',
+ 'tap_xa':'treo_nguoi keo_ba_vai hit_ngua ha_cham keo_rong keo_chu_l keo_cung_thu co_goi_treo co_goi_xoay nang_chan_treo cham_xa front_lever_goi keo_nam dip_xa_don chong_xa_kep dip_xa_kep co_goi_xa_kep chu_l_xa_kep treo_chu_l hit_xa_kep nang_chan_xa_kep keo_xa_kep',
  'tap_vong':'chong_vong keo_vong cheo_vong keo_mat_vong cuon_vong chu_y_vong chong_day_vong ep_nguc_vong lan_vong duoi_tay_vong squat_vong',
- 'tap_ta':'cuon_ta cuon_bua day_vai nang_ngang cheo_ta cheo_mot_tay vai_sau_ta nhun_vai_ta goblet rdl_ta rdl_mot_chan lunge_ta bulgarian_ta ep_ta_san duoi_tay_nam keo_qua_dau tay_sau_dau cheo_plank xach_ta xoay_nga thruster vung_ta cuon_co_tay nghieng_suon',
- 'tap_tay_khong':'chong_day chong_day_goi chong_day_doc chong_day_chan_cao chong_day_kim_cuong chong_day_rong chong_day_lech chong_day_pike dip_ghe plank plank_nghieng nam_rong bo_lat gap_bung nang_chan_nam dap_xe leo_nui sieu_nhan chim_cho gap_chu_v squat lunge squat_ben cau_mong cau_mong_mot_chan buoc_len_ghe nhon_got_dung ngoi_tua_tuong squat_mot_chan nhay_squat burpee sau_do tu_the_qua trong_chuoi',
- 'animal_flow':'af_co_tay af_gau_tinh af_cua_tinh af_gau_nap af_song_lung af_vuon_mo af_cua_vuon af_bo_cap af_gau_vuon af_gau_di af_cua_di af_vuon_ngang af_ech af_xoay_duoi af_da_ngang af_buoc_truoc',
+ 'tap_ta':'cuon_ta cuon_bua day_vai nang_ngang cheo_ta cheo_mot_tay vai_sau_ta nhun_vai_ta goblet rdl_ta rdl_mot_chan lunge_ta bulgarian_ta ep_ta_san duoi_tay_nam keo_qua_dau tay_sau_dau cheo_plank xach_ta xoay_nga thruster vung_ta cuon_co_tay nghieng_suon nang_truoc_ta',
+ 'tap_tay_khong':'chong_day chong_day_goi chong_day_doc chong_day_chan_cao chong_day_kim_cuong chong_day_rong chong_day_lech chong_day_pike dip_ghe plank plank_nghieng nam_rong bo_lat gap_bung nang_chan_nam dap_xe leo_nui sieu_nhan chim_cho gap_chu_v squat lunge squat_ben cau_mong cau_mong_mot_chan buoc_len_ghe nhon_got_dung ngoi_tua_tuong squat_mot_chan nhay_squat burpee sau_do tu_the_qua trong_chuoi chong_day_gia_planche chong_day_lan plank_cham_vai plank_ngua nang_dui_trong squat_sumo lunge_cheo lunge_nhay gap_hong ha_dui_sau cau_mong_buoc nhon_got_mot_chan',
+ 'animal_flow':'af_co_tay af_gau_tinh af_cua_tinh af_gau_nap af_song_lung af_vuon_mo af_cua_vuon af_bo_cap af_gau_vuon af_gau_di af_cua_di af_vuon_ngang af_ech af_xoay_duoi af_da_ngang af_buoc_truoc af_gau_lon af_bao af_gau_ngang af_vuon_tien af_cham_xoay af_buoc_xuyen af_da_truoc',
 }.items() for k in ds.split()})
-DUNG={'nhon-got-dung','lunge','lunge-ta'}   # bài lẻ cần giữ thăng bằng: chỉ hai chân tì sàn
+DUNG={'nhon-got-dung','nhon-got-mot-chan','lunge-cheo','lunge','lunge-ta'}   # bài lẻ cần giữ thăng bằng: chỉ hai chân tì sàn
 def ghi(f,rig,T,Q,R,do):
     Q=Q.copy()
     for i in range(1,len(Q)): s=(Q[i]*Q[i-1]).sum(-1)<0; Q[i][s]*=-1
