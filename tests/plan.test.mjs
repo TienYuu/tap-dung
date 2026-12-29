@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { weekVolume } from '../src/core/volume.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -7,12 +6,15 @@ import test from 'node:test';
 const store = new Map();
 globalThis.localStorage = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, String(value)), removeItem: key => store.delete(key) };
 
+const activity = await import('../src/core/cardio.js');
 const { exportBackup, importBackup } = await import('../src/core/backup.js');
 const { indexMoves } = await import('../src/core/catalog.js');
 const { addDays, weekdayOf, weekOf } = await import('../src/core/dates.js');
 const journals = await import('../src/core/journal.js');
 const { findPlan, wholeForms } = await import('../src/core/plans.js');
 const { saveProfile } = await import('../src/core/profile.js');
+const { calendarFile, firstDate, googleLink } = await import('../src/core/reminder.js');
+const { weekVolume } = await import('../src/core/volume.js');
 const { adviceFor, chartsOf, historyOf, newRecords, recordsOf } = await import('../src/core/progress.js');
 const schedules = await import('../src/core/schedule.js');
 const { Session } = await import('../src/core/session.js');
@@ -168,4 +170,31 @@ test('sao lưu gồm nhật ký và lịch, mở file cũ không mất dữ li�
   importBackup(JSON.stringify({ app: 'tap-dung', version: 2, profile: {}, workouts: [] }));
   assert.equal(journals.journal.length, 2);
   assert.equal(schedules.hasSchedule(), true);
+});
+
+test('số phút đi bộ, chạy, đạp xe: phút nặng tính gấp đôi, chỉ tính 7 ngày', () => {
+  const at = (id, date, minutes, hard = false) => ({ id, date, type: 'di-bo', minutes, hard });
+  const list = activity.cleanCardio([at('a', '2026-12-22', 60), at('b', '2026-12-23', 30), at('c', '2026-12-29', 20, true), at('c', '2026-12-29', 20), { ...at('d', '2026-12-29', 9999), type: 'x' }, at('e', 'hôm qua', 5), { id: '<b>', date: '2026-12-29', minutes: 5 }, null]);
+  assert.deepEqual(list.map(({ id, type, minutes }) => [id, type, minutes]), [['a', 'di-bo', 60], ['b', 'di-bo', 30], ['c', 'di-bo', 20], ['d', 'khac', 600]]);
+  assert.deepEqual(activity.weekMinutes(list.slice(0, 3), '2026-12-29'), { moderate: 30, hard: 20, total: 70 });
+  activity.saveCardio(list.slice(0, 1));
+  const file = exportBackup();
+  activity.saveCardio(list.slice(1, 2));
+  importBackup(file);
+  assert.deepEqual(activity.cardio.map(({ id }) => id), ['a', 'b'], 'mở file sao lưu không mất lần đã ghi');
+});
+
+test('file lịch và đường dẫn Google Calendar', () => {
+  const now = new Date(2026, 11, 29, 19, 0); // thứ Ba, 19 giờ
+  assert.equal(firstDate(1, '18:00', now), '2027-01-05', 'hôm nay đã qua giờ thì sang tuần sau');
+  assert.equal(firstDate(1, '20:00', now), '2026-12-29');
+  assert.equal(firstDate(0, '18:00', now), '2027-01-04');
+  const days = [{ day: 1, title: 'Thân trên với tạ tay, Cả bài; rất rất dài để phải xuống dòng trong file', minutes: 45 }, { day: 4, title: 'Toàn thân', minutes: 30 }];
+  const options = { time: '23:30', before: 15, link: 'https://vi-du.vn/#lich', zone: 'Asia/Ho_Chi_Minh', now };
+  const file = calendarFile(days, options), lines = file.split('\r\n'), whole = file.replaceAll('\r\n ', '');
+  assert.ok(lines.every(line => Buffer.byteLength(line) <= 75), 'dòng quá 75 byte');
+  assert.equal(whole.match(/BEGIN:VEVENT/g).length, 2);
+  for (const part of ['DTSTART;TZID=Asia/Ho_Chi_Minh:20261229T233000', 'DTEND;TZID=Asia/Ho_Chi_Minh:20261230T001500', 'RRULE:FREQ=WEEKLY;BYDAY=FR', 'TRIGGER:-PT15M', 'SUMMARY:Tập: Thân trên với tạ tay\\, Cả bài\\; rất']) assert.ok(whole.includes(part), part);
+  const link = new URL(googleLink(days, options)).searchParams;
+  assert.deepEqual([link.get('dates'), link.get('recur')], ['20261229T233000/20261230T001500', 'RRULE:FREQ=WEEKLY;BYDAY=TU,FR']);
 });

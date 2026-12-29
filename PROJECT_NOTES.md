@@ -21,11 +21,11 @@
 | Animal Flow | 23 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 (2023) và cấp 2 của Animal Flow; số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
 | Khởi động, giãn cơ | 11 động tác mã `kd-…`, 14 động tác mã `gc-…`; app tự ghép vào đầu và cuối buổi theo nhóm cơ, tắt được | dựng tay theo NHS, Mayo Clinic, ACE… ghi trong `sources`; số giây và cách chọn là của app, chưa có huấn luyện viên xem |
 | Bài của tôi | tự soạn bài từ 223 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
-| Bài mẫu | 69 bài: toàn thân 6, thân trên 4, thân dưới 4, Animal Flow 9, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
+| Bài mẫu | 74 bài: toàn thân 6, thân trên 4, thân dưới 4, Animal Flow 9, dưới 5 phút 5, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
 | Lịch tập | lịch tuần gợi ý theo mục tiêu, nhật ký theo tháng, tiến bộ từng động tác | quy tắc xếp và tăng mức trong `src/core/{schedule,progress}.js`, dựa trên ACSM 2009 và 2026, chưa có huấn luyện viên duyệt |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
-Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, các bài mẫu và cách xếp lịch; lộ trình kỹ năng; nhắc giờ tập.
+Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, các bài mẫu và cách xếp lịch; lộ trình kỹ năng; Dịch cân kinh; các động tác khó (muscle-up, planche…). Người dùng không cần xếp hạng và kết bạn.
 
 ## Bản đồ mã nguồn
 
@@ -41,6 +41,8 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/{journal,progress,schedule,dates}.js` | nhật ký; kỷ lục, số liệu biểu đồ và gợi ý buổi tới; lịch tuần và cách xếp; ngày tháng. Không đụng tới trang, kiểm thử ở `tests/plan.test.mjs` |
 | `src/core/warmup.js`, `src/ui/wrap.js` | chọn động tác khởi động, giãn cơ theo nhóm cơ của bài (`wrapOf`) và trải cả buổi thành từng hiệp (`sessionSets`); phần "App tự ghép thêm" có nút bật tắt ở trang bài mẫu và trang soạn bài. Kiểm thử ở `tests/warmup.test.mjs` |
 | `src/core/volume.js`, `src/ui/volume.js` | số hiệp mỗi nhóm cơ trong 7 ngày (`weekVolume`), nằm đầu trang Tiến bộ. Cơ chính tính một hiệp, cơ phụ nửa hiệp (Pelland 2024); mốc 10 hiệp theo ACSM 2026; khởi động và giãn cơ không tính |
+| `src/core/cardio.js`, `src/ui/cardio.js` | số phút đi bộ, chạy, đạp xe người dùng tự ghi, nằm đầu trang Nhật ký; so với 150 phút một tuần của WHO, phút nặng tính gấp đôi |
+| `src/core/reminder.js`, `src/ui/reminder.js` | nhắc giờ tập: file `.ics` (mỗi thứ một sự kiện lặp, UID cố định để mở lại thì thay) và đường dẫn mở sẵn trong Google Calendar. Giờ nhớ ở `prefs.remindAt`, `prefs.remindBefore` |
 | `src/core/plans.js` | tra bài theo mã: bài tự soạn, bài mẫu, hoặc cả bài liền ở dạng bài tập (`ca-bai-…`) |
 | `src/ui/{schedule,journal,record,progress}.js` | lịch tuần, xếp lịch và thẻ "Hôm nay"; nhật ký tháng; sửa một buổi (dùng chung với trang tập xong); tiến bộ |
 | `src/ui/{chart,stepper,format}.js` | biểu đồ đường, ô sửa số đã làm, cách viết số hiệp và mức tạ |
@@ -88,10 +90,11 @@ Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, round
 
 ## Nhật ký và lịch
 
-- Nhật ký ở khoá `tap-dung-nhat-ky`: `[{ id, date, workout, name, seconds, total, entries: [{ move, kind, sets: [{ amount, kg }] }] }]`. Ghi lại sau từng hiệp, nên thoát giữa chừng vẫn còn; tập tiếp thì ghi vào đúng buổi đó (`entry` trong `Session`). `kg` null là không cầm tạ. `name` là tên bài lúc tập, để bài bị xoá vẫn đọc được.
+- Nhật ký ở khoá `tap-dung-nhat-ky`: `[{ id, date, workout, name, seconds, total, entries: [{ move, kind, sets: [{ amount, kg, spare? }] }] }]`. `spare` là số lần người tập thấy còn làm thêm được (0 đến 4, 4 là từ 4 trở lên), hỏi lúc nghỉ, chỉ có ở bài tính theo lần. Ghi lại sau từng hiệp, nên thoát giữa chừng vẫn còn; tập tiếp thì ghi vào đúng buổi đó (`entry` trong `Session`). `kg` null là không cầm tạ. `name` là tên bài lúc tập, để bài bị xoá vẫn đọc được.
+- Đi bộ, chạy, đạp xe ở khoá `tap-dung-van-dong`: `[{ id, date, type, minutes, hard }]`. File sao lưu bản 4 có thêm phần này.
 - Lịch ở khoá `tap-dung-lich`: `{ days, setup }`, `days` là bảy mảng mã bài từ thứ Hai, `setup` là lựa chọn lúc xếp gần nhất.
 - `data/harder.json`: động tác khó hơn kế tiếp, cùng nhóm cơ, không vòng lại. `npm run build` chép vào danh mục thành `next`. Danh mục còn có `range` (khoảng số lần hoặc giây, đọc từ `dose`) và `loads` (động tác ghi được mức tạ: dụng cụ là tạ, hoặc câu `harder` có nhắc tới tạ).
-- Gợi ý tăng: mọi hiệp đạt số cao nhất của `range` trong hai buổi liền ở cùng mức tạ. Có tạ thì tăng 2 đến 10%, không thì sang bài trong `next`. Động tác dồn lực vào chỗ đau trong hồ sơ thì không bao giờ gợi ý tăng.
+- Gợi ý tăng: mọi hiệp đạt số cao nhất của `range` trong hai buổi liền ở cùng mức tạ. Có tạ thì tăng 2 đến 10%, không thì sang bài trong `next`. Động tác dồn lực vào chỗ đau trong hồ sơ thì không bao giờ gợi ý tăng. Hiệp cuối có `spare` thì: 0 là giữ nguyên, từ 3 trở lên thì tăng ngay không chờ buổi thứ hai, chưa đủ số lần thì cộng thêm nhiều hơn một.
 
 ## Khởi động và giãn cơ tự ghép
 
@@ -103,7 +106,7 @@ Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, round
 
 ## Dữ liệu bài mẫu
 
-`data/samples.json`: `kinds[]` gồm `toan-than`, `than-tren`, `than-duoi`, `animal-flow` (có `name`; bài Animal Flow mức dễ còn hiện ở ô "Những ngày còn lại" khi xếp lịch, xem `gentleFlows`), rồi mỗi nhóm cơ một mục (mã lấy từ `data/muscles.json`, tên cũng lấy ở đó). Mỗi bài: `{ id, name, about, rounds?, roundRest?, items: [{ move, sets?, rest? }] }`. Số nào không ghi thì lấy số gợi ý của động tác, nên thường chỉ cần ghi `move`. Mã bài phải có dấu gạch ngang để không trùng mã bài tự soạn. Mức và thứ cần có (xà thấp, ghế chắc, tường) app tự suy từ động tác, đừng viết lại trong `about`.
+`data/samples.json`: `kinds[]` gồm `toan-than`, `than-tren`, `than-duoi`, `animal-flow`, `duoi-5-phut` (có `name`; bài dưới 5 phút ghi `"short": true` nên không ghép khởi động và giãn cơ, vì vậy phải mở đầu bằng động tác nhẹ; bài Animal Flow mức dễ còn hiện ở ô "Những ngày còn lại" khi xếp lịch, xem `gentleFlows`), rồi mỗi nhóm cơ một mục (mã lấy từ `data/muscles.json`, tên cũng lấy ở đó). Mỗi bài: `{ id, name, about, rounds?, roundRest?, items: [{ move, sets?, rest? }] }`. Số nào không ghi thì lấy số gợi ý của động tác, nên thường chỉ cần ghi `move`. Mã bài phải có dấu gạch ngang để không trùng mã bài tự soạn. Mức và thứ cần có (xà thấp, ghế chắc, tường) app tự suy từ động tác, đừng viết lại trong `about`.
 
 Cách xếp: động tác nặng hoặc cần thăng bằng trước, nhẹ sau; bật nhảy, vung tạ để đầu; phần lớn 3 hiệp một động tác. `npm test` kiểm tra bài có đánh đúng nhóm cơ ghi trên tên không.
 
@@ -137,6 +140,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2026-12-29:** hỏi số lần còn dư sau mỗi hiệp và dùng cho gợi ý buổi tới; 5 bài mẫu dưới 5 phút; ghi phút đi bộ, chạy, đạp xe; nhắc giờ tập qua ứng dụng lịch. File lịch mới kiểm bằng thư viện đọc `.ics`, chưa mở trên điện thoại thật.
 - **2026-12-29:** thêm 9 động tác bù nhóm cơ còn ít (plank Copenhagen hai mức, nhón gót khi ngồi, nảy cổ chân, nhấc mũi chân, đứng một chân, nâng chân và nâng ngực khi nằm sấp, squat tôm), nhóm cơ mới `cang_chan` (Cẳng chân), 5 bài mẫu, và bảng số hiệp mỗi nhóm cơ trong 7 ngày ở trang Tiến bộ; `#bai-mau/<mã nhóm cơ>` mở thẳng loại đó. Quy chuẩn kỹ thuật bản 5 ở kho nguoi-mau-3d 3.14.0. Mới thử trên màn hình điện thoại giả lập, chưa có huấn luyện viên xem.
 - **2026-12-27:** thêm 11 động tác khởi động và 14 động tác giãn cơ có hình 3D, tự ghép vào đầu và cuối buổi theo nhóm cơ. Giãn cơ thì người mẫu vào thế rồi giữ, từng bên một. Quy chuẩn kỹ thuật bản 4 ở kho nguoi-mau-3d 3.13.0. Mới thử trên màn hình điện thoại giả lập, chưa có huấn luyện viên xem.
 - **2026-12-27:** thêm 24 động tác: 17 calisthenics (treo chữ L, ba bài xà kép, nâng tạ ra trước, 12 bài tay không) và 7 Animal Flow (gấu đi ngang, gấu lớn, báo rình, vượn bật tới, xoay chạm nhanh, bước xuyên chân, đá trước). Thêm loại bài mẫu Animal Flow 9 bài, xen được vào ngày nghỉ của lịch tuần. Quy chuẩn kỹ thuật bản 3 ở kho nguoi-mau-3d 3.12.0. Thanh ngang thấp hơn 0,4 m trong `props` hiện là "chỗ móc gót chân" chứ không phải "xà thấp". Chưa có huấn luyện viên xem.

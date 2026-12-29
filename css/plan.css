@@ -58,6 +58,9 @@
 .past { list-style: none; margin-top: 8px; padding: 0; }
 .past li { border-top: 1px solid var(--line); }
 .past a { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 11px 0; min-height: 48px; color: inherit; text-decoration: none; }
+.past li > div { display: grid; grid-template-columns: 54px 1fr 44px; gap: 10px; align-items: center; padding: 4px 0; min-height: 56px; }
+.past li button { display: grid; place-content: center; width: 44px; height: 44px; border: 0; background: none; color: var(--dim); }
+.past li button svg { width: 18px; }
 .past b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .past span { line-height: 1.45; overflow-wrap: anywhere; }
 .past strong { display: block; font-weight: 600; }
@@ -125,3 +128,17 @@
 .volume-bar i { display: block; height: 100%; border-radius: 3px; background: var(--blue); }
 .volume-bar.enough i { background: var(--ink); }
 .volume .fine { margin-top: 12px; }
+
+/* Đi bộ, chạy, đạp xe; nhắc giờ tập */
+.cardio, .remind { max-width: 560px; }
+.cardio { margin-top: 22px; }
+.cardio h2 { font-size: 19px; }
+.cardio details { border-bottom: 1px solid var(--line); }
+.cardio details[open] { padding-bottom: 16px; }
+.cardio .volume-bar { margin-top: 8px; }
+.cardio summary { min-height: 48px; padding: 12px 0; font-weight: 600; cursor: pointer; }
+.cardio form { margin: 0 0 16px; align-items: end; }
+.cardio form .done { min-height: 48px; }
+.cardio-note:not(:empty), .remind-note:not(:empty) { margin: 10px 0; font-weight: 600; }
+.cardio .fine, .remind .fine { margin-top: 10px; }
+.field input[type=time], .field input[type=date] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; }

@@ -10,6 +10,7 @@ import { titleOf, workouts } from '../core/workouts.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { nav, planNav } from './nav.js';
+import { bindReminder, reminderView } from './reminder.js';
 import { planRow, summary } from './workouts.js';
 
 const NOT_SAVED = 'Máy không cho lưu lịch. Hãy tắt chế độ ẩn danh rồi thử lại.';
@@ -50,11 +51,12 @@ function weekPage(plans, groups) {
   return {
     title: 'Lịch tập',
     html: `<div class="home"><header class="home-head"><h1>Lịch tập</h1></header>${planNav('week')}<div class="content">${content()}</div>
-      <a class="chain plain" href="#lich/xep">${icons.calendar}<span>Xếp lại theo mục tiêu</span></a></div>
+      <a class="chain plain" href="#lich/xep">${icons.calendar}<span>Xếp lại theo mục tiêu</span></a>${reminderView()}</div>
       <dialog class="picker plan-picker" aria-label="Chọn bài cho ngày này"><header><h2></h2><button type="button" class="done">Xong</button></header><div class="picker-body"><p class="note" role="status"></p><div class="choices"></div></div></dialog>${nav('plan')}`,
     ready(root) {
       const find = selector => root.querySelector(selector), dialog = find('dialog');
       let day = 0;
+      bindReminder(root, weekday => schedule.days[weekday].map(planOf).filter(Boolean).map(plan => plan.workout), plans.moves);
       const refresh = () => { find('.content').innerHTML = content(); };
       const note = text => { find('.note').textContent = text || `Chọn tối đa ${MOST_A_DAY} bài. Không chọn bài nào thì là ngày nghỉ.`; };
       root.addEventListener('click', event => {
