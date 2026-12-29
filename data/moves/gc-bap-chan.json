@@ -10,7 +10,7 @@
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
   "view": 1.2,
   "cover": {"time": 3.1},
-  "muscles": {"main": ["bap_chan"], "support": []},
+  "muscles": {"main": ["bap_chan"], "support": ["cang_chan"]},
   "dose": "2 lần mỗi bên, mỗi lần 30 giây. Nghỉ 10 giây.",
   "easier": "Đứng gần tường hơn.",
   "harder": "Lùi chân sau ra xa hơn mà gót vẫn áp sàn.",

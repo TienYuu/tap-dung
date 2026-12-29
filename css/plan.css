@@ -107,3 +107,14 @@
 .line-chart polyline { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .line-chart circle { fill: var(--blue); stroke: var(--bg); stroke-width: 2; }
 @media (min-width: 900px) { .setup .group { margin-top: 20px; } }
+
+/* Số hiệp mỗi nhóm cơ */
+.volume { max-width: 560px; }
+.volume-list { list-style: none; margin-top: 8px; padding: 0; }
+.volume-list a { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; padding: 9px 0 11px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.volume-list b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.volume-list small { display: inline-block; min-width: 48px; margin-left: 8px; font-size: 14px; font-weight: 400; text-align: right; color: var(--dim); }
+.volume-bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.volume-bar i { display: block; height: 100%; border-radius: 3px; background: var(--blue); }
+.volume-bar.enough i { background: var(--ink); }
+.volume .fine { margin-top: 12px; }

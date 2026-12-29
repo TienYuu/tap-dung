@@ -1,0 +1,37 @@
+{
+  "id": "dung-mot-chan",
+  "name": "Đứng một chân",
+  "origin": "Single-leg stance",
+  "group": "Tay không",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 0.5,
+  "cover": {"time": 3.1},
+  "muscles": {"main": ["cang_chan", "mong"], "support": ["bap_chan"]},
+  "dose": "3 lần mỗi bên, mỗi lần 20 đến 30 giây. Nghỉ 15 giây.",
+  "avoid": ["balance"],
+  "easier": "Vịn một tay vào tường hoặc lưng ghế.",
+  "harder": "Nhắm mắt khi đã đứng vững 30 giây, và đứng cạnh tường.",
+  "steps": [
+    {"name": "Đứng thẳng", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Hai chân gần nhau, đứng cạnh tường hoặc ghế để vịn khi cần."], "breath": "Hít vào.", "gaze": "Nhìn vào một điểm ở ngang mắt."},
+    {"name": "Nhấc chân trái", "time": [0.5, 1.6], "still": 1.4, "trails": ["foot.L"], "do": ["Dồn người sang chân phải rồi mới nhấc chân trái.", "Gối trái gập, bàn chân đưa ra sau."], "breath": "Thở ra.", "gaze": "Nhìn vào một điểm ở ngang mắt."},
+    {"name": "Giữ yên", "time": [1.6, 4.6], "still": 3.1, "trails": [], "do": ["Hông hai bên ngang nhau.", "Cả bàn chân bám sàn, sửa thăng bằng bằng cổ chân."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn vào một điểm ở ngang mắt."},
+    {"name": "Đổi chân", "time": [4.6, 11.4], "still": 8.5, "trails": ["foot.R"], "do": ["Đặt chân xuống êm, đứng vững rồi mới đổi bên.", "Giữ cùng thời gian."], "breath": "Thở đều, không nín thở.", "gaze": "Nhìn vào một điểm ở ngang mắt."}
+  ],
+  "closeups": [
+    {"name": "Bàn chân trụ", "note": "Gốc ngón cái, gốc ngón út và gót cùng tì sàn.", "time": 3.1, "bone": "foot.R", "from": [-0.7, 0.35, 1], "offset": [0, 0, 0.03]},
+    {"name": "Hông ngang", "note": "Hông bên chân nhấc không tụt xuống.", "time": 3.1, "bone": "root", "from": [0, 0.1, 2.4], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người thẳng, không ngả ra sau.", "time": 3.1, "bone": "root", "from": [-3.1, 0.1, 0.2], "offset": [0, -0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Hông đổ sang một bên", "fix": "Siết mông chân trụ, kéo hai bên hông ngang nhau."},
+    {"wrong": "Co cứng ngón chân bấu sàn", "fix": "Thả lỏng ngón, dồn sức đều ba điểm."},
+    {"wrong": "Nín thở", "fix": "Thở đều suốt lúc giữ."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Đứng một chân (Đại học Michigan, tiếng Anh)", "url": "https://uofmhealth.org/health-library/acd9357"}
+  ]
+}

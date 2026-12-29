@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { weekVolume } from '../src/core/volume.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -98,6 +99,15 @@ test('bài khó hơn đúng nhóm cơ, không dễ đi và không vòng lại', 
   }
   const walk = (id, path) => { assert.ok(!path.includes(id), `vòng lặp: ${[...path, id]}`); for (const next of moves.get(id).next ?? []) walk(next, [...path, id]); };
   for (const id of moves.keys()) walk(id, []);
+});
+
+test('số hiệp mỗi nhóm cơ trong 7 ngày: cơ phụ tính nửa hiệp, không tính ngày ngoài khoảng và động tác giãn cơ', () => {
+  const list = [buoi('a', '2026-12-01', 'squat', sets(null, 10)), buoi('b', '2026-12-02', 'nhon-got-dung', sets(null, 10, 10, 10)), buoi('c', '2026-12-08', 'squat', sets(null, 10, 10, 10)), buoi('d', '2026-12-08', 'gc-bap-chan', sets(null, 20)), buoi('e', '2026-12-09', 'squat', sets(null, 9))];
+  const sums = weekVolume(list, moves, '2026-12-08'), { main, support } = moves.get('squat').muscles;
+  assert.deepEqual(sums.get(main[0]), { sets: 3, days: 1 });
+  const extra = support.includes('bap_chan') ? { sets: 4.5, days: 2 } : { sets: 3, days: 1 };
+  assert.deepEqual(sums.get('bap_chan'), extra);
+  assert.equal(weekVolume(list, moves, '2026-11-01').size, 0);
 });
 
 test('xếp lịch: đủ số buổi, đúng dụng cụ và mức, tránh chỗ đau', () => {

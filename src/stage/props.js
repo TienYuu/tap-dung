@@ -54,6 +54,11 @@ const FIXED = {
     ...[-1, 1].map(end => shaded(new CylinderGeometry(0.018, 0.018, y, 20), steel(), [side * x, y / 2, z + end * (length / 2 - 0.05)])),
   ]),
   box: ({ size, at }) => [shaded(new BoxGeometry(...size), wood(), [at[0], size[1] / 2, at[1]])],
+  // Ghế có chân, để chân người tập luồn qua dưới mặt ghế. y: độ cao mặt ghế; size: rộng theo x, dài theo z.
+  bench: ({ y = 0.44, size: [width, length], at: [x, z] }) => [
+    shaded(new BoxGeometry(width, 0.05, length), wood(), [x, y - 0.025, z]),
+    ...[-1, 1].flatMap(side => [-1, 1].map(end => shaded(new BoxGeometry(0.04, y - 0.05, 0.04), wood(), [x + side * (width / 2 - 0.03), (y - 0.05) / 2, z + end * (length / 2 - 0.03)]))),
+  ],
   mat: ({ size = [0.72, 1.9], at = [0, 0] }) => [shaded(new BoxGeometry(size[0], 0.008, size[1]), new MeshStandardMaterial({ color: '#6d7683', roughness: 0.95 }), [at[0], 0.0035, at[1]])],
   // z: mặt tường ở sau lưng hoặc trước mặt; x: tường đứng bên cạnh.
   wall: ({ z = 0, x }) => [x === undefined ? plaster([1.5, 2.3, 0.05], [0, 1.15, z + 0.025 * (z > 0 ? 1 : -1)]) : plaster([0.05, 2.3, 1.5], [x + 0.025 * Math.sign(x), 1.15, 0])],

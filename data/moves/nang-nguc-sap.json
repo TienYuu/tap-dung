@@ -1,0 +1,37 @@
+{
+  "id": "nang-nguc-sap",
+  "name": "Nâng ngực khi nằm sấp",
+  "origin": "Prone back extension",
+  "group": "Tay không",
+  "props": [{"type": "mat", "size": [0.72, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.32, "height": 1.05, "width": 2.3},
+  "view": 1.1,
+  "cover": {"time": 2.4},
+  "muscles": {"main": ["lung_duoi"], "support": ["mong", "vai_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Để hai tay xuôi theo người, nâng thấp hơn.",
+  "harder": "Giữ 3 giây ở trên, hoặc duỗi tay qua đầu.",
+  "steps": [
+    {"name": "Nằm sấp", "time": [0, 0.45], "still": 0.2, "trails": [], "do": ["Chân duỗi, mu bàn chân áp sàn.", "Tay để nhẹ hai bên đầu, khuỷu mở ra."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Nâng ngực", "time": [0.45, 1.85], "still": 1.5, "trails": ["T6"], "do": ["Siết mông, ép hông xuống sàn.", "Nâng ngực lên bằng lưng, không lấy tay kéo đầu."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Giữ ở trên", "time": [1.85, 2.95], "still": 2.4, "trails": [], "do": ["Dừng một nhịp, hai bả vai khép nhẹ.", "Cổ thẳng với lưng."], "breath": "Thở ra hết.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ chậm", "time": [2.95, 4.75], "still": 3.9, "trails": ["T6"], "do": ["Hạ trong 2 giây, trán gần chạm sàn thì nâng tiếp."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Ngực rời sàn", "note": "Chỉ cần cao một gang tay, hông vẫn áp sàn.", "time": 2.4, "bone": "T6", "from": [1.5, 0.2, 0.5], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Hai dải cơ dọc cột sống ở lưng dưới làm việc chính.", "time": 2.4, "bone": "L3", "from": [0.7, 1.4, -0.7], "offset": [0, 0, 0]},
+    {"name": "Tay bên đầu", "note": "Ngón tay chạm nhẹ, không kéo cổ.", "time": 2.4, "bone": "head", "from": [0.9, 0.5, 1.1], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Lấy tay kéo đầu", "fix": "Tay chỉ chạm nhẹ hai bên đầu."},
+    {"wrong": "Nhấc chân theo", "fix": "Ấn mu bàn chân xuống sàn."},
+    {"wrong": "Ngửa cổ lên", "fix": "Nhìn xuống sàn trước mặt."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nâng ngực khi nằm sấp (Tom's Guide, tiếng Anh)", "url": "https://www.tomsguide.com/wellness/fitness/forget-deadlifts-back-extensions-strengthen-your-back-glutes-and-hamstrings-without-weights"}
+  ]
+}

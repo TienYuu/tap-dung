@@ -22,11 +22,12 @@ function demandText(workout, moves) {
   return `Mức ${nameOf(LEVELS, level).toLowerCase()}. ${things.length ? `Cần ${things.join(', ')}` : 'Không cần dụng cụ'}`;
 }
 
-/** Danh sách bài mẫu, hoặc trang xem trước khi có mã bài. */
+/** Danh sách bài mẫu, trang xem trước khi có mã bài, hoặc danh sách của một loại khi có mã loại (mã nhóm cơ). */
 export async function samplesPage(id) {
   const [catalog, samples, { groups }] = await Promise.all([loadCatalog(), loadSamples(), loadMuscles()]);
   const moves = indexMoves(catalog);
   if (!id) return listPage(samples.kinds, groups, moves);
+  if (samples.kinds.some(kind => kind.id === id)) { picked.kind = id; return listPage(samples.kinds, groups, moves); }
   const sample = findSample(samples, id);
   if (!sample) return { title: 'Bài mẫu', html: '<div class="about"><h1>Không tìm thấy bài mẫu này</h1><p><a href="#bai-mau">Về danh sách bài mẫu</a></p></div>' };
   return previewPage(sample, groups, moves);

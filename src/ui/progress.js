@@ -1,4 +1,4 @@
-import { loadMove, picture } from '../core/data.js';
+import { loadMove, loadMuscles, picture } from '../core/data.js';
 import { dayMonth } from '../core/dates.js';
 import { journal } from '../core/journal.js';
 import { loadPlans } from '../core/plans.js';
@@ -10,6 +10,7 @@ import { kgText, setsText, setText } from './format.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { nav, planNav } from './nav.js';
+import { bindVolume, volumeView } from './volume.js';
 
 const ACSM = 'https://pubmed.ncbi.nlm.nih.gov/19204579/';
 const CHARTS = { kg: 'Mức tạ nặng nhất mỗi buổi', reps: 'Hiệp nhiều lần nhất mỗi buổi', time: 'Hiệp giữ lâu nhất mỗi buổi' };
@@ -37,14 +38,14 @@ function listRow(move, history) {
   return `<li><a href="#tien-bo/${move.id}"><img src="${picture.cover(move.id)}" alt="" width="480" height="560" loading="lazy"><span><b>${esc(move.name)}</b>Tốt nhất ${setText(best.heaviest ?? best.longest, history.at(-1).kind, move)}. ${history.length} buổi, gần nhất ${dayMonth(history.at(-1).date)}${READY.includes(advice?.type) ? '<span class="card-up">Tăng mức được rồi</span>' : ''}</span></a></li>`;
 }
 
-/** Danh sách động tác đã có trong nhật ký, vừa tập đứng trước. Có mã thì mở trang một động tác. */
+/** Số hiệp mỗi nhóm cơ trong 7 ngày, rồi danh sách động tác đã có trong nhật ký, vừa tập đứng trước. Có mã thì mở trang một động tác. */
 export async function progressPage(id) {
-  const { moves } = await loadPlans();
+  const [{ moves }, { groups }] = await Promise.all([loadPlans(), loadMuscles()]);
   if (id) return movePage(moves.get(id), moves);
   const trained = [...new Set(journal.toReversed().flatMap(({ entries }) => entries.map(({ move }) => move)))].map(key => moves.get(key)).filter(move => move && !isForm(move));
-  const list = trained.length ? `<ol class="sample-items">${trained.map(move => listRow(move, historyOf(move.id, journal))).join('')}</ol>`
+  const list = trained.length ? `${volumeView(groups, moves)}<section class="group"><h2>Từng động tác</h2><ol class="sample-items">${trained.map(move => listRow(move, historyOf(move.id, journal))).join('')}</ol></section>`
     : '<p class="lead">Chưa có gì để so. Tập xong một buổi calisthenics hoặc Animal Flow, app sẽ ghi lại số lần, mức tạ và hiện kỷ lục ở đây.</p>';
-  return { title: 'Tiến bộ', html: `<div class="home"><header class="home-head"><h1>Tiến bộ</h1></header>${planNav('progress')}${list}</div>${nav('plan')}` };
+  return { title: 'Tiến bộ', html: `<div class="home"><header class="home-head"><h1>Tiến bộ</h1></header>${planNav('progress')}${list}</div>${nav('plan')}`, ready: root => bindVolume(root, groups, moves) };
 }
 
 function bestRows(history, move) {

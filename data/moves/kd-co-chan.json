@@ -10,7 +10,7 @@
   "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
   "view": 1.2,
   "cover": {"time": 1.5},
-  "muscles": {"main": ["bap_chan"], "support": ["dui_truoc"]},
+  "muscles": {"main": ["bap_chan"], "support": ["cang_chan", "dui_truoc"]},
   "dose": "1 lần, mỗi lần 40 giây. Nghỉ 10 giây.",
   "avoid": ["knee"],
   "easier": "Đẩy gối ít hơn, bàn chân đặt gần tường.",

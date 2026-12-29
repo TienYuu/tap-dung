@@ -6,12 +6,13 @@ App hướng dẫn động tác dưỡng sinh, võ thuật, calisthenics và Ani
 - Mỗi bước có thuyết minh, nhịp thở, ánh mắt và nút đọc thành tiếng
 - Bài calisthenics và Animal Flow tô màu nhóm cơ ngay trên người
 - Ba bài dưỡng sinh và bài Bát cực quyền nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
-- 214 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (106 bài), Animal Flow (23 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
+- 223 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (115 bài), Animal Flow (23 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
 - Lọc bài calisthenics theo dụng cụ, nhóm cơ và mức khó
 - Bài dưỡng sinh và võ thuật mặc áo luyện công, vải lay động theo người, tắt mở bằng nút Áo
-- 64 bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow và từng nhóm trong 16 nhóm cơ. Tập ngay hoặc lưu về để sửa
+- 69 bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow và từng nhóm trong 17 nhóm cơ. Tập ngay hoặc lưu về để sửa
 - Tự soạn bài tập: chọn động tác, đặt số hiệp, số lần hoặc giây, thời gian nghỉ, số vòng. Khi tập, app đếm giờ, báo bằng tiếng và tự sang động tác kế
 - Nhật ký tập tự ghi từng hiệp: số lần, số giây, mức tạ thật sự làm được, xem lại theo tháng
+- Số hiệp mỗi nhóm cơ trong 7 ngày, chỉ ra nhóm cơ chưa tập
 - Tiến bộ từng động tác: biểu đồ, kỷ lục, gợi ý khi nào tăng số lần, tăng tạ hoặc sang bài khó hơn
 - Lịch tập tuần xếp theo mục tiêu, dụng cụ và chỗ đau, mở app là thấy bài hôm nay
 - Hồ sơ thể trạng, BMI, calories, lượng nước theo bốn mùa. Dữ liệu chỉ nằm trên máy người dùng

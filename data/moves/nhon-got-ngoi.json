@@ -1,0 +1,36 @@
+{
+  "id": "nhon-got-ngoi",
+  "name": "Nhón gót khi ngồi",
+  "origin": "Seated dumbbell calf raise",
+  "group": "Tạ tay",
+  "props": [{"type": "dumbbell", "count": 2}, {"type": "box", "size": [0.8, 0.44, 0.4], "at": [0, -0.05]}],
+  "equipment": "ta",
+  "level": 1,
+  "frame": {"y": 0.65, "height": 1.5, "width": 1.4},
+  "view": 0.9,
+  "cover": {"time": 2},
+  "muscles": {"main": ["bap_chan"], "support": []},
+  "dose": "3 hiệp, mỗi hiệp 12 đến 20 lần. Nghỉ 1 phút.",
+  "easier": "Bỏ tạ, chỉ dùng tay ấn nhẹ lên đùi.",
+  "harder": "Tạ nặng hơn, hoặc kê nửa trước bàn chân lên tấm gỗ dày để gót hạ thấp hơn.",
+  "steps": [
+    {"name": "Ngồi mép ghế", "time": [0, 0.45], "still": 0.2, "trails": [], "do": ["Bàn chân dưới gối, hai chân cách nhau bằng hông.", "Đặt mỗi tạ lên một đùi, ngay sau gối, tay giữ tạ."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Nhón gót", "time": [0.45, 1.55], "still": 1.2, "trails": ["foot.L", "foot.R"], "do": ["Đẩy qua ngón cái, nâng gót cao nhất có thể.", "Tay chỉ giữ tạ, không kéo tạ lên."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giữ ở trên", "time": [1.55, 2.45], "still": 2, "trails": [], "do": ["Dừng một nhịp, siết bắp chân."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Hạ chậm", "time": [2.45, 4.3], "still": 3.4, "trails": ["foot.L", "foot.R"], "do": ["Hạ gót trong 2 giây, chạm sàn rồi lên tiếp."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Gót lên cao", "note": "Sức nặng ở gốc ngón cái và ngón trỏ, cổ chân không đổ ra ngoài.", "time": 2, "bone": "foot.L", "from": [1.1, 0.25, 0.6], "offset": [0, 0, 0.03]},
+    {"name": "Cơ làm việc", "note": "Gối gập nên cơ dép, lớp sâu của bắp chân, làm nhiều hơn khi đứng nhón.", "time": 2, "bone": "lowerleg01.L", "from": [1.1, 0.1, -0.9], "offset": [0, -0.15, 0]},
+    {"name": "Tạ trên đùi", "note": "Tạ nằm ngang trên đùi, sát gối, không đè lên xương bánh chè.", "time": 2, "bone": "lowerleg01.L", "from": [0.7, 0.7, 1.2], "offset": [-0.1, 0, -0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Nảy gót cho nhanh", "fix": "Dừng một nhịp ở trên và ở dưới."},
+    {"wrong": "Kéo tạ bằng tay", "fix": "Để tay thả lỏng, bắp chân nâng cả đùi và tạ."},
+    {"wrong": "Tạ lăn xuống", "fix": "Lót khăn dưới tạ, giữ bằng cả bàn tay."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nhón gót khi ngồi (PureGym, tiếng Anh)", "url": "https://www.puregym.com/exercises/legs/calf-exercises/seated-calf-raises/"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "nang-chan-sap",
+  "name": "Nâng chân khi nằm sấp trên ghế",
+  "origin": "Bench reverse hyperextension",
+  "group": "Tay không",
+  "props": [{"type": "bench", "size": [0.36, 1.1], "at": [0, 0.5]}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.45, "height": 1.2, "width": 2.5},
+  "view": 1.4,
+  "cover": {"time": 2.3},
+  "muscles": {"main": ["lung_duoi", "mong"], "support": ["dui_sau"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["back"],
+  "easier": "Gập gối khi nâng, hoặc nâng từng chân.",
+  "harder": "Giữ 3 giây ở trên, hoặc kẹp một quả bóng giữa hai cổ chân.",
+  "caution": "Lưng đang đau thì bỏ bài này, tập Chim chó.",
+  "steps": [
+    {"name": "Nằm sấp trên ghế", "time": [0, 0.45], "still": 0.2, "trails": [], "do": ["Nếp gập hông ở ngay mép ghế, hai chân buông ra ngoài.", "Hai tay nắm chặt cạnh ghế."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Nâng hai chân", "time": [0.45, 1.85], "still": 1.5, "trails": ["foot.L", "foot.R"], "do": ["Siết mông trước, rồi nâng hai chân thẳng lên.", "Đi chậm, không giật thắt lưng."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Giữ ngang người", "time": [1.85, 2.75], "still": 2.3, "trails": [], "do": ["Chân lên ngang thân hoặc cao hơn một chút thì dừng.", "Bụng vẫn ép xuống ghế."], "breath": "Thở ra hết.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ chậm", "time": [2.75, 4.75], "still": 3.8, "trails": ["foot.L", "foot.R"], "do": ["Hạ trong 2 giây, mũi chân gần chạm sàn thì nâng tiếp."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Hông ở mép ghế", "note": "Xương chậu tì trên ghế, chỉ khớp háng gập và duỗi.", "time": 2.3, "bone": "root", "from": [1.7, 0.5, -0.9], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng dưới và mông làm việc chính, đùi sau hỗ trợ.", "time": 2.3, "bone": "root", "from": [0.5, 1.6, -1.2], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Lưng, hông và chân gần một đường thẳng, lưng không võng sâu.", "time": 2.3, "bone": "root", "from": [3.3, 0.2, 0], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vung chân lấy đà", "fix": "Nâng trong 1 đến 2 giây, dừng ở trên."},
+    {"wrong": "Nâng quá cao, võng thắt lưng", "fix": "Dừng khi chân ngang thân."},
+    {"wrong": "Ghế nhẹ bị lật", "fix": "Chọn ghế dài, nặng, hoặc nhờ người giữ đầu ghế."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nâng chân khi nằm sấp trên ghế (BarBend, tiếng Anh)", "url": "https://barbend.com/reverse-hyperextension/"}
+  ]
+}

@@ -40,7 +40,7 @@ export function rangeOf(dose) {
 /** Thứ cần có ngoài dụng cụ chính, suy từ `props`. Xà có ghi độ cao riêng là xà hạ thấp. */
 function needsOf(props = []) {
   const has = (type, fits = () => true) => props.some(item => item.type === type && fits(item));
-  return [has('bar', item => item.y >= 0.4) && 'xà thấp', has('bar', item => item.y < 0.4) && 'chỗ móc gót chân', has('box') && 'ghế chắc', has('wall') && 'tường', has('door') && 'khung cửa'].filter(Boolean);
+  return [has('bar', item => item.y >= 0.4) && 'xà thấp', has('bar', item => item.y < 0.4) && 'chỗ móc gót chân', (has('box') || has('bench')) && 'ghế chắc', has('wall') && 'tường', has('door') && 'khung cửa'].filter(Boolean);
 }
 
 export function createCatalog() {

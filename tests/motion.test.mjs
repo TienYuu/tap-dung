@@ -27,6 +27,8 @@ const FINE = {
   'gc-gap-hong': ['balance'], // lúc đang đưa chân ra trước
   'gc-tay-sau': ['shoulder.raise'], // tay giơ gần thẳng đứng nên máy không tách được giơ ra trước hay ra sau
   'kd-lunge-xoay': ['collision', 'wrist.lean'], // tay nhấc lên sát cẳng chân trước, trong vài khung hình
+  'copenhagen': ['balance'], 'copenhagen-goi': ['balance'], 'nang-chan-sap': ['balance'], 'nhac-mui-chan': ['balance'], // chân, bụng tì ghế hoặc lưng tựa tường
+  'nhay-nhon': ['balance'], // đang nảy trên không
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

@@ -1,0 +1,36 @@
+{
+  "id": "nhac-mui-chan",
+  "name": "Nhấc mũi chân tựa tường",
+  "origin": "Tibialis raise",
+  "group": "Tay không",
+  "props": [{"type": "wall", "z": -0.25}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.5},
+  "view": 1.2,
+  "cover": {"time": 1.8},
+  "muscles": {"main": ["cang_chan"], "support": []},
+  "dose": "3 hiệp, mỗi hiệp 15 đến 25 lần. Nghỉ 1 phút.",
+  "easier": "Đứng gần tường hơn, hoặc nhấc từng chân.",
+  "harder": "Bước hai chân ra xa tường thêm.",
+  "steps": [
+    {"name": "Tựa lưng vào tường", "time": [0, 0.45], "still": 0.2, "trails": [], "do": ["Lưng và mông tựa tường, gót cách tường chừng một bàn chân.", "Chân thẳng, bàn chân áp sàn."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Nhấc mũi chân", "time": [0.45, 1.35], "still": 1.1, "trails": ["toes.L", "toes.R"], "do": ["Kéo mũi chân về phía cẳng chân, đứng trên gót.", "Gối vẫn thẳng, mông không rời tường."], "breath": "Thở ra khi nhấc.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Giữ ở trên", "time": [1.35, 2.25], "still": 1.8, "trails": [], "do": ["Dừng một nhịp, thấy mặt trước cẳng chân căng."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng, cổ thả lỏng."},
+    {"name": "Hạ chậm", "time": [2.25, 3.85], "still": 3.1, "trails": ["toes.L", "toes.R"], "do": ["Hạ mũi chân trong 2 giây, không đập xuống sàn."], "breath": "Hít vào.", "gaze": "Nhìn thẳng, cổ thả lỏng."}
+  ],
+  "closeups": [
+    {"name": "Mũi chân lên cao", "note": "Cả bàn chân trước rời sàn, chỉ còn gót.", "time": 1.8, "bone": "foot.L", "from": [1.1, 0.2, 0.5], "offset": [0, 0, 0.03]},
+    {"name": "Cơ làm việc", "note": "Mặt trước cẳng chân làm việc chính, cùng chỗ hay mỏi khi đi bộ xa.", "time": 1.8, "bone": "lowerleg01.L", "from": [0.8, 0.1, 1.2], "offset": [0, -0.15, 0]},
+    {"name": "Nhìn bên", "note": "Mông và lưng tựa tường, chân thẳng.", "time": 1.8, "bone": "root", "from": [3.1, 0.1, 0.5], "offset": [0, -0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập gối để nhấc", "fix": "Khoá nhẹ gối, chỉ cổ chân chuyển động."},
+    {"wrong": "Đẩy hông rời tường", "fix": "Đứng gần tường hơn."},
+    {"wrong": "Thả mũi chân rơi tự do", "fix": "Hạ trong 2 giây."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Nhấc mũi chân (Hinge Health, tiếng Anh)", "url": "https://www.hingehealth.com/resources/articles/tibialis-raises"}
+  ]
+}

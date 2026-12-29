@@ -79,7 +79,8 @@
  ]},
  {"id":"lung_duoi", "samples": [
   {"id":"lung-duoi-tren-san","name":"Lưng dưới trên sàn","about":"Ba động tác nhẹ, không cần dụng cụ. Làm chậm và giữ ở điểm cao nhất.","items":[{"move":"chim-cho"},{"move":"sieu-nhan"},{"move":"cau-mong"}]},
-  {"id":"lung-duoi-ta","name":"Lưng dưới với tạ tay","about":"Gập hông với tạ trước, rồi hai động tác trên sàn. Lưng luôn thẳng khi cầm tạ.","items":[{"move":"rdl-ta"},{"move":"sieu-nhan"},{"move":"chim-cho"}]}
+  {"id":"lung-duoi-ta","name":"Lưng dưới với tạ tay","about":"Gập hông với tạ trước, rồi hai động tác trên sàn. Lưng luôn thẳng khi cầm tạ.","items":[{"move":"rdl-ta"},{"move":"sieu-nhan"},{"move":"chim-cho"}]},
+  {"id":"lung-duoi-ghe","name":"Lưng dưới với ghế","about":"Nâng chân trên ghế trước, rồi hai động tác trên sàn. Nâng chậm, không giật thắt lưng.","items":[{"move":"nang-chan-sap"},{"move":"nang-nguc-sap"},{"move":"chim-cho"}]}
  ]},
  {"id":"mong", "samples": [
   {"id":"mong-tay-khong","name":"Mông tay không","about":"Ba động tác mức dễ.","items":[{"move":"buoc-len-ghe"},{"move":"cau-mong"},{"move":"chim-cho"}]},
@@ -95,12 +96,18 @@
   {"id":"dui-sau-ta","name":"Đùi sau với tạ tay","about":"Vung tạ để đầu buổi, lúc còn khoẻ, rồi gập hông chậm và cầu mông.","items":[{"move":"vung-ta","sets":3},{"move":"rdl-ta","sets":4},{"move":"cau-mong"}]},
   {"id":"dui-sau-nang-cao","name":"Đùi sau nâng cao","about":"Gập hông một chân để đầu buổi, vì cần giữ thăng bằng.","items":[{"move":"rdl-mot-chan"},{"move":"rdl-ta"},{"move":"cau-mong-mot-chan"}]}
  ]},
- {"id":"dui_trong","note":"App chỉ có squat sang bên lấy đùi trong làm chính. Các động tác còn lại dùng đùi trong làm phụ.", "samples": [
+ {"id":"dui_trong", "samples": [
   {"id":"dui-trong-tay-khong","name":"Đùi trong tay không","about":"Squat sang bên là phần chính.","items":[{"move":"squat-ben","sets":4},{"move":"squat"},{"move":"cau-mong-mot-chan"}]},
-  {"id":"dui-trong-ta","name":"Đùi trong với tạ tay","about":"Squat sang bên trước, rồi hai động tác cầm tạ.","items":[{"move":"squat-ben","sets":4},{"move":"goblet"},{"move":"lunge-ta"}]}
+  {"id":"dui-trong-ta","name":"Đùi trong với tạ tay","about":"Squat sang bên trước, rồi hai động tác cầm tạ.","items":[{"move":"squat-ben","sets":4},{"move":"goblet"},{"move":"lunge-ta"}]},
+  {"id":"dui-trong-copenhagen","name":"Đùi trong với ghế","about":"Plank Copenhagen lúc còn khoẻ, rồi squat sang bên và nâng đùi trong.","items":[{"move":"copenhagen-goi"},{"move":"squat-ben"},{"move":"nang-dui-trong"}]}
  ]},
- {"id":"bap_chan","note":"App chỉ có nhón gót lấy bắp chân làm chính. Các động tác còn lại dùng bắp chân làm phụ.", "samples": [
+ {"id":"bap_chan", "samples": [
   {"id":"bap-chan-tay-khong","name":"Bắp chân tay không","about":"Nhón gót nhiều hiệp, rồi squat và ngồi tựa tường.","items":[{"move":"nhon-got-dung","sets":5},{"move":"squat"},{"move":"ngoi-tua-tuong","sets":2}]},
-  {"id":"bap-chan-bat-nhay","name":"Bắp chân với bật nhảy và tạ","about":"Bật nhảy đầu buổi, nhón gót nhiều hiệp, rồi xách tạ đi bộ.","items":[{"move":"nhay-squat"},{"move":"nhon-got-dung","sets":5},{"move":"xach-ta"}]}
+  {"id":"bap-chan-bat-nhay","name":"Bắp chân với bật nhảy và tạ","about":"Bật nhảy đầu buổi, nhón gót nhiều hiệp, rồi xách tạ đi bộ.","items":[{"move":"nhay-squat"},{"move":"nhon-got-dung","sets":5},{"move":"xach-ta"}]},
+  {"id":"bap-chan-ngoi-va-dung","name":"Bắp chân ngồi và đứng","about":"Nảy cổ chân để đầu buổi, rồi nhón gót khi gối thẳng và khi gối gập, để lớp cơ nông và sâu đều được tập.","items":[{"move":"nhay-nhon"},{"move":"nhon-got-mot-chan"},{"move":"nhon-got-ngoi"}]}
+ ]},
+ {"id":"cang_chan","note":"Mặt trước và hai bên cẳng chân, giữ cổ chân vững khi đi, chạy và đứng một chân.", "samples": [
+  {"id":"cang-chan-tay-khong","name":"Cẳng chân tay không","about":"Hai động tác nhẹ, chỉ cần một bức tường.","items":[{"move":"dung-mot-chan"},{"move":"nhac-mui-chan"}]},
+  {"id":"cang-chan-nay","name":"Cẳng chân và cổ chân","about":"Nảy cổ chân lúc còn khoẻ, rồi đứng một chân và nhấc mũi chân.","items":[{"move":"nhay-nhon"},{"move":"dung-mot-chan"},{"move":"nhac-mui-chan","sets":4}]}
  ]}
 ]}
