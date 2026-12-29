@@ -1,0 +1,35 @@
+{
+  "id": "dck-tam-ban",
+  "name": "Ngồi tấn ba mức",
+  "origin": "Tam bàn lạc địa (三盤落地勢)",
+  "group": "Dịch cân kinh, thức 8",
+  "frame": {"y": 0.92, "height": 2.1, "width": 2.1},
+  "view": 0.4,
+  "cover": {"time": 20},
+  "dose": "Ngồi xuống 3 lần, lần sau sâu hơn lần trước.",
+  "caution": "Đau gối hoặc lớn tuổi thì chỉ hơi chùng gối ở cả ba lần.",
+  "avoid": ["knee"],
+  "steps": [
+    {"name": "Bước rộng sang trái", "time": [0, 2.6], "trails": ["foot.L"], "do": ["Hai tay dang ngang, chân trái bước sang trái, rộng hơn vai.", "Mũi chân hơi mở ra."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lần một: hơi chùng gối, ấn tay", "time": [2.6, 5.5], "trails": ["wrist.L", "wrist.R"], "do": ["Vai và khuỷu trĩu xuống, gối hơi gập, hai lòng bàn tay ấn xuống cạnh hông như ấn quả bóng dưới nước.", "Miệng phát ra tiếng “hây” nhẹ."], "breath": "Thở ra cùng tiếng “hây”.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Ngửa tay, đứng lên", "time": [5.5, 9.5], "trails": ["wrist.L", "wrist.R"], "do": ["Lật lòng bàn tay ngửa như đang nâng vật nặng, từ từ đứng lên.", "Hai tay lên ngang vai rồi úp lại."], "breath": "Hít vào chậm.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lần hai: ngồi nửa chừng", "time": [9.5, 12.7], "trails": ["wrist.L", "wrist.R"], "do": ["Ngồi xuống sâu hơn, ấn tay, phát tiếng “hây”."], "breath": "Thở ra cùng tiếng “hây”.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Đứng lên, lần ba: ngồi sâu", "time": [12.7, 20.4], "trails": ["wrist.L", "wrist.R"], "do": ["Ngửa tay nâng lên, đứng thẳng rồi úp tay lại.", "Ngồi xuống tới mức sâu nhất mà lưng vẫn thẳng và gót còn bám đất, phát tiếng “hây”, dừng một nhịp."], "breath": "Lên hít vào, xuống thở ra.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Đứng lên", "time": [20.4, 23.6], "trails": ["wrist.L", "wrist.R"], "do": ["Ngửa tay nâng lên, duỗi gối, hai tay ngửa ngang vai."], "breath": "Hít vào chậm.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Bàn tay ấn", "note": "Lòng bàn tay úp, khuỷu hơi cong.", "time": 20, "bone": "wrist.L", "from": [0.8, 0.25, 0.8], "offset": [0, 0, 0]},
+    {"name": "Gối và mũi chân", "note": "Gối mở theo hướng mũi chân.", "time": 20, "bone": "lowerleg01.L", "from": [0.5, 0.15, 1.3], "offset": [0, -0.1, 0]},
+    {"name": "Lưng", "note": "Lưng thẳng, không gập người ra trước.", "time": 20, "bone": "L2", "from": [1.4, 0.1, 0.1], "offset": [0, 0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ấn tay với khuỷu thẳng đơ", "fix": "Giữ khuỷu hơi cong, lòng bàn tay ấn ngang."},
+    {"wrong": "Chúi người ra trước khi ngồi", "fix": "Ngồi bớt sâu, đưa hông xuống thẳng, ngực mở."},
+    {"wrong": "Gối đổ vào trong", "fix": "Đẩy gối ra theo hướng mũi chân."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở và tiếng phát ra theo bản tập chuẩn.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dck-thanh-long",
+  "name": "Rồng xanh vươn vuốt",
+  "origin": "Thanh long thám trảo (青龍探爪勢)",
+  "group": "Dịch cân kinh, thức 9",
+  "frame": {"y": 0.92, "height": 2.1, "width": 2.1},
+  "view": 0.4,
+  "cover": {"time": 8},
+  "dose": "Mỗi bên 1 lần.",
+  "caution": "Đau lưng, huyết áp cao hoặc lớn tuổi thì chỉ cúi tới ngang gối và đứng lên thật chậm.",
+  "avoid": ["back", "pressure"],
+  "steps": [
+    {"name": "Thu chân, nắm tay cạnh sườn", "time": [0, 2.5], "trails": ["foot.L"], "do": ["Chân trái thu về nửa bước, hai chân rộng bằng vai.", "Hai tay nắm lại, thu về hai bên sườn, lòng nắm tay ngửa."], "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Tay phải mở sang phải", "time": [2.5, 4.3], "trails": ["wrist.R"], "do": ["Tay phải mở ra, duỗi sang bên phải, hơi thấp hơn vai, lòng bàn tay ngửa."], "breath": "Hít vào.", "gaze": "Nhìn bàn tay phải."},
+    {"name": "Vuốt rồng vươn sang trái", "time": [4.3, 8.4], "trails": ["wrist.R"], "do": ["Gập khuỷu, bàn tay thành vuốt rồng: năm ngón xoè, đốt hơi cong.", "Đưa ngang dưới cằm rồi vươn sang trái, thân xoay theo."], "breath": "Thở ra chậm.", "gaze": "Nhìn theo bàn tay phải."},
+    {"name": "Cúi người, ấn cạnh chân trái", "time": [8.4, 10.9], "trails": ["wrist.R"], "do": ["Vuốt mở thành bàn tay, thân cúi xuống bên trái.", "Ấn lòng bàn tay xuống phía ngoài bàn chân trái, hai gối thẳng."], "breath": "Thở ra hết.", "gaze": "Nhìn bàn tay."},
+    {"name": "Quét sang chân phải, nắm tay, đứng lên", "time": [10.9, 16.7], "trails": ["wrist.R"], "do": ["Thân đưa từ trái sang phải, bàn tay quét ngang trước hai chân tới ngoài bàn chân phải.", "Xoay tay ra ngoài, nắm lại rồi đứng lên, thu nắm tay về sườn."], "breath": "Đứng lên thì hít vào.", "gaze": "Nhìn theo tay, rồi nhìn thẳng ra trước."},
+    {"name": "Làm bên kia", "time": [16.7, 30.88], "trails": ["wrist.L"], "do": ["Tay trái mở sang trái, thành vuốt rồng vươn sang phải.", "Cúi, ấn cạnh chân phải, quét sang chân trái rồi đứng lên."], "breath": "Mở tay, đứng lên hít vào, vươn ra, cúi xuống thở ra.", "gaze": "Nhìn theo bàn tay trái."}
+  ],
+  "closeups": [
+    {"name": "Vuốt rồng", "note": "Năm ngón xoè, hơi cong, lực ở đầu ngón.", "time": 8, "bone": "wrist.R", "from": [0.5, 0.2, 1.0], "offset": [0.06, 0, 0.03]},
+    {"name": "Nắm tay cạnh sườn", "note": "Nắm tay ngửa, áp cạnh sườn, khuỷu kéo ra sau.", "time": 8, "bone": "wrist.L", "from": [1.0, 0.2, 0.6], "offset": [0, 0, 0]},
+    {"name": "Khi cúi", "note": "Cúi vừa sức, hai gối thẳng nhưng không khoá cứng.", "time": 10.7, "bone": "L2", "from": [1.4, 0.1, 0.5], "offset": [0, -0.2, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Cúi quá sức, mất thăng bằng", "fix": "Cúi tới đâu thấy căng vừa thì dừng, bàn tay không cần chạm sàn."},
+    {"wrong": "Ngón tay co quắp", "fix": "Mở rộng các ngón, chỉ hơi cong ở đốt giữa."},
+    {"wrong": "Chùng gối khi quét", "fix": "Giữ gối thẳng, hạ người ít lại."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

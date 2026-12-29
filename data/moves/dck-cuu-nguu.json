@@ -1,0 +1,33 @@
+{
+  "id": "dck-cuu-nguu",
+  "name": "Kéo đuôi chín trâu",
+  "origin": "Đảo duệ cửu ngưu vĩ (倒拽九牛尾勢)",
+  "group": "Dịch cân kinh, thức 5",
+  "frame": {"y": 0.92, "height": 2.1, "width": 2.1},
+  "view": 0.1,
+  "cover": {"time": 3.8, "angle": -0.3},
+  "dose": "Mỗi bên kéo 3 lần. Trong hình mỗi bên kéo 1 lần.",
+  "steps": [
+    {"name": "Lùi chân trái", "time": [0, 3.3], "trails": ["foot.L", "wrist.R"], "do": ["Gối hơi chùng, dồn sức nặng sang chân phải.", "Chân trái lùi chếch ra sau khoảng 45 độ, chân phải gập thành cung bộ."], "breath": "Hít vào.", "gaze": "Nhìn chếch sang phải."},
+    {"name": "Hai nắm tay trước sau", "time": [3.3, 4.1], "trails": ["wrist.L", "wrist.R"], "do": ["Tay phải đưa ra trước cao ngang vai, tay trái duỗi ra sau, cả hai nắm lại.", "Lòng nắm tay phải ngửa lên."], "breath": "Thở ra.", "gaze": "Nhìn nắm tay phải."},
+    {"name": "Ngồi về sau, kéo tay", "time": [4.1, 6.6], "trails": ["wrist.L", "wrist.R"], "do": ["Lùi sức nặng về chân trái, eo xoay nhẹ sang phải.", "Eo kéo vai, vai kéo tay: hai khuỷu gập lại như đang giằng đuôi trâu."], "breath": "Hít vào chậm.", "gaze": "Nhìn nắm tay phải."},
+    {"name": "Tiến lên, duỗi tay", "time": [6.6, 9.3], "trails": ["wrist.L", "wrist.R"], "do": ["Dồn sức nặng về chân phải, eo xoay lại.", "Hai tay thả lỏng, duỗi ra trước và ra sau. Lặp lại đoạn kéo và duỗi 3 lần."], "breath": "Thở ra chậm.", "gaze": "Nhìn nắm tay phải."},
+    {"name": "Thu chân, đổi bên", "time": [9.3, 15.8], "trails": ["foot.R", "wrist.L"], "do": ["Chân trái bước về, hai tay hạ xuống cạnh người.", "Chân phải lùi chếch ra sau, tay trái đưa ra trước, tay phải ra sau."], "breath": "Thu về hít vào, duỗi ra thở ra.", "gaze": "Nhìn nắm tay trái."},
+    {"name": "Kéo bên trái rồi thu về", "time": [15.8, 24.0], "trails": ["wrist.L", "wrist.R"], "do": ["Ngồi về chân phải, kéo hai tay, rồi tiến lên duỗi ra, cũng 3 lần.", "Chân phải bước về, đứng rộng bằng vai, buông tay."], "breath": "Kéo về hít vào, duỗi ra thở ra.", "gaze": "Nhìn nắm tay trái."}
+  ],
+  "closeups": [
+    {"name": "Nắm tay trước", "note": "Lòng nắm tay ngửa, cao ngang vai, khuỷu hơi trĩu.", "time": 3.9, "bone": "wrist.R", "from": [-0.9, 0.15, 0.5], "offset": [0, 0, 0]},
+    {"name": "Lúc kéo", "note": "Khuỷu gập vì eo và vai kéo, bàn tay không gồng.", "time": 6.3, "bone": "lowerarm01.R", "from": [-1.0, 0.1, 0.7], "offset": [0.05, 0, 0]},
+    {"name": "Hai chân", "note": "Gối trước không vượt quá mũi chân, chân sau duỗi, gót bám đất.", "time": 3.9, "bone": "lowerleg01.R", "from": [-1.3, 0.1, 0.6], "offset": [0.1, -0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Kéo bằng sức cánh tay", "fix": "Thả lỏng tay, để eo xoay rồi mới tới vai và tay."},
+    {"wrong": "Người lắc lư khi lùi chân", "fix": "Dồn hết sức nặng sang chân trụ trước khi nhấc chân kia."},
+    {"wrong": "Chúi người ra trước", "fix": "Giữ lưng thẳng, bụng thả lỏng."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: kéo về thì hít vào, duỗi ra thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

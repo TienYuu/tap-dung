@@ -1,0 +1,33 @@
+{
+  "id": "dck-hien-chu-ba",
+  "name": "Nâng tay lên trời",
+  "origin": "Vi Đà hiến chử, thế thứ ba (韋馱獻杵第三勢)",
+  "group": "Dịch cân kinh, thức 3",
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.9},
+  "view": 0.4,
+  "cover": {"time": 11},
+  "dose": "Làm 1 lần, giữ thế cuối 3 đến 5 hơi thở.",
+  "caution": "Người lớn tuổi, hay chóng mặt hoặc giữ thăng bằng kém thì để gót chạm đất, đứng gần tường.",
+  "avoid": ["shoulder", "pressure", "balance"],
+  "steps": [
+    {"name": "Thả cổ tay, thu về ngực", "time": [0, 3.8], "trails": ["wrist.L", "wrist.R"], "do": ["Thả lỏng cổ tay, hai tay khép vòng ra trước rồi thu về trước ngực.", "Lòng bàn tay úp, cách ngực chừng một nắm tay."], "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lật tay cạnh tai", "time": [3.8, 6.2], "view": 0.7, "trails": ["wrist.L", "wrist.R"], "do": ["Xoay hai tay vào trong, lật lòng bàn tay ngửa lên ở ngang tai.", "Hai khuỷu mở ra."], "breath": "Bắt đầu hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Nhón gót, nâng tay lên cao", "time": [6.2, 8.6], "view": 0.7, "trails": ["wrist.L", "wrist.R", "foot.L"], "do": ["Dồn sức nặng ra mũi bàn chân, từ từ nhấc gót.", "Cùng lúc đó nâng hai tay qua đầu, lòng bàn tay hướng lên trời."], "breath": "Hít vào tiếp.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Giữ yên", "time": [8.6, 12.16], "view": 0.4, "trails": [], "do": ["Duỗi thẳng vai và khuỷu, ngực và bụng hơi thu.", "Răng khép nhẹ, đứng yên trên mũi chân."], "breath": "Thở đều, không nín hơi.", "gaze": "Nhìn xuống phía trước."}
+  ],
+  "closeups": [
+    {"name": "Hai bàn tay", "note": "Lòng bàn tay ngửa lên trời, gốc bàn tay đẩy lên.", "time": 11, "bone": "wrist.L", "from": [0.5, 0.1, 1.0], "offset": [-0.12, 0.05, 0]},
+    {"name": "Gót chân", "note": "Nhấc gót vừa sức, sức nặng dồn vào ụ ngón chân cái.", "time": 11, "bone": "foot.L", "from": [1.0, 0.15, 0.3], "offset": [0, 0, 0.04]},
+    {"name": "Vai và đầu", "note": "Đầu giữ thẳng, tay nâng sát hai bên tai.", "time": 11, "bone": "head", "from": [0.9, 0.1, 1.2], "offset": [0, 0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ngửa cổ nhìn tay", "fix": "Giữ đầu thẳng, chỉ nghĩ tới hai lòng bàn tay."},
+    {"wrong": "Ưỡn lưng khi nâng tay", "fix": "Thu bụng nhẹ, kéo dài cả hai bên sườn."},
+    {"wrong": "Nhón quá cao rồi lảo đảo", "fix": "Hạ gót xuống bớt, hoặc để gót chạm đất khi mới tập."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

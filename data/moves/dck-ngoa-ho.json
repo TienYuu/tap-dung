@@ -1,0 +1,36 @@
+{
+  "id": "dck-ngoa-ho",
+  "name": "Hổ nằm vồ mồi",
+  "origin": "Ngoạ hổ phác thực (臥虎撲食勢)",
+  "group": "Dịch cân kinh, thức 10",
+  "frame": {"y": 0.85, "height": 2.0, "width": 2.3},
+  "view": 0.4,
+  "cover": {"time": 13},
+  "travels": true,
+  "dose": "Mỗi bên 1 lần, giữ thế ngẩng đầu 1 đến 2 hơi thở.",
+  "caution": "Người lớn tuổi hoặc yếu thì đứng cao hơn, hai tay chỉ ấn xuống ngang gối.",
+  "avoid": ["knee", "elbow", "back", "pressure", "balance"],
+  "steps": [
+    {"name": "Xoay trái, thu chân", "time": [0, 2.5], "trails": ["foot.L"], "do": ["Mũi chân phải xoay vào trong khoảng 45 độ, chân trái thu về cạnh chân phải, chỉ chạm mũi.", "Thân xoay sang trái 90 độ, hai nắm tay vẫn ở cạnh sườn."], "breath": "Hít vào.", "gaze": "Nhìn về phía sắp bước."},
+    {"name": "Bước dài, vồ tới", "time": [2.5, 5.4], "trails": ["wrist.L", "wrist.R"], "do": ["Chân trái bước dài thành cung bộ.", "Hai nắm tay lên trước vai, mở thành vuốt hổ rồi vồ thẳng ra trước, khuỷu hơi cong."], "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lượn thân, vẽ vòng tay", "time": [5.4, 9.6], "view": 0.1, "trails": ["wrist.L", "wrist.R"], "do": ["Thân lượn từng đốt từ eo lên ngực, sức nặng lùi rồi tiến.", "Hai tay theo thân vẽ một vòng: xuống, ra sau, lên, rồi lại ra trước."], "breath": "Lùi thì hít vào, tiến thì thở ra.", "gaze": "Nhìn ra trước."},
+    {"name": "Hạ xuống, ngẩng đầu", "time": [9.6, 14.2], "view": 0.1, "trails": ["wrist.L", "wrist.R"], "do": ["Cúi người, mười đầu ngón tay chạm đất hai bên bàn chân trước. Chân sau gập gối, mũi chân chạm đất.", "Lưng võng xuống, ngực vươn lên, ngẩng đầu, mở to mắt."], "breath": "Hạ xuống thở ra, ngẩng lên hít vào.", "gaze": "Nhìn chếch lên phía trước."},
+    {"name": "Đứng lên, quay ra sau", "time": [14.2, 19.4], "trails": ["foot.R"], "do": ["Đứng lên, thu hai nắm tay về sườn, lùi sức nặng ra sau.", "Mũi chân trái xoay vào trong, thân quay sang phải 180 độ, thu chân phải về cạnh chân trái."], "breath": "Hít vào chậm.", "gaze": "Nhìn theo hướng quay."},
+    {"name": "Vồ bên phải, trở về", "time": [19.4, 36.0], "trails": ["wrist.L", "wrist.R"], "do": ["Chân phải bước dài, làm lại y hệt về bên phải.", "Đứng lên, quay mặt về phía trước, hai chân rộng bằng vai, nắm tay ở cạnh sườn."], "breath": "Vồ tới, hạ xuống thở ra, đứng lên hít vào.", "gaze": "Nhìn thẳng theo hướng vồ."}
+  ],
+  "closeups": [
+    {"name": "Vuốt hổ", "note": "Năm ngón xoè, đốt giữa và đốt ngọn cong lại.", "time": 5.2, "bone": "wrist.L", "from": [0.7, 0.2, 0.8], "offset": [0.05, 0.03, 0]},
+    {"name": "Bàn tay chạm đất", "note": "Chỉ đầu ngón tay chạm đất, hai bên bàn chân trước.", "time": 13, "bone": "wrist.L", "from": [0.8, 0.35, 0.9], "offset": [0, 0, 0]},
+    {"name": "Chân sau", "note": "Gối hạ thấp nhưng không tì xuống đất, mũi chân bám đất.", "time": 13, "bone": "lowerleg01.R", "from": [0.2, 0.15, 1.4], "offset": [-0.05, 0.02, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Nhún vai, gù lưng khi ngẩng đầu", "fix": "Vươn ngực ra trước, để lưng võng xuống rồi mới ngẩng đầu."},
+    {"wrong": "Ngón tay duỗi thẳng hoặc nắm lại", "fix": "Giữ hình vuốt: ngón xoè và cong."},
+    {"wrong": "Vòng tay rời khỏi thân", "fix": "Để thân lượn trước, tay đi theo thân."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

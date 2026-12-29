@@ -1,0 +1,31 @@
+{
+  "id": "dck-hien-chu-mot",
+  "name": "Chắp tay trước ngực",
+  "origin": "Vi Đà hiến chử, thế thứ nhất (韋馱獻杵第一勢)",
+  "group": "Dịch cân kinh, thức 1",
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.7},
+  "view": 0.4,
+  "cover": {"time": 9.5},
+  "dose": "Làm 1 lần, giữ thế cuối 3 đến 5 hơi thở.",
+  "steps": [
+    {"name": "Đứng yên, bước chân trái sang", "time": [0, 3.2], "trails": ["foot.L"], "do": ["Đứng thẳng, hai chân chụm, hai tay buông, thả lỏng vai.", "Dồn sức nặng sang chân phải rồi bước chân trái sang trái nửa bước, hai chân rộng bằng vai, gối không khoá cứng."], "breath": "Thở tự nhiên, chậm và đều.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Đưa hai tay ra trước", "time": [3.2, 5.5], "trails": ["wrist.L", "wrist.R"], "do": ["Hai tay đưa lên phía trước cho tới ngang vai.", "Hai lòng bàn tay quay vào nhau, khuỷu hơi trĩu xuống."], "breath": "Hít vào chậm.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Thu về, chắp tay", "time": [5.5, 7.3], "view": 0.6, "trails": ["wrist.L", "wrist.R"], "do": ["Gập khuỷu, kéo hai tay về trước ngực rồi khép hai lòng bàn tay lại.", "Đầu ngón tay chỉ chếch lên phía trước, gốc bàn tay ngang giữa ngực."], "breath": "Thở ra chậm.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Giữ yên", "time": [7.3, 10.8], "view": 0.6, "trails": [], "do": ["Nách hơi hở như đang kẹp hai quả trứng, vai thả xuống.", "Đứng yên, để hơi thở chậm lại."], "breath": "Thở đều, không nín hơi.", "gaze": "Nhìn xuống phía trước."}
+  ],
+  "closeups": [
+    {"name": "Hai bàn tay", "note": "Lòng bàn tay khép nhẹ, ngón tay chếch lên phía trước khoảng 30 độ.", "time": 9.5, "bone": "wrist.L", "from": [0.5, 0.15, 0.8], "offset": [-0.05, 0.05, 0.04]},
+    {"name": "Nách và khuỷu", "note": "Khuỷu rời khỏi sườn, nách hở.", "time": 9.5, "bone": "lowerarm01.L", "from": [0.9, 0.1, 0.7], "offset": [-0.05, 0, 0]},
+    {"name": "Bàn chân", "note": "Hai chân rộng bằng vai, mũi chân hướng trước.", "time": 9.5, "bone": "foot.L", "from": [0.4, 0.45, 1.0], "offset": [-0.12, 0, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Nhún vai, nâng khuỷu quá cao", "fix": "Thả vai xuống, để khuỷu thấp hơn cổ tay một chút."},
+    {"wrong": "Kẹp nách sát sườn", "fix": "Chừa một khoảng nhỏ ở nách, vừa một quả trứng."},
+    {"wrong": "Gồng cứng hai tay ép vào nhau", "fix": "Chỉ khép nhẹ, sức nặng để rơi xuống hai bàn chân."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

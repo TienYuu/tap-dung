@@ -1,0 +1,35 @@
+{
+  "id": "dck-da-cung",
+  "name": "Bịt tai cúi mình",
+  "origin": "Đả cung (打躬勢)",
+  "group": "Dịch cân kinh, thức 11",
+  "frame": {"y": 0.95, "height": 2.1, "width": 1.7},
+  "view": 0.7,
+  "cover": {"time": 18, "angle": 1.2},
+  "dose": "Cúi 3 lần: chưa tới 90 độ, khoảng 90 độ, rồi quá 90 độ.",
+  "caution": "Người lớn tuổi hoặc yếu cúi khoảng 30, 45 rồi 90 độ. Huyết áp cao, đau lưng hoặc hay chóng mặt thì chỉ cúi nhẹ, đứng lên thật chậm.",
+  "avoid": ["back", "pressure"],
+  "steps": [
+    {"name": "Dang tay, bịt tai", "time": [0, 4.2], "view": 0.4, "trails": ["wrist.L", "wrist.R"], "do": ["Hai nắm tay mở ra, dang ngang vai, lòng bàn tay hướng trước.", "Gập khuỷu, úp hai lòng bàn tay lên tai, ngón tay đặt sau đầu."], "breath": "Hít vào, rồi thở ra.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Gõ sau đầu 7 lần", "time": [4.2, 7.4], "view": 2.2, "trails": [], "do": ["Ngón trỏ đè lên ngón giữa rồi bật xuống, gõ nhẹ sau đầu 7 lần, nghe như tiếng trống.", "Thân vẫn đứng thẳng."], "breath": "Thở tự nhiên.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Cúi lần một", "time": [7.4, 11.1], "view": 1.2, "trails": ["head"], "do": ["Cuộn từng đốt từ đầu, cổ, ngực tới lưng, chân duỗi thẳng.", "Dừng khi chưa tới 90 độ."], "breath": "Thở ra chậm.", "gaze": "Nhìn mũi chân."},
+    {"name": "Đứng lên, cúi lần hai", "time": [11.1, 18.4], "view": 1.2, "trails": ["head"], "do": ["Cuộn ngược từ lưng lên đầu để đứng thẳng.", "Cuộn xuống sâu hơn, khoảng 90 độ, dừng một nhịp."], "breath": "Lên hít vào, xuống thở ra.", "gaze": "Nhìn mũi chân."},
+    {"name": "Đứng lên, cúi lần ba", "time": [18.4, 26.5], "view": 1.2, "trails": ["head"], "do": ["Từ từ cuộn lên rồi cuộn xuống lần cuối, quá 90 độ nếu cơ thể cho phép."], "breath": "Lên hít vào, xuống thở ra.", "gaze": "Nhìn mũi chân."},
+    {"name": "Cuộn lên", "time": [26.5, 30.48], "view": 1.2, "trails": ["head"], "do": ["Đứng thẳng lại từng đốt từ lưng lên đầu, hai tay vẫn bịt tai."], "breath": "Hít vào chậm.", "gaze": "Nhìn xuống phía trước."}
+  ],
+  "closeups": [
+    {"name": "Hai tay bịt tai", "note": "Lòng bàn tay úp kín tai, ngón tay đặt sau đầu.", "time": 4.2, "bone": "head", "from": [0.9, 0.1, -0.9], "offset": [0, 0.03, 0]},
+    {"name": "Lưng khi cúi", "note": "Lưng cong đều từng đốt, không gập ở một chỗ.", "time": 26, "bone": "T8", "from": [1.5, 0.15, 0.1], "offset": [0, -0.03, 0]},
+    {"name": "Đầu gối", "note": "Chân thẳng, không khoá cứng gối.", "time": 26, "bone": "lowerleg01.L", "from": [1.3, 0.05, 0.3], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Chùng gối để cúi sâu hơn", "fix": "Cúi ít lại, giữ chân thẳng."},
+    {"wrong": "Cúi và đứng lên quá nhanh", "fix": "Đếm chậm, để từng đốt sống đi lần lượt."},
+    {"wrong": "Khép khuỷu lại khi cúi", "fix": "Giữ hai khuỷu mở sang hai bên."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

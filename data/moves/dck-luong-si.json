@@ -1,0 +1,32 @@
+{
+  "id": "dck-luong-si",
+  "name": "Xoè vuốt giương cánh",
+  "origin": "Xuất trảo lượng sí (出爪亮翅勢)",
+  "group": "Dịch cân kinh, thức 6",
+  "frame": {"y": 0.92, "height": 2.1, "width": 2.1},
+  "view": 0.7,
+  "cover": {"time": 8.2, "angle": 0.7},
+  "dose": "Đẩy ra thu về 3 đến 7 lần. Trong hình làm 2 lần.",
+  "steps": [
+    {"name": "Đưa hai tay lên trước vai", "time": [0, 4.5], "view": 0.4, "trails": ["wrist.L", "wrist.R"], "do": ["Hai tay dang ra hai bên lên ngang vai, lòng bàn tay hướng trước.", "Khép vòng vào, dựng hai bàn tay trước vai, lòng bàn tay quay vào nhau."], "breath": "Hít vào.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Mở ngực", "time": [4.5, 5.5], "trails": [], "do": ["Kéo nhẹ hai bả vai lại gần nhau, ngực mở ra."], "breath": "Hít vào hết.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Đẩy tay ra trước", "time": [5.5, 8.7], "view": 0.9, "trails": ["wrist.L", "wrist.R"], "do": ["Đẩy hai tay ra trước, lòng bàn tay xoay dần ra ngoài, các ngón xoè rộng.", "Lúc đầu nhẹ như mở cửa sổ, về cuối mạnh dần như đẩy núi."], "breath": "Thở ra chậm.", "gaze": "Mở to mắt nhìn ra trước."},
+    {"name": "Thu tay về", "time": [8.7, 11.3], "view": 0.9, "trails": ["wrist.L", "wrist.R"], "do": ["Thả lỏng cổ tay, gập khuỷu, thu hai tay về trước vai như sóng rút."], "breath": "Hít vào.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Lặp lại", "time": [11.3, 18.07], "view": 0.4, "trails": ["wrist.L", "wrist.R"], "do": ["Mở ngực, đẩy ra rồi thu về thêm vài lần, đều nhịp.", "Lần cuối dừng khi hai bàn tay ở trước vai."], "breath": "Đẩy ra thở ra, thu về hít vào.", "gaze": "Nhìn thẳng ra trước khi đẩy."}
+  ],
+  "closeups": [
+    {"name": "Bàn tay khi đẩy", "note": "Ngón tay xoè rộng, lực tới gốc bàn tay và đầu ngón.", "time": 8.2, "bone": "wrist.L", "from": [0.9, 0.15, 0.6], "offset": [0, 0.05, 0]},
+    {"name": "Bàn tay trước vai", "note": "Bàn tay dựng, lòng bàn tay quay vào nhau.", "time": 4.3, "bone": "wrist.L", "from": [0.7, 0.1, 1.0], "offset": [-0.06, 0.03, 0]},
+    {"name": "Bả vai khi mở ngực", "note": "Hai bả vai kéo lại gần nhau trước khi đẩy.", "time": 5.5, "bone": "T4", "from": [0.5, 0.15, -1.2], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Đẩy bằng sức gồng của tay", "fix": "Bắt đầu thật nhẹ, tăng dần lực tới cuối."},
+    {"wrong": "Chưa mở ngực đã đẩy", "fix": "Kéo hai bả vai lại một nhịp rồi mới đẩy."},
+    {"wrong": "Thở gượng, ngược nhịp", "fix": "Đẩy ra thì thở ra, thu về thì hít vào."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo bản tập chuẩn.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

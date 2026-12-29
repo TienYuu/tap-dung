@@ -6,7 +6,7 @@ import json,struct,importlib,numpy as np
 from tu_the import Khung,Rig; import noi_tiep,can_bang,khuyu_vai
 DATA=os.path.join(HERE,'..','data')
 # các bài liền: mỗi mô-đun có ca_bai(rig) dựng lần lượt các thức nối liền nhau
-CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc','bat_cuc']
+CA_BAI=['bat_doan_cam','ngu_cam_hi','thai_cuc','bat_cuc','dich_can_kinh']
 # bài tập lẻ: mã bài -> mô-đun hoặc mô-đun.hàm
 BAI={'keo-xa':'keo_xa','dip-vong':'dip_vong'}
 BAI.update({k.replace('_','-'):f'{m}.{k}' for m,ds in {

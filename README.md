@@ -5,8 +5,8 @@ App hướng dẫn động tác dưỡng sinh, võ thuật, calisthenics và Ani
 - Xoay được góc nhìn, xem chậm, soi gương, lặp lại từng bước
 - Mỗi bước có thuyết minh, nhịp thở, ánh mắt và nút đọc thành tiếng
 - Bài calisthenics và Animal Flow tô màu nhóm cơ ngay trên người
-- Ba bài dưỡng sinh và bài Bát cực quyền nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
-- 235 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (127 bài), Animal Flow (23 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
+- Bốn bài dưỡng sinh và bài Bát cực quyền nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
+- 247 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Dịch cân kinh (12 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (127 bài), Animal Flow (23 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
 - Lọc bài calisthenics theo dụng cụ, nhóm cơ và mức khó
 - Bài dưỡng sinh và võ thuật mặc áo luyện công, vải lay động theo người, tắt mở bằng nút Áo
 - 74 bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow, buổi dưới 5 phút và từng nhóm trong 17 nhóm cơ. Tập ngay hoặc lưu về để sửa
@@ -40,7 +40,7 @@ Cần Node.js 22 trở lên. Bản đồ file và cách thêm động tác: [PRO
 | Phần | Nguồn | Giấy phép |
 |---|---|---|
 | Da, đầu, bàn tay và bàn chân | [MakeHuman](http://www.makehumancommunity.org) | CC0 |
-| Chuyển động Bát đoạn cẩm, Ngũ cầm hí | [neodojo](https://github.com/MiaoDX/neodojo) | MIT |
+| Chuyển động Bát đoạn cẩm, Ngũ cầm hí; số liệu đối chiếu cho Dịch cân kinh | [neodojo](https://github.com/MiaoDX/neodojo) | MIT |
 | Khối cơ và gân trên người mẫu (`data/people/khung.glb`, lớp cơ `vo-co-nhe.bin`, lớp da `lop-da.bin`, dựng ở kho [nguoi-mau-3d](https://github.com/TienYuu/nguoi-mau-3d)), đã đặt vào bộ xương và chỉnh sửa | [Écorché](https://github.com/Charleeh/ecorche). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0 | CC BY-SA 4.0 |
 | Thuyết minh động tác | Ghi ở cuối mỗi bài | |
 | Hiển thị 3D | [three.js](https://threejs.org) | MIT |

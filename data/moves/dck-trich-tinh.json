@@ -1,0 +1,35 @@
+{
+  "id": "dck-trich-tinh",
+  "name": "Hái sao đổi ngôi",
+  "origin": "Trích tinh hoán đẩu (摘星換斗勢)",
+  "group": "Dịch cân kinh, thức 4",
+  "frame": {"y": 1.08, "height": 2.4, "width": 1.9},
+  "view": 0.4,
+  "cover": {"time": 9},
+  "dose": "Mỗi bên 1 lần, giữ thế nhìn tay 2 đến 3 hơi thở.",
+  "caution": "Đau cổ hoặc vai thì ngửa đầu ít lại, tay chỉ đưa tới mức không đau.",
+  "avoid": ["shoulder"],
+  "steps": [
+    {"name": "Hạ gót, mở tay", "time": [0, 3.5], "trails": ["wrist.L", "wrist.R"], "do": ["Từ từ hạ gót chân. Hai tay nắm lại, mở ra hai bên rồi hạ xuống.", "Nắm tay mở dần thành bàn tay."], "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Xoay trái, tay phải tới hông trái", "time": [3.5, 5.1], "view": 0.6, "trails": ["wrist.R"], "do": ["Gối hơi chùng, thân xoay sang trái.", "Tay phải vòng trước người, hạ xuống phía ngoài hông trái. Mu bàn tay trái áp vào thắt lưng."], "breath": "Thở ra hết.", "gaze": "Nhìn bàn tay phải."},
+    {"name": "Đứng lên, đưa tay qua đầu", "time": [5.1, 7.7], "view": 0.4, "trails": ["wrist.R"], "do": ["Duỗi gối, eo xoay về giữa, kéo theo vai và tay.", "Tay phải vòng trước mặt lên chếch trên đầu, cổ tay thả, lòng bàn tay úp."], "breath": "Hít vào chậm.", "gaze": "Nhìn theo bàn tay phải."},
+    {"name": "Nhìn lòng bàn tay", "time": [7.7, 11.1], "view": 0.4, "trails": [], "do": ["Mắt nhìn lòng bàn tay, ý để ở thắt lưng.", "Cuối cùng đưa đầu về thẳng."], "breath": "Thở đều.", "gaze": "Nhìn lòng bàn tay phải."},
+    {"name": "Đổi sang bên kia", "time": [11.1, 18.4], "trails": ["wrist.L", "wrist.R"], "do": ["Hai tay mở ra hai bên rồi hạ xuống.", "Làm y hệt với thân xoay sang phải, tay trái đi từ ngoài hông phải lên trên đầu."], "breath": "Hạ tay thở ra, nâng tay hít vào.", "gaze": "Nhìn bàn tay trái."},
+    {"name": "Giữ rồi buông tay", "time": [18.4, 25.6], "trails": ["wrist.L", "wrist.R"], "do": ["Giữ thế nhìn tay trái, rồi đưa đầu về thẳng.", "Hai tay mở ra hai bên, hạ xuống cạnh đùi."], "breath": "Thở đều, hạ tay thì thở ra.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Bàn tay trên đầu", "note": "Cổ tay thả lỏng, lòng bàn tay úp, ngón tay hướng vào trong.", "time": 9, "bone": "wrist.R", "from": [-0.5, 0.05, 0.9], "offset": [0.06, 0, 0]},
+    {"name": "Tay sau lưng", "note": "Mu bàn tay áp vào thắt lưng.", "time": 9, "bone": "L3", "from": [0.5, 0.15, -1.1], "offset": [0, 0, -0.05]},
+    {"name": "Tay cạnh hông", "note": "Eo xoay đưa tay tới phía ngoài hông.", "time": 4.9, "bone": "wrist.R", "from": [0.7, 0.2, 0.9], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Ưỡn bụng khi ngửa đầu", "fix": "Thả lỏng eo, thu bụng dưới."},
+    {"wrong": "Chỉ vung tay, eo không xoay", "fix": "Để eo xoay trước, eo kéo vai, vai kéo tay."},
+    {"wrong": "Hai tay không cùng nhịp", "fix": "Tay trước lên tới đỉnh đúng lúc gối duỗi thẳng."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}

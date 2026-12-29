@@ -1,0 +1,33 @@
+{
+  "id": "dck-hien-chu-hai",
+  "name": "Dang tay ngang vai",
+  "origin": "Vi Đà hiến chử, thế thứ hai (韋馱獻杵第二勢)",
+  "group": "Dịch cân kinh, thức 2",
+  "frame": {"y": 0.92, "height": 2.1, "width": 2.1},
+  "view": 0.4,
+  "cover": {"time": 10},
+  "dose": "Làm 1 lần, giữ thế cuối 3 đến 5 hơi thở.",
+  "caution": "Đau cổ tay thì chỉ dựng bàn tay tới mức không đau.",
+  "avoid": ["elbow"],
+  "steps": [
+    {"name": "Nâng khuỷu, úp tay trước ngực", "time": [0, 2.7], "trails": ["wrist.L", "wrist.R"], "do": ["Từ thế chắp tay, nâng hai khuỷu lên ngang vai.", "Hai bàn tay tách ra, úp xuống trước ngực, đầu ngón tay hướng vào nhau."], "breath": "Hít vào chậm.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Duỗi hai tay ra trước", "time": [2.7, 4.5], "view": 0.7, "trails": ["wrist.L", "wrist.R"], "do": ["Đẩy hai tay thẳng ra trước, lòng bàn tay úp, cao ngang vai."], "breath": "Thở ra chậm.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Mở sang hai bên", "time": [4.5, 6.9], "trails": ["wrist.L", "wrist.R"], "do": ["Hai tay mở vòng sang hai bên tới khi dang ngang vai.", "Lòng bàn tay vẫn úp, ngực mở nhẹ."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Ngồi cổ tay và giữ", "time": [6.9, 11.68], "trails": [], "do": ["Khép ngón tay, dựng bàn tay lên, đẩy gốc bàn tay ra hai bên như chống hai bức tường.", "Đầu ngón chân bám nhẹ xuống đất, giữ yên."], "breath": "Thở đều, không nín hơi.", "gaze": "Nhìn xuống phía trước."}
+  ],
+  "closeups": [
+    {"name": "Cổ tay", "note": "Bàn tay dựng lên, lực ở gốc bàn tay.", "time": 10, "bone": "wrist.L", "from": [0.4, 0.2, 0.9], "offset": [0.03, 0.05, 0]},
+    {"name": "Vai", "note": "Vai thả xuống, cổ dài ra.", "time": 10, "bone": "C7", "from": [0.4, 0.1, 1.3], "offset": [0, 0.0, 0]},
+    {"name": "Bàn chân", "note": "Bàn chân áp sát sàn, ngón chân bám nhẹ.", "time": 10, "bone": "foot.L", "from": [0.4, 0.45, 1.0], "offset": [-0.12, 0, 0.05]}
+  ],
+  "mistakes": [
+    {"wrong": "Hai tay tụt thấp hơn vai", "fix": "Giữ cổ tay ngang vai, có thể tập trước gương."},
+    {"wrong": "Nhún vai khi dựng bàn tay", "fix": "Thả vai trước rồi mới dựng bàn tay."},
+    {"wrong": "Đẩy bụng ra trước", "fix": "Thu nhẹ bụng dưới, giữ lưng thẳng."}
+  ],
+  "basis": "Hình được dựng tay theo lời mô tả của bản tập chuẩn, đối chiếu dáng và nhịp với số liệu khớp trích từ video, chưa có người dạy khí công xem lại. Nhịp thở theo quy tắc chung: tay nâng lên, mở ra thì hít vào, hạ xuống, khép lại thì thở ra.",
+  "sources": [
+    {"name": "Yếu lĩnh từng thức, bản của Tổng cục Thể thao Trung Quốc (Sohu, tiếng Trung)", "url": "https://www.sohu.com/a/372623288_229410"},
+    {"name": "Số liệu khớp dùng để đối chiếu dáng và nhịp (neodojo, giấy phép MIT)", "url": "https://github.com/MiaoDX/neodojo"}
+  ]
+}
