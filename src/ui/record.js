@@ -10,7 +10,7 @@ import { setsText, setText } from './format.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { adviceText } from './progress.js';
-import { bindSetEditors, setEditor } from './stepper.js';
+import { asksSpare, bindSetEditors, setEditor, spareSelect } from './stepper.js';
 
 const NOT_SAVED = 'Máy không cho lưu nhật ký. Hãy tắt chế độ ẩn danh, hoặc xoá bớt dữ liệu của trình duyệt.';
 
@@ -23,7 +23,7 @@ function entryRow({ move: id, kind, sets }, place, moves) {
   const head = `<img src="${picture.cover(id)}" alt="" width="480" height="560" loading="lazy">`;
   if (isForm(move)) return `<li class="entry">${head}<div><b>${esc(move.name)}</b><p>${setsText(sets, kind, move)}</p></div></li>`;
   return `<li class="entry">${head}<div><b><a href="#tien-bo/${id}">${esc(move.name)}</a></b></div>
-    <ol>${sets.map((set, i) => `<li data-set="${place}-${i}"><span>${i + 1}</span>${setEditor(set, kind, move, `hiệp ${i + 1} ${esc(move.name)}`)}</li>`).join('')}</ol></li>`;
+    <ol>${sets.map((set, i) => `<li data-set="${place}-${i}"><span>${i + 1}</span>${setEditor(set, kind, move, `hiệp ${i + 1} ${esc(move.name)}`)}${asksSpare(move, kind) ? spareSelect(set.spare, `hiệp ${i + 1} ${esc(move.name)}`) : ''}</li>`).join('')}</ol></li>`;
 }
 
 function newsText(record, moves) {
@@ -44,9 +44,10 @@ export function recordEditor(record, moves, isLatest) {
   const draft = structuredClone(record); // giữ cả hiệp đang ghi 0, để thứ tự hiệp trên trang không lệch
   const canEdit = draft.entries.some(({ move }) => moves.has(move) && !isForm(moves.get(move)));
   const hasWeights = draft.entries.some(({ move }) => moves.get(move)?.equipment === 'ta');
+  const hasSpares = draft.entries.some(({ move, kind }) => moves.has(move) && asksSpare(moves.get(move), kind));
   return {
     html: `<div class="record"><div class="record-news">${newsText(draft, moves)}</div>
-      <h2>Đã làm được</h2>${canEdit ? `<p class="fine">Sửa lại cho đúng số bạn đã làm. Ghi 0 nếu bỏ hiệp đó.${hasWeights ? ' Cầm hai quả tạ thì ghi cân nặng của một quả.' : ''}</p>` : ''}
+      <h2>Đã làm được</h2>${canEdit ? `<p class="fine">Sửa lại cho đúng số bạn đã làm. Ghi 0 nếu bỏ hiệp đó.${hasWeights ? ' Cầm hai quả tạ thì ghi cân nặng của một quả.' : ''}${hasSpares ? ' "Dư" là số lần bạn thấy còn làm thêm được, bỏ trống cũng được.' : ''}</p>` : ''}
       <ul class="entries">${draft.entries.map((entry, place) => entryRow(entry, place, moves)).join('')}</ul>
       <p class="save-note" role="status"></p>
       <div class="record-next">${isLatest ? nextText(draft, moves) : ''}</div></div>`,

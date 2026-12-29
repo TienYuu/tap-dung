@@ -8,8 +8,8 @@ export const loadSamples = () => loadJson('data/samples.json');
 export const findSample = ({ kinds }, id) => kinds.flatMap(kind => kind.samples).find(sample => sample.id === id);
 
 /** Bài mẫu ở dạng bài tự soạn. Số nào không ghi trong bài mẫu thì lấy số gợi ý của động tác. */
-export const workoutOf = ({ id, name, items, rounds = 1, roundRest = 60 }, moves) => ({
-  id, name, rounds, roundRest, last: null, items: items.map(item => ({ ...itemFor(moves.get(item.move)), ...item })),
+export const workoutOf = ({ id, name, items, rounds = 1, roundRest = 60, short }, moves) => ({
+  id, name, rounds, roundRest, last: null, ...(short && { short }), items: items.map(item => ({ ...itemFor(moves.get(item.move)), ...item })),
 });
 
 /** Số hiệp của từng nhóm cơ trong cả bài, nhiều trước: [[mã nhóm cơ, số hiệp]]. role: 'main' hoặc 'support'. */

@@ -14,7 +14,7 @@ import { setsText } from './format.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { recordEditor, saveProblem } from './record.js';
-import { bindSetEditors, setEditor } from './stepper.js';
+import { asksSpare, bindSetEditors, setEditor, spareButtons } from './stepper.js';
 
 const VIEWS = [0, Math.PI / 2, Math.PI]; // trước, bên, sau
 const PHASES = { ready: 'Chuẩn bị', work: 'Tập', rest: 'Nghỉ' };
@@ -126,7 +126,7 @@ function start(root, workout, moves, session, getStage) {
   function showDone() {
     const at = session.index - 1, done = session.phase === 'rest' && !session.sets[at].part && session.log[at], info = done && infoOf(session.sets[at]);
     find('.did').hidden = !done || isForm(info);
-    if (done && !isForm(info)) find('.did').innerHTML = `<p>Hiệp vừa rồi làm được</p><div class="set-row" data-set="${at}">${setEditor(done, session.sets[at].kind, info, 'hiệp vừa rồi')}</div>`;
+    if (done && !isForm(info)) find('.did').innerHTML = `<div data-set="${at}"><p>Hiệp vừa rồi làm được</p><div class="set-row">${setEditor(done, session.sets[at].kind, info, 'hiệp vừa rồi')}</div>${asksSpare(info, session.sets[at].kind) ? spareButtons(done.spare) : ''}</div>`;
     const { move, kind } = session.current, past = historyOf(move, journal).filter(item => item.id !== session.entry && item.kind === kind).at(-1), line = find('.before');
     line.hidden = !past || session.current.part || isForm(infoOf(session.current));
     line.textContent = line.hidden ? '' : `Buổi trước: ${setsText(past.sets, kind, infoOf(session.current))}`;

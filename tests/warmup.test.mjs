@@ -14,7 +14,7 @@ const { saveProfile } = await import('../src/core/profile.js');
 const { findSample, muscleSets, workoutOf } = await import('../src/core/samples.js');
 const { Session } = await import('../src/core/session.js');
 const { secondsOfSets, sessionSets, wrapOf } = await import('../src/core/warmup.js');
-const { setsOf } = await import('../src/core/workouts.js');
+const { cleanWorkouts, setsOf } = await import('../src/core/workouts.js');
 const { ROOT } = await import('../tools/files.mjs');
 
 const read = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
@@ -23,7 +23,7 @@ const plan = (...ids) => ({ id: 'a1', name: '', rounds: 1, roundRest: 0, last: n
 const namesOf = list => list.map(({ id }) => id);
 
 test('bài mẫu nào cũng được khởi động và giãn đúng nhóm cơ tập nhiều nhất', () => {
-  for (const sample of samples.kinds.flatMap(kind => kind.samples)) {
+  for (const sample of samples.kinds.flatMap(kind => kind.samples).filter(({ short }) => !short)) {
     const workout = workoutOf(sample, moves), { warm, stretch } = wrapOf(workout, moves), [top] = muscleSets(workout, moves, 'main')[0];
     assert.ok(warm.length >= 3 && warm.length <= 6, `${sample.id}: ${warm.length} động tác khởi động`);
     assert.ok(stretch.length >= 1 && stretch.length <= 5, `${sample.id}: ${stretch.length} động tác giãn cơ`);
@@ -49,6 +49,15 @@ test('không ghép khi không cần', () => {
   setPref('warmup', false); setPref('stretch', false);
   assert.deepEqual(sessionSets(plan('squat'), moves), setsOf(plan('squat')));
   setPref('warmup', true); setPref('stretch', true);
+});
+
+test('bài dưới 5 phút không ghép gì, sửa cho dài ra thì ghép lại', () => {
+  for (const sample of samples.kinds.flatMap(kind => kind.samples).filter(({ short }) => short)) {
+    const workout = workoutOf(sample, moves), [kept] = cleanWorkouts([{ ...workout, id: 'a1' }]);
+    assert.deepEqual(sessionSets(workout, moves), setsOf(workout));
+    assert.equal(kept.short, true, 'lưu về vẫn là bài ngắn');
+    assert.ok(wrapOf({ ...kept, rounds: 4 }, moves).stretch.length);
+  }
 });
 
 test('bỏ động tác dồn lực vào chỗ đau', () => {

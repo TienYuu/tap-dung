@@ -5,6 +5,9 @@ const MOST = 3000; // số buổi giữ lại, khoảng 3 MB
 /** Giới hạn khi ghi số đã làm. 0 nghĩa là không làm hiệp đó. */
 export const DONE_LIMITS = { reps: [0, 999], time: [0, 7200], kg: [0, 500] };
 
+/** Số lần thấy còn làm thêm được sau một hiệp. Số cuối nghĩa là từ chừng đó trở lên. */
+export const SPARES = [0, 1, 2, 3, 4];
+
 const isNumber = value => typeof value === 'number' && Number.isFinite(value);
 const isId = value => typeof value === 'string' && /^[a-z0-9-]+$/.test(value);
 const within = (value, [low, high]) => Math.min(high, Math.max(low, value));
@@ -17,7 +20,7 @@ function cleanEntry(raw) {
   if (!isId(raw?.move)) return null;
   const kind = raw.kind === 'time' ? 'time' : 'reps';
   const sets = (Array.isArray(raw.sets) ? raw.sets : []).filter(set => isNumber(set?.amount) && set.amount > 0).slice(0, 400)
-    .map(set => ({ amount: cleanAmount(set.amount, kind), kg: cleanKg(set.kg) }));
+    .map(set => ({ amount: cleanAmount(set.amount, kind), kg: cleanKg(set.kg), ...(kind === 'reps' && SPARES.includes(set.spare) && { spare: set.spare }) }));
   return sets.length ? { move: raw.move, kind, sets } : null;
 }
 

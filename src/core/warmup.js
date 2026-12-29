@@ -1,6 +1,6 @@
 import { prefs } from './prefs.js';
 import { worriesOf } from './profile.js';
-import { setsOf } from './workouts.js';
+import { isShort, setsOf } from './workouts.js';
 
 const WARM = 'warm', STRETCH = 'stretch';
 const MOST = { [WARM]: 6, [STRETCH]: 5 }; // khởi động chừng 5 phút, giãn cơ chừng 4 đến 5 phút
@@ -43,12 +43,12 @@ function pick(pool, load, most, first) {
 /**
  * Động tác khởi động và giãn cơ hợp với một bài, theo nhóm cơ của bài đó. Trả về { warm, stretch }, mỗi phần là danh sách động tác trong danh mục.
  * Bài dưỡng sinh, võ thuật không ghi nhóm cơ nên không ghép. Bài đã tự có động tác khởi động (hoặc giãn cơ) thì không ghép thêm phần đó.
- * Động tác dồn lực vào chỗ đau ghi trong hồ sơ thì bỏ qua.
+ * Bài dưới 5 phút cũng không ghép. Động tác dồn lực vào chỗ đau ghi trong hồ sơ thì bỏ qua.
  */
 export function wrapOf(workout, moves) {
   const used = workout.items.map(({ move }) => moves.get(move)), main = used.filter(move => !move.use);
   const load = loadOf({ ...workout, items: workout.items.filter(({ move }) => !moves.get(move).use) }, moves);
-  if (!load.size) return { warm: [], stretch: [] };
+  if (!load.size || isShort(workout, moves)) return { warm: [], stretch: [] };
   const poolOf = use => [...moves.values()].filter(move => move.use === use && !worriesOf(move).length);
   const choose = use => {
     if (used.some(move => move.use === use)) return [];

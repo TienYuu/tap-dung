@@ -26,6 +26,7 @@ export function cleanWorkouts(raw) {
     rounds: clamp(item.rounds, 'rounds', 1),
     roundRest: clamp(item.roundRest, 'roundRest', 60),
     last: /^\d{4}-\d{2}-\d{2}$/.test(item.last) ? item.last : null,
+    ...(item.short === true && { short: true }), // lấy từ bài mẫu dưới 5 phút, xem isShort
   }));
 }
 
@@ -77,6 +78,9 @@ export function secondsOf(workout, moves) {
     return sum + rest + (kind === 'time' ? amount : amount * one);
   }, 0);
 }
+
+/** Bài dưới 5 phút, tập xen trong ngày: không ghép khởi động và giãn cơ. Sửa cho dài ra thì tính như bài thường. */
+export const isShort = (workout, moves) => workout.short === true && secondsOf(workout, moves) <= 300;
 
 /** Bỏ động tác không còn trong app, ví dụ từ file sao lưu cũ. */
 export const withKnownMoves = (workout, moves) => ({ ...workout, items: workout.items.filter(item => moves.has(item.move)) });

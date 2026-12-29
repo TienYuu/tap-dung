@@ -2,7 +2,7 @@ import { EQUIPMENT, indexMoves, LEVELS, loadCatalog, nameOf } from '../core/cata
 import { loadMuscles, picture } from '../core/data.js';
 import { worriesOf } from '../core/profile.js';
 import { demandsOf, findSample, loadSamples, muscleSets, workoutOf } from '../core/samples.js';
-import { amountText, createWorkout, saveWorkout } from '../core/workouts.js';
+import { amountText, createWorkout, isShort, saveWorkout } from '../core/workouts.js';
 import { esc } from './html.js';
 import { icons } from './icons.js';
 import { nav } from './nav.js';
@@ -12,6 +12,7 @@ import { bindWrap, wrapView } from './wrap.js';
 const SOURCES = [
   ['Khuyến nghị tập sức mạnh năm 2026 của ACSM', 'https://acsm.org/resistance-training-guidelines-update-2026/'],
   ['Recommended Routine của cộng đồng Bodyweight Fitness', 'https://redditbwf.github.io/wiki/recommended_routine.html'],
+  ['Tổng hợp 11 thử nghiệm về các buổi tập từ 5 phút trở xuống (2025)', 'https://bmjgroup.com/exercise-snacks-may-boost-cardiorespiratory-fitness-of-physically-inactive-adults/'],
 ];
 const picked = { kind: '' }; // giữ để quay lại từ một bài thì vẫn ở loại đang xem
 
@@ -50,7 +51,7 @@ function listPage(kinds, groups, moves) {
       <div class="filters"><div class="chips" role="group" aria-label="Phần thân">${regions.map(kind => `<button type="button" data-kind="${kind.id}" aria-pressed="${kind === current()}">${kind.name}</button>`).join('')}</div>
         <label class="field">Hoặc theo nhóm cơ<select name="kind"><option value="">Chọn nhóm cơ</option>${muscles.map(kind => `<option value="${kind.id}"${kind === current() ? ' selected' : ''}>${esc(nameOfKind(kind))}</option>`).join('')}</select></label></div>
       <section class="group" aria-live="polite">${results()}</section>
-      <section class="basis"><p>Mỗi nhóm cơ nên tập ít nhất 2 buổi một tuần, tổng cộng khoảng 10 hiệp. Tập xong một nhóm cơ thì để nhóm đó nghỉ ít nhất một ngày. App tự soạn các bài này dựa trên hai nguồn sau:</p><ul>${SOURCES.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul></section></div>${nav('workouts')}`,
+      <section class="basis"><p>Mỗi nhóm cơ nên tập ít nhất 2 buổi một tuần, tổng cộng khoảng 10 hiệp. Tập xong một nhóm cơ thì để nhóm đó nghỉ ít nhất một ngày. App tự soạn các bài này dựa trên các nguồn sau (tiếng Anh):</p><ul>${SOURCES.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul></section></div>${nav('workouts')}`,
     ready(root) {
       const select = root.querySelector('select');
       const show = id => {
@@ -84,7 +85,7 @@ function previewPage(sample, groups, moves) {
       <p class="sum">${summary(workout, moves)}. ${demandText(workout, moves)}.${workout.rounds > 1 ? ` Lặp cả bài ${workout.rounds} vòng, nghỉ ${workout.roundRest} giây giữa các vòng.` : ''}</p>
       <div class="compose-end"><a class="chain" href="#tap/${sample.id}">${icons.play}<span>Tập ngay</span></a><button type="button" class="chain plain keep">${icons.plus}<span>Lưu về để sửa</span></button></div>
       <p class="save-note" role="status"></p>
-      <section class="wrap">${wrapView(workout, moves)}</section>
+      ${isShort(workout, moves) ? '<p class="fine">Bài ngắn nên app không ghép khởi động và giãn cơ. Động tác đầu làm chậm cho nóng người.</p>' : ''}<section class="wrap">${wrapView(workout, moves)}</section>
       <ol class="sample-items">${workout.items.map(row).join('')}</ol>
       <p class="legend"><b class="main">Cơ chính:</b> ${names('main', true)}.${support ? ` <b class="support">Cơ phụ:</b> ${support}.` : ''}</p>
       <p class="caution">Số lần ghi ở đây là mức bắt đầu. Khi hiệp cuối vẫn còn dư sức thì tăng dần, theo mục Luyện tập của từng động tác.</p></div>`,
@@ -92,7 +93,7 @@ function previewPage(sample, groups, moves) {
       const wrap = root.querySelector('.wrap');
       bindWrap(wrap, () => { wrap.innerHTML = wrapView(workout, moves); });
       root.querySelector('.keep').addEventListener('click', () => {
-        const { name, items, rounds, roundRest } = workout, copy = { ...createWorkout(), name, items, rounds, roundRest };
+        const { id: _, ...rest } = workout, copy = { ...createWorkout(), ...rest };
         if (saveWorkout(copy)) location.hash = `#bai-tap/${copy.id}`;
         else root.querySelector('.save-note').textContent = 'Máy không cho lưu. Hãy tắt chế độ ẩn danh rồi thử lại.';
       });

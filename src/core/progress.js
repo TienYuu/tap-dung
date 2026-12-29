@@ -1,5 +1,7 @@
 // Tính tiến bộ của từng động tác từ nhật ký. Chỉ tính toán, không biết gì về giao diện.
 
+const EASY = 3; // hiệp cuối còn dư từng này lần thì coi là nhẹ
+
 const isSame = (a, b) => (a ?? 0) === (b ?? 0);
 const most = list => Math.max(...list);
 
@@ -47,14 +49,16 @@ export function chartsOf(history) {
 /**
  * Buổi tới nên làm gì, theo cách tăng dần: đủ số lần cao nhất của mức gợi ý trong hai buổi liền thì mới tăng tạ hoặc đổi bài.
  * Tăng tạ 2 đến 10% là khuyến nghị của ACSM (2009). Ngưỡng hai buổi, và ngưỡng để xuống bài dễ hơn, là lựa chọn của app.
+ * Người tập có chấm hiệp cuối còn dư mấy lần (`spare`) thì dùng thêm: hết sức thì giữ nguyên, còn dư nhiều thì tăng nhanh hơn. Người ta thường đoán thiếu
+ * khoảng một lần (Halperin 2022), nên app chỉ cộng thêm phần dư sau khi chừa lại hai lần.
  * move: động tác trong danh mục, range là [thấp, cao]. isCareful: động tác dồn lực vào chỗ đau ghi trong hồ sơ.
- * Trả về { type } gồm 'load' (from, to), 'harder', 'easier', 'again', 'more' (goal, kg), 'careful', hoặc null khi chưa đủ dữ liệu.
+ * Trả về { type } gồm 'load' (from, to), 'harder', 'easier', 'again', 'more' (goal, kg), 'hold' (goal, kg), 'careful', hoặc null khi chưa đủ dữ liệu.
  */
 export function adviceFor(move, history, isCareful = false) {
   const { plan: { kind, sets: planned }, range: [low, top] } = move;
   const recent = history.filter(item => item.kind === kind).slice(-2).map(({ sets }) => {
     const kg = most(sets.map(set => set.kg ?? 0)), working = sets.filter(set => (set.kg ?? 0) === kg);
-    return { kg, worst: Math.min(...working.map(set => set.amount)), isEnough: working.length >= Math.min(2, planned) };
+    return { kg, worst: Math.min(...working.map(set => set.amount)), spare: working.at(-1).spare ?? null, isEnough: working.length >= Math.min(2, planned) };
   });
   const last = recent.at(-1);
   if (!last) return null;
@@ -62,10 +66,12 @@ export function adviceFor(move, history, isCareful = false) {
   if (twice && recent.every(item => item.worst < low)) return { type: 'easier' };
   if (isCareful) return { type: 'careful' };
   if (last.worst >= top) {
-    if (!twice || !recent.every(item => item.isEnough && item.worst >= top)) return { type: 'again' };
+    const isEasy = last.isEnough && last.spare >= EASY;
+    if (!isEasy && !(twice && recent.every(item => item.isEnough && item.worst >= top))) return { type: 'again' };
     if (move.equipment !== 'ta' || !last.kg) return { type: 'harder' };
     const from = Math.ceil(last.kg * 1.02 * 2) / 2; // tạ thường chênh nhau từng nửa cân
     return { type: 'load', from, to: Math.max(from, Math.floor(last.kg * 1.1 * 2) / 2) };
   }
-  return { type: 'more', goal: Math.min(top, last.worst + (kind === 'time' ? 5 : 1)), kg: last.kg };
+  if (last.spare === 0) return { type: 'hold', goal: last.worst, kg: last.kg };
+  return { type: 'more', goal: Math.min(top, last.worst + (kind === 'time' ? 5 : Math.max(1, (last.spare ?? 0) - 2))), kg: last.kg };
 }

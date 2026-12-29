@@ -130,7 +130,7 @@ test('tìm theo tên không cần gõ dấu', () => {
 });
 
 test('có bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow và từng nhóm cơ', () => {
-  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', 'animal-flow', ...groups].sort());
+  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', 'animal-flow', 'duoi-5-phut', ...groups].sort());
   const all = samples.kinds.flatMap(kind => kind.samples);
   assert.equal(new Set(all.map(sample => sample.id)).size, all.length, 'trùng mã');
   assert.equal(new Set(all.map(sample => sample.name)).size, all.length, 'trùng tên');
@@ -162,6 +162,11 @@ test('bài mẫu đánh đúng chỗ ghi trên tên', () => {
       } else if (kind === 'than-duoi') {
         needs('mong'); needs('bap_chan');
         assert.ok(LOWER.every(muscle => all.has(muscle)), `${sample.id}: bỏ sót nhóm cơ thân dưới`);
+      } else if (kind === 'duoi-5-phut') {
+        const minutes = secondsOf(made, moves) / 60;
+        assert.ok(made.short && minutes >= 3 && minutes < 5, `${sample.id}: dài ${minutes} phút`);
+        assert.ok(moves.get(made.items[0].move).use === 'warm', `${sample.id}: phải mở đầu nhẹ vì không ghép khởi động`);
+        assert.ok(made.items.every(({ move }) => moves.get(move).equipment === 'tay-khong'), `${sample.id}: cần dụng cụ`);
       } else if (kind === 'animal-flow') {
         assert.ok(made.items.every(({ move }) => move.startsWith('af-')), `${sample.id}: có động tác ngoài Animal Flow`);
         assert.ok(made.items[0].move === 'af-co-tay' || /cổ tay/.test(sample.about), `${sample.id}: chưa nhắc làm ấm cổ tay`);

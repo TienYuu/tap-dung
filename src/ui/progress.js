@@ -13,6 +13,7 @@ import { nav, planNav } from './nav.js';
 import { bindVolume, volumeView } from './volume.js';
 
 const ACSM = 'https://pubmed.ncbi.nlm.nih.gov/19204579/';
+const SPARE = 'https://pubmed.ncbi.nlm.nih.gov/34542869/';
 const CHARTS = { kg: 'Mức tạ nặng nhất mỗi buổi', reps: 'Hiệp nhiều lần nhất mỗi buổi', time: 'Hiệp giữ lâu nhất mỗi buổi' };
 const SHOWN = 20; // số buổi trong bảng
 const READY = ['load', 'harder'];
@@ -23,6 +24,7 @@ export function adviceText(advice, move, moves) {
   const links = (move.next ?? []).map(id => moves.get(id)).filter(next => !worriesOf(next).length).map(next => `<a href="#${next.id}">${esc(next.name)}</a>`);
   switch (advice.type) {
     case 'more': return `Thử ${advice.goal} ${unit} mỗi hiệp${advice.kg ? ` với ${kgText(advice.kg)}` : ''}.`;
+    case 'hold': return `Hiệp cuối đã hết sức. Giữ ${advice.goal} ${unit} mỗi hiệp${advice.kg ? ` với ${kgText(advice.kg)}` : ''}, khi nào còn dư 1 đến 2 lần thì tăng.`;
     case 'again': return `Giữ nguyên mức này. Đạt ${top} ${unit} ở mọi hiệp thêm một buổi nữa thì tăng.`;
     case 'load': return `Tăng tạ lên khoảng ${advice.from === advice.to ? '' : `${advice.from.toLocaleString('vi-VN')} đến `}${kgText(advice.to)}, rồi làm lại từ ${low} ${unit} mỗi hiệp.`;
     case 'harder': return links.length ? `Đủ sức chuyển sang bài khó hơn: ${links.join(' hoặc ')}.` : 'Đủ sức làm bản khó hơn của động tác này.';
@@ -72,7 +74,7 @@ async function movePage(move, moves) {
       ${charts.length ? `<section class="panel charts">${charts.map(({ id, points }) => lineChart(points, { title: CHARTS[id], unit: id === 'kg' ? 'kg' : unitOf(move, id) })).join('')}</section>` : '<p class="lead">Tập thêm một buổi vào ngày khác, app sẽ vẽ biểu đồ.</p>'}
       <section class="panel"><h2>${history.length > SHOWN ? `${SHOWN} buổi gần nhất` : 'Các buổi đã tập'}</h2><ul class="past">${history.slice(-SHOWN).reverse().map(({ id, date, kind, sets }) => `<li><a href="#nhat-ky/${id}"><b>${dayMonth(date)}</b><span>${setsText(sets, kind, move)}</span></a></li>`).join('')}</ul></section>
       <p class="details"><a href="#${move.id}">Xem lại kỹ thuật ${esc(move.name)}</a></p>
-      <section class="basis"><p>App gợi ý tăng khi bạn làm đủ số lần cao nhất của mức gợi ý trong hai buổi liền. Mức tăng tạ 2 đến 10% theo <a href="${ACSM}" target="_blank" rel="noopener">khuyến nghị của ACSM (tiếng Anh)</a>, ngưỡng hai buổi do app chọn. Thấy đau thì không tăng.</p></section></div>`,
+      <section class="basis"><p>App gợi ý tăng khi bạn làm đủ số lần cao nhất của mức gợi ý trong hai buổi liền. Mức tăng tạ 2 đến 10% theo <a href="${ACSM}" target="_blank" rel="noopener">khuyến nghị của ACSM (tiếng Anh)</a>, ngưỡng hai buổi do app chọn. Nếu bạn chấm số lần còn dư sau mỗi hiệp, app tăng sớm hơn khi hiệp cuối còn nhẹ và giữ nguyên khi đã hết sức. Người tập thường <a href="${SPARE}" target="_blank" rel="noopener">đoán thiếu khoảng một lần (tiếng Anh)</a>, nên không cần chấm thật chính xác. Thấy đau thì không tăng.</p></section></div>`,
     ready: bindCharts,
   };
 }

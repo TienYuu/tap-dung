@@ -88,6 +88,21 @@ test('gợi ý buổi tới', () => {
   assert.equal(advise('plank', [sets(null, 10)], 'reps'), null, 'tính khác kiểu gợi ý thì không đoán');
 });
 
+test('chấm số lần còn dư: chỉ nhận số hợp lệ, và đổi gợi ý buổi tới', () => {
+  const spare = (list, last) => list.map((set, i) => (i === list.length - 1 ? { ...set, spare: last } : set));
+  const [kept] = cleanJournal([buoi('a', '2026-12-01', 'goblet', [{ amount: 9, kg: 10, spare: 2 }, { amount: 9, kg: 10, spare: 9 }, { amount: 9, kg: 10, spare: '1' }])]);
+  assert.deepEqual(kept.entries[0].sets, [{ amount: 9, kg: 10, spare: 2 }, ...sets(10, 9, 9)]);
+  assert.equal('spare' in cleanJournal([buoi('a', '2026-12-01', 'plank', [{ amount: 30, spare: 2 }], 'time')])[0].entries[0].sets[0], false);
+  const advise = (id, list, careful) => adviceFor(moves.get(id), [{ id: 'a', date: '2026-12-01', kind: 'reps', sets: list }], careful);
+  assert.deepEqual(advise('goblet', spare(sets(10, 10, 9, 9), 0)), { type: 'hold', goal: 9, kg: 10 });
+  assert.deepEqual(advise('goblet', spare(sets(10, 10, 9, 9), 2)), { type: 'more', goal: 10, kg: 10 });
+  assert.deepEqual(advise('goblet', spare(sets(10, 10, 10, 10), 4)), { type: 'more', goal: 12, kg: 10 });
+  assert.deepEqual(advise('goblet', spare(sets(10, 15, 15, 15), 3)), { type: 'load', from: 10.5, to: 11 }, 'đủ số lần mà còn nhẹ thì khỏi chờ buổi nữa');
+  assert.deepEqual(advise('goblet', spare(sets(10, 15, 15, 15), 1)), { type: 'again' });
+  assert.deepEqual(advise('goblet', spare(sets(10, 15), 4)), { type: 'again' }, 'mới làm một hiệp thì chưa đủ');
+  assert.deepEqual(advise('goblet', spare(sets(10, 15, 15, 15), 4), true), { type: 'careful' });
+});
+
 test('bài khó hơn đúng nhóm cơ, không dễ đi và không vòng lại', () => {
   for (const [id, list] of Object.entries(json('data/harder.json'))) {
     const move = moves.get(id);

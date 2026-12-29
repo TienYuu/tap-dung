@@ -57,6 +57,8 @@ button.card[aria-pressed=true] img { outline: 3px solid var(--navy); outline-off
 .samples .compose-head { margin-bottom: 0; }
 .samples .chips { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 460px; }
 .samples .chips button { padding: 0 4px; }
+.compose-end ~ .fine { margin-top: 12px; }
+.samples .chips button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .samples .filters .field { grid-column: 1 / -1; max-width: 460px; }
 .samples .basis { margin-top: 30px; max-width: 66ch; }
 .sample-items { list-style: none; margin-top: 18px; padding: 0; }

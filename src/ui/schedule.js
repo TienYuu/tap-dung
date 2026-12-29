@@ -22,7 +22,7 @@ export function todayCard(plans) {
   if (list.length) return `<section class="today">${title}<ul class="plans">${list.map(({ plan, record }) => planRow(plan.workout, plans.moves, { href: plan.home, hint: 'Xem', record })).join('')}</ul></section>`;
   const by = nextDay(weekday, planOf);
   const next = by && schedule.days[(weekday + by) % 7].map(planOf).filter(Boolean).map(({ workout }) => titleOf(workout)).join(', ');
-  return `<section class="today">${title}<p>Ngày nghỉ.${by ? ` Buổi kế tiếp: ${DAY_NAMES[(weekday + by) % 7]}, ${esc(next)}.` : ''}</p></section>`;
+  return `<section class="today">${title}<p>Ngày nghỉ.${by ? ` Buổi kế tiếp: ${DAY_NAMES[(weekday + by) % 7]}, ${esc(next)}.` : ''}</p><p><a href="#bai-mau/duoi-5-phut">Xem bài dưới 5 phút để vận động nhẹ</a></p></section>`;
 }
 
 /** Lịch một tuần, hoặc trang xếp lịch khi chưa có lịch hay khi bấm Xếp lại. */
