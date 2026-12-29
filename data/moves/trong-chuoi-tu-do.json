@@ -1,0 +1,39 @@
+{
+  "id": "trong-chuoi-tu-do",
+  "name": "Trồng chuối không dựa tường",
+  "origin": "Freestanding handstand",
+  "group": "Tay không",
+  "props": [{"type": "mat", "size": [0.9, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.98, "height": 2.2, "width": 2.1},
+  "view": 1.0,
+  "cover": {"time": 6.5},
+  "muscles": {"main": ["vai"], "support": ["tay_sau", "thang", "bung", "lien_suon", "cang_tay"]},
+  "dose": "5 lần, mỗi lần 5 đến 30 giây. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow", "pressure", "balance"],
+  "easier": "Đá lên cạnh tường, gót chạm nhẹ tường rồi rời ra từng lúc.",
+  "harder": "Lên bằng hai chân cùng lúc, hoặc đi bằng tay.",
+  "caution": "Giữ được 20 đến 30 giây ở thế úp ngực vào tường, 3 lần, rồi hãy tập. Chọn chỗ trống, không có đồ vật xung quanh.",
+  "steps": [
+    {"name": "Chống tay", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Hai tay rộng bằng vai, xoè ngón, vai đẩy lên.", "Hông nâng cao, trọng lượng dồn dần lên tay."], "breath": "Hít vào.", "gaze": "Nhìn sàn giữa hai tay."},
+    {"name": "Đá từng chân lên", "time": [0.6, 3.0], "still": 2.0, "trails": ["foot.L", "foot.R"], "do": ["Đưa một chân thẳng lên cao, chân kia đẩy nhẹ khỏi sàn.", "Đá vừa đủ để hông lên trên vai, không đá mạnh."], "breath": "Thở ra.", "gaze": "Nhìn sàn giữa hai tay."},
+    {"name": "Khép hai chân", "time": [3.0, 4.7], "still": 3.8, "trails": ["foot.R"], "do": ["Hai chân như cái kéo, khép lại khi đã thấy vững."], "breath": "Thở ra tiếp.", "gaze": "Nhìn sàn giữa hai tay."},
+    {"name": "Giữ thăng bằng", "time": [4.7, 8.3], "still": 6.5, "trails": [], "do": ["Tay thẳng, vai sát tai, người thẳng một hàng.", "Đổ về phía lưng thì bấm ngón tay xuống sàn, đổ về phía bụng thì ấn gốc bàn tay."], "breath": "Thở đều.", "gaze": "Nhìn sàn giữa hai tay."},
+    {"name": "Hạ từng chân", "time": [8.3, 13.6], "still": 11.35, "trails": ["foot.L", "foot.R"], "do": ["Mở chân ra, hạ chậm từng chân xuống sàn."], "breath": "Hít vào.", "gaze": "Nhìn sàn giữa hai tay."}
+  ],
+  "closeups": [
+    {"name": "Bàn tay giữ thăng bằng", "note": "Ngón xoè, đầu ngón bấm sàn. Đây là chỗ sửa thăng bằng chính.", "time": 6.5, "bone": "wrist.L", "from": [0.6, 0.45, 1.1], "offset": [-0.1, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Vai và cơ thang đẩy sàn, tay sau khoá khuỷu.", "time": 6.5, "bone": "nguc", "from": [1.1, 0.1, -1.6], "offset": [0, -0.1, 0]},
+    {"name": "Nhìn bên", "note": "Cổ tay, vai, hông và cổ chân trên một đường thẳng đứng.", "time": 6.5, "bone": "root", "from": [3.2, 0.1, 0], "offset": [0, -0.05, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Lưng ưỡn như quả chuối", "fix": "Siết bụng và mông, đẩy vai lên tai."},
+    {"wrong": "Đá quá mạnh", "fix": "Đá nhẹ hơn, thà chưa tới còn hơn lật qua."},
+    {"wrong": "Chưa biết cách thoát ra", "fix": "Tập xoay người bước xuống một bên trước, để khi ngã không đập lưng."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Trồng chuối không dựa tường (GMB, tiếng Anh)", "url": "https://gmb.io/freestanding-handstand/"}
+  ]
+}

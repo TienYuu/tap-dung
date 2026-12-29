@@ -59,6 +59,11 @@ const FIXED = {
     shaded(new BoxGeometry(width, 0.05, length), wood(), [x, y - 0.025, z]),
     ...[-1, 1].flatMap(side => [-1, 1].map(end => shaded(new BoxGeometry(0.04, y - 0.05, 0.04), wood(), [x + side * (width / 2 - 0.03), (y - 0.05) / 2, z + end * (length / 2 - 0.03)]))),
   ],
+  // Thang gióng đứng ở mặt phẳng x, các thanh ngang dọc theo z. Hai thanh để nắm: 0,57 m và 1,72 m.
+  ladder: ({ x = 0, width = 0.8 }) => [
+    ...Array.from({ length: 7 }, (_, i) => rod(width, [x, 0.2825 + i * 0.2875, 0], wood(), 'z')),
+    ...[-1, 1].map(side => shaded(new BoxGeometry(0.05, 2.25, 0.035), wood(), [x, 1.125, side * width / 2])),
+  ],
   mat: ({ size = [0.72, 1.9], at = [0, 0] }) => [shaded(new BoxGeometry(size[0], 0.008, size[1]), new MeshStandardMaterial({ color: '#6d7683', roughness: 0.95 }), [at[0], 0.0035, at[1]])],
   // z: mặt tường ở sau lưng hoặc trước mặt; x: tường đứng bên cạnh.
   wall: ({ z = 0, x }) => [x === undefined ? plaster([1.5, 2.3, 0.05], [0, 1.15, z + 0.025 * (z > 0 ? 1 : -1)]) : plaster([0.05, 2.3, 1.5], [x + 0.025 * Math.sign(x), 1.15, 0])],

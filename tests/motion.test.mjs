@@ -29,6 +29,8 @@ const FINE = {
   'kd-lunge-xoay': ['collision', 'wrist.lean'], // tay nhấc lên sát cẳng chân trước, trong vài khung hình
   'copenhagen': ['balance'], 'copenhagen-goi': ['balance'], 'nang-chan-sap': ['balance'], 'nhac-mui-chan': ['balance'], // chân, bụng tì ghế hoặc lưng tựa tường
   'nhay-nhon': ['balance'], // đang nảy trên không
+  'co-nguoi': ['balance'], 'co-nguoi-goi': ['balance'], // hai tay nắm thang gióng, máy chỉ biết sàn
+  'trong-chuoi-tu-do': ['balance'], // đang đá chân lên, trọng tâm chưa tới trên hai tay
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

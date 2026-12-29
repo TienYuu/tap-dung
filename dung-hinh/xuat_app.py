@@ -17,6 +17,7 @@ BAI.update({k.replace('_','-'):f'{m}.{k}' for m,ds in {
  'animal_flow':'af_co_tay af_gau_tinh af_cua_tinh af_gau_nap af_song_lung af_vuon_mo af_cua_vuon af_bo_cap af_gau_vuon af_gau_di af_cua_di af_vuon_ngang af_ech af_xoay_duoi af_da_ngang af_buoc_truoc af_gau_lon af_bao af_gau_ngang af_vuon_tien af_cham_xoay af_buoc_xuyen af_da_truoc',
  'khoi_dong':'kd_nang_goi kd_nhay_dang kd_vong_tay kd_dang_tay kd_ba_vai kd_meo_bo kd_xoay_nguc kd_xoay_hong kd_vung_chan kd_lunge_xoay kd_co_chan',
  'gian_co':'gc_co gc_nguc_cua gc_vai_cheo gc_tay_sau gc_cang_tay gc_em_be gc_ran_ho_mang gc_dui_truoc gc_gap_hong gc_dui_sau gc_mong gc_buom gc_bap_chan gc_xoay_lung',
+ 'ky_nang':'front_lever front_lever_mot_chan back_lever back_lever_goi planche planche_goi planche_mo_chan co_nguoi trong_chuoi_tu_do muscle_up_xa muscle_up_vong co_nguoi_goi',
  'tap_bu':'copenhagen_goi copenhagen nhon_got_ngoi nhay_nhon nhac_mui_chan dung_mot_chan nang_chan_sap nang_nguc_sap squat_tom',
 }.items() for k in ds.split()})
 DUNG={'kd-nang-goi','nhon-got-dung','nhon-got-mot-chan','lunge-cheo','lunge','lunge-ta','dung-mot-chan','squat-tom'}   # bài lẻ cần giữ thăng bằng: chỉ hai chân tì sàn

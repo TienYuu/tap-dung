@@ -142,3 +142,9 @@
 .cardio-note:not(:empty), .remind-note:not(:empty) { margin: 10px 0; font-weight: 600; }
 .cardio .fine, .remind .fine { margin-top: 10px; }
 .field input[type=time], .field input[type=date] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; }
+
+/* Lộ trình kỹ năng */
+.skills .volume-bar, .steps .volume-bar { margin-top: 8px; }
+.steps b svg { width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; color: var(--blue); }
+.steps em { display: block; font-style: normal; font-weight: 600; font-size: 14px; color: var(--main); }
+.skill .basis { margin-top: 24px; max-width: 66ch; }

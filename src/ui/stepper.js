@@ -3,7 +3,7 @@ import { isForm, unitOf } from '../core/workouts.js';
 
 /** Ô sửa số đã làm của một hiệp: nút trừ, ô số, nút cộng, và ô mức tạ nếu động tác dùng tạ. name: tên hiệp, để đọc cho người dùng trình đọc màn hình. */
 export function setEditor({ amount, kg }, kind, move, name) {
-  const unit = unitOf(move, kind), by = kind === 'time' ? 5 : 1;
+  const unit = unitOf(move, kind), by = kind === 'time' && !(move.range?.[1] <= 15) ? 5 : 1; // thế khó chỉ giữ vài giây nên chỉnh từng giây
   const weight = move.loads || kg ? `<label class="weight"><span>Tạ</span><input type="number" inputmode="decimal" step="any" min="0" max="${DONE_LIMITS.kg[1]}" data-kg value="${kg ?? ''}" aria-label="${move.equipment === 'ta' ? 'Mức tạ' : 'Tạ đeo hoặc cầm thêm'}, ${name}"><i>kg</i></label>` : '';
   return `<div class="stepper" data-kind="${kind}"><button type="button" data-by="${-by}" aria-label="Bớt ${by} ${unit}, ${name}">−</button><input type="number" inputmode="numeric" min="0" max="${DONE_LIMITS[kind][1]}" data-amount value="${amount}" aria-label="Số ${unit}, ${name}"><button type="button" data-by="${by}" aria-label="Thêm ${by} ${unit}, ${name}">+</button><span>${unit}</span></div>${weight}`;
 }

@@ -20,6 +20,7 @@ Một thế là dict các kênh, thiếu kênh nào thì lấy theo thế đầu
                    nga (độ): cho cẳng tay ngả chừng đó về phía vai.
                    Cả hai phần tử có thể thêm bên: ('tay', 1, 'L') chỉ tính theo tay trái
   xoay_tron        1 ở thế đầu tiên: hướng ngực và bàn chân đi đường ngắn nhất giữa các thế (cd phải có roll), cho bài lật người
+  treo_thang       như tay_thang nhưng cho tay nắm xà, dùng cho bài giữ tay thẳng từ đầu tới cuối (front lever, back lever)
   tay_thang        góc khuỷu còn lại (độ) của tay đang tì sàn, đặt ở thế đầu tiên: vai tự đẩy ra xa bàn tay suốt bài
   goi_san          độ cao thấp nhất của khớp gối (m), đặt ở thế đầu tiên: gối sắp chạm sàn thì hông tự nâng
   that             1 nếu thế viết thẳng bằng số đo của người mẫu đang dùng, không qua so_do.py
@@ -185,6 +186,16 @@ def tap(rig,nhip,the,dc=None,neo=(None,2.6,None),fps=12.5,lam=1.0):
             day=gauss(day,1.2); C['vai']+=day
             for i in range(len(Ts)):
                 for sd in 'LR': mang_theo(sd,i,day[i],day[i])
+    def treo_thang(gap):
+        """Hai tay nắm xà, thẳng suốt bài: ở mọi khung, dời thân ra xa chỗ nắm cho tới khi khuỷu chỉ còn gập `gap` độ."""
+        khong={sd:np.zeros((len(Ts),1)) for sd in 'LR'}; dai={sd:np.sqrt(rig.R[sd]['L1']**2+rig.R[sd]['L2']**2+2*rig.R[sd]['L1']*rig.R[sd]['L2']*np.cos(np.radians(gap))) for sd in 'LR'}
+        for _ in range(4):
+            day=np.zeros((len(Ts),3))
+            for i in range(len(Ts)):
+                c,_,P=khung(i,khong)
+                for sd in 'LR': v=P['upperarm01.'+sd]-c[sd]['wr']; n=np.linalg.norm(v); day[i]+=v/n*(dai[sd]-n)/2
+            C['vai']+=gauss(day,.8)
+    if goc.get('treo_thang'): treo_thang(goc['treo_thang'])
     for _ in range(2 if goc.get('goi_san') and goc.get('tay_thang') else 1):
         if goc.get('goi_san'): goi_khoi_san(goc['goi_san'])
         if goc.get('tay_thang'): tay_chong_thang(goc['tay_thang'])

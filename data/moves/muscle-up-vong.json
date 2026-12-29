@@ -1,0 +1,39 @@
+{
+  "id": "muscle-up-vong",
+  "name": "Muscle-up trên rings",
+  "origin": "Ring muscle-up",
+  "group": "Rings (vòng treo)",
+  "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong",
+  "level": 3,
+  "frame": {"y": 1.75, "height": 3.35, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 3.75},
+  "muscles": {"main": ["xo", "nguc", "tay_sau"], "support": ["tay_truoc", "vai", "cang_tay", "bung"]},
+  "dose": "4 hiệp, mỗi hiệp 1 đến 5 lần. Nghỉ 3 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Hạ vòng ngang ngực, để hai chân chống nhẹ xuống sàn khi lật tay. Hoặc chỉ tập hạ chậm.",
+  "harder": "Dừng 3 giây ở đáy và ở trên, hoặc nối 3 đến 5 lần không đu người.",
+  "caution": "Nên kéo vòng và dip trên rings được ít nhất 5 lần thật chắc trước khi tập. Vai hoặc khuỷu đau thì dừng.",
+  "steps": [
+    {"name": "Treo với cổ tay gập", "time": [0, 1.3], "still": 0.3, "trails": [], "do": ["Đặt gốc bàn tay lên vòng, cổ tay gập nhẹ để giữ vòng ở đó.", "Hạ bả vai, siết bụng, hai chân khép."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Kéo vòng về ngực", "time": [1.3, 3.1], "still": 2.7, "trails": ["root"], "do": ["Kéo vòng về ngang ngực, khuỷu sát sườn.", "Giữ cổ tay gập suốt lúc kéo."], "breath": "Thở ra khi kéo.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Lật khuỷu", "time": [3.1, 4.35], "still": 3.75, "trails": ["root", "lowerarm01.L", "lowerarm01.R"], "do": ["Giữ vòng sát ngực, đổ ngực về trước.", "Hai khuỷu đi từ dưới ra sau, vòng không rời thân."], "breath": "Thở ra tiếp.", "gaze": "Nhìn xuống trước ngực."},
+    {"name": "Đẩy thẳng tay", "time": [4.35, 6.65], "still": 6.0, "trails": ["root"], "do": ["Đẩy như dip tới khi khuỷu thẳng.", "Xoay vòng ra ngoài, vai xa khỏi tai."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng."},
+    {"name": "Hạ có kiểm soát", "time": [6.65, 12.8], "still": 8.75, "trails": ["root"], "do": ["Hạ xuống đáy dip, giữ vòng sát ngực rồi lật khuỷu trở lại.", "Duỗi tay chậm về thế treo."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Vòng sát ngực", "note": "Vòng ở ngay hai bên ngực suốt lúc lật khuỷu.", "time": 3.75, "bone": "lowerarm01.L", "from": [1.1, 0.35, 1.1], "offset": [-0.15, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô kéo, ngực và tay sau đẩy, cẳng tay giữ cổ tay gập.", "time": 2.7, "bone": "T12", "from": [0.9, 0.1, -1.9], "offset": [0, 0.1, 0]},
+    {"name": "Tay khoá ở trên", "note": "Khuỷu thẳng, vòng hơi xoay ra ngoài.", "time": 6.0, "bone": "wrist.L", "from": [0.9, 0.3, 1.1], "offset": [-0.15, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vòng dạt ra xa thân", "fix": "Ép khuỷu sát sườn, vòng lướt sát ngực."},
+    {"wrong": "Cổ tay tuột về thế treo thường", "fix": "Tập treo với cổ tay gập 15 đến 20 giây cho quen."},
+    {"wrong": "Lật từng tay một", "fix": "Hạ vòng thấp, chống chân để tập lật hai tay cùng lúc."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Hướng dẫn muscle-up trên vòng (GMB, tiếng Anh)", "url": "https://gmb.io/muscle-up/"}
+  ]
+}

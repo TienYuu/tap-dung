@@ -1,0 +1,40 @@
+{
+  "id": "planche-mo-chan",
+  "name": "Planche dang chân",
+  "origin": "Straddle planche",
+  "group": "Tay không",
+  "props": [{"type": "mat", "size": [0.9, 2.0]}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.42, "height": 1.35, "width": 2.3},
+  "view": 0.9,
+  "cover": {"time": 6.6},
+  "muscles": {"main": ["vai", "nguc"], "support": ["bung", "lien_suon", "tay_sau", "cang_tay"]},
+  "dose": "5 lần, mỗi lần 3 đến 10 giây. Nghỉ 3 phút.",
+  "avoid": ["shoulder", "elbow", "pressure"],
+  "easier": "Giữ hai gối gập, đùi mở ra sau.",
+  "harder": "Khép dần hai chân lại.",
+  "caution": "Cổ tay chịu lực rất lớn. Làm ấm cổ tay 5 phút trước khi tập, lúc đầu mỗi tuần tập không quá 3 buổi, đau cổ tay hoặc khuỷu thì dừng.",
+  "steps": [
+    {"name": "Ngồi xổm chống tay", "time": [0, 0.5], "still": 0.2, "trails": [], "do": ["Hai tay rộng hơn vai một chút, mũi tay xoay ra ngoài.", "Khoá thẳng khuỷu, đẩy sàn để lưng trên tròn lên."], "breath": "Hít vào.", "gaze": "Nhìn sàn trước hai tay."},
+    {"name": "Nhấc lên thế co gối", "time": [0.5, 3.2], "still": 2.8, "trails": ["root"], "do": ["Đổ vai về trước, nhấc hai chân, co gối dưới ngực."], "breath": "Thở ra.", "gaze": "Nhìn sàn trước hai tay."},
+    {"name": "Duỗi và dang chân", "time": [3.2, 5.4], "still": 4.6, "trails": ["foot.L", "foot.R"], "do": ["Đưa hai gối ra sau, rồi duỗi thẳng và dang rộng.", "Vai đổ thêm về trước để bù sức nặng của chân."], "breath": "Thở ra tiếp.", "gaze": "Nhìn sàn trước hai tay."},
+    {"name": "Giữ", "time": [5.4, 7.8], "still": 6.6, "trails": [], "do": ["Vai, hông và chân ngang nhau. Siết mông và bụng."], "breath": "Thở ngắn và đều, không nín hơi.", "gaze": "Nhìn sàn trước hai tay."},
+    {"name": "Co lại và hạ chân", "time": [7.8, 12.1], "still": 10, "trails": ["root"], "do": ["Co gối trước, rồi mới hạ mũi chân xuống sàn."], "breath": "Hít vào.", "gaze": "Nhìn sàn."}
+  ],
+  "closeups": [
+    {"name": "Bàn tay và khuỷu", "note": "Mũi tay xoay ra ngoài, khuỷu khoá thẳng, vai ở trước cổ tay.", "time": 6.6, "bone": "lowerarm01.L", "from": [1.1, 0.25, 0.9], "offset": [0, -0.05, 0]},
+    {"name": "Cơ làm việc", "note": "Vai trước làm nhiều nhất. Ngực, bụng và cơ giữ bả vai hỗ trợ.", "time": 6.6, "bone": "nguc", "from": [1.0, 0.25, 1.4], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Thân và chân ngang nhau, vai ở xa trước cổ tay.", "time": 6.6, "bone": "root", "from": [3, 0.15, 0], "offset": [0, 0, 0.1]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập khuỷu", "fix": "Khoá tay trước khi nhấc chân, tập bậc dễ hơn nếu khuỷu cứ gập."},
+    {"wrong": "Vai chưa đủ về trước", "fix": "Đổ vai tới khi chân tự nhẹ, không nhảy lên."},
+    {"wrong": "Hai bả vai xẹp vào nhau", "fix": "Đẩy mạnh sàn ra xa, lưng trên luôn hơi tròn."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Hướng dẫn planche (GMB, tiếng Anh)", "url": "https://gmb.io/planche/"},
+    {"name": "Các bậc của thế giữ tĩnh (Antranik, tiếng Anh)", "url": "https://antranik.org/progression-exercises-for-static-holds/"}
+  ]
+}

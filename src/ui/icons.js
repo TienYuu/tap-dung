@@ -15,6 +15,7 @@ export const icons = {
   heart: icon('<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/><path d="M4.500 12H9l1.500-2.500 2.500 4.500 1.300-2h5.200"/>'),
   list: icon('<path d="M9.500 6H20M9.500 12H20M9.500 18H20"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>'),
   calendar: icon('<path d="M4.500 6.500h15v13h-15zM4.500 10.500h15M8.500 4v4M15.500 4v4"/><path d="M9 15l2 2 4-4"/>'),
+  stairs: icon('<path d="M3.5 19.500h4.500v-4.500h4.500v-4.500H17V6h3.500"/>'),
   plus: icon('<path d="M12 5v14M5 12h14"/>'),
   check: icon('<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="2.600"/>'),
   grip: icon('<path d="M5 9h14M5 15h14"/>'),

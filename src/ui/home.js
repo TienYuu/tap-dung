@@ -28,6 +28,7 @@ export async function homePage() {
     title: 'Tập Đúng',
     html: `<div class="home"><header class="home-head"><h1>Tập Đúng</h1><button class="install" type="button" hidden>Cài lên điện thoại</button></header>
       <div class="today-box">${todayCard(plans)}</div>
+      <a class="chain plain" href="#ky-nang">${icons.stairs}<span>Lộ trình kỹ năng khó</span></a>
       ${browser.html()}
       <footer><p class="storage"></p><a href="#nguon">Nguồn và giấy phép</a></footer></div>${nav('moves')}`,
     ready(root) {

@@ -14,10 +14,10 @@
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
       "moves": [
         "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",
-        "nang-chan-treo", "treo-chu-l", "dip-xa-don", "keo-rong", "keo-chu-l", "keo-cung-thu", "cham-xa", "front-lever-goi",
+        "nang-chan-treo", "treo-chu-l", "dip-xa-don", "keo-rong", "keo-chu-l", "keo-cung-thu", "cham-xa", "front-lever-goi", "front-lever-mot-chan", "front-lever", "back-lever-goi", "back-lever", "muscle-up-xa",
         "chong-xa-kep", "hit-xa-kep", "keo-xa-kep", "co-goi-xa-kep", "nang-chan-xa-kep", "dip-xa-kep", "chu-l-xa-kep",
         "cheo-vong", "keo-mat-vong", "chong-vong", "keo-vong", "cuon-vong", "chu-y-vong", "chong-day-vong", "lan-vong",
-        "duoi-tay-vong", "squat-vong", "ep-nguc-vong", "dip-vong",
+        "duoi-tay-vong", "squat-vong", "ep-nguc-vong", "dip-vong", "muscle-up-vong",
         "cuon-ta", "cuon-bua", "nang-ngang", "nang-truoc-ta", "cheo-mot-tay", "vai-sau-ta", "nhun-vai-ta", "goblet", "ep-ta-san",
         "duoi-tay-nam", "tay-sau-dau", "xach-ta", "cuon-co-tay", "nhon-got-ngoi", "nghieng-suon", "day-vai", "cheo-ta", "rdl-ta",
         "lunge-ta", "keo-qua-dau", "xoay-nga", "vung-ta", "rdl-mot-chan", "bulgarian-ta", "cheo-plank", "thruster",
@@ -25,7 +25,7 @@
         "gap-bung", "nang-chan-nam", "leo-nui", "nang-chan-sap", "sieu-nhan", "nang-nguc-sap", "chim-cho", "squat", "squat-sumo", "lunge", "cau-mong", "gap-hong", "nang-dui-trong",
         "buoc-len-ghe", "nhon-got-dung", "nhac-mui-chan", "dung-mot-chan", "nhon-got-mot-chan", "nhay-nhon", "ngoi-tua-tuong", "sau-do", "chong-day-lan", "chong-day-chan-cao", "chong-day-kim-cuong", "chong-day-pike", "nam-rong",
         "dap-xe", "copenhagen-goi", "squat-ben", "lunge-cheo", "cau-mong-mot-chan", "cau-mong-buoc", "nhay-squat", "lunge-nhay", "burpee", "chong-day-lech", "chong-day-gia-planche", "gap-chu-v", "copenhagen", "squat-tom", "squat-mot-chan", "ha-dui-sau",
-        "tu-the-qua", "trong-chuoi"
+        "tu-the-qua", "trong-chuoi", "trong-chuoi-tu-do", "planche-goi", "planche-mo-chan", "planche", "co-nguoi-goi", "co-nguoi"
       ] },
     { "id": "animal-flow", "name": "Animal Flow", "note": "Đi và xoay người sát sàn trên hai tay hai chân. Nên lắc cổ tay cho ấm trước, học các thế tĩnh rồi mới tới phần di chuyển và xoay.",
       "moves": [

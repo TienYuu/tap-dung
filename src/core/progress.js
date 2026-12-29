@@ -73,5 +73,5 @@ export function adviceFor(move, history, isCareful = false) {
     return { type: 'load', from, to: Math.max(from, Math.floor(last.kg * 1.1 * 2) / 2) };
   }
   if (last.spare === 0) return { type: 'hold', goal: last.worst, kg: last.kg };
-  return { type: 'more', goal: Math.min(top, last.worst + (kind === 'time' ? 5 : Math.max(1, (last.spare ?? 0) - 2))), kg: last.kg };
+  return { type: 'more', goal: Math.min(top, last.worst + (kind === 'time' ? (top <= 15 ? 2 : 5) : Math.max(1, (last.spare ?? 0) - 2))), kg: last.kg };
 }

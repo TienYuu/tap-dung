@@ -1,0 +1,39 @@
+{
+  "id": "co-nguoi",
+  "name": "Cờ người",
+  "origin": "Human flag",
+  "group": "Tay không",
+  "props": [{"type": "ladder"}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 1.05, "height": 2.4, "width": 3.4},
+  "view": 0.25,
+  "cover": {"time": 6},
+  "muscles": {"main": ["lien_suon", "xo", "vai"], "support": ["nguc", "bung", "cang_tay", "mong"]},
+  "dose": "4 lần mỗi bên, mỗi lần 3 đến 10 giây. Nghỉ 3 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Co hai gối, dang chân, hoặc giữ người chếch lên cao.",
+  "harder": "Giữ lâu hơn, hoặc hạ xuống và nâng lên chậm.",
+  "caution": "Nắm vào thang gióng hoặc cột gắn chắc vào nền, không dùng cột biển báo hay lan can yếu. Vai đau thì dừng. Tập đủ cả hai bên.",
+  "steps": [
+    {"name": "Nắm chắc hai thanh", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Đứng nghiêng cạnh thang, tay trên nắm cao quá đầu, tay dưới ngang hông.", "Tay dưới đẩy ra, tay trên kéo vào, cả hai khuỷu thẳng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Nhấc lên thế co gối", "time": [0.6, 3.0], "still": 2.7, "trails": ["root"], "do": ["Co hai gối, đưa hông lên ngang vai."], "breath": "Thở ra.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Duỗi hai chân", "time": [3.0, 4.8], "still": 4.0, "trails": ["foot.L", "foot.R"], "do": ["Duỗi hai chân ra chậm, hông không tụt."], "breath": "Thở ra tiếp.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Giữ", "time": [4.8, 7.2], "still": 6, "trails": [], "do": ["Vai, hông và chân thành một hàng ngang.", "Ngực nhìn thẳng ra trước, siết mông và liên sườn."], "breath": "Thở ngắn và đều, không nín hơi.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Co lại và hạ chân", "time": [7.2, 11.3], "still": 9.6, "trails": ["root"], "do": ["Co gối trước, hạ hông chậm, đặt chân đất êm.", "Đổi bên."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Tay dưới đẩy", "note": "Khuỷu khoá thẳng, vai đẩy người ra xa thang.", "time": 6, "bone": "lowerarm01.R", "from": [0.35, 0.1, 1.3], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Liên sườn giữ thân ngang. Lưng xô bên trên kéo, vai bên dưới đẩy.", "time": 6, "bone": "L2", "from": [0.2, 0.5, 1.9], "offset": [0, 0, 0]},
+    {"name": "Nhìn từ trước", "note": "Người thẳng một hàng, ngực nhìn ra trước.", "time": 6, "bone": "root", "from": [0.2, 0.1, 3.3], "offset": [-0.1, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tay dưới gập lại", "fix": "Khoá thẳng khuỷu tay dưới trước khi nhấc chân, vì tay này đỡ phần lớn sức nặng."},
+    {"wrong": "Ngực xoay xuống đất", "fix": "Mở ngực ra trước, hai vai chồng lên nhau theo chiều dọc."},
+    {"wrong": "Chỉ tập một bên", "fix": "Đổi tay và tập bên kia cùng số lần, bên yếu làm trước."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Hướng dẫn cờ người (Antranik, tiếng Anh)", "url": "https://antranik.org/human-flag-tutorial/"}
+  ]
+}

@@ -47,7 +47,7 @@ export async function progressPage(id) {
   const trained = [...new Set(journal.toReversed().flatMap(({ entries }) => entries.map(({ move }) => move)))].map(key => moves.get(key)).filter(move => move && !isForm(move));
   const list = trained.length ? `${volumeView(groups, moves)}<section class="group"><h2>Từng động tác</h2><ol class="sample-items">${trained.map(move => listRow(move, historyOf(move.id, journal))).join('')}</ol></section>`
     : '<p class="lead">Chưa có gì để so. Tập xong một buổi calisthenics hoặc Animal Flow, app sẽ ghi lại số lần, mức tạ và hiện kỷ lục ở đây.</p>';
-  return { title: 'Tiến bộ', html: `<div class="home"><header class="home-head"><h1>Tiến bộ</h1></header>${planNav('progress')}${list}</div>${nav('plan')}`, ready: root => bindVolume(root, groups, moves) };
+  return { title: 'Tiến bộ', html: `<div class="home"><header class="home-head"><h1>Tiến bộ</h1></header>${planNav('progress')}<a class="chain plain" href="#ky-nang">${icons.stairs}<span>Lộ trình kỹ năng khó</span></a>${list}</div>${nav('plan')}`, ready: root => bindVolume(root, groups, moves) };
 }
 
 function bestRows(history, move) {

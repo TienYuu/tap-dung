@@ -1,0 +1,40 @@
+{
+  "id": "muscle-up-xa",
+  "name": "Muscle-up trên xà",
+  "origin": "Bar muscle-up",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 3,
+  "frame": {"y": 1.72, "height": 3.3, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 3.45},
+  "muscles": {"main": ["xo", "nguc", "tay_sau"], "support": ["tay_truoc", "vai", "cang_tay", "bung"]},
+  "dose": "4 hiệp, mỗi hiệp 1 đến 5 lần. Nghỉ 3 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Kéo xà chạm ngực, dip trên xà đơn và tập hạ chậm từ trên xuống trước. Có thể đứng lên ghế để nhẹ đoạn vượt xà.",
+  "harder": "Hạ người chậm 3 đến 5 giây, hoặc tập trên rings.",
+  "caution": "Nên kéo xà được 12 đến 15 lần đúng kiểu và dip chắc trước khi tập. Vai hoặc khuỷu đau thì dừng.",
+  "steps": [
+    {"name": "Treo chủ động", "time": [0, 1.3], "still": 0.3, "trails": [], "do": ["Nắm úp tay, rộng hơn vai một chút, gốc bàn tay đặt cao trên xà.", "Hạ bả vai, siết bụng, đưa hai chân ra trước."], "breath": "Hít vào.", "gaze": "Nhìn lên xà."},
+    {"name": "Kéo cao", "time": [1.3, 2.85], "still": 2.6, "trails": ["root"], "do": ["Kéo mạnh và nhanh, đưa xà về ngang ngực dưới.", "Người ở hơi sau xà, khuỷu sát sườn."], "breath": "Thở ra khi kéo.", "gaze": "Nhìn thẳng ra trước."},
+    {"name": "Vượt qua xà", "time": [2.85, 4.05], "still": 3.45, "trails": ["root", "lowerarm01.L", "lowerarm01.R"], "do": ["Đổ ngực qua trên xà, hai khuỷu lật ra sau cùng lúc.", "Xoay cổ tay theo để gốc bàn tay đè lên xà."], "breath": "Thở ra tiếp.", "gaze": "Nhìn xuống trước xà."},
+    {"name": "Đẩy thẳng tay", "time": [4.05, 6.25], "still": 5.7, "trails": ["root"], "do": ["Ấn xà xuống như dip, tới khi khuỷu thẳng.", "Vai xa khỏi tai, xà tựa sát đùi trên."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng."},
+    {"name": "Hạ có kiểm soát", "time": [6.25, 11.6], "still": 8.35, "trails": ["root"], "do": ["Hạ ngực xuống xà, lật khuỷu về phía trước rồi thả người chậm.", "Về treo thẳng tay, dừng đu rồi mới làm lần sau."], "breath": "Hít vào.", "gaze": "Nhìn thẳng ra trước."}
+  ],
+  "closeups": [
+    {"name": "Hai khuỷu lật cùng lúc", "note": "Khuỷu trái và phải qua xà một lượt, không lách từng bên.", "time": 3.45, "bone": "lowerarm01.L", "from": [1.1, 0.35, 1.1], "offset": [-0.15, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô kéo người lên, ngực và tay sau đẩy phần còn lại.", "time": 2.7, "bone": "T12", "from": [0.9, 0.1, -1.9], "offset": [0, 0.1, 0]},
+    {"name": "Nhìn bên", "note": "Vai ở trước xà, xà nằm ngang ngực dưới.", "time": 3.7, "bone": "T12", "from": [2.6, 0.1, 0.3], "offset": [0, 0, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Lách từng khuỷu qua xà", "fix": "Kéo cao hơn rồi lật cả hai khuỷu, vì lách lệch dễ đau vai và khuỷu."},
+    {"wrong": "Kéo thẳng lên dưới xà", "fix": "Giữ người hơi sau xà, tới ngang ngực mới đổ về trước."},
+    {"wrong": "Vung người lấy đà", "fix": "Tập kéo xà chạm ngực cho khoẻ, đu mạnh dễ đau vai."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Muscle-up trên xà (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/bar-muscle-up/"},
+    {"name": "Hướng dẫn muscle-up trên vòng (GMB, tiếng Anh)", "url": "https://gmb.io/muscle-up/"}
+  ]
+}

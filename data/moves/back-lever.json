@@ -1,0 +1,39 @@
+{
+  "id": "back-lever",
+  "name": "Back lever",
+  "origin": "Full back lever",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 3,
+  "frame": {"y": 1.6, "height": 2.7, "width": 2.3},
+  "view": 1.0,
+  "cover": {"time": 4.9},
+  "muscles": {"main": ["xo", "nguc", "vai"], "support": ["tay_truoc", "bung", "lung_duoi", "mong"]},
+  "dose": "5 lần, mỗi lần 3 đến 10 giây. Nghỉ 3 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Dang hai chân hoặc co gối.",
+  "harder": "Giữ lâu hơn, hoặc hạ xuống và kéo lên treo ngược nhiều lần.",
+  "caution": "Vai bị kéo ra sau rất nhiều. Tập được thế treo ngược và xoay vai ra sau thoải mái rồi mới tập, đau trước vai hoặc khuỷu thì dừng ngay. Có người đứng cạnh hoặc trải nệm bên dưới.",
+  "steps": [
+    {"name": "Treo ngược", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Từ thế treo, co gối đưa chân qua giữa hai tay rồi duỗi lên trên.", "Tay thẳng, đầu xuống dưới, người áp gần xà."], "breath": "Hít vào.", "gaze": "Nhìn ra trước."},
+    {"name": "Hạ người về ngang", "time": [0.6, 3.6], "still": 2.2, "trails": ["root"], "do": ["Hạ chậm về phía lưng, mặt quay dần xuống sàn.", "Ép hai tay sát sườn, tay luôn thẳng."], "breath": "Thở ra.", "gaze": "Nhìn xuống sàn."},
+    {"name": "Giữ nằm ngang", "time": [3.6, 6.2], "still": 4.9, "trails": [], "do": ["Vai, hông và chân thành một hàng song song với đất.", "Siết mông và bụng để lưng không ưỡn."], "breath": "Thở ngắn và đều, không nín hơi.", "gaze": "Nhìn xuống sàn."},
+    {"name": "Trở về treo ngược", "time": [6.2, 9.5], "still": 8.0, "trails": ["root"], "do": ["Kéo hông lên về thế treo ngược.", "Co gối, đưa chân qua giữa hai tay, hạ xuống đất nhẹ nhàng."], "breath": "Hít vào rồi thở ra.", "gaze": "Nhìn ra trước."}
+  ],
+  "closeups": [
+    {"name": "Tay thẳng sau lưng", "note": "Khuỷu khoá, hai tay ép vào sườn.", "time": 4.9, "bone": "lowerarm01.L", "from": [0.95, -0.2, 0.65], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô, ngực và vai trước giữ người. Lưng dưới và mông giữ thân thẳng.", "time": 4.9, "bone": "T12", "from": [0.9, -0.7, 1.5], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người thẳng một hàng, mặt nhìn xuống sàn.", "time": 4.9, "bone": "root", "from": [3.2, 0.13, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Hạ quá thấp dưới ngang", "fix": "Dừng khi vai ngang hông, hạ sâu hơn sẽ kéo căng vai."},
+    {"wrong": "Gập khuỷu", "fix": "Khoá tay trước khi hạ, tập bậc dễ hơn nếu không giữ được."},
+    {"wrong": "Buông rơi khi mỏi", "fix": "Trở về treo ngược khi còn sức, không giữ tới kiệt sức."}
+  ],
+  "basis": "Hình được dựng tay theo lời hướng dẫn trong các nguồn, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Front lever và back lever từng bậc (GMB, tiếng Anh)", "url": "https://gmb.io/levers/"},
+    {"name": "Các bậc của thế giữ tĩnh (Antranik, tiếng Anh)", "url": "https://antranik.org/progression-exercises-for-static-holds/"}
+  ]
+}

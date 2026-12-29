@@ -9,6 +9,7 @@ import { progressPage } from './ui/progress.js';
 import { recordPage } from './ui/record.js';
 import { samplesPage } from './ui/samples.js';
 import { schedulePage } from './ui/schedule.js';
+import { skillsPage } from './ui/skills.js';
 import { trainPage } from './ui/train.js';
 import { workoutsPage } from './ui/workouts.js';
 
@@ -34,6 +35,7 @@ function route() {
   const [first, second] = name.split('/');
   if (first === 'bai-tap') return second ? composePage(second) : workoutsPage();
   if (first === 'bai-mau') return samplesPage(second);
+  if (first === 'ky-nang') return skillsPage(second);
   if (first === 'lich') return schedulePage(second);
   if (first === 'nhat-ky') return second ? recordPage(second) : journalPage();
   if (first === 'tien-bo') return progressPage(second);

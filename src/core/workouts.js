@@ -1,7 +1,7 @@
 const KEY = 'tap-dung-bai-tap';
 
 /** Giới hạn khi nhập. reps là số lần, time, rest và roundRest là giây. */
-export const LIMITS = { sets: [1, 20], reps: [1, 200], time: [5, 3600], rest: [0, 600], rounds: [1, 20], roundRest: [0, 900] };
+export const LIMITS = { sets: [1, 20], reps: [1, 200], time: [2, 3600], rest: [0, 600], rounds: [1, 20], roundRest: [0, 900] };
 const MOST_ITEMS = 60, MOST_WORKOUTS = 100;
 const REP_SECONDS = 3.5; // ước lượng một lần làm của bài calisthenics
 

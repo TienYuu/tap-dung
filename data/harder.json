@@ -87,5 +87,16 @@
   "af-vuon-tien": ["af-ech"],
   "af-cham-xoay": ["af-da-ngang"],
   "af-buoc-truoc": ["af-buoc-xuyen"],
-  "af-buoc-xuyen": ["af-da-truoc"]
+  "af-buoc-xuyen": ["af-da-truoc"],
+  "front-lever-goi": ["front-lever-mot-chan"],
+  "front-lever-mot-chan": ["front-lever"],
+  "back-lever-goi": ["back-lever"],
+  "dip-vong": ["muscle-up-vong"],
+  "muscle-up-xa": ["muscle-up-vong"],
+  "keo-cung-thu": ["muscle-up-xa"],
+  "chong-day-gia-planche": ["planche-goi"],
+  "planche-goi": ["planche-mo-chan"],
+  "planche-mo-chan": ["planche"],
+  "trong-chuoi": ["trong-chuoi-tu-do"],
+  "co-nguoi-goi": ["co-nguoi"]
 }
