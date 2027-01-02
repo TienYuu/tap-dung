@@ -86,7 +86,7 @@ function start(root, workout, moves, session, getStage) {
   const taskOf = index => {
     const set = session.sets[index], info = infoOf(set);
     if (set.part) return `${set.turn ? set.side.toLowerCase() : [info.name, set.side.toLowerCase()].filter(Boolean).join(', ')}, ${set.amount} giây`;
-    return `${set.set > 1 ? `hiệp ${set.set}` : info.name}, ${amountText(set, info)}`;
+    return `${set.set > 1 && session.sets[index - 1]?.move === set.move ? `hiệp ${set.set}` : info.name}, ${amountText(set, info)}`;
   };
   const say = text => { if (prefs.sound) speak(text); };
 

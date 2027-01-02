@@ -32,6 +32,8 @@
 .numbers .field input, .numbers .field select { padding-inline: 10px; }
 .numbers .field select { padding-right: 2px; }
 .hint { grid-column: 1 / -1; margin: 8px 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--dim); }
+.join { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 14px; line-height: 1.35; }
+.join input { flex: none; width: 20px; height: 20px; accent-color: var(--ink); }
 .add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; margin-top: 12px; border: 1.5px dashed var(--dim); border-radius: 18px; background: none; font-weight: 600; }
 .rounds { margin-top: 22px; }
 .rounds .numbers { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -58,11 +60,17 @@ button.card[aria-pressed=true] img { outline: 3px solid var(--navy); outline-off
 .samples .chips { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 460px; }
 .samples .chips button { padding: 0 4px; }
 .compose-end ~ .fine { margin-top: 12px; }
-.samples .chips button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.samples .chips p { grid-column: 1 / -1; font-size: 14px; font-weight: 600; color: var(--dim); }
+.samples .chips button:last-child:nth-child(even) { grid-column: 1 / -1; }
 .samples .filters .field { grid-column: 1 / -1; max-width: 460px; }
 .samples .basis { margin-top: 30px; max-width: 66ch; }
 .sample-items { list-style: none; margin-top: 18px; padding: 0; }
 .sample-items li { border-top: 1px solid var(--line); }
+.joined { margin: 10px 0; padding: 10px 0 0 14px; border-left: 3px solid var(--ink); }
+.sample-items .joined { border-top: 0; }
+.joined + .joined { margin-top: 20px; }
+.joined > p { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.joined ol { list-style: none; padding: 0; }
 .sample-items a { display: grid; grid-template-columns: 60px 1fr; gap: 14px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none; }
 .sample-items img { aspect-ratio: 6 / 7; border-radius: 10px; background: var(--stage); }
 .sample-items a > span { font-size: 15px; line-height: 1.45; color: var(--dim); }

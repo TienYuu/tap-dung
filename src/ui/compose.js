@@ -24,6 +24,7 @@ function itemRow(item, place, moves) {
     <div class="numbers">${number('sets', 'Số hiệp', item.sets)}${number('amount', 'Mỗi hiệp', item.amount, LIMITS[item.kind])}
       <label class="field"><span>Tính theo</span><select data-field="kind">${['reps', 'time'].map(kind => `<option value="${kind}"${kind === item.kind ? ' selected' : ''}>${unitOf(move, kind)}</option>`).join('')}</select></label>
       ${number('rest', 'Nghỉ (giây)', item.rest)}</div>
+    ${place ? `<label class="join"><input type="checkbox" name="join"${item.join ? ' checked' : ''}>Tập xen kẽ với động tác trên, mỗi lượt một hiệp</label>` : ''}
     <p class="hint">Gợi ý: ${esc(move.dose)}</p></li>`;
 }
 
@@ -134,6 +135,7 @@ function start(root, workout, moves) {
   root.addEventListener('change', ({ target }) => {
     const { field } = target.dataset, item = workout.items[target.closest('.item')?.dataset.place];
     if (target.name === 'name') workout.name = target.value.trim();
+    else if (target.name === 'join') { if (target.checked) item.join = true; else delete item.join; }
     else if (field === 'kind') {
       const { plan } = moves.get(item.move);
       item.kind = target.value;

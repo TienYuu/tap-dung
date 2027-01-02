@@ -10,7 +10,7 @@ const { filterMoves, indexMoves } = await import('../src/core/catalog.js');
 const { exportBackup, importBackup } = await import('../src/core/backup.js');
 const { keepSession, Session, unfinished } = await import('../src/core/session.js');
 const { demandsOf, findSample, muscleSets, workoutOf } = await import('../src/core/samples.js');
-const { amountText, clamp, cleanWorkouts, findWorkout, itemFor, LIMITS, removeWorkout, saveWorkout, secondsOf, setsOf, withKnownMoves } = await import('../src/core/workouts.js');
+const { amountText, clamp, cleanWorkouts, findWorkout, groupsOf, itemFor, LIMITS, removeWorkout, saveWorkout, secondsOf, setsOf, withKnownMoves } = await import('../src/core/workouts.js');
 const { planOf, rangeOf } = await import('../tools/build.mjs');
 const { ROOT } = await import('../tools/files.mjs');
 
@@ -50,6 +50,16 @@ test('trải bài thành từng hiệp, nghỉ đúng chỗ', () => {
     ['squat', 1, 1, 60], ['squat', 2, 1, 60], ['plank', 1, 1, 90], ['squat', 1, 2, 60], ['squat', 2, 2, 60], ['plank', 1, 2, 0],
   ]);
   assert.equal(secondsOf(workout, moves), 4 * 12 * 3.5 + 2 * 30 + 4 * 60 + 90);
+});
+
+test('ghép cặp: xen kẽ từng hiệp, động tác ít hiệp hơn thì hết trước, động tác đầu bài không ghép vào đâu', () => {
+  const join = (move, sets, rest) => ({ ...item(move, sets, 'reps', 5, rest), join: true });
+  const order = workout => setsOf({ rounds: 1, roundRest: 90, ...workout }).map(({ move, set, rest }) => `${move} ${set} ${rest}`);
+  assert.deepEqual(groupsOf([join('squat', 1, 0), join('plank', 1, 0), item('lunge', 1, 'reps', 5, 0)]), [[0, 1], [2]]);
+  assert.deepEqual(order({ items: [item('squat', 3, 'reps', 5, 30), join('chong-day', 2, 60), item('plank', 1, 'time', 20, 45)] }), ['squat 1 30', 'chong-day 1 60', 'squat 2 30', 'chong-day 2 60', 'squat 3 30', 'plank 1 0']);
+  assert.deepEqual(order({ items: [join('squat', 1, 30), join('plank', 1, 60)], rounds: 2 }), ['squat 1 30', 'plank 1 90', 'squat 1 30', 'plank 1 0']);
+  const [kept] = cleanWorkouts([{ id: 'a1', items: [item('squat', 1, 'reps', 5, 0), { ...join('plank', 1, 0) }, { ...item('lunge', 1, 'reps', 5, 0), join: 'x' }] }]);
+  assert.deepEqual(kept.items.map(({ join }) => join), [undefined, true, undefined]);
 });
 
 test('buổi tập đi đúng thứ tự và tự hết giờ', () => {
@@ -129,8 +139,9 @@ test('tìm theo tên không cần gõ dấu', () => {
   assert.deepEqual(names('không có đâu'), []);
 });
 
+const WAYS = ['bat-dau', 'ghep-cap', 'xoay-vong', 'day-keo', 'mot-dung-cu', 'ky-nang'];
 test('có bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow và từng nhóm cơ', () => {
-  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', 'animal-flow', 'duoi-5-phut', ...groups].sort());
+  assert.deepEqual(samples.kinds.map(kind => kind.id).sort(), ['toan-than', 'than-tren', 'than-duoi', 'animal-flow', 'duoi-5-phut', ...WAYS, ...groups].sort());
   const all = samples.kinds.flatMap(kind => kind.samples);
   assert.equal(new Set(all.map(sample => sample.id)).size, all.length, 'trùng mã');
   assert.equal(new Set(all.map(sample => sample.name)).size, all.length, 'trùng tên');
@@ -170,6 +181,25 @@ test('bài mẫu đánh đúng chỗ ghi trên tên', () => {
       } else if (kind === 'animal-flow') {
         assert.ok(made.items.every(({ move }) => move.startsWith('af-')), `${sample.id}: có động tác ngoài Animal Flow`);
         assert.ok(made.items[0].move === 'af-co-tay' || /cổ tay/.test(sample.about), `${sample.id}: chưa nhắc làm ấm cổ tay`);
+      } else if (kind === 'bat-dau') {
+        assert.ok(made.items.every(({ move }) => moves.get(move).level === 1 && moves.get(move).equipment === 'tay-khong'), `${sample.id}: chưa đủ nhẹ`);
+      } else if (kind === 'ghep-cap') {
+        for (const group of groupsOf(made.items)) {
+          assert.ok(group.length >= 2, `${sample.id}: có động tác lẻ cặp`);
+          const mains = group.flatMap(place => moves.get(made.items[place].move).muscles.main);
+          assert.equal(new Set(mains).size, mains.length, `${sample.id}: cặp trùng nhóm cơ chính ${mains}`);
+        }
+      } else if (kind === 'xoay-vong') {
+        assert.ok(made.rounds >= 2 && made.items.every(({ sets, rest }) => sets === 1 && rest <= 30), `${sample.id}: không phải bài xoay vòng`);
+      } else if (kind === 'day-keo') {
+        const pull = sample.id.startsWith('keo-');
+        needs(...(pull ? ['xo'] : ['nguc', 'vai']));
+        assert.ok(pull ? !main.has('tay_sau') : !main.has('tay_truoc') && !main.has('xo'), `${sample.id}: lẫn đẩy với kéo`);
+      } else if (kind === 'mot-dung-cu') {
+        const { equipment, needs: things } = demandsOf(made, moves);
+        assert.ok([...equipment].filter(id => id !== 'tay-khong').length + things.size <= 1, `${sample.id}: cần hơn một dụng cụ`);
+      } else if (kind === 'ky-nang') {
+        assert.ok(made.items.slice(0, 2).some(({ move }) => moves.get(move).level === 3), `${sample.id}: phần khó phải ở đầu buổi`);
       } else {
         assert.ok(made.items.every(({ move }) => [...moves.get(move).muscles.main, ...moves.get(move).muscles.support].includes(kind)), `${sample.id}: có động tác không dùng ${kind}`);
         assert.ok(main.get(kind) >= total * (LACKING.includes(kind) ? 0.4 : 0.6), `${sample.id}: ít hiệp chính cho ${kind}`);

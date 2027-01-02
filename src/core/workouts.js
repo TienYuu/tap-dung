@@ -13,7 +13,7 @@ export function clamp(value, name, fallback) {
 function cleanItem(raw) {
   if (typeof raw?.move !== 'string' || !/^[a-z0-9-]+$/.test(raw.move)) return null;
   const kind = raw.kind === 'time' ? 'time' : 'reps';
-  return { move: raw.move, sets: clamp(raw.sets, 'sets', 3), kind, amount: clamp(raw.amount, kind, kind === 'time' ? 30 : 10), rest: clamp(raw.rest, 'rest', 60) };
+  return { move: raw.move, sets: clamp(raw.sets, 'sets', 3), kind, amount: clamp(raw.amount, kind, kind === 'time' ? 30 : 10), rest: clamp(raw.rest, 'rest', 60), ...(raw.join === true && { join: true }) };
 }
 
 /** Chỉ giữ phần đúng kiểu, để dữ liệu hỏng không làm hỏng app. */
@@ -56,18 +56,20 @@ export const isForm = move => !move.equipment;
 export const unitOf = (move, kind) => (kind === 'time' ? 'giây' : isForm(move) ? 'lượt' : 'lần');
 export const amountText = (item, move) => `${item.amount} ${unitOf(move, item.kind)}${item.kind === 'reps' && move.plan.each ? ` ${move.plan.each}` : ''}`;
 
-/** Trải bài tập thành từng hiệp theo đúng thứ tự tập. rest là số giây nghỉ sau hiệp đó. */
+/** Gom động tác thành từng cụm: động tác có `join` tập xen kẽ từng hiệp với động tác ngay trên nó. Trả về [[vị trí trong bài]]. */
+export function groupsOf(items) {
+  const groups = [];
+  items.forEach((item, place) => { if (item.join && place) groups.at(-1).push(place); else groups.push([place]); });
+  return groups;
+}
+
+/** Trải bài thành từng hiệp theo thứ tự tập. rest: số giây nghỉ sau hiệp đó, hiệp cuối bài thì không nghỉ. */
 export function setsOf({ items, rounds, roundRest }) {
-  const list = [];
-  for (let round = 1; round <= rounds; round++) {
-    items.forEach((item, place) => {
-      for (let set = 1; set <= item.sets; set++) {
-        const endsRound = place === items.length - 1 && set === item.sets;
-        list.push({ ...item, place, set, round, rest: endsRound ? (round < rounds ? roundRest : 0) : item.rest });
-      }
-    });
-  }
-  return list;
+  const one = groupsOf(items).flatMap(group => {
+    const turns = Math.max(...group.map(place => items[place].sets));
+    return Array.from({ length: turns }, (_, i) => group.filter(place => i < items[place].sets).map(place => ({ ...items[place], place, set: i + 1 }))).flat();
+  });
+  return Array.from({ length: rounds }, (_, i) => one.map((set, at) => ({ ...set, round: i + 1, rest: at < one.length - 1 ? set.rest : i < rounds - 1 ? roundRest : 0 }))).flat();
 }
 
 /** Ước lượng số giây của cả bài. moves: Map từ mã sang động tác trong danh mục. */
