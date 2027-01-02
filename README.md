@@ -39,7 +39,8 @@ Cần Node.js 22 trở lên. Bản đồ file và cách thêm động tác: [PRO
 
 | Phần | Nguồn | Giấy phép |
 |---|---|---|
-| Da, đầu, bàn tay và bàn chân | [MakeHuman](http://www.makehumancommunity.org) | CC0 |
+| Lớp da (thân, đầu, bàn chân), đã chỉnh sửa | [Human Base Meshes](https://www.blender.org/download/demo-files/) của Blender Studio (CC0), qua bản đã gắn khớp trong Booca All Sports, © Booca, Inc. ([booca.org](https://booca.org)) | CC BY 4.0 |
+| Bàn tay | [MakeHuman](http://www.makehumancommunity.org) | CC0 |
 | Chuyển động Bát đoạn cẩm, Ngũ cầm hí; số liệu đối chiếu cho Dịch cân kinh | [neodojo](https://github.com/MiaoDX/neodojo) | MIT |
 | Khối cơ và gân trên người mẫu (`data/people/khung.glb`, lớp cơ `vo-co-nhe.bin`, lớp da `lop-da.bin`, dựng ở kho [nguoi-mau-3d](https://github.com/TienYuu/nguoi-mau-3d)), đã đặt vào bộ xương và chỉnh sửa | [Écorché](https://github.com/Charleeh/ecorche). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0 | CC BY-SA 4.0 |
 | Thuyết minh động tác | Ghi ở cuối mỗi bài | |

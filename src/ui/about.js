@@ -1,7 +1,8 @@
 import { icons } from './icons.js';
 
 const CREDITS = [
-  ['Da, đầu, bàn tay và bàn chân', 'MakeHuman, CC0', 'http://www.makehumancommunity.org'],
+  ['Lớp da: thân, đầu, bàn chân', 'Human Base Meshes của Blender Studio, CC0, qua bản đã gắn khớp trong Booca All Sports, © Booca, Inc. (booca.org), CC BY 4.0, đã chỉnh sửa.', 'https://booca.org'],
+  ['Bàn tay', 'MakeHuman, CC0', 'http://www.makehumancommunity.org'],
   ['Chuyển động Bát đoạn cẩm, Ngũ cầm hí; số liệu đối chiếu cho Dịch cân kinh', 'neodojo của MiaoDX, giấy phép MIT', 'https://github.com/MiaoDX/neodojo'],
   ['Khối cơ và gân trên người mẫu', 'Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Từng khối cơ đã được đặt vào bộ xương và chỉnh sửa. Tệp khung xương khung.glb, lớp cơ vo-co-nhe.bin, lớp da lop-da.bin và quần áo ao-luyen-cong.bin dùng cùng giấy phép CC BY-SA 4.0.', 'https://github.com/Charleeh/ecorche'],
   ['Hiển thị 3D', 'three.js, giấy phép MIT', 'https://threejs.org'],
