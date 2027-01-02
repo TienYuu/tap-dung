@@ -14,7 +14,7 @@ export const loadCatalog = () => loadJson('data/catalog.json');
 export const indexMoves = ({ sections }) => new Map(sections.flatMap(section => section.moves).map(move => [move.id, move]));
 
 /** Bỏ dấu để tìm: "Chống đẩy" thành "chong day". */
-const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+export const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
 
 /** Lọc bài. Điều kiện để trống thì bỏ qua. text: tìm trong tên, không cần gõ dấu. Khi lọc theo nhóm cơ, bài tập chính nhóm đó đứng trước bài chỉ dùng phụ. */
 export function filterMoves(moves, { equipment = [], muscle = '', level = 0, text = '' }) {

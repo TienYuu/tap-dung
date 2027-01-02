@@ -96,7 +96,7 @@ export async function healthPage() {
   return {
     title: 'Sức khoẻ',
     html: `<div class="health"><header><h1>Sức khoẻ</h1></header><div class="health-grid"><div>${form()}
-        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ, bài tập bạn soạn, lịch tập và nhật ký chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
+        <section class="panel"><h2>Sao lưu</h2><p>Hồ sơ, bài tập bạn soạn, lịch tập, nhật ký và nhãn thực phẩm chỉ lưu trên máy này. Tải file về trước khi đổi điện thoại hoặc xoá dữ liệu Chrome.</p><div class="buttons"><button type="button" data-act="export">Tải file sao lưu</button><label class="button">Mở file sao lưu<input type="file" accept="application/json,.json" hidden></label></div><p class="backup-note" role="status"></p></section></div>
         <div class="results">${results()}</div></div>
       <section class="basis"><p>Các con số là ước tính cho người khoẻ mạnh từ 19 tuổi, không thay lời khuyên của bác sĩ. Không dùng cho phụ nữ mang thai hoặc cho con bú.</p><ul>${SOURCES.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul></section></div>${nav('health')}`,
     ready: start,

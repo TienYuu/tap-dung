@@ -1,6 +1,7 @@
 import { setupOffline } from './core/offline.js';
 import { aboutPage } from './ui/about.js';
 import { composePage } from './ui/compose.js';
+import { foodPage } from './ui/food.js';
 import { healthPage } from './ui/health.js';
 import { homePage } from './ui/home.js';
 import { journalPage } from './ui/journal.js';
@@ -35,6 +36,7 @@ function route() {
   const [first, second] = name.split('/');
   if (first === 'bai-tap') return second ? composePage(second) : workoutsPage();
   if (first === 'bai-mau') return samplesPage(second);
+  if (first === 'calo') return foodPage(second);
   if (first === 'ky-nang') return skillsPage(second);
   if (first === 'lich') return schedulePage(second);
   if (first === 'nhat-ky') return second ? recordPage(second) : journalPage();

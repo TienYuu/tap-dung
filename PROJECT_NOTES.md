@@ -26,6 +26,7 @@
 | Lịch tập | lịch tuần gợi ý theo mục tiêu, nhật ký theo tháng, tiến bộ từng động tác | quy tắc xếp và tăng mức trong `src/core/{schedule,progress}.js`, dựa trên ACSM 2009 và 2026, chưa có huấn luyện viên duyệt |
 | Lộ trình kỹ năng | 9 lộ trình, 3 đến 6 bậc, mốc qua bậc đọc từ nhật ký | thứ tự bậc theo nguồn ghi trong `data/skills.json`, mốc do app chọn, chưa có huấn luyện viên xem |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
+| Tính calo | 22 món, 130 thực phẩm, tính theo nhãn đồ đóng gói, tổng trong ngày | số liệu và nguồn từng dòng trong `data/foods.json`; cỡ phần, công thức món, tỉ lệ hao khi nấu là ước lượng của app, chưa có chuyên gia dinh dưỡng xem |
 
 Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, Dịch cân kinh, các bài mẫu và cách xếp lịch. Người dùng không cần xếp hạng và kết bạn.
 
@@ -33,7 +34,7 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 
 | File | Việc |
 |---|---|
-| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#bai-mau`, `#bai-mau/<mã>` (bài mẫu), `#tap/<mã>` (tập, nhận cả mã bài mẫu và `ca-bai-<mã mục>`), `#lich`, `#lich/xep`, `#nhat-ky`, `#nhat-ky/<mã buổi>`, `#tien-bo`, `#tien-bo/<mã động tác>`, `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
+| `src/main.js` | định tuyến theo `#mã-bài`, `#mã-bài/lien` (chạy liền cả bài), `#bai-tap`, `#bai-tap/moi`, `#bai-tap/<mã>` (soạn), `#bai-mau`, `#bai-mau/<mã>` (bài mẫu), `#tap/<mã>` (tập, nhận cả mã bài mẫu và `ca-bai-<mã mục>`), `#lich`, `#lich/xep`, `#nhat-ky`, `#nhat-ky/<mã buổi>`, `#tien-bo`, `#tien-bo/<mã động tác>`, `#calo`, `#calo/nhan`, `#suc-khoe`, `#nguon`; dòng báo ngắn; giữ một `Stage` dùng chung |
 | `src/ui/{home,move,health,about}.js` | mỗi trang trả về `{ title, html, ready(root) }`; `ready` trả về `{ leave, refresh }` nếu cần |
 | `src/ui/browser.js` | danh sách động tác có chia phần, bộ lọc, ô tìm; trang đầu và bảng chọn lúc soạn bài dùng chung |
 | `src/ui/{workouts,compose,train}.js` | danh sách bài đã soạn; soạn và sửa (lưu ngay mỗi lần đổi); trang tập theo bài |
@@ -46,6 +47,7 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `src/core/cardio.js`, `src/ui/cardio.js` | số phút đi bộ, chạy, đạp xe người dùng tự ghi, nằm đầu trang Nhật ký; so với 150 phút một tuần của WHO, phút nặng tính gấp đôi |
 | `src/core/skills.js`, `src/ui/skills.js` | lộ trình kỹ năng `#ky-nang`, `#ky-nang/<mã>`: tính bậc từ nhật ký (`skillState`), tạo bài tự soạn cho bậc đang tập. Đạt một bậc thì coi như qua mọi bậc trước nó |
 | `src/core/reminder.js`, `src/ui/reminder.js` | nhắc giờ tập: file `.ics` (mỗi thứ một sự kiện lặp, UID cố định để mở lại thì thay) và đường dẫn mở sẵn trong Google Calendar. Giờ nhớ ở `prefs.remindAt`, `prefs.remindBefore` |
+| `src/core/food.js`, `src/ui/food.js`, `css/food.css` | mục Tính calo: `#calo` chọn món hoặc thực phẩm, `#calo/nhan` chép số từ nhãn. Kiểm thử ở `tests/food.test.mjs` |
 | `src/core/plans.js` | tra bài theo mã: bài tự soạn, bài mẫu, hoặc cả bài liền ở dạng bài tập (`ca-bai-…`) |
 | `src/ui/{schedule,journal,record,progress}.js` | lịch tuần, xếp lịch và thẻ "Hôm nay"; nhật ký tháng; sửa một buổi (dùng chung với trang tập xong); tiến bộ |
 | `src/ui/{chart,stepper,format}.js` | biểu đồ đường, ô sửa số đã làm, cách viết số hiệp và mức tạ |
@@ -94,6 +96,14 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 ## Dữ liệu bài tự soạn
 
 Lưu trong `localStorage`, khoá `tap-dung-bai-tap`: `[{ id, name, rounds, roundRest, last, items: [{ move, sets, kind, amount, rest }] }]`. `kind` là `reps` (calisthenics: lần, người tập tự bấm xong; dưỡng sinh: lượt của người mẫu, đủ lượt tự sang) hoặc `time` (giây). `rest` là giây nghỉ sau mỗi hiệp. Buổi đang dở ở khoá `tap-dung-dang-tap`, giữ 3 giờ. Đổi dạng dữ liệu thì `cleanWorkouts` phải đọc được dạng cũ.
+
+## Dữ liệu thực phẩm
+
+- `data/foods.json`: `foods[]` có `per100` là `[kcal, đạm, béo, bột đường]` cho 100 g phần ăn được, `portions` là cỡ phần tính sẵn (ước lượng), `also` là tên gọi khác để tìm. `from`: `VN <mã>` là Bảng thành phần thực phẩm Việt Nam 2007, `US <mã>` là USDA SR28, dùng khi bảng Việt Nam không có (cơm chín, thịt thăn, món đã nấu).
+- `cooked`: phần khối lượng còn lại sau khi nấu, chỉ có ở thịt cá ghi số lúc sống. 0,75 cho thịt và 0,8 cho cá tôm, làm tròn từ tỉ lệ đạm sống và chín trong SR28.
+- `dishes[]`: `parts` là `[mã thực phẩm, gam lúc chưa nấu]` cho một `portion`. Phở bò theo lượng chuyên gia Viện Dinh dưỡng nêu (350 đến 400 kcal), các món khác tự ước lượng.
+- Nhãn: các dòng, đơn vị và mức tham chiếu theo Thông tư 30/2026/TT-BYT (hiệu lực 10/7/2026, thay Thông tư 29/2023). Thông tư không ghi hệ số kcal mỗi gam; app dùng 4, 4, 9 như bảng Việt Nam 2007 để soát số và để tính khi nhãn thiếu năng lượng.
+- Lưu ở khoá `tap-dung-do-an`: `{ date, items, products }`. `items` là đồ đã ăn trong ngày `date`, sang ngày mới thì bỏ; `products` là nhãn đã lưu, có trong file sao lưu bản 5.
 
 ## Nhật ký và lịch
 
@@ -148,6 +158,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2027-01-02:** thêm mục Tính calo ở thanh dưới: món và thực phẩm hằng ngày, đồ đóng gói theo nhãn kiểu Việt Nam, tổng trong ngày so với mức ở mục Sức khoẻ. File sao lưu lên bản 5. Mới thử trên màn hình điện thoại giả lập.
 - **2027-01-02:** thêm 68 bài mẫu, 6 loại mới theo cách tập (bắt đầu nhẹ, ghép cặp, xoay vòng, đẩy và kéo, một dụng cụ, kỹ năng). Thêm cách tập ghép cặp cho bài mẫu và bài tự soạn. Sửa 3 bài cũ: Thân dưới tay không thêm gập hông, hai bài Đùi sau thêm động tác gập gối (cầu mông bước gót). Mới thử trên màn hình điện thoại giả lập, chưa có huấn luyện viên xem.
 - **2027-01-02:** thêm 20 bài calisthenics và 6 bài Animal Flow (mã mới ở `dung-hinh/them_xa_vong.py`, `them_san.py`, `animal_flow_2.py`), 4 bài mẫu, 2 lộ trình kỹ năng (chống đẩy một tay, chống đẩy trồng chuối). Sửa bài Trồng chuối dựa tường: trước đây ngón tay quay ngược, nay hướng về tường, và gót không còn lún vào tường. Quy chuẩn kỹ thuật bản 7 ở kho nguoi-mau-3d 3.17.0. Chuyển động dựng theo mô tả bằng chữ, chưa có huấn luyện viên xem. Người dùng nói các bài dưỡng sinh đã đủ, không thêm nữa.
 - **2027-01-02:** người mẫu 3.16.1: dáng người và khuôn mặt mới (người dùng đã chọn mẫu), lớp cơ và áo luyện công may lại theo dáng mới. Khung xương và chuyển động giữ nguyên. Chụp lại ảnh cả 247 động tác và biểu tượng. Da nằm sâu trong áo không vẽ nữa nên tay gập hết cỡ không lòi mảng da (Bịt tai cúi mình). Cập nhật dòng ghi nguồn. Tốc độ trên điện thoại thật chưa đo.

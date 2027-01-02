@@ -1,0 +1,46 @@
+/* Mục Tính calo */
+.plan-tabs.two { grid-template-columns: 1fr 1fr; }
+.food > *:not(header) { max-width: 560px; }
+.food-today { margin-top: 18px; }
+.food-today .volume-bar { margin-top: 8px; }
+.food-today .sum { margin-top: 8px; }
+.food-today details { border-bottom: 1px solid var(--line); }
+.food-today summary, .label-form summary { min-height: 48px; padding: 12px 0; font-weight: 600; cursor: pointer; }
+.food-note:not(:empty) { margin-top: 10px; font-weight: 600; }
+.macros { font-size: 14px; color: var(--dim); }
+.eaten, .foods, .parts, .products { list-style: none; margin: 0; padding: 0; }
+.eaten li { display: grid; grid-template-columns: 1fr auto 44px; gap: 8px; align-items: center; min-height: 52px; border-top: 1px solid var(--line); line-height: 1.35; overflow-wrap: anywhere; }
+.eaten b { font-weight: 600; white-space: nowrap; }
+.eaten button, .products [data-forget] { display: grid; place-content: center; width: 44px; height: 44px; border: 0; background: none; color: var(--dim); }
+.eaten svg, .products svg { width: 18px; }
+.food small { display: block; font-size: 14px; font-weight: 400; color: var(--dim); }
+.food .search { margin-top: 20px; }
+.food-groups { margin-top: 14px; }
+.food-list { margin-top: 14px; }
+.foods > li { border-top: 1px solid var(--line); }
+.pick { display: grid; grid-template-columns: 1fr 24px; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 8px 0; border: 0; background: none; text-align: left; font-weight: 600; line-height: 1.35; }
+.pick svg { color: var(--dim); }
+.pick[aria-expanded=true] svg { transform: rotate(45deg); }
+.editor { padding: 2px 0 20px; }
+.editor .fine { margin-top: 10px; }
+.editor .figure { margin-top: 12px; }
+.editor .done, .label-form .done { min-height: 48px; }
+.editor .done { margin-top: 12px; }
+.food button:disabled { opacity: .45; cursor: default; }
+.parts { margin-top: 12px; }
+.parts li { display: grid; grid-template-columns: 1fr 104px; gap: 12px; align-items: center; padding: 4px 0; line-height: 1.35; }
+.parts input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; appearance: textfield; }
+.parts input::-webkit-inner-spin-button { display: none; }
+.parts .input i { line-height: 44px; }
+.food :invalid { border-color: var(--main); }
+.saved h3 { margin: 22px 0 0; font-size: 16px; }
+.products { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.products li { display: flex; max-width: 100%; border: 1.5px solid var(--line); border-radius: 23px; }
+.products [data-open] { min-height: 44px; padding: 0 0 0 16px; border: 0; background: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label-form details { margin-top: 6px; }
+.label-form details .fields { margin-top: 0; }
+.label-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.label-result { margin-top: 18px; }
+.label-result .caution { margin-top: 12px; }
+.food .rows small { display: inline-block; min-width: 46px; margin-left: 8px; }
+@media (max-width: 379px) { .tabs a { font-size: 12px; } .tabs svg { padding-inline: 10px; width: 44px; } }
