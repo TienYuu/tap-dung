@@ -1,0 +1,40 @@
+{
+  "id": "af-bo-cap-lat",
+  "name": "Bọ cạp lật người",
+  "origin": "Full Scorpion",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [1.6, 2.2]}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.62, "height": 1.85, "width": 2.2},
+  "view": 1.2,
+  "cover": {"time": 4.6},
+  "muscles": {"main": ["vai", "mong", "bung"], "support": ["lien_suon", "dui_sau", "tay_sau", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 2 đến 4 lần mỗi bên. Nghỉ 1 đến 2 phút.",
+  "avoid": ["back", "shoulder", "elbow", "pressure", "balance"],
+  "easier": "Chỉ vươn chân thành bọ cạp rồi về.",
+  "harder": "Dừng 1 nhịp khi hông mở ngửa.",
+  "steps": [
+    {"name": "Gấu lùi nạp lực", "time": [0, 0.6], "still": 0.3, "trails": [], "do": ["Hông gần gót, tay duỗi dài."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Kéo gối, vươn chân", "time": [0.6, 3.65], "still": 3.4, "trails": ["foot.L"], "do": ["Kéo gối trái về phía tay phải, rồi vòng chân ra ngoài và lên cao.", "Gót chân trụ nhấc cao, tay thẳng."], "breath": "Hít vào khi chân lên.", "gaze": "Nhìn về phía chân trụ."},
+    {"name": "Lật người", "time": [3.65, 5.28], "still": 4.6, "trails": ["foot.L"], "do": ["Duỗi gối chân trụ, để chân trái vòng qua lưng.", "Nhấc tay trái khi chân rơi xuống, ngực mở lên trời."], "breath": "Thở ra.", "gaze": "Nhìn theo tay nhấc."},
+    {"name": "Đáp thế cua một chân duỗi", "time": [5.28, 6.38], "still": 5.9, "trails": [], "do": ["Gót trái chạm thật nhẹ, chân duỗi, hông ở lưng chừng.", "Tay trái thủ trước mặt."], "breath": "Hít vào.", "gaze": "Nhìn về phía chân duỗi."},
+    {"name": "Đi ngược về, đổi bên", "time": [6.38, 21.2], "still": 14.9, "trails": ["foot.L", "foot.R"], "do": ["Nâng hông, đưa chân vòng ngược lại rồi về gấu.", "Làm tiếp bên phải."], "breath": "Thở đều.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Hông mở ngửa", "note": "Tay trụ thẳng, vai không sụp.", "time": 4.75, "bone": "T12", "from": [1.6, 0.5, 1.0], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Vai trước và giữa, mông và bụng làm việc chính. Liên sườn, đùi sau, tay sau và cẳng tay hỗ trợ.", "time": 4.6, "bone": "T12", "from": [1.7, 0.4, 1.0], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Tay trụ thẳng đứng dưới vai.", "time": 5.9, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Thả rơi chân xuống", "fix": "Hạ có kiểm soát, chạm nhẹ gót."},
+    {"wrong": "Gập khuỷu tay trụ", "fix": "Đẩy sàn suốt lúc lật."},
+    {"wrong": "Gập gãy thắt lưng", "fix": "Mở từ hông và vai, siết bụng."},
+    {"wrong": "Nhấc tay quá sớm", "fix": "Đợi chân bắt đầu rơi rồi mới nhấc."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 2 của Animal Flow (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2022/10/AF-Manual-L2-A4-English-Student-Download.pdf"},
+    {"name": "Giáo trình cấp 1 của Animal Flow, bản 2023 (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2024/03/Animal-Flow-Level-1-Manual-English-2023.pdf"}
+  ]
+}

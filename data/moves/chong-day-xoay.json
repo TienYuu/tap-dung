@@ -1,0 +1,39 @@
+{
+  "id": "chong-day-xoay",
+  "name": "Chống đẩy xoay người",
+  "origin": "T push-up",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.62, "height": 1.65, "width": 2.0},
+  "view": 1.0,
+  "cover": {"time": 5.3},
+  "muscles": {"main": ["nguc", "tay_sau", "lien_suon"], "support": ["vai", "bung", "mong"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 6 lần mỗi bên. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "elbow", "balance"],
+  "easier": "Quỳ gối khi chống đẩy, hoặc chỉ tập phần xoay.",
+  "harder": "Cầm tạ nhẹ khi xoay.",
+  "steps": [
+    {"name": "Chống tay", "time": [0, 0.8], "still": 0.3, "trails": [], "do": ["Tay rộng hơn vai một chút, người thẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ xuống", "time": [0.8, 2.2], "still": 2.05, "trails": ["root"], "do": ["Hạ ngực gần sàn, khuỷu chếch ra sau khoảng 45 độ."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đẩy lên", "time": [2.2, 3.4], "still": 2.8, "trails": ["root"], "do": ["Đẩy tới khi tay thẳng, siết bụng trước khi xoay."], "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Xoay thành chữ T", "time": [3.4, 5.6], "still": 5.3, "trails": ["wrist.L"], "do": ["Xoay cả vai và hông sang trái, đưa tay trái lên trần.", "Hai chân lăn theo, hông không rơi. Xoay mất khoảng 2 giây."], "breath": "Hít vào khi xoay.", "gaze": "Nhìn theo tay trên."},
+    {"name": "Về rồi đổi bên", "time": [5.6, 14.48], "still": 12.3, "trails": ["wrist.R"], "do": ["Đưa tay về sàn, chống đẩy lần nữa rồi xoay bên phải."], "breath": "Thở ra khi về.", "gaze": "Nhìn theo tay trên."}
+  ],
+  "closeups": [
+    {"name": "Hai tay thành đường thẳng đứng", "note": "Vai trên ở ngay trên vai dưới.", "time": 5.3, "bone": "T12", "from": [1.5, 0.4, 1.3], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Ngực, tay sau và liên sườn làm việc chính. Vai trước và giữa, bụng và mông hỗ trợ.", "time": 5.3, "bone": "T12", "from": [2.0, 0.5, 0.3], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người thẳng từ đầu tới chân.", "time": 5.3, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Chỉ xoay vai, hông ở lại", "fix": "Xoay hông và vai cùng lúc."},
+    {"wrong": "Hông rơi xuống", "fix": "Siết sườn, hoặc mở hai chân rộng hơn."},
+    {"wrong": "Xoay quá nhanh", "fix": "Đếm 2 giây cho mỗi lượt xoay."},
+    {"wrong": "Khuỷu bè ngang", "fix": "Giữ khuỷu chếch ra sau."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Peloton, tiếng Anh)", "url": "https://www.onepeloton.com/blog/t-push-ups"}
+  ]
+}

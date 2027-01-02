@@ -31,6 +31,11 @@ const FINE = {
   'nhay-nhon': ['balance'], // đang nảy trên không
   'co-nguoi': ['balance'], 'co-nguoi-goi': ['balance'], // hai tay nắm thang gióng, máy chỉ biết sàn
   'trong-chuoi-tu-do': ['balance'], // đang đá chân lên, trọng tâm chưa tới trên hai tay
+  'chong-day-xoay': ['balance'], 'af-xoay-vuon': ['balance'], // đang xoay người, chuyển trọng tâm giữa tay và chân
+  'chong-day-vo-tay': ['balance'], 'af-xoay-nhay': ['balance'], 'af-da-ngang-nhay': ['balance', 'ankle.flex'], // hai tay hoặc hai chân đang rời sàn; cổ chân quá tầm dưới 1 độ lúc co chân về
+  'chong-day-mot-tay': ['balance'], // một bàn tay đỡ, máy chỉ tính điểm giữa lòng bàn tay
+  'chong-day-pike-ghe': ['balance'], 'day-hong-ghe': ['balance'], 'chong-day-trong-chuoi': ['balance'], // chân tì ghế, lưng tì ghế, gót tì tường
+  'af-bo-cap-lat': ['balance', 'hip.turn'], // đang lật người; háng chân trụ quá tầm vài độ trong vài khung hình
   'rdl-mot-chan': ['sink'], // mũi chân lún hơn 1 cm một chút
 };
 

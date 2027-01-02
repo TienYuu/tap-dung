@@ -15,24 +15,24 @@
       "moves": ["gc-co", "gc-nguc-cua", "gc-vai-cheo", "gc-tay-sau", "gc-cang-tay", "gc-dui-truoc", "gc-bap-chan", "gc-gap-hong", "gc-em-be", "gc-ran-ho-mang", "gc-dui-sau", "gc-buom", "gc-mong", "gc-xoay-lung"] },
     { "id": "calisthenics", "name": "Calisthenics", "note": "Khởi động vai, cổ tay và khuỷu tay 5 phút trước khi tập.",
       "moves": [
-        "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "keo-xa", "hit-ngua", "co-goi-xoay",
-        "nang-chan-treo", "treo-chu-l", "dip-xa-don", "keo-rong", "keo-chu-l", "keo-cung-thu", "cham-xa", "front-lever-goi", "front-lever-mot-chan", "front-lever", "back-lever-goi", "back-lever", "muscle-up-xa",
-        "chong-xa-kep", "hit-xa-kep", "keo-xa-kep", "co-goi-xa-kep", "nang-chan-xa-kep", "dip-xa-kep", "chu-l-xa-kep",
-        "cheo-vong", "keo-mat-vong", "chong-vong", "keo-vong", "cuon-vong", "chu-y-vong", "chong-day-vong", "lan-vong",
+        "treo-nguoi", "keo-ba-vai", "ha-cham", "co-goi-treo", "keo-nam", "treo-gap-tay", "keo-xa", "hit-ngua", "co-goi-xoay",
+        "nang-chan-treo", "treo-chu-l", "dip-xa-don", "keo-rong", "keo-chu-l", "keo-cung-thu", "keo-qua-lai", "cham-xa", "gat-nuoc", "lon-nguoi", "front-lever-goi", "front-lever-mot-chan", "front-lever", "back-lever-goi", "back-lever", "muscle-up-xa",
+        "chong-xa-kep", "danh-lang", "hit-xa-kep", "keo-xa-kep", "co-goi-xa-kep", "nang-chan-xa-kep", "dip-xa-kep", "chu-l-xa-kep",
+        "cheo-vong", "cheo-vong-lech", "keo-mat-vong", "chong-vong", "chu-l-vong", "keo-vong", "cuon-vong", "chu-y-vong", "chong-day-vong", "lan-vong",
         "duoi-tay-vong", "squat-vong", "ep-nguc-vong", "dip-vong", "muscle-up-vong",
         "cuon-ta", "cuon-bua", "nang-ngang", "nang-truoc-ta", "cheo-mot-tay", "vai-sau-ta", "nhun-vai-ta", "goblet", "ep-ta-san",
-        "duoi-tay-nam", "tay-sau-dau", "xach-ta", "cuon-co-tay", "nhon-got-ngoi", "nghieng-suon", "day-vai", "cheo-ta", "rdl-ta",
+        "duoi-tay-nam", "tay-sau-dau", "xach-ta", "cuon-co-tay", "nhon-got-ngoi", "nghieng-suon", "day-vai", "day-xoay", "cheo-ta", "rdl-ta",
         "lunge-ta", "keo-qua-dau", "xoay-nga", "vung-ta", "rdl-mot-chan", "bulgarian-ta", "cheo-plank", "thruster",
-        "chong-day", "chong-day-goi", "chong-day-doc", "chong-day-rong", "dip-ghe", "plank", "plank-nghieng", "plank-cham-vai", "plank-ngua", "bo-lat",
-        "gap-bung", "nang-chan-nam", "leo-nui", "nang-chan-sap", "sieu-nhan", "nang-nguc-sap", "chim-cho", "squat", "squat-sumo", "lunge", "cau-mong", "gap-hong", "nang-dui-trong",
-        "buoc-len-ghe", "nhon-got-dung", "nhac-mui-chan", "dung-mot-chan", "nhon-got-mot-chan", "nhay-nhon", "ngoi-tua-tuong", "sau-do", "chong-day-lan", "chong-day-chan-cao", "chong-day-kim-cuong", "chong-day-pike", "nam-rong",
-        "dap-xe", "copenhagen-goi", "squat-ben", "lunge-cheo", "cau-mong-mot-chan", "cau-mong-buoc", "nhay-squat", "lunge-nhay", "burpee", "chong-day-lech", "chong-day-gia-planche", "gap-chu-v", "copenhagen", "squat-tom", "squat-mot-chan", "ha-dui-sau",
-        "tu-the-qua", "trong-chuoi", "trong-chuoi-tu-do", "planche-goi", "planche-mo-chan", "planche", "co-nguoi-goi", "co-nguoi"
+        "chong-day", "chong-day-goi", "chong-day-doc", "chong-day-rong", "dip-ghe", "plank", "plank-nghieng", "plank-cham-vai", "len-xuong-khuyu", "plank-ngua", "bo-lat",
+        "gap-bung", "gap-nguoc", "nang-chan-nam", "leo-nui", "nang-chan-sap", "sieu-nhan", "nang-nguc-sap", "chim-cho", "squat", "squat-sumo", "lunge", "cau-mong", "day-hong-ghe", "gap-hong", "nang-dui-trong",
+        "buoc-len-ghe", "nhon-got-dung", "nhac-mui-chan", "dung-mot-chan", "nhon-got-mot-chan", "nhay-nhon", "ngoi-tua-tuong", "sau-do", "chong-day-lan", "chong-day-chan-cao", "chong-day-kim-cuong", "chong-day-pike", "chong-day-xoay", "nam-rong",
+        "dap-xe", "copenhagen-goi", "squat-ben", "quy-nga", "lunge-cheo", "nhay-ngang", "cau-mong-mot-chan", "cau-mong-buoc", "nhay-squat", "lunge-nhay", "burpee", "chong-day-lech", "chong-day-vo-tay", "chong-day-mot-tay", "chong-day-gia-planche", "gap-chu-v", "dragon-flag", "copenhagen", "squat-tom", "squat-mot-chan", "ha-dui-sau",
+        "tu-the-qua", "cau-lung", "chong-day-pike-ghe", "trong-chuoi", "chong-day-trong-chuoi", "trong-chuoi-tu-do", "planche-goi", "planche-mo-chan", "planche", "co-nguoi-goi", "co-nguoi"
       ] },
     { "id": "animal-flow", "name": "Animal Flow", "note": "Đi và xoay người sát sàn trên hai tay hai chân. Nên lắc cổ tay cho ấm trước, học các thế tĩnh rồi mới tới phần di chuyển và xoay.",
       "moves": [
         "af-co-tay", "af-gau-tinh", "af-cua-tinh", "af-gau-nap", "af-vuon-mo", "af-gau-di", "af-cua-di", "af-song-lung",
-        "af-cua-vuon", "af-gau-vuon", "af-buoc-truoc", "af-gau-ngang", "af-gau-lon", "af-bao", "af-vuon-ngang", "af-ech", "af-vuon-tien", "af-xoay-duoi", "af-cham-xoay", "af-bo-cap", "af-da-ngang", "af-buoc-xuyen", "af-da-truoc"
+        "af-cua-vuon", "af-gau-vuon", "af-buoc-truoc", "af-gau-ngang", "af-gau-lon", "af-bao", "af-vuon-ngang", "af-xoay-vuon", "af-ech", "af-vuon-tien", "af-xoay-duoi", "af-cham-xoay", "af-bo-cap", "af-da-ngang", "af-buoc-xuyen", "af-da-truoc", "af-xoay-nhay", "af-da-ngang-nhay", "af-bo-cap-lat", "af-ca-sau", "af-vuon-cao"
       ] }
   ]
 }

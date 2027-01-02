@@ -1,0 +1,38 @@
+{
+  "id": "quy-nga",
+  "name": "Quỳ ngả người ra sau",
+  "origin": "Reverse nordic curl",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.66, "height": 1.55, "width": 1.7},
+  "view": 1.3,
+  "cover": {"time": 3.5},
+  "muscles": {"main": ["dui_truoc"], "support": ["bung", "mong"]},
+  "dose": "3 hiệp, mỗi hiệp 5 đến 10 lần. Nghỉ 1 đến 2 phút.",
+  "caution": "Đau gối khi ngả thì dừng. Người mới chỉ ngả nhẹ.",
+  "avoid": ["knee", "back"],
+  "easier": "Ngả ít hơn, hoặc vịn dây, vịn ghế.",
+  "harder": "Ngả sâu hơn, hoặc ôm tạ trước ngực.",
+  "steps": [
+    {"name": "Quỳ thẳng", "time": [0, 0.9], "still": 0.3, "trails": [], "do": ["Hai gối rộng bằng hông, kê đệm dưới gối.", "Gối, hông và vai thẳng hàng, tay trước ngực."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Ngả ra sau", "time": [0.9, 3.25], "still": 2.3, "trails": ["root"], "do": ["Siết mông, ngả cả người ra sau từ gối.", "Hông mở, không gập lại."], "breath": "Hít vào chậm.", "gaze": "Nhìn thẳng, cằm hơi thu."},
+    {"name": "Dừng", "time": [3.25, 3.75], "still": 3.5, "trails": [], "do": ["Dừng ở chỗ còn giữ được đường thẳng."], "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn thẳng."},
+    {"name": "Kéo về", "time": [3.75, 6.24], "still": 4.9, "trails": ["root"], "do": ["Dùng đùi trước kéo người thẳng lên."], "breath": "Thở ra khi lên.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Đường thẳng từ gối tới đầu", "note": "Hông không gập, lưng không ưỡn.", "time": 3.5, "bone": "root", "from": [2.3, 0.15, 0.5], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Đùi trước làm việc chính. Bụng và mông hỗ trợ.", "time": 3.5, "bone": "T12", "from": [1.5, 0.1, 1.5], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Cả người ngả như một khối.", "time": 3.5, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập hông ra sau", "fix": "Siết mông, đẩy hông ra trước."},
+    {"wrong": "Ưỡn lưng", "fix": "Siết bụng, kéo xương sườn xuống."},
+    {"wrong": "Ngả quá sâu sớm", "fix": "Tăng dần vài cm mỗi tuần."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/reverse-nordic/"}
+  ]
+}

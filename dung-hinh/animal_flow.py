@@ -165,11 +165,14 @@ def _nhip_xoay(rig):
     return B,{**S,**S2},h
 def af_xoay_duoi(rig):
     _,T,_=_nhip_xoay(rig); k=lambda s:((.8,'G'+s),(.55,'M'+s),(.55,'E'+s),(.4,'C'+s),(.9,'C'+s),(.45,'E'+s),(.55,'M'+s),(.55,'G'+s),(.85,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),T,lam=.8)
-def af_da_ngang(rig):
+def _da_ngang(rig):
+    """Các thế đá ngang từ Beast, cả hai bên: G co qua, M ngồi nghiêng, K đá thẳng."""
     B,C,h=_lat(rig); G={**B,'coL':(.12,.18,.26),'cdR':chan(rig,.0,-.40,20,86,.19),'goiR':(.5,-.4,1),**the((-.02,.555,.27),(0,.12,.5),(.35,-1,0)),'cdL':chan(rig,CHAN_X,-.545,24,66)}; G=tay_khong(rig,G,'L',(.14,.24,.24),(1,.2,-.6),0)
     M={**B,**the((-.15,.545,.20),(-.18,.62,.55),(1,.0,.0)),'cong':(0,-10,0),'cdL':chan(rig,CHAN_X,-.545,88,0),'goiL':(1,.7,-.1),'dau':(0,0)}; M=co_chan(rig,M,'R',112,-2,122,12,0,80); M=tay_khong(rig,M,'L',(.12,.74,.10),(-.5,.5,-1),(1,0,0),20)
     K={**M,'cong':(0,-4,0),**the((-.19,.545,.19),(-.26,.60,.55),(1,.15,.1))}; K=co_chan(rig,K,'R',92,-4,4,38,0,80)
-    S=dict(G=G,M=M,K=K); S2={k+'2':doi(q) for k,q in S.items()}; k=lambda s:((.8,'G'+s),(.5,'M'+s),(.35,'K'+s),(.8,'K'+s),(.5,'M'+s),(.75,'G'+s),(.9,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),{'B':B,**S,**S2},lam=1.2)
+    S=dict(G=G,M=M,K=K); return B,{**S,**{k+'2':doi(q) for k,q in S.items()}}
+def af_da_ngang(rig):
+    B,T=_da_ngang(rig); k=lambda s:((.8,'G'+s),(.5,'M'+s),(.35,'K'+s),(.8,'K'+s),(.5,'M'+s),(.75,'G'+s),(.9,'B'),(.8,'B')); return tap(rig,nhip((0,'B'),(.7,'B'),*k(''),*k('2')),{'B':B,**T},lam=1.2)
 def _buoc(rig,x=.27,z=.70):
     """Các thế bước chân trái lên chỗ tay trái, bàn chân đặt ở (x, z): gấu nạp lực, nhấc tay, đưa gối, bước xong."""
     A=rieng(nap(rig)); M={**A,**the((-.10,.553,.45),(0,-.08,1),(0,-1,-.08)),'cong':(0,-52,0),'cdR':chan(rig,-CHAN_X,-.545,-3,74),'goiR':(0,-.6,1),'nhun':(0,8),'dau':(0,-14)}; M=co_chan(rig,M,'L',114,26,132,-10,10); M=tay_khong(rig,M,'L',(.30,.34,.50),(1,.3,-.6),0); N=co_chan(rig,{**M,'cong':(0,-44,0)},'L',120,22,116,-8,6); N=tay_khong(rig,N,'L',(.31,.46,.52),(1,.0,-.8),0)

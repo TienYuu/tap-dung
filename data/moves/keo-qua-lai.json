@@ -1,0 +1,39 @@
+{
+  "id": "keo-qua-lai",
+  "name": "Kéo xà qua lại",
+  "origin": "Typewriter pull-up",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 3,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.7},
+  "view": 0.3,
+  "cover": {"time": 3.6},
+  "muscles": {"main": ["xo", "tay_truoc"], "support": ["thang", "vai_sau", "cang_tay", "bung"]},
+  "dose": "3 hiệp, mỗi hiệp 2 đến 5 lần mỗi bên. Nghỉ 2 đến 3 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Kéo lên lệch sang một bên rồi hạ xuống, chưa cần đi ngang.",
+  "harder": "Đi qua lại 2 đến 3 lượt mới hạ xuống.",
+  "steps": [
+    {"name": "Nắm rộng", "time": [0, 1.1], "still": 0.3, "trails": [], "do": ["Nắm xà úp tay, rộng hơn vai.", "Treo thẳng tay, hạ bả vai."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Kéo cằm qua xà", "time": [1.1, 2.5], "still": 1.8, "trails": ["root"], "do": ["Kéo thẳng lên ở giữa tới khi cằm trên xà."], "breath": "Thở ra khi kéo.", "gaze": "Nhìn thẳng."},
+    {"name": "Đi sang trái", "time": [2.5, 3.9], "still": 3.6, "trails": ["root"], "do": ["Trượt người ngang về tay trái, cằm vẫn trên xà.", "Tay phải duỗi thẳng dần, bàn tay vẫn nắm xà."], "breath": "Thở ngắn, đều.", "gaze": "Nhìn về phía tay đang gập."},
+    {"name": "Đi sang phải", "time": [3.9, 6.2], "still": 5.9, "trails": ["root"], "do": ["Trượt chậm qua giữa rồi sang tay phải.", "Giữ độ cao, không võng xuống ở giữa."], "breath": "Thở ngắn, đều.", "gaze": "Nhìn về phía tay đang gập."},
+    {"name": "Về giữa, hạ xuống", "time": [6.2, 9.76], "still": 8, "trails": ["root"], "do": ["Về giữa rồi hạ chậm tới khi tay thẳng."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Một tay gập, một tay thẳng", "note": "Cằm ở ngay trên bàn tay đang gập.", "time": 3.6, "bone": "T12", "from": [0.0, 0.45, 2.1], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô và tay trước làm việc chính. Cơ thang, vai sau, cẳng tay và bụng hỗ trợ.", "time": 3.6, "bone": "T12", "from": [-0.5, 0.35, -2.0], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Chân không vung ra trước để lấy đà.", "time": 3.6, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tụt xuống khi qua giữa", "fix": "Tập giữ cằm trên xà cho chắc trước."},
+    {"wrong": "Làm vội", "fix": "Đi ngang mất khoảng 1 giây."},
+    {"wrong": "Đung đưa chân", "fix": "Siết bụng, khép hai chân."},
+    {"wrong": "Chỉ tập bên khoẻ", "fix": "Làm hai bên bằng số lần."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Gornation, tiếng Anh)", "url": "https://www.gornation.com/blogs/calisthenics-exercises/typewriter-pull-up"}
+  ]
+}

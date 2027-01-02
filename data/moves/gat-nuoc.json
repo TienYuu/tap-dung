@@ -1,0 +1,39 @@
+{
+  "id": "gat-nuoc",
+  "name": "Gạt chân dưới xà",
+  "origin": "Hanging windshield wiper",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 3,
+  "frame": {"y": 1.5, "height": 2.5, "width": 1.9},
+  "view": 0.45,
+  "cover": {"time": 3.85},
+  "muscles": {"main": ["bung", "lien_suon"], "support": ["xo", "cang_tay", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 6 lần mỗi bên. Nghỉ 2 phút.",
+  "avoid": ["back", "shoulder", "elbow", "pressure"],
+  "easier": "Gập gối 90 độ, hoặc nằm sàn gạt chân.",
+  "harder": "Gạt chậm hơn, mỗi bên 3 giây.",
+  "steps": [
+    {"name": "Treo", "time": [0, 1.4], "still": 0.3, "trails": [], "do": ["Nắm xà rộng bằng vai, tay thẳng.", "Hạ bả vai, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Đưa chân lên", "time": [1.4, 2.6], "still": 2.45, "trails": ["foot.L", "foot.R"], "do": ["Nâng hai chân thẳng lên tới gần xà, người ngả ra sau.", "Không vung chân lấy đà."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn mũi chân."},
+    {"name": "Gạt sang trái", "time": [2.6, 4], "still": 3.85, "trails": ["foot.L", "foot.R"], "do": ["Xoay hông và chân cùng lúc sang trái, hai chân khép.", "Dừng khi còn giữ được vai và tay yên."], "breath": "Hít vào.", "gaze": "Nhìn mũi chân."},
+    {"name": "Gạt sang phải", "time": [4, 7.6], "still": 6.35, "trails": ["foot.L", "foot.R"], "do": ["Kéo chân về giữa bằng cơ bụng, rồi đi sang phải.", "Tốc độ đều, không thả rơi."], "breath": "Thở ra khi về giữa.", "gaze": "Nhìn mũi chân."},
+    {"name": "Hạ chân", "time": [7.6, 10.08], "still": 9, "trails": ["foot.L", "foot.R"], "do": ["Hạ chân chậm về thế treo."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Hai chân đi cùng nhau", "note": "Chân khép, hông xoay theo chân.", "time": 3.85, "bone": "root", "from": [0, 0.3, 2.4], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng và liên sườn làm việc chính. Lưng xô, cẳng tay và đùi trước hỗ trợ.", "time": 3.85, "bone": "T12", "from": [1.0, 0.3, 1.9], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Chân cao hơn hông, người ngả ra sau.", "time": 2.45, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vung chân lấy đà", "fix": "Làm chậm, dừng một nhịp ở giữa."},
+    {"wrong": "Gập gối dần", "fix": "Gập gối hẳn từ đầu, hoặc gạt ngắn hơn."},
+    {"wrong": "Cả người đu theo", "fix": "Siết tay và lưng, giữ vai ngang xà."},
+    {"wrong": "Gạt quá xa", "fix": "Dừng trước khi vai bị kéo lệch."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/hanging-windshield-wiper/"}
+  ]
+}

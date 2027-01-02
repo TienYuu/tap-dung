@@ -1,0 +1,38 @@
+{
+  "id": "treo-gap-tay",
+  "name": "Giữ cằm trên xà",
+  "origin": "Flexed-arm hang",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 1,
+  "frame": {"y": 1.34, "height": 2.5, "width": 1.6},
+  "view": 0.6,
+  "cover": {"time": 4},
+  "muscles": {"main": ["xo", "tay_truoc"], "support": ["thang", "cang_tay", "vai_sau", "bung"]},
+  "dose": "3 lần, mỗi lần 5 đến 20 giây. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "elbow", "pressure"],
+  "easier": "Đặt một chân lên ghế để đỡ bớt người.",
+  "harder": "Giữ lâu hơn, rồi hạ xuống trong 5 giây.",
+  "steps": [
+    {"name": "Treo, siết vai", "time": [0, 1.1], "still": 0.3, "trails": [], "do": ["Nắm xà úp tay, rộng bằng vai.", "Hạ bả vai xuống, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Kéo lên", "time": [1.1, 2.3], "still": 1.7, "trails": ["root"], "do": ["Kéo tới khi cằm cao hơn xà. Người mới thì bước lên ghế cho nhanh.", "Khuỷu chỉ xuống, sát hai bên người."], "breath": "Thở ra khi lên.", "gaze": "Nhìn thẳng ra trước, không rướn cổ."},
+    {"name": "Giữ", "time": [2.3, 5.8], "still": 4, "trails": [], "do": ["Cằm ở trên xà, ngực gần xà.", "Vai xuống thấp, người đứng yên không đu."], "breath": "Thở nhẹ và đều, không nín hơi.", "gaze": "Nhìn thẳng."},
+    {"name": "Hạ chậm", "time": [5.8, 8.8], "still": 7, "trails": ["root"], "do": ["Duỗi tay từ từ tới khi tay thẳng.", "Không thả rơi người."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Cằm trên xà", "note": "Cổ dài, cằm không gác lên xà.", "time": 4, "bone": "T12", "from": [0.9, 0.45, 1.2], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô và tay trước làm việc chính. Cơ thang, cẳng tay, vai sau và bụng hỗ trợ.", "time": 4, "bone": "T12", "from": [-1.0, 0.35, -1.75], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người thẳng đứng dưới xà, chân không vung.", "time": 4, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Rướn cổ để cằm qua xà", "fix": "Hạ xuống, nghỉ, rồi kéo lại bằng lưng."},
+    {"wrong": "Nhún vai lên tai", "fix": "Ép bả vai xuống suốt lúc giữ."},
+    {"wrong": "Đung đưa", "fix": "Siết bụng và mông, lên xà thật êm."},
+    {"wrong": "Nín thở", "fix": "Đếm thành tiếng nhỏ khi giữ."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập (Caliverse, tiếng Anh)", "url": "https://caliverse.app/exercises/flexed-arm-hang-530"}
+  ]
+}

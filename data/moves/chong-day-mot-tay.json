@@ -1,0 +1,38 @@
+{
+  "id": "chong-day-mot-tay",
+  "name": "Chống đẩy một tay",
+  "origin": "One-arm push-up",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.9},
+  "view": 0.6,
+  "cover": {"time": 2.9},
+  "muscles": {"main": ["nguc", "tay_sau", "vai"], "support": ["bung", "lien_suon", "mong"]},
+  "dose": "3 hiệp, mỗi hiệp 2 đến 5 lần mỗi tay. Nghỉ 2 đến 3 phút.",
+  "avoid": ["shoulder", "elbow", "pressure"],
+  "easier": "Chống tay lên ghế hoặc bàn chắc.",
+  "harder": "Khép chân lại gần hơn, hoặc dừng 2 giây ở dưới.",
+  "steps": [
+    {"name": "Mở chân rộng", "time": [0, 0.9], "still": 0.3, "trails": [], "do": ["Hai chân rộng hơn vai nhiều, tay trái chống dưới vai.", "Tay phải áp bên đùi, hoặc đặt sau lưng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ người", "time": [0.9, 2.7], "still": 1.9, "trails": ["root"], "do": ["Hạ chậm, khuỷu giữ gần sườn.", "Siết bụng, hông và vai ngang với sàn."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Điểm thấp nhất", "time": [2.7, 3.1], "still": 2.9, "trails": [], "do": ["Ngực gần sàn, cẳng tay thẳng đứng.", "Người không vặn."], "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đẩy lên", "time": [3.1, 5.2], "still": 4, "trails": ["root"], "do": ["Đẩy tới khi tay thẳng. Xong số lần thì đổi tay."], "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Khuỷu sát người", "note": "Cẳng tay thẳng đứng, cổ tay dưới khuỷu.", "time": 2.9, "bone": "lowerarm01.L", "from": [1.3, 0.3, 0.5], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Ngực, tay sau và vai trước và giữa làm việc chính. Bụng, liên sườn và mông hỗ trợ.", "time": 2.9, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người thẳng, hông không nhô.", "time": 2.9, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vặn người để đẩy", "fix": "Mở chân rộng hơn, hoặc kê tay cao hơn."},
+    {"wrong": "Hông lệch hẳn sang một bên", "fix": "Siết bụng, nghĩ tới việc giữ hai hông ngang nhau."},
+    {"wrong": "Khuỷu bung ra ngoài", "fix": "Kéo khuỷu về sườn."},
+    {"wrong": "Bỏ bậc dễ hơn", "fix": "Chống đẩy lệch một bên được 8 lần mỗi bên rồi hãy tập."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (Fitbod, tiếng Anh)", "url": "https://fitbod.me/exercises/single-arm-push-up"}
+  ]
+}

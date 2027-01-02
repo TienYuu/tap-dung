@@ -1,0 +1,39 @@
+{
+  "id": "chong-day-vo-tay",
+  "name": "Chống đẩy vỗ tay",
+  "origin": "Clap push-up",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.45, "height": 1.3, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 2.46},
+  "muscles": {"main": ["nguc", "vai", "tay_sau"], "support": ["bung", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 6 lần. Nghỉ 2 đến 3 phút.",
+  "caution": "Chống đẩy thường được 15 đến 20 lần sạch rồi hãy tập. Đau cổ tay thì bỏ qua bài này.",
+  "avoid": ["shoulder", "elbow", "pressure"],
+  "easier": "Đẩy bật tay khỏi sàn một chút, chưa cần vỗ. Hoặc tập quỳ gối.",
+  "harder": "Bật cao hơn, hoặc vỗ hai lần.",
+  "steps": [
+    {"name": "Chống tay", "time": [0, 0.8], "still": 0.3, "trails": [], "do": ["Thế chống đẩy, người thẳng, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ xuống", "time": [0.8, 1.9], "still": 1.8, "trails": ["root"], "do": ["Hạ có kiểm soát, ngực gần sàn."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Bật và vỗ tay", "time": [1.9, 2.6], "still": 2.46, "trails": ["wrist.L", "wrist.R"], "do": ["Đẩy thật nhanh để hai tay rời sàn.", "Vỗ tay ngay dưới ngực."], "breath": "Thở ra mạnh.", "gaze": "Nhìn hai bàn tay."},
+    {"name": "Tiếp đất mềm", "time": [2.6, 3.5], "still": 2.95, "trails": ["root"], "do": ["Hai tay về chỗ cũ, chạm sàn khi khuỷu hơi gập.", "Hạ luôn xuống lần sau."], "breath": "Hít vào khi tiếp đất.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Lần cuối về thế chống", "time": [3.5, 5.76], "still": 5.4, "trails": ["root"], "do": ["Vỗ thêm lần nữa rồi dừng ở thế tay thẳng."], "breath": "Thở đều.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Vỗ tay dưới ngực", "note": "Hai tay rời sàn, người vẫn thẳng.", "time": 2.46, "bone": "T12", "from": [1.5, 0.1, 1.1], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Ngực, vai trước và giữa và tay sau làm việc chính. Bụng và cẳng tay hỗ trợ.", "time": 2.46, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Hông không võng khi bay lên.", "time": 2.46, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Tiếp đất với tay khoá thẳng", "fix": "Gập nhẹ khuỷu để giảm lực dội vào khớp."},
+    {"wrong": "Hông võng hoặc nhô", "fix": "Siết bụng và mông suốt lúc bật."},
+    {"wrong": "Tập khi đã mệt", "fix": "Dừng khi không bật đủ cao để vỗ."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/clap-push-up/"}
+  ]
+}

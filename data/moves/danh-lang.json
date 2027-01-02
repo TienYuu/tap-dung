@@ -1,0 +1,40 @@
+{
+  "id": "danh-lang",
+  "name": "Đánh lăng trên xà kép",
+  "origin": "Parallel bar support swing",
+  "group": "Xà kép",
+  "props": [{"type": "parallel", "x": 0.27}],
+  "equipment": "xa-kep",
+  "level": 2,
+  "frame": {"y": 1.2, "height": 2.4, "width": 2.2},
+  "view": 1.3,
+  "cover": {"time": 5.65},
+  "muscles": {"main": ["vai", "tay_sau"], "support": ["bung", "nguc", "mong", "thang"]},
+  "dose": "3 hiệp, mỗi hiệp 6 đến 10 lần. Nghỉ 1 đến 2 phút.",
+  "caution": "Kiểm tra xà không lung lay. Chưa chống giữ được 30 giây thì chưa nên tập.",
+  "avoid": ["shoulder", "elbow", "balance"],
+  "easier": "Lăng thật nhỏ, hoặc chỉ giữ thế chống.",
+  "harder": "Lăng cao dần tới khi chân cao hơn xà ở cả hai phía.",
+  "steps": [
+    {"name": "Thế chống", "time": [0, 0.8], "still": 0.25, "trails": [], "do": ["Chống thẳng tay, ấn vai xuống.", "Người thẳng, mũi chân duỗi."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Lăng ra trước", "time": [0.8, 3.2], "still": 3.15, "trails": ["foot.L"], "do": ["Đưa cả hai chân thẳng ra trước, vai gần như đứng yên.", "Hông nâng theo, không để võng."], "breath": "Thở ra khi chân lên.", "gaze": "Nhìn mũi chân."},
+    {"name": "Lăng ra sau", "time": [3.2, 4.4], "still": 4.35, "trails": ["foot.L"], "do": ["Thả chân rơi qua giữa rồi nâng ra sau.", "Siết mông và bụng, không ưỡn lưng."], "breath": "Hít vào.", "gaze": "Nhìn xuống phía trước."},
+    {"name": "Lăng đều", "time": [4.4, 7.5], "still": 5.65, "trails": ["foot.L"], "do": ["Nâng cao dần mỗi lượt, tay luôn khoá thẳng.", "Chuyển động xuất phát từ vai."], "breath": "Thở đều theo nhịp.", "gaze": "Nhìn thẳng."},
+    {"name": "Dừng lại", "time": [7.5, 9.04], "still": 8.8, "trails": ["foot.L"], "do": ["Lăng nhỏ dần rồi về thế chống.", "Dừng hẳn mới xuống xà."], "breath": "Thở ra.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Tay khoá thẳng", "note": "Khuỷu không gập khi chân ở trên cao.", "time": 4.35, "bone": "lowerarm01.L", "from": [1.2, 0.2, 0.5], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Vai trước và giữa và tay sau làm việc chính. Bụng, ngực, mông và cơ thang hỗ trợ.", "time": 5.65, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người là một đường thẳng, xoay quanh vai.", "time": 5.65, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập khuỷu", "fix": "Lăng nhỏ lại, tập giữ chống 30 giây."},
+    {"wrong": "Ưỡn lưng để lấy đà", "fix": "Siết bụng, để vai tạo đà."},
+    {"wrong": "Hông võng khi ra trước", "fix": "Nâng hông cùng lúc với chân."},
+    {"wrong": "Nhún vai", "fix": "Ấn mạnh hai thanh xuống."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Flashmavi, tiếng Anh)", "url": "https://www.flashmavi.com/learn/parallel-bars-support-swing"}
+  ]
+}

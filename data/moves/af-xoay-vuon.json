@@ -1,0 +1,38 @@
+{
+  "id": "af-xoay-vuon",
+  "name": "Xoay ra thế vượn",
+  "origin": "Underswitch to Deep Ape",
+  "group": "Animal Flow",
+  "props": [{"type": "mat", "size": [1.6, 2.2]}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.55, "height": 1.5, "width": 2.1},
+  "view": 0.7,
+  "cover": {"time": 3.6},
+  "muscles": {"main": ["mong", "dui_truoc", "bung"], "support": ["vai", "tay_sau", "lien_suon", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 5 lần mỗi bên. Nghỉ 1 đến 2 phút.",
+  "avoid": ["knee", "shoulder", "elbow", "balance"],
+  "easier": "Đặt tay xuống sàn khi ngồi vượn.",
+  "harder": "Từ thế vượn bật nối sang vượn đi ngang.",
+  "steps": [
+    {"name": "Thế cua", "time": [0, 0.7], "still": 0.35, "trails": [], "do": ["Ngồi chống tay sau lưng, hông rời sàn."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Nhấc tay và chân", "time": [0.7, 1.7], "still": 1.4, "trails": ["wrist.L", "foot.R"], "do": ["Nhấc tay trái và chân phải, nhón gót chân trụ.", "Xoay người quanh tay phải và chân trái."], "breath": "Thở ra.", "gaze": "Nhìn theo hướng xoay."},
+    {"name": "Đẩy tay trụ", "time": [1.7, 2.55], "still": 2.15, "trails": ["foot.R"], "do": ["Đẩy mạnh tay phải để dồn người về hai chân.", "Chân phải vòng tới ngang chân trái."], "breath": "Thở ra hết.", "gaze": "Nhìn ra xa."},
+    {"name": "Ngồi vượn", "time": [2.55, 4.1], "still": 3.6, "trails": [], "do": ["Hai gót xuống sàn, hông thấp, ngực mở.", "Người đã quay nửa vòng so với lúc đầu."], "breath": "Hít vào.", "gaze": "Nhìn ngang tầm mắt."},
+    {"name": "Về cua, đổi bên", "time": [4.1, 14.4], "still": 10.4, "trails": ["wrist.R", "foot.L"], "do": ["Đặt tay xuống, xoay ngược về thế cua.", "Làm tiếp bên kia."], "breath": "Thở đều.", "gaze": "Nhìn theo hướng xoay."}
+  ],
+  "closeups": [
+    {"name": "Hai gót áp sàn", "note": "Hai bàn chân ngang nhau, gối mở theo mũi chân.", "time": 3.6, "bone": "root", "from": [-1.1, 0.2, -1.9], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Mông, đùi trước và bụng làm việc chính. Vai trước và giữa, tay sau, liên sườn và bắp chân hỗ trợ.", "time": 3.6, "bone": "T12", "from": [1.6, 0.3, 1.4], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Ngực mở, hông thấp.", "time": 3.6, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gót không xuống được", "fix": "Mở chân rộng hơn, tập thêm thế vượn."},
+    {"wrong": "Hai chân đặt lệch nhau", "fix": "Đặt chân sau ngang chân trụ."},
+    {"wrong": "Cúi đầu khi đứng dậy", "fix": "Nhìn ra xa ngay khi rời tay."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 2 của Animal Flow (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2022/10/AF-Manual-L2-A4-English-Student-Download.pdf"}
+  ]
+}

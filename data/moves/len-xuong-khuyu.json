@@ -1,0 +1,38 @@
+{
+  "id": "len-xuong-khuyu",
+  "name": "Plank lên xuống khuỷu",
+  "origin": "Up-down plank",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 2,
+  "frame": {"y": 0.42, "height": 1.25, "width": 1.9},
+  "view": 0.9,
+  "cover": {"time": 1.95},
+  "muscles": {"main": ["bung", "vai", "tay_sau"], "support": ["nguc", "lien_suon", "mong"]},
+  "dose": "3 hiệp, mỗi hiệp 4 đến 8 lần mỗi bên. Nghỉ 1 phút.",
+  "avoid": ["shoulder", "elbow"],
+  "easier": "Quỳ gối.",
+  "harder": "Khép hai chân, hoặc làm chậm gấp đôi.",
+  "steps": [
+    {"name": "Tấm ván tay thẳng", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Tay dưới vai, chân rộng bằng hông.", "Siết bụng và mông."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Hạ từng khuỷu", "time": [0.7, 2.4], "still": 1.45, "trails": ["lowerarm01.L"], "do": ["Đặt khuỷu trái xuống, rồi tới khuỷu phải.", "Hông giữ yên, không lắc."], "breath": "Thở ra.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Plank khuỷu", "time": [2.4, 2.85], "still": 2.6, "trails": [], "do": ["Khuỷu ngay dưới vai, người thẳng."], "breath": "Hít vào.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Chống từng tay lên", "time": [2.85, 5.25], "still": 3.85, "trails": ["wrist.R"], "do": ["Đặt bàn tay phải lên chỗ dưới vai, đẩy lên rồi tới tay trái."], "breath": "Thở ra khi đẩy.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."},
+    {"name": "Đổi tay dẫn", "time": [5.25, 10.08], "still": 6.3, "trails": ["lowerarm01.R"], "do": ["Lần sau hạ khuỷu phải trước.", "Hai bên bằng số lần."], "breath": "Thở đều.", "gaze": "Nhìn xuống sàn, cổ thẳng với lưng."}
+  ],
+  "closeups": [
+    {"name": "Một khuỷu, một tay", "note": "Hông vẫn ngang dù đang đổi tay.", "time": 1.45, "bone": "T12", "from": [1.4, 0.3, 1.3], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng, vai trước và giữa và tay sau làm việc chính. Ngực, liên sườn và mông hỗ trợ.", "time": 1.95, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Vai, hông và gót một hàng.", "time": 2.6, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Lắc hông sang hai bên", "fix": "Mở chân rộng hơn và làm chậm lại."},
+    {"wrong": "Hông võng hoặc nhô", "fix": "Siết bụng, giữ người như tấm ván."},
+    {"wrong": "Luôn dẫn bằng một tay", "fix": "Đổi tay dẫn sau mỗi lần."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Tom's Guide, tiếng Anh)", "url": "https://www.tomsguide.com/how-to/how-to-do-up-down-plank"}
+  ]
+}

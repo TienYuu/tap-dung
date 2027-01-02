@@ -1,0 +1,38 @@
+{
+  "id": "gap-nguoc",
+  "name": "Gập bụng ngược",
+  "origin": "Reverse crunch",
+  "group": "Tay không",
+  "props": [{"type": "mat"}],
+  "equipment": "tay-khong",
+  "level": 1,
+  "frame": {"y": 0.38, "height": 1.25, "width": 1.9},
+  "view": 1.2,
+  "cover": {"time": 1.95},
+  "muscles": {"main": ["bung"], "support": ["lien_suon", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 15 lần. Nghỉ 1 phút.",
+  "avoid": ["back", "pressure"],
+  "easier": "Chỉ nhấc hông lên vài cm.",
+  "harder": "Hạ hông trong 4 giây.",
+  "steps": [
+    {"name": "Nằm ngửa, gối vuông góc", "time": [0, 0.7], "still": 0.3, "trails": [], "do": ["Đùi thẳng đứng, cẳng chân ngang với sàn.", "Hai tay úp cạnh người, lưng dưới áp sàn."], "breath": "Hít vào.", "gaze": "Nhìn lên trần."},
+    {"name": "Cuộn hông lên", "time": [0.7, 1.65], "still": 1.1, "trails": ["lowerleg01.L"], "do": ["Siết bụng, cuộn xương chậu về phía ngực.", "Gối đi về phía ngực, không đá chân."], "breath": "Thở đều, không nín.", "gaze": "Nhìn lên trần."},
+    {"name": "Dừng trên cao", "time": [1.65, 2.25], "still": 1.95, "trails": [], "do": ["Hông rời sàn, lưng trên vẫn áp sàn."], "breath": "Thở nhẹ.", "gaze": "Nhìn lên trần."},
+    {"name": "Hạ từng đốt lưng", "time": [2.25, 4.64], "still": 3.2, "trails": ["lowerleg01.L"], "do": ["Hạ hông chậm, không để lưng dưới cong lên."], "breath": "Thở đều.", "gaze": "Nhìn lên trần."}
+  ],
+  "closeups": [
+    {"name": "Hông cuộn khỏi sàn", "note": "Chỉ nhấc vài cm, do cơ bụng kéo.", "time": 1.95, "bone": "root", "from": [1.6, 0.3, 0.5], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng làm việc chính. Liên sườn và đùi trước hỗ trợ.", "time": 1.95, "bone": "T12", "from": [1.6, 0.7, 0.6], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Lưng trên và đầu nằm yên.", "time": 1.95, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Vung chân lấy đà", "fix": "Làm chậm, dừng một nhịp ở trên."},
+    {"wrong": "Nhấc quá cao", "fix": "Dừng khi lưng trên bắt đầu rời sàn."},
+    {"wrong": "Ưỡn lưng khi hạ", "fix": "Dừng hạ khi đùi thẳng đứng."},
+    {"wrong": "Nín thở", "fix": "Thở đều theo nhịp."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Peloton, tiếng Anh)", "url": "https://www.onepeloton.com/blog/reverse-crunches"}
+  ]
+}

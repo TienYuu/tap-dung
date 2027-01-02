@@ -1,0 +1,40 @@
+{
+  "id": "lon-nguoi",
+  "name": "Lộn người qua tay",
+  "origin": "Skin the cat",
+  "group": "Xà đơn",
+  "props": [{"type": "bar"}],
+  "equipment": "xa-don",
+  "level": 3,
+  "frame": {"y": 1.5, "height": 2.5, "width": 1.8},
+  "view": 1.2,
+  "cover": {"time": 7.2},
+  "muscles": {"main": ["xo", "vai", "bung"], "support": ["nguc", "thang", "cang_tay"]},
+  "dose": "3 hiệp, mỗi hiệp 1 đến 4 lần. Nghỉ 2 đến 3 phút.",
+  "caution": "Vai từng trật hoặc đang đau thì không tập bài này. Lần đầu nên có người đỡ.",
+  "avoid": ["shoulder", "elbow", "back", "pressure", "balance"],
+  "easier": "Dùng xà thấp để chân còn chạm sàn, hoặc chỉ co gối lên rồi về.",
+  "harder": "Duỗi dần hai chân khi lộn.",
+  "steps": [
+    {"name": "Treo", "time": [0, 1.3], "still": 0.3, "trails": [], "do": ["Nắm xà úp tay rộng bằng vai, tay khoá thẳng.", "Hạ bả vai xuống."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Co gối, ngả ra sau", "time": [1.3, 3.1], "still": 2.2, "trails": ["root"], "do": ["Co gối sát ngực rồi đưa hông lên.", "Tay vẫn thẳng, không kéo khuỷu."], "breath": "Thở ra khi cuộn lên.", "gaze": "Nhìn theo gối."},
+    {"name": "Luồn chân qua tay", "time": [3.1, 5], "still": 4.1, "trails": ["root"], "do": ["Cuộn tròn, cho chân luồn giữa hai tay.", "Đi thật chậm."], "breath": "Thở đều.", "gaze": "Nhìn ra phía sau."},
+    {"name": "Hạ ra sau", "time": [5, 7.7], "still": 7.2, "trails": ["root"], "do": ["Hạ hông và gối xuống phía sau tới khi vai thấy căng vừa phải.", "Siết bụng, không buông lỏng vai."], "breath": "Hít vào sâu, không nín.", "gaze": "Nhìn xuống sàn."},
+    {"name": "Cuộn ngược về", "time": [7.7, 14.64], "still": 10.5, "trails": ["root"], "do": ["Kéo hông lên lại, cuộn người theo đúng đường cũ.", "Tay thẳng tới hết động tác."], "breath": "Thở ra khi nâng hông.", "gaze": "Nhìn theo gối."}
+  ],
+  "closeups": [
+    {"name": "Vai mở ra sau", "note": "Tay thẳng, dừng khi vai căng vừa phải.", "time": 7.2, "bone": "upperarm01.L", "from": [1.5, 0.2, 0.4], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Lưng xô, vai trước và giữa và bụng làm việc chính. Ngực, cơ thang và cẳng tay hỗ trợ.", "time": 3.1, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Người tròn, hông ở cao khi lộn qua.", "time": 3.1, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập khuỷu", "fix": "Tập co gối chậm với tay khoá thẳng trước."},
+    {"wrong": "Rơi nhanh ra sau", "fix": "Hạ từng chút, dừng được ở mọi điểm."},
+    {"wrong": "Cố duỗi chân sớm", "fix": "Giữ gối co tới khi làm được 4 lần sạch."},
+    {"wrong": "Thả lỏng vai ở dưới", "fix": "Luôn siết lưng và ngực."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và lỗi hay gặp (Caliverse, tiếng Anh)", "url": "https://www.caliverse.app/exercises/skin-the-cat-150"}
+  ]
+}

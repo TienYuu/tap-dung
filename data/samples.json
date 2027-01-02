@@ -28,7 +28,8 @@
   {"id":"af-du-phan","name":"Buổi Animal Flow đủ phần","about":"Đi theo thứ tự trong giáo trình: cổ tay, giữ tĩnh, vươn người, di chuyển, rồi xoay người.","items":[{"move":"af-co-tay"},{"move":"af-gau-tinh","sets":2},{"move":"af-cua-tinh","sets":2},{"move":"af-song-lung","sets":2},{"move":"af-cua-vuon","sets":2},{"move":"af-vuon-tien","sets":2},{"move":"af-cham-xoay"}]},
   {"id":"af-chuoi-cua","name":"Chuỗi cua xoay người","about":"Làm nối ba động tác, 4 vòng. Lắc cổ tay cho ấm trước khi vào vòng đầu.","rounds":4,"roundRest":60,"items":[{"move":"af-cua-tinh","sets":1,"rest":15},{"move":"af-xoay-duoi","sets":1,"rest":15},{"move":"af-cua-vuon","sets":1,"rest":15}]},
   {"id":"af-chuoi-dai","name":"Chuỗi dài nâng cao","about":"Sáu động tác nối nhau, 3 vòng, xen thế gấu với cú đá trước. Lắc cổ tay cho ấm trước khi vào vòng đầu.","rounds":3,"roundRest":60,"items":[{"move":"af-song-lung","sets":1,"rest":15},{"move":"af-gau-vuon","sets":1,"rest":15},{"move":"af-buoc-truoc","sets":1,"rest":15},{"move":"af-da-truoc","sets":1,"rest":15},{"move":"af-xoay-duoi","sets":1,"rest":15},{"move":"af-cua-vuon","sets":1,"rest":15}]},
-  {"id":"af-nang-cao","name":"Animal Flow nâng cao","about":"Đá xuyên trước, đá xuyên ngang và bọ cạp. Tập khi đã xoay người dưới vững cả hai bên.","items":[{"move":"af-co-tay"},{"move":"af-gau-ngang","sets":2},{"move":"af-buoc-xuyen"},{"move":"af-da-truoc"},{"move":"af-da-ngang"},{"move":"af-bo-cap"}]}
+  {"id":"af-nang-cao","name":"Animal Flow nâng cao","about":"Đá xuyên trước, đá xuyên ngang và bọ cạp. Tập khi đã xoay người dưới vững cả hai bên.","items":[{"move":"af-co-tay"},{"move":"af-gau-ngang","sets":2},{"move":"af-buoc-xuyen"},{"move":"af-da-truoc"},{"move":"af-da-ngang"},{"move":"af-bo-cap"}]},
+  {"id":"af-bat-nhay","name":"Bật nhảy và vươn người","about":"Làm ấm cổ tay, bật xoay người, rồi vươn người ra sau. Cần sàn không trơn và chỗ trống quanh người.","items":[{"move":"af-co-tay"},{"move":"af-gau-tinh"},{"move":"af-xoay-nhay"},{"move":"af-da-ngang-nhay"},{"move":"af-xoay-vuon"},{"move":"af-bo-cap-lat"}]}
  ]},
  {"id":"duoi-5-phut","name":"Dưới 5 phút","note":"Tập xen trong ngày khi không có thời gian. Nghiên cứu ở người ít vận động cho tập từ hai lần một ngày, 3 đến 7 ngày một tuần, và thấy sức bền tim phổi tăng. Chưa thấy chân khoẻ hơn hay giảm mỡ, nên bài ngắn không thay được buổi tập đủ.", "samples": [
   {"id":"giua-gio-lam","name":"Đứng dậy giữa giờ làm","about":"Không phải nằm xuống sàn, mặc đồ đi làm vẫn tập được. Cần một cái ghế chắc.","short":true,"items":[{"move":"kd-nang-goi","sets":1,"amount":45,"rest":10},{"move":"squat","sets":1,"amount":10,"rest":10},{"move":"kd-dang-tay","sets":1,"amount":30,"rest":10},{"move":"chong-day-doc","sets":1,"amount":8,"rest":10},{"move":"nhon-got-dung","sets":1,"amount":15,"rest":10}]},
@@ -40,7 +41,8 @@
  {"id":"nguc", "samples": [
   {"id":"nguc-tay-khong","name":"Ngực tay không","about":"Ba kiểu chống đẩy. Bản quỳ gối để cuối, khi ngực đã mỏi.","items":[{"move":"chong-day-rong"},{"move":"chong-day"},{"move":"chong-day-goi"}]},
   {"id":"nguc-ta-xa-kep","name":"Ngực với xà kép và tạ","about":"Dip trước lúc còn khoẻ, rồi đẩy tạ và kéo tạ qua đầu.","items":[{"move":"dip-xa-kep"},{"move":"ep-ta-san"},{"move":"keo-qua-dau"}]},
-  {"id":"nguc-rings","name":"Ngực với rings","about":"Rings lắc nên ngực phải giữ suốt động tác. Cần dip trên xà kép vững trước.","items":[{"move":"dip-vong"},{"move":"ep-nguc-vong"},{"move":"chong-day-vong"}]}
+  {"id":"nguc-rings","name":"Ngực với rings","about":"Rings lắc nên ngực phải giữ suốt động tác. Cần dip trên xà kép vững trước.","items":[{"move":"dip-vong"},{"move":"ep-nguc-vong"},{"move":"chong-day-vong"}]},
+  {"id":"nguc-chong-day-bien-the","name":"Chống đẩy nhiều kiểu","about":"Bật tay, xoay người, rồi khép tay. Tập khi chống đẩy thường đã được hơn 12 lần.","items":[{"move":"chong-day-vo-tay","sets":3},{"move":"chong-day-xoay","sets":3},{"move":"chong-day-kim-cuong","sets":2},{"move":"len-xuong-khuyu","sets":2}]}
  ]},
  {"id":"xo", "samples": [
   {"id":"xo-chua-keo-duoc-xa","name":"Lưng xô cho người chưa kéo được xà","about":"Tập dần để kéo được lần đầu tiên.","items":[{"move":"keo-ba-vai"},{"move":"ha-cham"},{"move":"keo-nam"}]},
@@ -77,7 +79,8 @@
  {"id":"bung", "samples": [
   {"id":"bung-tren-san","name":"Bụng trên sàn","about":"Ba động tác mức dễ, chỉ cần tấm thảm.","items":[{"move":"bo-lat"},{"move":"gap-bung"},{"move":"plank"}]},
   {"id":"bung-xa-rings","name":"Bụng với xà và rings","about":"Nâng chân trên xà trước, rồi lăn rings và nằm rỗng người.","items":[{"move":"nang-chan-treo"},{"move":"lan-vong"},{"move":"nam-rong"}]},
-  {"id":"bung-nang-cao","name":"Bụng nâng cao","about":"Cần nâng chân thẳng trên xà vững trước khi tập bài này.","items":[{"move":"cham-xa"},{"move":"chu-l-xa-kep"},{"move":"gap-chu-v"}]}
+  {"id":"bung-nang-cao","name":"Bụng nâng cao","about":"Cần nâng chân thẳng trên xà vững trước khi tập bài này.","items":[{"move":"cham-xa"},{"move":"chu-l-xa-kep"},{"move":"gap-chu-v"}]},
+  {"id":"bung-bac-cao","name":"Bụng bậc cao","about":"Gạt chân trên xà, hạ cả người trên ghế, rồi cuộn hông trên sàn. Làm chậm, lưng đau thì bỏ.","items":[{"move":"gat-nuoc","sets":3},{"move":"dragon-flag","sets":3},{"move":"gap-nguoc","sets":2}]}
  ]},
  {"id":"lien_suon", "samples": [
   {"id":"lien-suon-ta","name":"Liên sườn với tạ tay","about":"Tập nghiêng người, giữ nghiêng, rồi giữ thân thẳng khi đi.","items":[{"move":"nghieng-suon"},{"move":"plank-nghieng"},{"move":"xach-ta"}]},
@@ -92,7 +95,8 @@
  {"id":"mong", "samples": [
   {"id":"mong-tay-khong","name":"Mông tay không","about":"Ba động tác mức dễ.","items":[{"move":"buoc-len-ghe"},{"move":"cau-mong"},{"move":"chim-cho"}]},
   {"id":"mong-ta","name":"Mông với tạ tay","about":"Gập hông, bước lùi, rồi cầu mông một chân.","items":[{"move":"rdl-ta"},{"move":"lunge-ta"},{"move":"cau-mong-mot-chan"}]},
-  {"id":"mong-nang-cao","name":"Mông nâng cao","about":"Vung tạ để đầu buổi, lúc còn khoẻ, rồi hai động tác một chân.","items":[{"move":"vung-ta","sets":3},{"move":"bulgarian-ta"},{"move":"rdl-mot-chan"}]}
+  {"id":"mong-nang-cao","name":"Mông nâng cao","about":"Vung tạ để đầu buổi, lúc còn khoẻ, rồi hai động tác một chân.","items":[{"move":"vung-ta","sets":3},{"move":"bulgarian-ta"},{"move":"rdl-mot-chan"}]},
+  {"id":"mong-tua-ghe","name":"Mông với ghế chắc","about":"Đẩy hông tựa ghế là động tác chính, thêm bước lên ghế và cầu lưng.","items":[{"move":"day-hong-ghe","sets":4},{"move":"buoc-len-ghe"},{"move":"cau-lung","sets":3}]}
  ]},
  {"id":"dui_truoc", "samples": [
   {"id":"dui-truoc-tay-khong","name":"Đùi trước tay không","about":"Squat, bước lùi, rồi ngồi tựa tường.","items":[{"move":"squat"},{"move":"lunge"},{"move":"ngoi-tua-tuong"}]},

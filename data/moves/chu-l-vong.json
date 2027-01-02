@@ -1,0 +1,38 @@
+{
+  "id": "chu-l-vong",
+  "name": "Giữ chữ L trên rings",
+  "origin": "Ring L-sit",
+  "group": "Rings (vòng treo)",
+  "props": [{"type": "ring", "count": 2}],
+  "equipment": "vong",
+  "level": 3,
+  "frame": {"y": 1.1, "height": 2.3, "width": 1.7},
+  "view": 0.9,
+  "cover": {"time": 4},
+  "muscles": {"main": ["bung", "tay_sau", "dui_truoc"], "support": ["vai", "nguc", "thang", "cang_tay"]},
+  "dose": "3 lần, mỗi lần 5 đến 15 giây. Nghỉ 2 phút.",
+  "avoid": ["shoulder", "elbow", "pressure", "balance"],
+  "easier": "Co gối, hoặc duỗi từng chân.",
+  "harder": "Xoay vòng ra ngoài nhiều hơn và giữ lâu hơn.",
+  "steps": [
+    {"name": "Chống trên rings", "time": [0, 1], "still": 0.3, "trails": [], "do": ["Khoá thẳng khuỷu, ấn vai xuống.", "Xoay hai vòng ra ngoài, vòng không tì vào tay."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Nâng chân", "time": [1, 2.6], "still": 1.8, "trails": ["foot.L"], "do": ["Nâng hai chân lên, gối duỗi dần.", "Ngực mở, không sụp vai."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn thẳng."},
+    {"name": "Giữ chữ L", "time": [2.6, 5.4], "still": 4, "trails": [], "do": ["Hai chân thẳng, ngang với đất.", "Giữ vòng đứng yên sát hông."], "breath": "Thở nhẹ và đều.", "gaze": "Nhìn mũi chân."},
+    {"name": "Hạ chân", "time": [5.4, 8], "still": 6.6, "trails": ["foot.L"], "do": ["Hạ chân chậm về thế chống."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Vòng xoay ra ngoài", "note": "Khuỷu khoá thẳng, tay không tì vào dây.", "time": 4, "bone": "wrist.L", "from": [0.9, 0.3, 1.0], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng, tay sau và đùi trước làm việc chính. Vai trước và giữa, ngực, cơ thang và cẳng tay hỗ trợ.", "time": 4, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Thân và chân vuông góc nhau.", "time": 4, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Khuỷu gập", "fix": "Tập giữ chống trên rings 20 giây trước."},
+    {"wrong": "Ngực sụp, vai nhô", "fix": "Ấn vòng xuống, ngực hướng ra trước."},
+    {"wrong": "Chân rơi dần", "fix": "Co gối lại thay vì để chân rơi."},
+    {"wrong": "Vòng run và đưa ra xa", "fix": "Ép hai tay vào sát người."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập (GymnasticBodies, tiếng Anh)", "url": "https://www.gymnasticbodies.com/exercises/ring-l-sit/"}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "day-xoay",
+  "name": "Đẩy vai xoay tay",
+  "origin": "Arnold press",
+  "group": "Tạ tay",
+  "props": [{"type": "dumbbell", "count": 2}],
+  "equipment": "ta",
+  "level": 2,
+  "frame": {"y": 1.06, "height": 2.4, "width": 1.6},
+  "view": 0.4,
+  "cover": {"time": 2.35},
+  "muscles": {"main": ["vai"], "support": ["tay_sau", "thang"]},
+  "dose": "3 hiệp, mỗi hiệp 8 đến 12 lần. Nghỉ 1 đến 2 phút.",
+  "avoid": ["shoulder", "back", "pressure"],
+  "easier": "Dùng tạ nhẹ hơn, hoặc ngồi trên ghế.",
+  "harder": "Hạ tạ trong 4 giây.",
+  "steps": [
+    {"name": "Lòng bàn tay quay vào mặt", "time": [0, 0.8], "still": 0.25, "trails": [], "do": ["Nâng tạ trước vai, lòng bàn tay quay về phía mình.", "Khuỷu ở trước thân, siết bụng."], "breath": "Hít vào.", "gaze": "Nhìn thẳng."},
+    {"name": "Vừa đẩy vừa xoay", "time": [0.8, 2.1], "still": 1.6, "trails": ["wrist.L", "wrist.R"], "do": ["Mở khuỷu ra hai bên trong lúc đẩy lên.", "Lòng bàn tay xoay dần ra trước."], "breath": "Thở ra khi đẩy.", "gaze": "Nhìn thẳng."},
+    {"name": "Tay thẳng", "time": [2.1, 2.6], "still": 2.35, "trails": [], "do": ["Tạ ở trên đầu, lòng bàn tay hướng ra trước.", "Không ưỡn lưng."], "breath": "Thở ra hết.", "gaze": "Nhìn thẳng."},
+    {"name": "Hạ và xoay về", "time": [2.6, 5.28], "still": 3.9, "trails": ["wrist.L", "wrist.R"], "do": ["Hạ chậm, xoay ngược về thế đầu.", "Dừng khi lòng bàn tay lại quay vào mặt."], "breath": "Hít vào khi hạ.", "gaze": "Nhìn thẳng."}
+  ],
+  "closeups": [
+    {"name": "Chỗ bắt đầu", "note": "Khuỷu trước thân, lòng bàn tay quay vào mình.", "time": 0.3, "bone": "lowerarm01.L", "from": [0.9, 0.1, 1.2], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Vai trước và giữa làm việc chính. Tay sau và cơ thang hỗ trợ.", "time": 2.35, "bone": "T12", "from": [0.95, 0.17, 1.64], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Tạ, vai và hông trên một đường thẳng đứng.", "time": 2.35, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Xoay xong mới đẩy", "fix": "Xoay và đẩy cùng lúc, liền một nhịp."},
+    {"wrong": "Ưỡn lưng", "fix": "Siết mông và bụng, giảm tạ."},
+    {"wrong": "Dùng tạ quá nặng", "fix": "Lấy tạ nhẹ hơn bài đẩy vai thường."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/?p=29254"}
+  ]
+}

@@ -18,13 +18,13 @@
 | Thái cực quyền | 24 thức, nối liền, đủ số lần lặp | dựng tay theo bản thuyết minh từng nhịp, không phải số đo |
 | Dịch cân kinh | 12 thức (mã `dck-…`), nối liền, mỗi bên làm một lần, số lần thật ghi ở `dose` | dựng tay theo bản của Tổng cục Thể thao Trung Quốc, đối chiếu dáng và nhịp với số liệu neodojo; chưa có người dạy khí công xem |
 | Bát cực quyền | bài lão giá 28 thức, gộp thành 18 đoạn (mã `bc-…`), nối liền, kết thúc đúng hướng ban đầu | dựng tay theo bản thuyết minh bằng chữ; góc quay ở thức 19 đến 24 và 27 là tự chọn |
-| Calisthenics | 127 bài: xà đơn 21, xà kép 7, rings 13, tạ tay 26, tay không 60 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
-| Animal Flow | 23 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 (2023) và cấp 2 của Animal Flow; số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
+| Calisthenics | 147 bài: xà đơn 25, xà kép 8, rings 15, tạ tay 27, tay không 72 | dựng tay theo tài liệu kỹ thuật ghi trong `sources` |
+| Animal Flow | 29 bài mã `af-…`, xếp từ dễ tới khó | dựng tay theo giáo trình cấp 1 (2023) và cấp 2 của Animal Flow; số lần tập và nhóm cơ là gợi ý của app, chưa có huấn luyện viên xem |
 | Khởi động, giãn cơ | 11 động tác mã `kd-…`, 14 động tác mã `gc-…`; app tự ghép vào đầu và cuối buổi theo nhóm cơ, tắt được | dựng tay theo NHS, Mayo Clinic, ACE… ghi trong `sources`; số giây và cách chọn là của app, chưa có huấn luyện viên xem |
-| Bài của tôi | tự soạn bài từ 247 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
-| Bài mẫu | 74 bài: toàn thân 6, thân trên 4, thân dưới 4, Animal Flow 9, dưới 5 phút 5, mỗi nhóm cơ 2 đến 3 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
+| Bài của tôi | tự soạn bài từ 273 động tác, chạy có đếm giờ, tiếng báo, tập tiếp khi lỡ thoát | |
+| Bài mẫu | 78 bài: toàn thân 6, thân trên 4, thân dưới 4, Animal Flow 10, dưới 5 phút 5, mỗi nhóm cơ 2 đến 4 | tự soạn theo ACSM 2026 và Recommended Routine, chưa có huấn luyện viên duyệt |
 | Lịch tập | lịch tuần gợi ý theo mục tiêu, nhật ký theo tháng, tiến bộ từng động tác | quy tắc xếp và tăng mức trong `src/core/{schedule,progress}.js`, dựa trên ACSM 2009 và 2026, chưa có huấn luyện viên duyệt |
-| Lộ trình kỹ năng | 7 lộ trình, 3 đến 6 bậc, mốc qua bậc đọc từ nhật ký | thứ tự bậc theo nguồn ghi trong `data/skills.json`, mốc do app chọn, chưa có huấn luyện viên xem |
+| Lộ trình kỹ năng | 9 lộ trình, 3 đến 6 bậc, mốc qua bậc đọc từ nhật ký | thứ tự bậc theo nguồn ghi trong `data/skills.json`, mốc do app chọn, chưa có huấn luyện viên xem |
 | Sức khoẻ | hồ sơ, BMI, calories, nước theo bốn mùa | công thức và nguồn trong `src/core/body.js` |
 
 Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát cực quyền, Dịch cân kinh, các bài mẫu và cách xếp lịch. Người dùng không cần xếp hạng và kết bạn.
@@ -60,11 +60,12 @@ Có thể làm thêm: huấn luyện viên xem lại Thái cực quyền, Bát c
 | `dung-hinh/animal_flow.py` | 23 bài Animal Flow. Thế viết bằng vai, hướng từ hông lên vai và hướng ngực nhìn; chân tay trên không đặt bằng góc khớp (`co_chan`, `tay_khong`, `tay_nguc`). Bật các kênh `xoay_tron`, `goi_san`, `tay_thang` của `the_tap.py`: lật người không kẹt góc, gối không chạm sàn, tay chống tự thẳng |
 | `dung-hinh/{khoi_dong,gian_co}.py` | 11 động tác khởi động, 14 động tác giãn cơ. Viết bằng các hàm của `animal_flow.py`, thêm `tay_o`, `tay_dat` (tay theo trục ngực hoặc theo chỗ có thật như tường, sàn), `giu_hong` (hông đứng yên khi lưng cong hay vặn) |
 | `dung-hinh/tap_bu.py` | 9 bài bù cho nhóm cơ ít động tác: đùi trong, bắp chân, cẳng chân, lưng dưới. Bài dùng ghế có `bench` trong `props` để chân dưới luồn qua |
+| `dung-hinh/{them_xa_vong,them_san,animal_flow_2}.py` | 26 bài thêm ngày 2027-01-02: 8 bài xà, rings, tạ; 12 bài tay không; 6 bài Animal Flow. Trồng chuối dựa tường: lưng quay về tường thì ngón tay và đầu hướng về tường, khuỷu chếch ra phía bụng |
 | `dung-hinh/ky_nang.py` | 12 động tác khó: muscle-up, front lever, back lever, planche, cờ người, trồng chuối không dựa tường. `can` dời thân để trọng tâm nằm đúng dưới xà hoặc trên tay, `_hai_tay` cho hai tay nắm hai thanh khác nhau; kênh `treo_thang` trong `the_tap.py` giữ khuỷu thẳng ở mọi khung |
 | `dung-hinh/can_bang.py` | bước sau khi dựng: dời thân êm để trọng tâm nằm trên chân trụ trước khi nhấc chân kia, hạ hông và nhấc gót khi chân với không tới, hạ bàn chân lơ lửng xuống sát sàn. Chạy cho cả bài liền và các bài trong `DUNG` của `xuat_app.py` |
 | `dung-hinh/khuyu_vai.py` | bước sau nữa, chỉ cho bài liền: xoay khuỷu và bàn tay để vai không vặn quá tầm |
-| `tests/motion.test.mjs` | soi cả 247 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
-| `tests/technique.test.mjs` | soi 127 bài calisthenics, 23 bài Animal Flow, 25 động tác khởi động và giãn cơ theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
+| `tests/motion.test.mjs` | soi cả 273 động tác bằng `checkMotion` của kho nguoi-mau-3d (quy chuẩn ở `QUY-CHUAN.md` kho đó): tầm khớp, thăng bằng, lún sàn, va chạm, tốc độ. `FINE` là các chỗ máy báo nhưng vẫn đúng, mỗi chỗ phải có lý do |
+| `tests/technique.test.mjs` | soi 147 bài calisthenics, 29 bài Animal Flow, 25 động tác khởi động và giãn cơ theo quy chuẩn kỹ thuật (`chuan/ky-thuat.json`, `KY-THUAT.md` ở kho nguoi-mau-3d): cẳng tay thẳng đứng ở đáy bài đẩy, thân thẳng, độ sâu, cằm qua xà... Thêm bài mới thì thêm quy chuẩn ở kho đó trước, rồi gộp lại `vendor/three.min.js` |
 
 ## Dữ liệu một động tác
 
@@ -147,6 +148,7 @@ Hệ trục: x sang trái người tập, y lên, z ra trước mặt. Bài dư�
 
 ## Nhật ký
 
+- **2027-01-02:** thêm 20 bài calisthenics và 6 bài Animal Flow (mã mới ở `dung-hinh/them_xa_vong.py`, `them_san.py`, `animal_flow_2.py`), 4 bài mẫu, 2 lộ trình kỹ năng (chống đẩy một tay, chống đẩy trồng chuối). Sửa bài Trồng chuối dựa tường: trước đây ngón tay quay ngược, nay hướng về tường, và gót không còn lún vào tường. Quy chuẩn kỹ thuật bản 7 ở kho nguoi-mau-3d 3.17.0. Chuyển động dựng theo mô tả bằng chữ, chưa có huấn luyện viên xem. Người dùng nói các bài dưỡng sinh đã đủ, không thêm nữa.
 - **2027-01-02:** người mẫu 3.16.1: dáng người và khuôn mặt mới (người dùng đã chọn mẫu), lớp cơ và áo luyện công may lại theo dáng mới. Khung xương và chuyển động giữ nguyên. Chụp lại ảnh cả 247 động tác và biểu tượng. Da nằm sâu trong áo không vẽ nữa nên tay gập hết cỡ không lòi mảng da (Bịt tai cúi mình). Cập nhật dòng ghi nguồn. Tốc độ trên điện thoại thật chưa đo.
 - **2026-12-29:** thêm Dịch cân kinh 12 thức (mục Dưỡng sinh, mã `dck-…`), nối liền gần 5 phút, có thu thế. Chỉ làm một lần mỗi bên trong hình, riêng Tam bàn lạc địa và Đả cung đủ ba mức sâu. Máy soi khớp, thăng bằng, va chạm không báo lỗi. Chưa có người dạy khí công xem.
 - **2026-12-29:** thêm 12 động tác khó (muscle-up trên xà và rings, front lever hai bậc, back lever hai bậc, planche ba bậc, cờ người hai bậc, trồng chuối không dựa tường) và trang Lộ trình kỹ năng. Thế giữ vài giây: mức thấp nhất của một hiệp hạ từ 5 xuống 2 giây, chỉnh từng giây, buổi tới tăng 2 giây. Quy chuẩn kỹ thuật bản 6 ở kho nguoi-mau-3d 3.15.0. Mới thử trên màn hình điện thoại giả lập, chưa có huấn luyện viên xem.

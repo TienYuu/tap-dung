@@ -6,7 +6,7 @@ App hướng dẫn động tác dưỡng sinh, võ thuật, calisthenics và Ani
 - Mỗi bước có thuyết minh, nhịp thở, ánh mắt và nút đọc thành tiếng
 - Bài calisthenics và Animal Flow tô màu nhóm cơ ngay trên người
 - Bốn bài dưỡng sinh và bài Bát cực quyền nối liền: thức sau bắt đầu đúng tư thế cuối của thức trước, có nút chạy liền cả bài
-- 247 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Dịch cân kinh (12 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (127 bài), Animal Flow (23 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
+- 273 bài: Bát đoạn cẩm (8 thức), Ngũ cầm hí (10 thức), Thái cực quyền giản hoá (24 thức), Dịch cân kinh (12 thức), Bát cực quyền lão giá (28 thức, gộp thành 18 đoạn), calisthenics với xà, rings, tạ tay và tay không (147 bài), Animal Flow (29 bài), khởi động (11 động tác) và giãn cơ (14 động tác) tự ghép vào đầu và cuối buổi
 - Lọc bài calisthenics theo dụng cụ, nhóm cơ và mức khó
 - Bài dưỡng sinh và võ thuật mặc áo luyện công, vải lay động theo người, tắt mở bằng nút Áo
 - 74 bài mẫu cho toàn thân, thân trên, thân dưới, Animal Flow, buổi dưới 5 phút và từng nhóm trong 17 nhóm cơ. Tập ngay hoặc lưu về để sửa

@@ -1,0 +1,40 @@
+{
+  "id": "dragon-flag",
+  "name": "Dragon flag",
+  "origin": "Dragon flag",
+  "group": "Tay không",
+  "props": [{"type": "bench", "size": [0.36, 1.5], "at": [0, -0.1]}],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.85, "height": 1.95, "width": 2.2},
+  "view": 1.2,
+  "cover": {"time": 4.6},
+  "muscles": {"main": ["bung", "lien_suon"], "support": ["xo", "mong", "dui_truoc"]},
+  "dose": "3 hiệp, mỗi hiệp 2 đến 5 lần. Nghỉ 2 đến 3 phút.",
+  "caution": "Ghế phải thật chắc. Đau lưng hoặc đau cổ thì không tập.",
+  "avoid": ["back", "shoulder", "pressure"],
+  "easier": "Co gối, hoặc chỉ tập phần hạ xuống.",
+  "harder": "Dừng 2 giây khi người gần ngang.",
+  "steps": [
+    {"name": "Nắm ghế sau đầu", "time": [0, 0.8], "still": 0.3, "trails": [], "do": ["Nằm ngửa, hai tay nắm chặt mép ghế cạnh đầu.", "Vai tì ghế, không tì bằng cổ."], "breath": "Hít vào.", "gaze": "Nhìn lên trần."},
+    {"name": "Đưa người lên", "time": [0.8, 3.1], "still": 2.85, "trails": ["foot.L"], "do": ["Co gối đưa hông lên rồi duỗi thẳng chân.", "Người thẳng từ vai tới chân, chỉ lưng trên tì ghế."], "breath": "Thở ra khi lên.", "gaze": "Nhìn mũi chân."},
+    {"name": "Hạ chậm", "time": [3.1, 6.1], "still": 4.6, "trails": ["foot.L"], "do": ["Hạ cả người như một tấm ván, hông không gập.", "Giữ tới khi gần chạm ghế."], "breath": "Hít vào, bụng vẫn siết.", "gaze": "Nhìn mũi chân."},
+    {"name": "Nâng lên lại", "time": [6.1, 9.2], "still": 7.7, "trails": ["foot.L"], "do": ["Kéo tay xuống, nâng cả người lên.", "Không nâng nổi thì co gối rồi lên."], "breath": "Thở ra khi nâng.", "gaze": "Nhìn mũi chân."},
+    {"name": "Về nằm", "time": [9.2, 11.84], "still": 10.3, "trails": ["foot.L"], "do": ["Co gối, đặt lưng xuống từng đốt."], "breath": "Thở đều.", "gaze": "Nhìn lên trần."}
+  ],
+  "closeups": [
+    {"name": "Chỉ vai và lưng trên tì ghế", "note": "Cổ không chịu lực.", "time": 4.6, "bone": "T12", "from": [1.4, 0.3, -0.9], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Bụng và liên sườn làm việc chính. Lưng xô, mông và đùi trước hỗ trợ.", "time": 4.6, "bone": "T12", "from": [1.5, 0.35, 1.45], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Vai, hông và chân một đường thẳng.", "time": 4.6, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Gập hông khi hạ", "fix": "Hạ ít hơn, siết mông."},
+    {"wrong": "Võng thắt lưng", "fix": "Dừng ở độ cao còn giữ được lưng thẳng."},
+    {"wrong": "Tì lên cổ", "fix": "Giữ sức nặng ở vai và lưng trên."},
+    {"wrong": "Rơi nhanh", "fix": "Hạ trong 3 giây trở lên."}
+  ],
+  "basis": "Hình được dựng theo mô tả ở nguồn bên dưới, không phải đo từ người tập, và chưa có huấn luyện viên xem lại.",
+  "sources": [
+    {"name": "Cách tập và nhóm cơ (StrengthLog, tiếng Anh)", "url": "https://www.strengthlog.com/dragon-flag/"}
+  ]
+}

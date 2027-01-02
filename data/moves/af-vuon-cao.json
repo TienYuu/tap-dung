@@ -1,0 +1,40 @@
+{
+  "id": "af-vuon-cao",
+  "name": "Vượn đi ngang hông cao",
+  "origin": "Lateral Traveling Ape, high hips",
+  "group": "Animal Flow",
+  "props": [],
+  "equipment": "tay-khong",
+  "level": 3,
+  "frame": {"y": 0.72, "height": 1.95, "width": 2.5},
+  "view": 0.5,
+  "cover": {"time": 2.42},
+  "muscles": {"main": ["vai", "bung", "tay_sau"], "support": ["mong", "dui_truoc", "thang", "bap_chan"]},
+  "dose": "3 hiệp, mỗi hiệp 3 đến 6 lần mỗi bên. Nghỉ 1 đến 2 phút.",
+  "caution": "Tập được vượn đi ngang thấp và trồng chuối dựa tường rồi hãy nâng hông cao.",
+  "avoid": ["shoulder", "elbow", "knee", "balance", "pressure"],
+  "easier": "Vượn đi ngang, hông thấp.",
+  "harder": "Giữ hông trên vai lâu hơn một nhịp.",
+  "steps": [
+    {"name": "Vượn ngồi", "time": [0, 0.7], "still": 0.35, "trails": [], "do": ["Ngồi xổm sâu, gót áp sàn, ngực mở."], "breath": "Hít vào.", "gaze": "Nhìn ngang tầm mắt."},
+    {"name": "Đặt hai tay sang bên", "time": [0.7, 1.65], "still": 1.55, "trails": ["wrist.L", "wrist.R"], "do": ["Nhón gót, đặt hai tay cùng lúc về bên trái, trước chân dẫn.", "Khoá thẳng khuỷu."], "breath": "Thở ra.", "gaze": "Nhìn chỗ đặt tay."},
+    {"name": "Hông lên trên vai", "time": [1.65, 2.47], "still": 2.42, "trails": ["root"], "do": ["Đạp hai chân, đưa hông lên trên vai.", "Gót thu sát mông."], "breath": "Giữ hơi một nhịp.", "gaze": "Nhìn giữa hai tay."},
+    {"name": "Chân sau xuống trước", "time": [2.47, 3.3], "still": 2.87, "trails": ["foot.R"], "do": ["Chân phải chạm trước với gối gần thẳng, rồi tới chân trái."], "breath": "Thở ra khi đáp.", "gaze": "Nhìn xuống sàn."},
+    {"name": "Ngồi vượn, đi về", "time": [3.3, 9.28], "still": 4.6, "trails": ["root"], "do": ["Nhấc tay, hạ gót, ngồi sâu lại.", "Làm ngược lại để về chỗ cũ."], "breath": "Hít vào.", "gaze": "Nhìn ngang tầm mắt."}
+  ],
+  "closeups": [
+    {"name": "Hông trên vai", "note": "Tay thẳng, gót thu sát mông.", "time": 2.42, "bone": "root", "from": [1.9, 0.1, 1.0], "offset": [0, 0, 0]},
+    {"name": "Cơ làm việc", "note": "Vai trước và giữa, bụng và tay sau làm việc chính. Mông, đùi trước, cơ thang và bắp chân hỗ trợ.", "time": 2.42, "bone": "T12", "from": [1.6, 0.2, -1.3], "offset": [0, 0, 0]},
+    {"name": "Nhìn bên", "note": "Hông, vai và tay một hàng.", "time": 2.42, "bone": "root", "from": [3.4, 0.25, 0], "offset": [0, 0.1, 0]}
+  ],
+  "mistakes": [
+    {"wrong": "Khuỷu gập khi đỡ người", "fix": "Khoá tay trước khi đạp chân."},
+    {"wrong": "Nhảy mạnh quá, mất kiểm soát", "fix": "Đạp nhẹ, lên cao dần qua từng buổi."},
+    {"wrong": "Rơi nặng xuống hai chân", "fix": "Chân sau đáp trước, nhẹ và chậm."},
+    {"wrong": "Cúi ngực khi ngồi", "fix": "Mở ngực, hạ gót."}
+  ],
+  "basis": "Hình được dựng theo mô tả trong giáo trình, không phải đo từ người tập, và chưa có huấn luyện viên Animal Flow xem lại. Số lần tập và nhóm cơ là gợi ý của app, giáo trình không nêu.",
+  "sources": [
+    {"name": "Giáo trình cấp 2 của Animal Flow (PDF, tiếng Anh)", "url": "https://animalflow.com/wp-content/uploads/2022/10/AF-Manual-L2-A4-English-Student-Download.pdf"}
+  ]
+}
